@@ -24,4 +24,4 @@ jobs:
         run: |
           python -m py_compile server/omniwork_account_server.py
           python -m py_compile hermes-github-server/hermes_github_agent.py
-          python -c "import server.omniwork_account_server as s; s.init_db(); conn = s.get_conn(); led = s.compute_ledger_summary(conn); assert led['balanced'], 'Ledger imbalance!'; print('GITHUB_SERVER_ACCOUNT_DB_OK:', led)"
+          python -c "import sys; sys.path.insert(0, 'server'); import omniwork_account_server as s; s.init_db(); conn = s.get_conn(); led = s.compute_ledger_summary(conn); assert led['balanced'], 'Ledger imbalance!'; print('GITHUB_SERVER_ACCOUNT_DB_OK:', led)"

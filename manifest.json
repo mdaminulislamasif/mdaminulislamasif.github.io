@@ -1,0 +1,19 @@
+{
+  "name": "অমনিওয়ার্ক এরিনা — বাংলা গেমিং মার্কেটপ্লেস ও ওয়েব ব্রাউজার",
+  "short_name": "অমনিওয়ার্ক",
+  "description": "১০০% বাংলা গেমিং ফ্রিল্যান্স মার্কেটপ্লেস, নিরাপদ এসক্রো, অ্যান্টি-এআই শিল্ড, পাইথন বট হাব এবং বিল্ট-ইন ওয়েব ব্রাউজার।",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

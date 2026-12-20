@@ -1,0 +1,178 @@
+/* ============================================================================
+ * OMNIWORK — ALIEN GAMING CLASSIC & MODERN FASHION DESIGN SYSTEM (public/themes.css)
+ * Default: "alien-classic" (Gaming Alien Style — Clean, Stylish, Modern Classic)
+ * Optional: "esports-arena" | "rog-crimson" | "cyber-violet" | "stealth-gold"
+ * ============================================================================ */
+
+:root,
+:root[data-theme="alien-classic"] {
+  --bg: #06090f;
+  --theme-bg-photo: radial-gradient(circle at 20% 10%, rgba(0, 255, 136, 0.08), transparent 45%),
+                    radial-gradient(circle at 82% 18%, rgba(34, 229, 255, 0.08), transparent 42%),
+                    linear-gradient(180deg, #06090f 0%, #090e17 100%);
+  --bg-grid: rgba(0, 255, 136, 0.032);
+  --sidebar-bg: #090e16;
+  --surface: #0d141f;
+  --surface-2: #121c2b;
+  --surface-hover: #172438;
+  --border: rgba(148, 180, 210, 0.16);
+  --border-strong: rgba(0, 255, 136, 0.38);
+  --text: #f3f7fc;
+  --text-secondary: #c9d6e8;
+  --muted: #8499b5;
+  --primary: #22e5ff;
+  --primary-hover: #5ceeff;
+  --primary-fg: #041019;
+  --brand: #00ff88;
+  --brand-dark: #00d472;
+  --brand-soft: rgba(0, 255, 136, 0.12);
+  --brand-soft-text: #6effb8;
+  --accent: #22e5ff;
+  --accent-soft: rgba(34, 229, 255, 0.12);
+  --accent-soft-text: #84f2ff;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --warn-text: #fde047;
+  --danger: #ff4769;
+  --danger-soft: rgba(255, 71, 105, 0.14);
+  --glow-brand: 0 0 20px rgba(0, 255, 136, 0.26);
+  --glow-primary: 0 0 20px rgba(34, 229, 255, 0.26);
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.62), 0 0 24px rgba(0, 255, 136, 0.09);
+  --hero-bg: radial-gradient(circle at 14% 20%, rgba(0, 255, 136, 0.14), transparent 46%),
+             radial-gradient(circle at 86% 18%, rgba(34, 229, 255, 0.14), transparent 46%),
+             linear-gradient(145deg, #0b121e 0%, #070b12 100%);
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+:root[data-theme="esports-arena"] {
+  --bg: #070b14;
+  --theme-bg-photo: url("./assets/images/bg-esports-arena.jpg");
+  --bg-grid: rgba(0, 245, 160, 0.045);
+  --sidebar-bg: #0b1120;
+  --surface: #10182b;
+  --surface-2: #16223b;
+  --surface-hover: #1b2a47;
+  --border: #233354;
+  --border-strong: #324975;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #8ea3c4;
+  --primary: #00d9ff;
+  --primary-hover: #38e5ff;
+  --primary-fg: #04101f;
+  --brand: #00f5a0;
+  --brand-dark: #00c982;
+  --brand-soft: rgba(0, 245, 160, 0.14);
+  --brand-soft-text: #5effc6;
+  --accent: #38bdf8;
+  --accent-soft: rgba(0, 217, 255, 0.14);
+  --accent-soft-text: #7dd3fc;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --warn-text: #fde047;
+  --danger: #ff3b5c;
+  --danger-soft: rgba(255, 59, 92, 0.16);
+  --glow-brand: 0 0 18px rgba(0, 245, 160, 0.35);
+  --glow-primary: 0 0 18px rgba(0, 217, 255, 0.35);
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 22px rgba(0, 245, 160, 0.12);
+  --hero-bg: radial-gradient(circle at 12% 18%, rgba(0, 245, 160, 0.16), transparent 46%),
+             radial-gradient(circle at 88% 20%, rgba(0, 217, 255, 0.18), transparent 48%),
+             linear-gradient(135deg, #0d1527 0%, #090f1d 100%);
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+:root[data-theme="rog-crimson"] {
+  --bg: #09070b;
+  --theme-bg-photo: url("./assets/images/bg-rog-crimson.jpg");
+  --bg-grid: rgba(255, 42, 85, 0.055);
+  --sidebar-bg: #110b14;
+  --surface: #18101c;
+  --surface-2: #24172b;
+  --surface-hover: #2d1d36;
+  --border: #3d2445;
+  --border-strong: #5c3366;
+  --text: #fdf2f8;
+  --text-secondary: #e2c6d9;
+  --muted: #b08ea8;
+  --primary: #ff2a55;
+  --primary-hover: #ff4d73;
+  --primary-fg: #ffffff;
+  --brand: #ff9f1c;
+  --brand-dark: #e68200;
+  --brand-soft: rgba(255, 159, 28, 0.16);
+  --brand-soft-text: #ffd166;
+  --accent: #ff2a55;
+  --accent-soft: rgba(255, 42, 85, 0.18);
+  --accent-soft-text: #ff85a1;
+  --glow-brand: 0 0 18px rgba(255, 159, 28, 0.4);
+  --glow-primary: 0 0 20px rgba(255, 42, 85, 0.45);
+  --hero-bg: radial-gradient(circle at 15% 20%, rgba(255, 42, 85, 0.22), transparent 50%),
+             radial-gradient(circle at 85% 25%, rgba(255, 159, 28, 0.16), transparent 46%),
+             linear-gradient(135deg, #1b0f21 0%, #0d0810 100%);
+}
+
+:root[data-theme="cyber-violet"] {
+  --bg: #080716;
+  --theme-bg-photo: url("./assets/images/bg-cyber-violet.jpg");
+  --bg-grid: rgba(168, 85, 247, 0.06);
+  --sidebar-bg: #0e0c24;
+  --surface: #151233;
+  --surface-2: #1f1a47;
+  --surface-hover: #282259;
+  --border: #352d70;
+  --border-strong: #4e439c;
+  --text: #f5f3ff;
+  --text-secondary: #d8d0ff;
+  --muted: #a298d6;
+  --primary: #a855f7;
+  --primary-hover: #c084fc;
+  --primary-fg: #ffffff;
+  --brand: #22d3ee;
+  --brand-dark: #06b6d4;
+  --brand-soft: rgba(34, 211, 238, 0.16);
+  --brand-soft-text: #67e8f9;
+  --accent: #c084fc;
+  --accent-soft: rgba(168, 85, 247, 0.18);
+  --accent-soft-text: #e9d5ff;
+  --glow-brand: 0 0 18px rgba(34, 211, 238, 0.4);
+  --glow-primary: 0 0 20px rgba(168, 85, 247, 0.45);
+  --hero-bg: radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.24), transparent 50%),
+             radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.18), transparent 46%),
+             linear-gradient(135deg, #18133b 0%, #0a081c 100%);
+}
+
+:root[data-theme="stealth-gold"] {
+  --bg: #0a0b0d;
+  --theme-bg-photo: url("./assets/images/bg-stealth-gold.jpg");
+  --bg-grid: rgba(250, 204, 21, 0.045);
+  --sidebar-bg: #111317;
+  --surface: #171a20;
+  --surface-2: #21252e;
+  --surface-hover: #292e3a;
+  --border: #333947;
+  --border-strong: #4a5266;
+  --text: #f8fafc;
+  --text-secondary: #d1d5db;
+  --muted: #9ca3af;
+  --primary: #facc15;
+  --primary-hover: #fde047;
+  --primary-fg: #111317;
+  --brand: #10b981;
+  --brand-dark: #059669;
+  --brand-soft: rgba(16, 185, 129, 0.16);
+  --brand-soft-text: #6ee7b7;
+  --accent: #facc15;
+  --accent-soft: rgba(250, 204, 21, 0.16);
+  --accent-soft-text: #fef08a;
+  --glow-brand: 0 0 18px rgba(16, 185, 129, 0.35);
+  --glow-primary: 0 0 18px rgba(250, 204, 21, 0.35);
+  --hero-bg: radial-gradient(circle at 18% 18%, rgba(250, 204, 21, 0.16), transparent 46%),
+             radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.14), transparent 46%),
+             linear-gradient(135deg, #1a1e26 0%, #0d0f13 100%);
+}

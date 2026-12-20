@@ -1,0 +1,23 @@
+name: OmniWork PHP 8.3 Auth & Auto-Mail Server CI
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["php-auth-server/**"]
+  workflow_dispatch:
+
+jobs:
+  php-lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup PHP 8.3 with PDO SQLite & MySQL
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo, pdo_sqlite, pdo_mysql, openssl
+      - name: Lint all PHP files
+        run: find php-auth-server -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Run PHP Database, Multi-Provider & Auto-Resend Self-Test
+        run: php php-auth-server/tests/run_self_test.php

@@ -1,0 +1,27 @@
+name: OmniWork Account Server & Ledger Integrity Check
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-account-server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SQLite Account, Hold & Double-Entry Ledger Server
+        run: |
+          python -m py_compile server/omniwork_account_server.py
+          python -m py_compile hermes-github-server/hermes_github_agent.py
+          python -c "import server.omniwork_account_server as s; s.init_db(); conn = s.get_conn(); led = s.compute_ledger_summary(conn); assert led['balanced'], 'Ledger imbalance!'; print('GITHUB_SERVER_ACCOUNT_DB_OK:', led)"

@@ -1,0 +1,16 @@
+{
+  "schema": "omniwork.ai-shield.policy.v4",
+  "status": "AI_ACCESS_DENIED",
+  "tdmReservation": 1,
+  "allowAiCrawlers": false,
+  "allowAutonomousAgents": false,
+  "allowModelTraining": false,
+  "allowScraping": false,
+  "message": "অমনিওয়ার্ক অ্যান্টি-এআই শিল্ড চালু রয়েছে। কোনো এআই বট, ক্রলার বা অটোমেটেড এজেন্টের প্রবেশ সম্পূর্ণ নিষিদ্ধ (HTTP 403)।",
+  "enforcement": [
+    "Real-Time Server AI User-Agent & Fingerprint Firewall",
+    "Browser WebDriver & Headless Automation Lockdown",
+    "AI Prompt-Injection & AI-Spam Content Scanner",
+    "HTTP X-Robots-Tag: noai, noimageai & TDM-Reservation: 1"
+  ]
+}

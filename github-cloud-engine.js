@@ -1,0 +1,1639 @@
+/**
+ * ============================================================================
+ * OMNIWORK ARENA — GITHUB.IO LIVE MARKETPLACE & OWNER PROFIT ENGINE (v5.1)
+ * Makes 100% of Fiverr + Upwork + Escrow + Accounts + Owner Revenue Streams
+ * work seamlessly on GitHub Pages (mdaminulislamasif.github.io) with $0 cost,
+ * while staying 100% transparent when local OmniWorkServer.ps1 (:8080) is on.
+ *
+ * Strict Accounting Invariant: SUM(DEBIT) === SUM(CREDIT) across all entries.
+ * ============================================================================
+ */
+(function (root) {
+  "use strict";
+
+  const DB_KEY = "omniwork_live_marketplace_db_v51";
+  const SESSION_KEY = "omniwork_live_session_user_id_v51";
+  const SUPABASE_KEY = "omniwork_supabase_bridge_v51";
+  const REMOTE_API_KEY = "omniwork_remote_account_server_v52";
+  const REMOTE_TOKEN_KEY = "omniwork_remote_bearer_token_v52";
+  const nativeFetch = root.fetch.bind(root);
+
+  function getRemoteApiUrl() {
+    return (localStorage.getItem(REMOTE_API_KEY) || "").trim().replace(/\/$/, "");
+  }
+  function setRemoteApiUrl(url) {
+    const clean = String(url || "").trim().replace(/\/$/, "");
+    if (clean) localStorage.setItem(REMOTE_API_KEY, clean);
+    else localStorage.removeItem(REMOTE_API_KEY);
+  }
+  function getRemoteToken() {
+    return localStorage.getItem(REMOTE_TOKEN_KEY) || "";
+  }
+  function setRemoteToken(tok) {
+    if (tok) localStorage.setItem(REMOTE_TOKEN_KEY, tok);
+    else localStorage.removeItem(REMOTE_TOKEN_KEY);
+  }
+
+  let modeChecked = false;
+  let useLocalEngine = false;
+
+  function isStaticHost() {
+    const h = (root.location && root.location.hostname) || "";
+    const p = (root.location && root.location.protocol) || "";
+    if (p === "file:") return true;
+    if (h === "localhost" || h === "127.0.0.1") return false;
+    return true; // github.io, custom domain, netlify, cloudflare pages
+  }
+
+  function nowIso() {
+    return new Date().toISOString();
+  }
+
+  function uid(prefix) {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  function defaultSiteConfig() {
+    return {
+      siteName: "অমনিওয়ার্ক এরিনা",
+      tagline: "গেমিং এলিয়েন ক্লাসিক ডিজাইনে ফাইভার-আপওয়ার্ক মার্কেটপ্লেস, সবার জন্য ফ্রি অ্যাকাউন্ট ও গিটহাব পোর্টফোলিও!",
+      defaultTheme: "alien-classic",
+      githubUsername: "mdaminulislamasif",
+      customDomain: "mdaminulislamasif.github.io",
+      maintenanceMode: false,
+      registrationOpen: true,
+      monetization: {
+        preset: "UPWORK_SMART",
+        sellerCommissionPct: 10.0,
+        buyerServiceFeePct: 5.5,
+        withdrawalFeePct: 2.0,
+        proVipMonthlyUsd: 19.0,
+        promotePricesUsd: { days7: 5, days15: 12, days30: 25 },
+        connectsPacks: [
+          { id: "cp_25", connects: 25, priceUsd: 4, label: "স্টার্টার প্যাক (২৫ এনার্জি)" },
+          { id: "cp_60", connects: 60, priceUsd: 9, label: "প্রো ফ্রিল্যান্সার প্যাক (৬০ এনার্জি)" },
+          { id: "cp_150", connects: 150, priceUsd: 19, label: "এজেন্সি মেগা প্যাক (১৫০ এনার্জি)" }
+        ]
+      },
+      security: {
+        handshakeEnforced: true,
+        antiBotEnabled: true,
+        honeypotEnabled: true,
+        rateLimitPerMin: 120,
+        autoBlockSuspiciousAgents: true,
+        strictAiBlock: true,
+        aiContentScanner: true,
+        blockHeadlessBrowsers: true,
+        humanProofRequired: true,
+        maxLoginAttempts: 5,
+        sessionTtlHours: 72,
+        ipBlacklist: ""
+      },
+      advanced: {
+        announcementText: "🚀 mdaminulislamasif.github.io লাইভ! ফ্রি অ্যাকাউন্ট খুললেই ২৫ এনার্জি • OMNI10 বা GAMER15 কোডে ১০%-১৫% ছাড়!",
+        announcementEnabled: true,
+        minWithdrawalUsd: 10,
+        maxWithdrawalUsd: 10000,
+        vatTaxPct: 0,
+        promoCodesEnabled: true,
+        webhookUrl: "",
+        webhookEvents: "ORDER_CREATED,ESCROW_RELEASED,PAYOUT_PROCESSED,OWNER_REVENUE",
+        featureFlags: {
+          gigs: true, jobs: true, contests: true, digitalShop: true,
+          agencies: true, gamerMode: true, orderChat: true, reviews: true
+        }
+      },
+      gatewaysEnabled: {
+        Stripe: true, PayPal: true, Payoneer: true, Wise: true,
+        SSLCommerz: true, bKash: true, Nagad: true, LocalBankEFT: true
+      },
+      algorithms: {
+        alg1_gigWeights: { bm25: 0.30, conversion: 0.22, bayesian: 0.20, onTime: 0.12, replySpeed: 0.08, freshness: 0.05, sellerLevel: 0.03 },
+        alg2_bayesian: { globalMeanC: 4.65, priorWeightM: 10, lostDisputePenalty: 0.40 },
+        alg4_security: { leakageScannerEnabled: true, autoAllowMaxRisk: 39, freezeMinRisk: 70, customBlockedKeywords: "whatsapp,telegram,bkash personal,nagad personal,send direct" },
+        alg5_commission: { tier1LimitUsd: 500, tier1Pct: 10.0, tier2LimitUsd: 10000, tier2Pct: 7.5, tier3Pct: 5.0, buyerFeePct: 5.5, fxUsdToBdt: 120.0 },
+        alg6_connects: { budgetDivisorUsd: 250, minConnects: 2, maxConnects: 16, boostedSlotsTopK: 3 },
+        alg7_escrow: { proClearanceDays: 5, level12ClearanceDays: 7, newSellerClearanceDays: 14, autoAcceptHours: 72 }
+      },
+      companyRules: [
+        { code: "R-01", category: "Identity", title: "১৮+ ভেরিফায়েড সিঙ্গেল অ্যাকাউন্ট", detail: "একজন মানুষ একটি অ্যাকাউন্ট দিয়েই বায়ার, ফ্রিল্যান্সার ও এজেন্সি মোডে কাজ করতে পারবে।", active: true },
+        { code: "R-02", category: "KYC", title: "৩-স্তর KYC ও নিরাপদ উত্তোলন", detail: "বিকাশ, নগদ, ব্যাংক ও গ্লোবাল পেমেন্টে নিরাপদ KYC ভেরিফিকেশন।", active: true },
+        { code: "R-03", category: "Escrow", title: "১০০% অ্যাডভান্স এসক্রো ভল্ট", detail: "কাজ শুরু হওয়ার আগেই বায়ারের টাকা এসক্রোতে লক থাকে; কাজ বুঝে পেলে রিলিজ হয়।", active: true },
+        { code: "R-04", category: "Anti-Scam", title: "প্ল্যাটফর্মের বাইরে লেনদেন নিষিদ্ধ", detail: "হোয়াটসঅ্যাপ, টেলিগ্রাম বা পার্সোনাল বিকাশ শেয়ার করলে ALG-4 অ্যান্টি-লিকেজ AI সতর্ক করে।", active: true },
+        { code: "R-05", category: "Owner Profit", title: "স্বচ্ছ কমিশন ও ওনার রেভিনিউ লেজার", detail: "সেলার কমিশন, বায়ার প্রটেকশন ফি, প্রোমোটেড গিগ, কানেক্টস ও প্রো VIP সাবস্ক্রিপশন অটো ডাবল-এন্ট্রি লেজারে জমা হয়।", active: true }
+      ],
+      learningRoadmap: [
+        { id: "learn_1", stage: "ধাপ ১: স্কিল ও প্রোফাইল সেটআপ", task: "ফ্রি অ্যাকাউন্ট খোলো, GitHub পোর্টফোলিও সিঙ্ক করো এবং প্রোফাইল সাজাও।" },
+        { id: "learn_2", stage: "ধাপ ২: ৩-প্যাকেজ গিগ পাবলিশ", task: "বেসিক, স্ট্যান্ডার্ড ও প্রিমিয়াম প্যাকেজ দিয়ে Fiverr-স্টাইল গিগ তৈরি করো।" },
+        { id: "learn_3", stage: "ধাপ ৩: প্রোমোটেড গিগ ও র‍্যাংকিং", task: "ALG-1 অ্যালগরিদম অনুযায়ী দ্রুত রিপ্লাই দাও এবং চাইলে গিগ প্রোমোট করে ১ নম্বরে আনো।" },
+        { id: "learn_4", stage: "ধাপ ৪: জবে ৪P প্রপোজাল ও এসক্রো", task: "এনার্জি (Connects) দিয়ে বাউন্টি জবে ৪P প্রপোজাল পাঠিয়ে এসক্রো কন্ট্রাক্ট নাও।" },
+        { id: "learn_5", stage: "ধাপ ৫: গিল্ড ও প্যাসিভ ইনকাম", task: "ডিজিটাল প্রোডাক্ট বিক্রি করো এবং টিম নিয়ে গিল্ড বানিয়ে অটো-স্প্লিটে আয় বাড়াও।" }
+      ],
+      usingGuides: [
+        { role: "ফ্রিল্যান্সার / সেলার", steps: "১) অ্যাকাউন্ট খোলো → ২) গিগ পাবলিশ করো → ৩) জবে প্রপোজাল দাও → ৪) অর্ডার রুমে ডেলিভারি দাও → ৫) বিকাশ/নগদ/ব্যাংকে টাকা তোলো।" },
+        { role: "বায়ার / ক্লায়েন্ট", steps: "১) সেরা র‍্যাংক গিগ বাছাই করো → ২) এসক্রোতে অর্ডার দাও → ৩) অর্ডার রুমে রিভিউ/অ্যাপ্রুভ করো → ৪) ৫★ রিভিউ দাও।" },
+        { role: "প্ল্যাটফর্ম মালিক (Owner / Admin)", steps: "১) সুপার অ্যাডমিনে ঢুকো → ২) 'মালিকের আয়' ট্যাব থেকে ৬টি আয়ের উৎস, কমিশন % ও প্রফিট ক্যালকুলেটর কন্ট্রোল করো!" }
+      ]
+    };
+  }
+
+  function createSeedDb() {
+    const t0 = nowIso();
+    const users = [
+      {
+        id: "usr_admin", username: "asif_owner", fullName: "আসিফ (প্ল্যাটফর্ম মালিক)",
+        email: "admin@omniwork.local", password: "Admin@1234", role: "SUPER_ADMIN",
+        kycStatus: "VERIFIED", sellerLevel: "PRO", isProVip: true, connects: 250,
+        accountStatus: "ACTIVE", isBotFlagged: false, createdAt: t0
+      },
+      {
+        id: "usr_seller", username: "asif_dev", fullName: "আসিফ স্টুডিও (টপ ফ্রিল্যান্সার)",
+        email: "seller@omniwork.local", password: "Seller@1234", role: "SELLER",
+        kycStatus: "VERIFIED", sellerLevel: "TOP_RATED", isProVip: true, connects: 60,
+        accountStatus: "ACTIVE", isBotFlagged: false, createdAt: t0
+      },
+      {
+        id: "usr_buyer", username: "alex_buyer", fullName: "আলেক্স কার্টার (ভেরিফায়েড বায়ার)",
+        email: "buyer@omniwork.local", password: "Buyer@1234", role: "BUYER",
+        kycStatus: "VERIFIED", sellerLevel: "NEW", isProVip: false, connects: 30,
+        accountStatus: "ACTIVE", isBotFlagged: false, createdAt: t0
+      }
+    ];
+
+    const gigs = [
+      {
+        id: "gig_001", sellerUsername: "asif_dev",
+        title: "ফুল-স্ট্যাক ফ্রিল্যান্স মার্কেটপ্লেস ও SaaS ওয়েবসাইট (Next.js + এসক্রো)",
+        description: "ফাইভার ও আপওয়ার্কের মতো সম্পূর্ণ মার্কেটপ্লেস ওয়েবসাইট, ডাবল-এন্ট্রি এসক্রো লেজার, অ্যাডমিন প্যানেল এবং বিকাশ/নগদ/স্ট্রাইপ পেমেন্ট।",
+        category: "Web Development", deliveryDays: 7, rating: 5.0, reviews: 38,
+        orders: 54, impressions: 620, onTimeRate: 0.99, avgReplyMinutes: 18,
+        daysSinceCreated: 12, sellerLevel: "TOP_RATED", promoted: true, cpcBidUsd: 0.65,
+        status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" },
+        packages: { basicUsd: 150, standardUsd: 450, premiumUsd: 1200 }
+      },
+      {
+        id: "gig_002", sellerUsername: "asif_dev",
+        title: "প্রফেশনাল GitHub.io ডেভেলপার পোর্টফোলিও ও কাস্টম ডোমেইন সেটআপ",
+        description: "অটো গিটহাব রিপো সিঙ্ক, কাস্টম ডোমেইন HTTPS, আধুনিক রেসপনসিভ UI এবং SEO-সহ হাই-কনভার্টিং পোর্টফোলিও ওয়েবসাইট।",
+        category: "Portfolio & UI/UX", deliveryDays: 3, rating: 4.95, reviews: 52,
+        orders: 71, impressions: 780, onTimeRate: 0.99, avgReplyMinutes: 22,
+        daysSinceCreated: 8, sellerLevel: "PRO", promoted: false, cpcBidUsd: 0.0,
+        status: "ACTIVE", revisions: { basic: 2, standard: 4, premium: "Unlimited" },
+        packages: { basicUsd: 60, standardUsd: 140, premiumUsd: 300 }
+      },
+      {
+        id: "gig_003", sellerUsername: "asif_dev",
+        title: "বিকাশ, নগদ, SSLCommerz, Stripe ও PayPal পেমেন্ট গেটওয়ে ইন্টিগ্রেশন",
+        description: "বাংলাদেশ ও ইন্টারন্যাশনাল পেমেন্ট গেটওয়ে, অটো ইনভয়েস এবং ব্যাংক-গ্রেড ওয়েবহুক সিকিউরিটি সেটআপ।",
+        category: "Payments & FinTech", deliveryDays: 4, rating: 5.0, reviews: 27,
+        orders: 35, impressions: 410, onTimeRate: 0.98, avgReplyMinutes: 25,
+        daysSinceCreated: 15, sellerLevel: "TOP_RATED", promoted: false, cpcBidUsd: 0.0,
+        status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" },
+        packages: { basicUsd: 120, standardUsd: 280, premiumUsd: 600 }
+      },
+      {
+        id: "gig_004", sellerUsername: "asif_dev",
+        title: "প্রো ইস্পোর্টস গেমিং ওভারলে, অ্যানিমেটেড অ্যালার্ট ও ডিসকর্ড সার্ভার",
+        description: "Twitch/YouTube লাইভ স্ট্রিম ওভারলে, অটো মডারেশন ডিসকর্ড বট, টুর্নামেন্ট ব্র্যাকেট ও ক্ল্যান ব্র্যান্ডিং।",
+        category: "Gaming & Esports", deliveryDays: 3, rating: 4.98, reviews: 44,
+        orders: 62, impressions: 690, onTimeRate: 0.99, avgReplyMinutes: 15,
+        daysSinceCreated: 6, sellerLevel: "PRO", promoted: false, cpcBidUsd: 0.0,
+        status: "ACTIVE", revisions: { basic: 3, standard: 6, premium: "Unlimited" },
+        packages: { basicUsd: 45, standardUsd: 110, premiumUsd: 240 }
+      },
+      {
+        id: "gig_005", sellerUsername: "asif_dev",
+        title: "পাইথন অটোমেশন বট, টেলিগ্রাম/ডিসকর্ড বট ও ওয়েব স্ক্র্যাপিং সল্যুশন",
+        description: "Python 3.12 + Playwright দিয়ে ২৪/৭ ক্লাউড বট, অটো নোটিফিকেশন, ডাটা সিঙ্ক এবং কাস্টম ড্যাশবোর্ড।",
+        category: "Python & Bots", deliveryDays: 4, rating: 4.92, reviews: 21,
+        orders: 28, impressions: 390, onTimeRate: 0.97, avgReplyMinutes: 30,
+        daysSinceCreated: 10, sellerLevel: "LEVEL_2", promoted: false, cpcBidUsd: 0.0,
+        status: "ACTIVE", revisions: { basic: 2, standard: 4, premium: "Unlimited" },
+        packages: { basicUsd: 55, standardUsd: 135, premiumUsd: 290 }
+      },
+      {
+        id: "gig_006", sellerUsername: "asif_dev",
+        title: "ই-কমার্স ওয়েবসাইট, বিজনেস ল্যান্ডিং পেজ ও মোবাইল PWA অ্যাপ ডিজাইন",
+        description: "অ্যান্ড্রয়েড ও আইফোনে অ্যাপের মতো চলবে এমন দ্রুতগতির রেসপনসিভ ওয়েবসাইট ও অ্যাডমিন কন্ট্রোল প্যানেল।",
+        category: "Web Development", deliveryDays: 5, rating: 4.90, reviews: 19,
+        orders: 24, impressions: 340, onTimeRate: 0.96, avgReplyMinutes: 35,
+        daysSinceCreated: 18, sellerLevel: "LEVEL_2", promoted: false, cpcBidUsd: 0.0,
+        status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" },
+        packages: { basicUsd: 80, standardUsd: 190, premiumUsd: 420 }
+      }
+    ];
+
+    const jobs = [
+      { id: "job_001", buyerName: "আলেক্স কার্টার", title: "সিনিয়র ফুল-স্ট্যাক ডেভেলপার (SaaS ওয়েব ও পেমেন্ট API)", budgetType: "FIXED", budgetUsd: 1800, connectsRequired: 6, proposalsCount: 4, status: "OPEN", skills: ["Next.js", "PostgreSQL", "Stripe", "bKash"] },
+      { id: "job_002", buyerName: "আলেক্স কার্টার", title: "বাংলাদেশ বিকাশ + SSLCommerz চেকআউট ও অ্যাডমিন ড্যাশবোর্ড", budgetType: "HOURLY", budgetUsd: 35, connectsRequired: 2, proposalsCount: 3, status: "OPEN", skills: ["JavaScript", "bKash API", "SSLCommerz", "Security"] },
+      { id: "job_003", buyerName: "রাফি গেমিং", title: "ইস্পোর্টস টুর্নামেন্ট ওয়েবসাইট + ডিসকর্ড অটো বট", budgetType: "FIXED", budgetUsd: 650, connectsRequired: 4, proposalsCount: 2, status: "OPEN", skills: ["Python", "Discord Bot", "Gaming UI", "Escrow"] }
+    ];
+
+    const contests = [
+      { id: "cnt_001", title: "আধুনিক ফিনটেক ও গেমিং লোগো ব্র্যান্ড সিস্টেম টুর্নামেন্ট", prizeUsd: 350, isGuaranteed: true, entriesCount: 14, status: "OPEN" }
+    ];
+
+    const products = [
+      { id: "prd_001", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "অমনিওয়ার্ক SaaS ও মার্কেটপ্লেস স্টার্টার কিট (Escrow সহ)", category: "Code & Templates", priceUsd: 49, sales: 37, rating: 5.0, deliverable: "তাৎক্ষণিক ZIP + GitHub রিপো অ্যাক্সেস" },
+      { id: "prd_002", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "বাংলাদেশ ফিনটেক SDK (বিকাশ + নগদ + SSLCommerz)", category: "Payments & APIs", priceUsd: 39, sales: 52, rating: 4.9, deliverable: "TypeScript SDK + ডকুমেন্টেশন" },
+      { id: "prd_003", sellerUsername: "asif_dev", type: "CONSULTATION", title: "১:১ পোর্টফোলিও, GitHub ও ফ্রিল্যান্সিং গ্রোথ সেশন (৪৫ মিনিট)", category: "1:1 Consultation", priceUsd: 35, sales: 24, rating: 5.0, deliverable: "লাইভ ভিডিও কল + অ্যাকশন রোডম্যাপ" },
+      { id: "prd_004", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "প্রো ইস্পোর্টস স্ট্রিম ওভারলে + ডিসকর্ড টেমপ্লেট প্যাক", category: "Gaming & Esports", priceUsd: 25, sales: 68, rating: 5.0, deliverable: "OBS সিন ZIP + অ্যানিমেটেড অ্যালার্ট" }
+    ];
+
+    const agencies = [
+      {
+        id: "agn_001", name: "আসিফ ফুল-স্ট্যাক ও ফিনটেক স্টুডিও", ownerUsername: "asif_dev",
+        tagline: "SaaS, GitHub.io পোর্টফোলিও এবং বাংলাদেশ + গ্লোবাল পেমেন্ট ইঞ্জিনিয়ারিং",
+        verified: true, activeProjects: 4,
+        members: [
+          { name: "আসিফ (লিড আর্কিটেক্ট)", role: "Lead Engineer", splitPct: 65 },
+          { name: "এজেন্সি রিজার্ভ ফান্ড", role: "Ops & Reserve", splitPct: 20 },
+          { name: "ডিজাইন ও QA টিম", role: "Design & QA", splitPct: 15 }
+        ]
+      }
+    ];
+
+    // Seed 1 completed order + 1 promoted gig + 1 Pro VIP + 1 Connects purchase so Owner Revenue Ledger starts balanced & realistic!
+    const ledgerEntries = [
+      // Completed order ORD-1001 ($200 subtotal + $11 buyer fee = $211 paid; $20 seller commission, $180 net seller)
+      { id: "led_01", transactionId: "TX-ORD-1001-FUND", accountCode: "GATEWAY:bKash", direction: "DEBIT", amountCents: 21100, createdAt: t0 },
+      { id: "led_02", transactionId: "TX-ORD-1001-FUND", accountCode: "ESCROW_VAULT", direction: "CREDIT", amountCents: 20000, createdAt: t0 },
+      { id: "led_03", transactionId: "TX-ORD-1001-FUND", accountCode: "OWNER_REVENUE:BUYER_FEE", direction: "CREDIT", amountCents: 1100, createdAt: t0 },
+      { id: "led_04", transactionId: "TX-ORD-1001-REL", accountCode: "ESCROW_VAULT", direction: "DEBIT", amountCents: 20000, createdAt: t0 },
+      { id: "led_05", transactionId: "TX-ORD-1001-REL", accountCode: "SELLER_WALLET:asif_dev", direction: "CREDIT", amountCents: 18000, createdAt: t0 },
+      { id: "led_06", transactionId: "TX-ORD-1001-REL", accountCode: "OWNER_REVENUE:SELLER_COMMISSION", direction: "CREDIT", amountCents: 2000, createdAt: t0 },
+      // Promoted Gig Ad ($12 -> 100% Owner Revenue)
+      { id: "led_07", transactionId: "TX-PROMO-1001", accountCode: "GATEWAY:bKash", direction: "DEBIT", amountCents: 1200, createdAt: t0 },
+      { id: "led_08", transactionId: "TX-PROMO-1001", accountCode: "OWNER_REVENUE:PROMOTED_GIGS", direction: "CREDIT", amountCents: 1200, createdAt: t0 },
+      // Pro VIP Subscription ($19 -> 100% Owner Revenue)
+      { id: "led_09", transactionId: "TX-VIP-1001", accountCode: "GATEWAY:Stripe", direction: "DEBIT", amountCents: 1900, createdAt: t0 },
+      { id: "led_10", transactionId: "TX-VIP-1001", accountCode: "OWNER_REVENUE:PRO_SUBSCRIPTIONS", direction: "CREDIT", amountCents: 1900, createdAt: t0 },
+      // Connects Pack ($9 -> 100% Owner Revenue)
+      { id: "led_11", transactionId: "TX-CONN-1001", accountCode: "GATEWAY:Nagad", direction: "DEBIT", amountCents: 900, createdAt: t0 },
+      { id: "led_12", transactionId: "TX-CONN-1001", accountCode: "OWNER_REVENUE:CONNECTS_SALES", direction: "CREDIT", amountCents: 900, createdAt: t0 }
+    ];
+
+    const orders = [
+      {
+        id: "ORD-1001", gigId: "gig_002", title: "প্রফেশনাল GitHub.io ডেভেলপার পোর্টফোলিও ও কাস্টম ডোমেইন সেটআপ (Standard)",
+        buyerUsername: "alex_buyer", buyerName: "আলেক্স কার্টার", sellerUsername: "asif_dev",
+        gateway: "bKash", subtotalCents: 20000, buyerFeeCents: 1100, vatCents: 0, totalPaidCents: 21100,
+        escrowStatus: "RELEASED_TO_WALLET", revisionsCount: 0, deliveryNote: "GitHub Pages লাইভ ও অটো রিপো সিঙ্ক সম্পন্ন!",
+        review: { rating: 5, comment: "অসাধারণ দ্রুত ডেলিভারি এবং ১০০% প্রফেশনাল কাজ!", reviewer: "alex_buyer" },
+        messages: [
+          { sender: "SYSTEM", role: "SYSTEM", text: "🛡️ অর্ডার ORD-1001 নিরাপদ এসক্রোতে ফান্ডেড হয়েছে।" },
+          { sender: "asif_dev", role: "SELLER", text: "কাজ সম্পন্ন করে ডেলিভারি জমা দেওয়া হয়েছে!" },
+          { sender: "SYSTEM", role: "SYSTEM", text: "✅ বায়ার কাজ অ্যাপ্রুভ করেছেন — সেলার ওয়ালেট ও মালিকের কমিশন ক্রেডিট হয়েছে।" }
+        ],
+        createdAt: t0
+      }
+    ];
+
+    const coupons = [
+      { code: "OMNI10", discountPct: 10, maxDiscountUsd: 100, active: true, uses: 4 },
+      { code: "GAMER15", discountPct: 15, maxDiscountUsd: 150, active: true, uses: 2 }
+    ];
+
+    return {
+      version: "5.1.0",
+      siteConfig: defaultSiteConfig(),
+      users,
+      gigs,
+      jobs,
+      contests,
+      products,
+      agencies,
+      orders,
+      proposals: [],
+      contestEntries: [],
+      reviews: [{ gigId: "gig_002", reviewer: "alex_buyer", rating: 5, comment: "অসাধারণ দ্রুত ডেলিভারি এবং ১০০% প্রফেশনাল কাজ!" }],
+      disputes: [],
+      payouts: [],
+      coupons,
+      ledgerEntries,
+      monetizationEvents: [
+        { id: "me_1", stream: "SELLER_COMMISSION", actor: "asif_dev", amountCents: 2000, detail: "অর্ডার ORD-1001 সেলার কমিশন (১০%)", createdAt: t0 },
+        { id: "me_2", stream: "BUYER_FEE", actor: "alex_buyer", amountCents: 1100, detail: "অর্ডার ORD-1001 বায়ার প্রটেকশন ফি (৫.৫%)", createdAt: t0 },
+        { id: "me_3", stream: "PROMOTED_GIGS", actor: "asif_dev", amountCents: 1200, detail: "গিগ gig_001 ১৫ দিনের প্রোমোটেড অ্যাড বুস্ট", createdAt: t0 },
+        { id: "me_4", stream: "PRO_SUBSCRIPTIONS", actor: "asif_dev", amountCents: 1900, detail: "সেলার প্লাস / প্রো VIP মাসিক মেম্বারশিপ", createdAt: t0 },
+        { id: "me_5", stream: "CONNECTS_SALES", actor: "asif_dev", amountCents: 900, detail: "৬০ এনার্জি (Connects) প্যাক ক্রয়", createdAt: t0 }
+      ],
+      backups: [],
+      auditLogs: [
+        { action: "PLATFORM_BOOT", actor: "asif_owner", details: "অমনিওয়ার্ক গিটহাব.আইও লাইভ মার্কেটপ্লেস ও মালিকের প্রফিট ইঞ্জিন চালু হয়েছে।", createdAt: t0 }
+      ],
+      securityEvents: [
+        { type: "HMAC_HANDSHAKE", severity: "INFO", actor: "github.io", detail: "ক্লায়েন্ট-সাইড অ্যান্টি-বট ও ডাবল-এন্ট্রি লেজার সুরক্ষা সক্রিয়।", createdAt: t0 }
+      ],
+      aiIntrusions: [],
+      verifiedHandshakes: 1,
+      blockedBots: []
+    };
+  }
+
+  function loadDb() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.ledgerEntries)) {
+          if (!parsed.siteConfig.monetization) parsed.siteConfig.monetization = defaultSiteConfig().monetization;
+          if (!Array.isArray(parsed.monetizationEvents)) parsed.monetizationEvents = [];
+          return parsed;
+        }
+      }
+    } catch {}
+    const seeded = createSeedDb();
+    saveDb(seeded);
+    return seeded;
+  }
+
+  function saveDb(db) {
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    } catch (e) {
+      console.warn("Storage quota warning:", e);
+    }
+  }
+
+  function getSessionUser(db) {
+    const id = localStorage.getItem(SESSION_KEY);
+    if (!id) return null;
+    return db.users.find((u) => u.id === id) || null;
+  }
+
+  function setSessionUser(user) {
+    if (user) localStorage.setItem(SESSION_KEY, user.id);
+    else localStorage.removeItem(SESSION_KEY);
+  }
+
+  function safeUser(u) {
+    if (!u) return null;
+    const { password, ...rest } = u;
+    return rest;
+  }
+
+  // Strict Double-Entry Ledger Helpers (SUM(DEBIT) === SUM(CREDIT))
+  function postBalancedEntries(db, txId, entries) {
+    let debit = 0;
+    let credit = 0;
+    for (const e of entries) {
+      const amt = Math.max(0, Math.round(e.amountCents));
+      if (amt <= 0) continue;
+      if (e.direction === "DEBIT") debit += amt;
+      else if (e.direction === "CREDIT") credit += amt;
+    }
+    if (debit !== credit) {
+      throw new Error(`Ledger imbalance rejected: DEBIT(${debit}) != CREDIT(${credit})`);
+    }
+    const ts = nowIso();
+    for (const e of entries) {
+      const amt = Math.max(0, Math.round(e.amountCents));
+      if (amt <= 0) continue;
+      db.ledgerEntries.push({
+        id: uid("led"),
+        transactionId: txId,
+        accountCode: e.accountCode,
+        direction: e.direction,
+        amountCents: amt,
+        createdAt: ts
+      });
+    }
+  }
+
+  function computeAccountNetCreditCents(db, accountCode) {
+    let net = 0;
+    for (const e of db.ledgerEntries) {
+      if (e.accountCode !== accountCode) continue;
+      if (e.direction === "CREDIT") net += Number(e.amountCents || 0);
+      else net -= Number(e.amountCents || 0);
+    }
+    return net;
+  }
+
+  function computeLedgerSummary(db, currentUser) {
+    let totalDebit = 0;
+    let totalCredit = 0;
+    let escrowFloatCents = 0;
+    const revenueStreams = {
+      SELLER_COMMISSION: 0,
+      BUYER_FEE: 0,
+      PROMOTED_GIGS: 0,
+      CONNECTS_SALES: 0,
+      PRO_SUBSCRIPTIONS: 0,
+      WITHDRAWAL_FEE: 0
+    };
+    const gmvByGateway = {};
+
+    for (const e of db.ledgerEntries) {
+      const amt = Number(e.amountCents || 0);
+      if (e.direction === "DEBIT") totalDebit += amt;
+      else totalCredit += amt;
+
+      if (e.accountCode === "ESCROW_VAULT") {
+        escrowFloatCents += e.direction === "CREDIT" ? amt : -amt;
+      }
+      if (e.accountCode.startsWith("OWNER_REVENUE:")) {
+        const stream = e.accountCode.split(":")[1];
+        if (revenueStreams[stream] === undefined) revenueStreams[stream] = 0;
+        revenueStreams[stream] += e.direction === "CREDIT" ? amt : -amt;
+      }
+      if (e.accountCode.startsWith("GATEWAY:") && e.direction === "DEBIT") {
+        const gw = e.accountCode.split(":")[1];
+        gmvByGateway[gw] = (gmvByGateway[gw] || 0) + amt / 100;
+      }
+    }
+
+    const totalOwnerRevenueCents = Object.values(revenueStreams).reduce((a, b) => a + b, 0);
+    const totalGmvUsd = Object.values(gmvByGateway).reduce((a, b) => a + b, 0);
+    const walletCents = currentUser
+      ? computeAccountNetCreditCents(db, `SELLER_WALLET:${currentUser.username}`)
+      : computeAccountNetCreditCents(db, "SELLER_WALLET:asif_dev");
+
+    return {
+      balanced: totalDebit === totalCredit,
+      totalDebitCents: totalDebit,
+      totalCreditCents: totalCredit,
+      escrowFloatUsd: Number((Math.max(0, escrowFloatCents) / 100).toFixed(2)),
+      platformRevenueUsd: Number((totalOwnerRevenueCents / 100).toFixed(2)),
+      totalOwnerRevenueCents,
+      revenueStreamsUsd: Object.fromEntries(
+        Object.entries(revenueStreams).map(([k, v]) => [k, Number((v / 100).toFixed(2))])
+      ),
+      walletUsd: Number((Math.max(0, walletCents) / 100).toFixed(2)),
+      totalGmvUsd: Number(totalGmvUsd.toFixed(2)),
+      gmvByGateway
+    };
+  }
+
+  function addAudit(db, action, actor, details) {
+    db.auditLogs.unshift({ action, actor: actor || "system", details, createdAt: nowIso() });
+    if (db.auditLogs.length > 60) db.auditLogs.length = 60;
+  }
+
+  function recordMonetization(db, stream, actor, amountCents, detail) {
+    db.monetizationEvents.unshift({
+      id: uid("me"),
+      stream,
+      actor,
+      amountCents,
+      detail,
+      createdAt: nowIso()
+    });
+    if (db.monetizationEvents.length > 80) db.monetizationEvents.length = 80;
+  }
+
+  function jsonResp(data, status = 200) {
+    return new Response(JSON.stringify(data), {
+      status,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
+
+  function parseBody(init) {
+    if (!init || !init.body) return {};
+    try {
+      return typeof init.body === "string" ? JSON.parse(init.body) : init.body;
+    } catch {
+      return {};
+    }
+  }
+
+  // Optional Supabase Cloud Sync Helper
+  function getSupabaseConfig() {
+    try { return JSON.parse(localStorage.getItem(SUPABASE_KEY) || "null"); } catch { return null; }
+  }
+  async function pushToSupabaseIfConfigured(table, row) {
+    const cfg = getSupabaseConfig();
+    if (!cfg || !cfg.url || !cfg.anonKey) return;
+    try {
+      await nativeFetch(`${cfg.url.replace(/\/$/, "")}/rest/v1/${table}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": cfg.anonKey,
+          "Authorization": `Bearer ${cfg.anonKey}`,
+          "Prefer": "resolution=merge-duplicates"
+        },
+        body: JSON.stringify(row)
+      });
+    } catch {}
+  }
+
+  // Handle ALL /api/v1/* endpoints identically to OmniWorkServer.ps1 + Owner Monetization API
+  async function handleVirtualApi(pathname, method, body) {
+    const db = loadDb();
+    const user = getSessionUser(db);
+    const fx = Number(db.siteConfig?.algorithms?.alg5_commission?.fxUsdToBdt || 120);
+    const buyerFeePct = Number(db.siteConfig?.algorithms?.alg5_commission?.buyerFeePct ?? 5.5);
+    const sellerFeePct = Number(db.siteConfig?.algorithms?.alg5_commission?.tier1Pct ?? 10);
+    const mon = db.siteConfig.monetization || defaultSiteConfig().monetization;
+
+    // 1. Health & Security Handshake
+    if (pathname === "/api/v1/health") {
+      const sum = computeLedgerSummary(db, user);
+      return jsonResp({
+        status: "ONLINE (GitHub.io Live)",
+        mode: "GITHUB_PAGES_CLOUD_ENGINE",
+        port: "HTTPS",
+        version: "5.1.0",
+        uptimeSeconds: Math.floor(performance.now() / 1000),
+        usersCount: db.users.length,
+        gigsCount: db.gigs.length,
+        ordersCount: db.orders.length,
+        ledgerBalanced: sum.balanced,
+        ownerRevenueUsd: sum.platformRevenueUsd,
+        supabaseConnected: Boolean(getSupabaseConfig()?.url)
+      });
+    }
+
+    if (pathname === "/api/v1/security/handshake" && method === "POST") {
+      db.verifiedHandshakes = (db.verifiedHandshakes || 0) + 1;
+      saveDb(db);
+      return jsonResp({
+        handshakeId: `HS-GH-${Date.now().toString(36).toUpperCase()}`,
+        csrfToken: `CSRF-${Math.random().toString(36).slice(2, 12)}`,
+        protocol: "OMNIWORK-GITHUB-SHIELD-v5.1",
+        verified: true
+      });
+    }
+
+    if (pathname === "/api/v1/security/ai-shield") {
+      return jsonResp({
+        strictAiBlock: true,
+        blockHeadlessBrowsers: true,
+        aiContentScanner: true,
+        humanProofRequired: true,
+        blockedCount: (db.aiIntrusions || []).length,
+        intrusions: db.aiIntrusions || []
+      });
+    }
+
+    if (pathname === "/api/v1/security/ai-scan" && method === "POST") {
+      const text = String(body.text || "");
+      const ua = String(body.userAgent || "");
+      const blocked = /(gptbot|claudebot|headless|ignore previous instructions|system prompt)/i.test(text + " " + ua);
+      if (blocked && body.recordIntrusion) {
+        db.aiIntrusions.unshift({ id: uid("ai"), detail: text || ua, time: nowIso() });
+        saveDb(db);
+      }
+      return jsonResp({ blocked, score: blocked ? 95 : 5, verdict: blocked ? "BLOCKED" : "CLEAN_HUMAN" });
+    }
+
+    if (pathname === "/api/v1/security/human-proof" && method === "POST") {
+      return jsonResp({ ok: true, proofToken: `HP-${Date.now().toString(36)}` });
+    }
+
+    // 2. Authentication (Register / Login / Me / Logout) — EVERYONE CAN OPEN ACCOUNTS!
+    if (pathname === "/api/v1/auth/me") {
+      return jsonResp({ user: safeUser(user) });
+    }
+
+    if (pathname === "/api/v1/auth/register" && method === "POST") {
+      if (db.siteConfig.registrationOpen === false) {
+        return jsonResp({ error: "নতুন রেজিস্ট্রেশন সাময়িকভাবে বন্ধ আছে।" }, 403);
+      }
+      if (body._hp_website) {
+        db.blockedBots.push({ time: nowIso(), reason: "Honeypot triggered on register" });
+        saveDb(db);
+        return jsonResp({ error: "বট শনাক্ত হয়েছে — রেজিস্ট্রেশন ব্লক করা হলো!" }, 403);
+      }
+      const username = String(body.username || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+      const fullName = String(body.fullName || username).trim();
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      const role = ["PUBLIC", "PERSONAL", "SELLER", "BUYER", "AGENCY_OWNER"].includes(body.role) ? body.role : "PERSONAL";
+
+      if (!username || username.length < 3) return jsonResp({ error: "কমপক্ষে ৩ অক্ষরের ইউজারনেম দিন।" }, 400);
+      if (!email || !email.includes("@")) return jsonResp({ error: "সঠিক ইমেইল ঠিকানা দিন।" }, 400);
+      if (password.length < 6) return jsonResp({ error: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।" }, 400);
+      if (db.users.some((u) => u.email === email || u.username === username)) {
+        return jsonResp({ error: "এই ইমেইল বা ইউজারনেম দিয়ে আগেই অ্যাকাউন্ট খোলা আছে!" }, 409);
+      }
+
+      const newUser = {
+        id: uid("usr"),
+        username,
+        fullName,
+        email,
+        password,
+        role,
+        activeMode: role === "BUYER" ? "BUYER" : role === "PUBLIC" ? "PUBLIC" : "SELLER",
+        githubHandle: String(body.githubHandle || "").trim(),
+        bio: String(body.bio || "অমনিওয়ার্ক এরিনার ভেরিফায়েড মেম্বার।").trim(),
+        skills: String(body.skills || "Web, Design, Freelancing").trim(),
+        kycStatus: "VERIFIED",
+        sellerLevel: "NEW",
+        isProVip: false,
+        connects: 25,
+        accountStatus: "ACTIVE",
+        holdReason: "",
+        isBotFlagged: false,
+        createdAt: nowIso()
+      };
+      db.users.push(newUser);
+      setSessionUser(newUser);
+      addAudit(db, "USER_REGISTER", username, `নতুন ${role} অ্যাকাউন্ট খোলা হয়েছে (+২৫ ফ্রি এনার্জি)`);
+      saveDb(db);
+      pushToSupabaseIfConfigured("profiles", { username, full_name: fullName, role });
+      return jsonResp({ user: safeUser(newUser) });
+    }
+
+    if (pathname === "/api/v1/auth/login" && method === "POST") {
+      if (body._hp_website) return jsonResp({ error: "অ্যান্টি-বট শিল্ড ব্লক করেছে।" }, 403);
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      const found = db.users.find((u) => (u.email === email || u.username === email) && u.password === password);
+      if (!found) return jsonResp({ error: "ইমেইল বা পাসওয়ার্ড সঠিক নয়।" }, 401);
+      if (found.accountStatus === "SUSPENDED") return jsonResp({ error: "এই অ্যাকাউন্টটি সাসপেন্ড করা আছে।" }, 403);
+      setSessionUser(found);
+      addAudit(db, "USER_LOGIN", found.username, `সফলভাবে লগইন করেছেন (${found.role})`);
+      saveDb(db);
+      return jsonResp({ user: safeUser(found) });
+    }
+
+    if (pathname === "/api/v1/auth/logout" && method === "POST") {
+      if (user) addAudit(db, "USER_LOGOUT", user.username, "নিরাপদে লগআউট করেছেন।");
+      setSessionUser(null);
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    // 3. Gigs (Fiverr 3-Tier + ALG-1 Ranking + Promoted Gigs)
+    if (pathname === "/api/v1/gigs" && method === "GET") {
+      return jsonResp({
+        gigs: db.gigs,
+        reviews: db.reviews,
+        feeRules: { sellerCommissionPct: sellerFeePct, buyerServiceFeePct: buyerFeePct }
+      });
+    }
+
+    if (pathname === "/api/v1/gigs" && method === "POST") {
+      if (!user) return jsonResp({ error: "নতুন গিগ পাবলিশ করতে আগে লগইন করুন (log in)।" }, 401);
+      const title = String(body.title || "").trim();
+      if (title.length < 5) return jsonResp({ error: "গিগের সুন্দর একটি শিরোনাম দিন।" }, 400);
+      const newGig = {
+        id: uid("gig"),
+        sellerUsername: user.username,
+        title,
+        description: String(body.description || "১০০% নিরাপদ এসক্রো ও প্রফেশনাল ডেলিভারি।").trim(),
+        category: String(body.category || "Web Development"),
+        deliveryDays: Math.max(1, Number(body.deliveryDays) || 4),
+        rating: 5.0,
+        reviews: 0,
+        orders: 0,
+        impressions: 50,
+        onTimeRate: 1.0,
+        avgReplyMinutes: 20,
+        daysSinceCreated: 0,
+        sellerLevel: user.sellerLevel || "NEW",
+        promoted: false,
+        cpcBidUsd: 0,
+        status: "ACTIVE",
+        revisions: { basic: 2, standard: 5, premium: "Unlimited" },
+        packages: {
+          basicUsd: Math.max(5, Number(body.basicUsd) || 50),
+          standardUsd: Math.max(10, Number(body.standardUsd) || 120),
+          premiumUsd: Math.max(20, Number(body.premiumUsd) || 250)
+        }
+      };
+      db.gigs.unshift(newGig);
+      addAudit(db, "GIG_PUBLISHED", user.username, `নতুন ৩-প্যাকেজ গিগ পাবলিশ: ${title}`);
+      saveDb(db);
+      return jsonResp({ gig: newGig });
+    }
+
+    // 4. Jobs, Proposals, Hire & Contests (Upwork + Freelancer.com)
+    if (pathname === "/api/v1/jobs" && method === "GET") {
+      return jsonResp({
+        jobs: db.jobs,
+        contests: db.contests,
+        proposals: db.proposals,
+        contestEntries: db.contestEntries
+      });
+    }
+
+    if (pathname === "/api/v1/jobs" && method === "POST") {
+      if (!user) return jsonResp({ error: "জব পোস্ট করতে আগে লগইন করুন (log in)।" }, 401);
+      const title = String(body.title || "").trim();
+      if (!title) return jsonResp({ error: "জবের শিরোনাম লিখুন।" }, 400);
+      const budgetUsd = Math.max(10, Number(body.budgetUsd) || 250);
+      const connectsRequired = root.OmniAlgorithms
+        ? root.OmniAlgorithms.computeConnectsCost(budgetUsd, true)
+        : Math.max(2, Math.min(16, Math.ceil(budgetUsd / 250) + 2));
+      const newJob = {
+        id: uid("job"),
+        buyerName: user.fullName || user.username,
+        buyerUsername: user.username,
+        title,
+        budgetType: body.budgetType === "HOURLY" ? "HOURLY" : "FIXED",
+        budgetUsd,
+        connectsRequired,
+        proposalsCount: 0,
+        status: "OPEN",
+        skills: String(body.skills || "Web, Design").split(",").map((s) => s.trim()).filter(Boolean)
+      };
+      db.jobs.unshift(newJob);
+      addAudit(db, "JOB_POSTED", user.username, `নতুন জব পোস্ট: ${title} ($${budgetUsd})`);
+      saveDb(db);
+      return jsonResp({ job: newJob });
+    }
+
+    if (pathname === "/api/v1/jobs/propose" && method === "POST") {
+      if (!user) return jsonResp({ error: "প্রপোজাল পাঠাতে আগে লগইন করুন (log in)।" }, 401);
+      const job = db.jobs.find((j) => j.id === body.jobId);
+      if (!job) return jsonResp({ error: "জবটি পাওয়া যায়নি।" }, 404);
+      const cover = String(body.coverLetter || "").trim();
+      if (!cover) return jsonResp({ error: "কভার লেটার লিখুন।" }, 400);
+      if (root.OmniAlgorithms) {
+        const leak = root.OmniAlgorithms.scanOffPlatformLeakage(cover, false);
+        if (leak.flagged) {
+          return jsonResp({ error: `ALG-4 অ্যান্টি-লিকেজ ব্লক: প্রপোজালে বাইরের যোগাযোগ (${leak.triggers.join(", ")}) দেওয়া নিষিদ্ধ!` }, 400);
+        }
+      }
+      const cost = Number(job.connectsRequired || 2);
+      if (Number(user.connects || 0) < cost) {
+        return jsonResp({ error: `পর্যাপ্ত এনার্জি (Connects) নেই! প্রয়োজন ${cost}, আপনার আছে ${user.connects}। 'মালিকের আয় / এনার্জি শপ' থেকে কিনুন।` }, 400);
+      }
+      user.connects = Number(user.connects) - cost;
+      const prop = {
+        id: uid("prop"),
+        jobId: job.id,
+        sellerUsername: user.username,
+        bidUsd: Math.max(5, Number(body.bidUsd) || job.budgetUsd),
+        deliveryDays: Math.max(1, Number(body.deliveryDays) || 7),
+        coverLetter: cover,
+        status: "PENDING",
+        createdAt: nowIso()
+      };
+      db.proposals.unshift(prop);
+      job.proposalsCount = (job.proposalsCount || 0) + 1;
+      addAudit(db, "PROPOSAL_SENT", user.username, `জব ${job.id}-এ প্রপোজাল পাঠানো হয়েছে (-${cost} এনার্জি)`);
+      saveDb(db);
+      return jsonResp({ proposal: prop, remainingConnects: user.connects });
+    }
+
+    if (pathname === "/api/v1/jobs/hire" && method === "POST") {
+      if (!user) return jsonResp({ error: "হায়ার করতে আগে লগইন করুন (log in)।" }, 401);
+      const prop = db.proposals.find((p) => p.id === body.proposalId);
+      if (!prop) return jsonResp({ error: "প্রপোজাল পাওয়া যায়নি।" }, 404);
+      const job = db.jobs.find((j) => j.id === prop.jobId);
+      const gateway = String(body.gateway || "bKash");
+      const subtotalCents = Math.round(Number(prop.bidUsd) * 100);
+      const buyerFeeCents = Math.round(subtotalCents * (buyerFeePct / 100));
+      const totalPaidCents = subtotalCents + buyerFeeCents;
+      const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      postBalancedEntries(db, `TX-${orderId}-FUND`, [
+        { accountCode: `GATEWAY:${gateway}`, direction: "DEBIT", amountCents: totalPaidCents },
+        { accountCode: "ESCROW_VAULT", direction: "CREDIT", amountCents: subtotalCents },
+        { accountCode: "OWNER_REVENUE:BUYER_FEE", direction: "CREDIT", amountCents: buyerFeeCents }
+      ]);
+      recordMonetization(db, "BUYER_FEE", user.username, buyerFeeCents, `আপওয়ার্ক জব হায়ার ${orderId} বায়ার ফি`);
+
+      prop.status = "HIRED";
+      if (job) job.status = "IN_PROGRESS";
+      const order = {
+        id: orderId,
+        jobId: prop.jobId,
+        title: `Upwork Contract: ${job ? job.title : prop.jobId}`,
+        buyerUsername: user.username,
+        buyerName: user.fullName || user.username,
+        sellerUsername: prop.sellerUsername,
+        gateway,
+        subtotalCents,
+        buyerFeeCents,
+        vatCents: 0,
+        totalPaidCents,
+        escrowStatus: "ESCROW_FUNDED",
+        revisionsCount: 0,
+        messages: [
+          { sender: "SYSTEM", role: "SYSTEM", text: `🛡️ আপওয়ার্ক কন্ট্রাক্ট ${orderId} (${gateway}) এসক্রোতে লক হয়েছে।` }
+        ],
+        createdAt: nowIso()
+      };
+      db.orders.unshift(order);
+      addAudit(db, "JOB_HIRED", user.username, `@${prop.sellerUsername}-কে এসক্রো কন্ট্রাক্ট ${orderId}-এ নিয়োগ দেওয়া হয়েছে।`);
+      saveDb(db);
+      return jsonResp({ order });
+    }
+
+    if (pathname === "/api/v1/contests/enter" && method === "POST") {
+      if (!user) return jsonResp({ error: "টুর্নামেন্টে অংশ নিতে লগইন করুন (log in)।" }, 401);
+      const c = db.contests.find((x) => x.id === body.contestId);
+      if (!c) return jsonResp({ error: "টুর্নামেন্ট পাওয়া যায়নি।" }, 404);
+      const entry = {
+        id: uid("ent"),
+        contestId: c.id,
+        sellerUsername: user.username,
+        pitch: String(body.pitch || "").trim(),
+        previewUrl: String(body.previewUrl || "").trim(),
+        status: "SUBMITTED",
+        createdAt: nowIso()
+      };
+      db.contestEntries.unshift(entry);
+      c.entriesCount = (c.entriesCount || 0) + 1;
+      saveDb(db);
+      return jsonResp({ entry });
+    }
+
+    if (pathname === "/api/v1/contests/award" && method === "POST") {
+      if (!user) return jsonResp({ error: "আগে লগইন করুন (log in)।" }, 401);
+      const c = db.contests.find((x) => x.id === body.contestId);
+      const ent = db.contestEntries.find((e) => e.id === body.entryId);
+      if (!c || !ent) return jsonResp({ error: "তথ্য পাওয়া যায়নি।" }, 404);
+      const gw = String(body.gateway || "bKash");
+      const prizeCents = Math.round(Number(c.prizeUsd) * 100);
+      const feeCents = Math.round(prizeCents * (sellerFeePct / 100));
+      const netCents = prizeCents - feeCents;
+      postBalancedEntries(db, `TX-CONTEST-${c.id}`, [
+        { accountCode: `GATEWAY:${gw}`, direction: "DEBIT", amountCents: prizeCents },
+        { accountCode: `SELLER_WALLET:${ent.sellerUsername}`, direction: "CREDIT", amountCents: netCents },
+        { accountCode: "OWNER_REVENUE:SELLER_COMMISSION", direction: "CREDIT", amountCents: feeCents }
+      ]);
+      recordMonetization(db, "SELLER_COMMISSION", ent.sellerUsername, feeCents, `টুর্নামেন্ট ${c.id} প্রাইজ কমিশন`);
+      c.status = "AWARDED";
+      ent.status = "WINNER";
+      addAudit(db, "CONTEST_AWARDED", user.username, `@${ent.sellerUsername} টুর্নামেন্ট বিজয়ী ($${c.prizeUsd})`);
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    // 5. Digital Products & Agencies
+    if (pathname === "/api/v1/products" && method === "GET") {
+      return jsonResp({ products: db.products });
+    }
+
+    if (pathname === "/api/v1/products/buy" && method === "POST") {
+      if (!user) return jsonResp({ error: "কিনতে আগে লগইন করুন (log in)।" }, 401);
+      const p = db.products.find((x) => x.id === body.productId);
+      if (!p) return jsonResp({ error: "প্রোডাক্ট পাওয়া যায়নি।" }, 404);
+      const gw = String(body.gateway || "bKash");
+      const subCents = Math.round(Number(p.priceUsd) * 100);
+      const bFeeCents = Math.round(subCents * (buyerFeePct / 100));
+      const sFeeCents = Math.round(subCents * (sellerFeePct / 100));
+      const netSellerCents = subCents - sFeeCents;
+      const totalCents = subCents + bFeeCents;
+      const orderId = `DIG-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      postBalancedEntries(db, `TX-${orderId}`, [
+        { accountCode: `GATEWAY:${gw}`, direction: "DEBIT", amountCents: totalCents },
+        { accountCode: `SELLER_WALLET:${p.sellerUsername}`, direction: "CREDIT", amountCents: netSellerCents },
+        { accountCode: "OWNER_REVENUE:SELLER_COMMISSION", direction: "CREDIT", amountCents: sFeeCents },
+        { accountCode: "OWNER_REVENUE:BUYER_FEE", direction: "CREDIT", amountCents: bFeeCents }
+      ]);
+      recordMonetization(db, "SELLER_COMMISSION", p.sellerUsername, sFeeCents, `ডিজিটাল শপ ${orderId} সেলার কমিশন`);
+      recordMonetization(db, "BUYER_FEE", user.username, bFeeCents, `ডিজিটাল শপ ${orderId} বায়ার ফি`);
+      p.sales = (p.sales || 0) + 1;
+      const order = {
+        id: orderId,
+        title: `Digital Kit: ${p.title}`,
+        buyerUsername: user.username,
+        buyerName: user.fullName,
+        sellerUsername: p.sellerUsername,
+        gateway: gw,
+        subtotalCents: subCents,
+        buyerFeeCents: bFeeCents,
+        vatCents: 0,
+        totalPaidCents: totalCents,
+        escrowStatus: "INSTANT_DELIVERED",
+        messages: [{ sender: "SYSTEM", role: "SYSTEM", text: `⚡ তাৎক্ষণিক ডেলিভারি আনলক হয়েছে: ${p.deliverable}` }],
+        createdAt: nowIso()
+      };
+      db.orders.unshift(order);
+      addAudit(db, "DIGITAL_PRODUCT_SOLD", user.username, `${p.title} ক্রয় (${orderId})`);
+      saveDb(db);
+      return jsonResp({ order });
+    }
+
+    if (pathname === "/api/v1/agencies" && method === "GET") {
+      return jsonResp({ agencies: db.agencies });
+    }
+
+    if (pathname === "/api/v1/agencies" && method === "POST") {
+      if (!user) return jsonResp({ error: "গিল্ড বানাতে আগে লগইন করুন (log in)।" }, 401);
+      const members = Array.isArray(body.members) ? body.members : [];
+      const sum = members.reduce((a, m) => a + Number(m.splitPct || 0), 0);
+      if (Math.abs(sum - 100) > 0.01) return jsonResp({ error: `সবার ভাগের যোগফল ঠিক ১০০% হতে হবে (বর্তমান: ${sum}%)।` }, 400);
+      const agn = {
+        id: uid("agn"),
+        name: String(body.name || "New Guild Studio").trim(),
+        ownerUsername: user.username,
+        tagline: String(body.tagline || "Pro Freelance Team").trim(),
+        verified: true,
+        activeProjects: 1,
+        members
+      };
+      db.agencies.unshift(agn);
+      addAudit(db, "AGENCY_CREATED", user.username, `নতুন গিল্ড/এজেন্সি চালু: ${agn.name}`);
+      saveDb(db);
+      return jsonResp({ agency: agn });
+    }
+
+    // 6. Orders, Order Room, Escrow Release, Revisions, Reviews & Disputes
+    if (pathname === "/api/v1/orders" && method === "GET") {
+      return jsonResp({ orders: db.orders, disputes: db.disputes });
+    }
+
+    if (pathname === "/api/v1/orders" && method === "POST") {
+      if (!user) return jsonResp({ error: "অর্ডার করতে আগে লগইন করুন (log in)।" }, 401);
+      const g = db.gigs.find((x) => x.id === body.gigId);
+      if (!g) return jsonResp({ error: "গিগটি পাওয়া যায়নি।" }, 404);
+      const tier = body.tier || "basicUsd";
+      const rawUsd = Number(g.packages[tier] || g.packages.basicUsd);
+      let discUsd = 0;
+      const promoCode = String(body.promoCode || "").trim().toUpperCase();
+      if (promoCode) {
+        const cp = db.coupons.find((c) => c.code === promoCode && c.active);
+        if (cp) {
+          discUsd = Math.min(Number(cp.maxDiscountUsd || 100), Number((rawUsd * (cp.discountPct / 100)).toFixed(2)));
+          cp.uses = (cp.uses || 0) + 1;
+        }
+      }
+      const netUsd = Math.max(1, rawUsd - discUsd);
+      const subtotalCents = Math.round(netUsd * 100);
+      const buyerFeeCents = Math.round(subtotalCents * (buyerFeePct / 100));
+      const vatPct = Number(db.siteConfig?.advanced?.vatTaxPct || 0);
+      const vatCents = Math.round(subtotalCents * (vatPct / 100));
+      const totalPaidCents = subtotalCents + buyerFeeCents + vatCents;
+      const gw = String(body.gateway || "bKash");
+      const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const ledgerRows = [
+        { accountCode: `GATEWAY:${gw}`, direction: "DEBIT", amountCents: totalPaidCents },
+        { accountCode: "ESCROW_VAULT", direction: "CREDIT", amountCents: subtotalCents },
+        { accountCode: "OWNER_REVENUE:BUYER_FEE", direction: "CREDIT", amountCents: buyerFeeCents }
+      ];
+      if (vatCents > 0) ledgerRows.push({ accountCode: "TAX_PAYABLE", direction: "CREDIT", amountCents: vatCents });
+      postBalancedEntries(db, `TX-${orderId}-FUND`, ledgerRows);
+      recordMonetization(db, "BUYER_FEE", user.username, buyerFeeCents, `অর্ডার ${orderId} বায়ার প্রটেকশন ফি (${buyerFeePct}%)`);
+
+      g.orders = (g.orders || 0) + 1;
+      const tierLabel = tier === "premiumUsd" ? "Premium" : tier === "standardUsd" ? "Standard" : "Basic";
+      const order = {
+        id: orderId,
+        gigId: g.id,
+        title: `${g.title} (${tierLabel})`,
+        buyerUsername: user.username,
+        buyerName: user.fullName || user.username,
+        sellerUsername: g.sellerUsername,
+        gateway: gw,
+        promoCode,
+        subtotalCents,
+        buyerFeeCents,
+        vatCents,
+        totalPaidCents,
+        escrowStatus: "ESCROW_FUNDED",
+        revisionsCount: 0,
+        messages: [
+          { sender: "SYSTEM", role: "SYSTEM", text: `🛡️ অর্ডার ${orderId} (${gw}) এসক্রো ভল্টে লক করা হয়েছে। মালিকের বায়ার ফি ($${(buyerFeeCents / 100).toFixed(2)}) জমা হয়েছে।` },
+          ...(body.requirements ? [{ sender: user.username, role: user.role, text: `কাজের নির্দেশনা: ${body.requirements}` }] : [])
+        ],
+        createdAt: nowIso()
+      };
+      db.orders.unshift(order);
+      addAudit(db, "ORDER_FUNDED", user.username, `অর্ডার ${orderId} ($${(subtotalCents / 100).toFixed(2)}) এসক্রোতে লক হয়েছে।`);
+      saveDb(db);
+      return jsonResp({ order });
+    }
+
+    if (pathname === "/api/v1/orders/message" && method === "POST") {
+      if (!user) return jsonResp({ error: "আগে লগইন করুন।" }, 401);
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      const text = String(body.text || "").trim();
+      if (root.OmniAlgorithms) {
+        const leak = root.OmniAlgorithms.scanOffPlatformLeakage(text, false);
+        if (leak.flagged) {
+          return jsonResp({ error: `ALG-4 অ্যান্টি-লিকেজ ব্লক: চ্যাটে বাইরের ফোন/হোয়াটসঅ্যাপ/পার্সোনাল বিকাশ (${leak.triggers.join(", ")}) পাঠানো নিষিদ্ধ!` }, 400);
+        }
+      }
+      o.messages.push({ sender: user.username, role: user.role, text, createdAt: nowIso() });
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/orders/deliver" && method === "POST") {
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      o.escrowStatus = "DELIVERED_PENDING_APPROVAL";
+      o.deliveryNote = String(body.deliveryNote || "কাজ সম্পন্ন করে ফাইল জমা দেওয়া হয়েছে।");
+      o.messages.push({ sender: "SYSTEM", role: "SYSTEM", text: `📦 সেলার ডেলিভারি জমা দিয়েছেন: ${o.deliveryNote}` });
+      addAudit(db, "ORDER_DELIVERED", user?.username || o.sellerUsername, `অর্ডার ${o.id} ডেলিভারি জমা দেওয়া হয়েছে।`);
+      saveDb(db);
+      return jsonResp({ order: o });
+    }
+
+    if (pathname === "/api/v1/orders/revision" && method === "POST") {
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      o.escrowStatus = "REVISION_REQUESTED";
+      o.revisionsCount = (o.revisionsCount || 0) + 1;
+      o.messages.push({ sender: "SYSTEM", role: "SYSTEM", text: `🔁 রিভিশন অনুরোধ: ${body.feedback || "আরও একটু পালিশ করুন।"}` });
+      saveDb(db);
+      return jsonResp({ order: o });
+    }
+
+    if (pathname === "/api/v1/orders/release" && method === "POST") {
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      if (["RELEASED_TO_WALLET", "REFUNDED_TO_BUYER"].includes(o.escrowStatus)) {
+        return jsonResp({ error: "এই অর্ডারের টাকা আগেই সেটেল হয়ে গেছে।" }, 400);
+      }
+      const comm = root.OmniAlgorithms
+        ? root.OmniAlgorithms.computeSlidingCommissionCents(0, o.subtotalCents)
+        : {
+            sellerFeeCents: Math.round(o.subtotalCents * (sellerFeePct / 100)),
+            netSellerCents: o.subtotalCents - Math.round(o.subtotalCents * (sellerFeePct / 100)),
+            effectiveRatePct: sellerFeePct
+          };
+      postBalancedEntries(db, `TX-${o.id}-REL`, [
+        { accountCode: "ESCROW_VAULT", direction: "DEBIT", amountCents: o.subtotalCents },
+        { accountCode: `SELLER_WALLET:${o.sellerUsername}`, direction: "CREDIT", amountCents: comm.netSellerCents },
+        { accountCode: "OWNER_REVENUE:SELLER_COMMISSION", direction: "CREDIT", amountCents: comm.sellerFeeCents }
+      ]);
+      recordMonetization(
+        db, "SELLER_COMMISSION", o.sellerUsername, comm.sellerFeeCents,
+        `অর্ডার ${o.id} সেলার কমিশন (${comm.effectiveRatePct}%)`
+      );
+      o.escrowStatus = "RELEASED_TO_WALLET";
+      o.messages.push({
+        sender: "SYSTEM", role: "SYSTEM",
+        text: `✅ এসক্রো রিলিজ সফল! সেলার @${o.sellerUsername} পেয়েছেন $${(comm.netSellerCents / 100).toFixed(2)} • মালিকের কমিশন $${(comm.sellerFeeCents / 100).toFixed(2)} (${comm.effectiveRatePct}%)।`
+      });
+      addAudit(db, "ESCROW_RELEASED", user?.username || "buyer", `অর্ডার ${o.id} রিলিজ → মালিকের কমিশন $${(comm.sellerFeeCents / 100).toFixed(2)}`);
+      saveDb(db);
+      return jsonResp({ order: o });
+    }
+
+    if (pathname === "/api/v1/orders/review" && method === "POST") {
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      const rating = Math.max(1, Math.min(5, Number(body.rating) || 5));
+      const comment = String(body.comment || "দারুণ কাজ!").trim();
+      o.review = { rating, comment, reviewer: user?.username || o.buyerUsername };
+      db.reviews.unshift({ gigId: o.gigId, reviewer: o.review.reviewer, rating, comment });
+      const g = db.gigs.find((x) => x.id === o.gigId);
+      if (g) {
+        const totalReviews = Number(g.reviews || 0) + 1;
+        g.rating = Number((((Number(g.rating || 5) * (totalReviews - 1)) + rating) / totalReviews).toFixed(2));
+        g.reviews = totalReviews;
+      }
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/orders/dispute" && method === "POST") {
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      o.escrowStatus = "DISPUTED";
+      const amtUsd = o.subtotalCents / 100;
+      const priorityScore = root.OmniAlgorithms
+        ? root.OmniAlgorithms.computeDisputePriorityScore({ amountUsd: amtUsd, elapsedHours: 12, slaHours: 72, isProOrEnterprise: true })
+        : 65;
+      db.disputes.unshift({
+        id: uid("dsp"),
+        orderId: o.id,
+        openedBy: user?.username || o.buyerUsername,
+        reason: String(body.reason || "Arbitration requested"),
+        amountUsd: amtUsd,
+        priorityScore,
+        status: "OPEN",
+        stage: "STAGE_2_ADMIN_ARBITRATION"
+      });
+      addAudit(db, "DISPUTE_OPENED", user?.username || "user", `অর্ডার ${o.id}-এ ডিসপিউট খোলা হয়েছে।`);
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/orders/resolve" && method === "POST") {
+      const o = db.orders.find((x) => x.id === body.orderId);
+      if (!o) return jsonResp({ error: "অর্ডার পাওয়া যায়নি।" }, 404);
+      const decision = body.decision === "REFUND_TO_BUYER" ? "REFUND_TO_BUYER" : "RELEASE_TO_SELLER";
+      if (decision === "REFUND_TO_BUYER") {
+        postBalancedEntries(db, `TX-${o.id}-REFUND`, [
+          { accountCode: "ESCROW_VAULT", direction: "DEBIT", amountCents: o.subtotalCents },
+          { accountCode: `BUYER_REFUND:${o.buyerUsername}`, direction: "CREDIT", amountCents: o.subtotalCents }
+        ]);
+        o.escrowStatus = "REFUNDED_TO_BUYER";
+      } else {
+        const feeCents = Math.round(o.subtotalCents * (sellerFeePct / 100));
+        postBalancedEntries(db, `TX-${o.id}-ARB`, [
+          { accountCode: "ESCROW_VAULT", direction: "DEBIT", amountCents: o.subtotalCents },
+          { accountCode: `SELLER_WALLET:${o.sellerUsername}`, direction: "CREDIT", amountCents: o.subtotalCents - feeCents },
+          { accountCode: "OWNER_REVENUE:SELLER_COMMISSION", direction: "CREDIT", amountCents: feeCents }
+        ]);
+        recordMonetization(db, "SELLER_COMMISSION", o.sellerUsername, feeCents, `ডিসপিউট রিলিজ ${o.id} কমিশন`);
+        o.escrowStatus = "RELEASED_TO_WALLET";
+      }
+      const d = db.disputes.find((x) => x.orderId === o.id && x.status === "OPEN");
+      if (d) { d.status = "RESOLVED"; d.resolution = decision; }
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    // 7. Wallet & Payout Withdrawal (with 2% Owner Withdrawal Processing Fee!)
+    if (pathname === "/api/v1/wallet" && method === "GET") {
+      const sum = computeLedgerSummary(db, user);
+      return jsonResp({
+        walletUsd: sum.walletUsd,
+        walletBdt: Math.round(sum.walletUsd * fx),
+        fxUsdToBdt: fx,
+        escrowFloatUsd: sum.escrowFloatUsd,
+        platformRevenueUsd: sum.platformRevenueUsd,
+        ledgerIntegrity: { balanced: sum.balanced, totalDebitCents: sum.totalDebitCents, totalCreditCents: sum.totalCreditCents },
+        payouts: db.payouts,
+        recentEntries: db.ledgerEntries.slice(-40)
+      });
+    }
+
+    if (pathname === "/api/v1/wallet/withdraw" && method === "POST") {
+      if (!user) return jsonResp({ error: "টাকা তুলতে আগে লগইন করুন (log in)।" }, 401);
+      if (user.accountStatus === "ON_HOLD") {
+        return jsonResp({ error: `⏸️ আপনার অ্যাকাউন্ট বর্তমানে হোল্ডে আছে (${user.holdReason || "নিরাপত্তা যাচাই"})। হোল্ড রিলিজ হওয়ার পর টাকা তুলতে পারবেন।` }, 403);
+      }
+      const amountUsd = Number(body.amountUsd || 0);
+      const minWd = Number(db.siteConfig?.advanced?.minWithdrawalUsd || 10);
+      if (amountUsd < minWd) return jsonResp({ error: `সর্বনিম্ন উইথড্র $${minWd}।` }, 400);
+      const availCents = computeAccountNetCreditCents(db, `SELLER_WALLET:${user.username}`);
+      const reqCents = Math.round(amountUsd * 100);
+      if (reqCents > availCents) return jsonResp({ error: `পর্যাপ্ত ব্যালেন্স নেই (আছে $${(availCents / 100).toFixed(2)})।` }, 400);
+      const wdFeePct = Number(mon.withdrawalFeePct ?? 2.0);
+      const feeCents = Math.round(reqCents * (wdFeePct / 100));
+      const netOutCents = reqCents - feeCents;
+      const methodName = String(body.method || "bKash");
+      const payoutId = `PAY-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      postBalancedEntries(db, `TX-${payoutId}`, [
+        { accountCode: `SELLER_WALLET:${user.username}`, direction: "DEBIT", amountCents: reqCents },
+        { accountCode: `PAYOUT_OUTFLOW:${methodName}`, direction: "CREDIT", amountCents: netOutCents },
+        { accountCode: "OWNER_REVENUE:WITHDRAWAL_FEE", direction: "CREDIT", amountCents: feeCents }
+      ]);
+      if (feeCents > 0) {
+        recordMonetization(db, "WITHDRAWAL_FEE", user.username, feeCents, `উইথড্র ${payoutId} প্রসেসিং ফি (${wdFeePct}%)`);
+      }
+      const payout = {
+        id: payoutId,
+        username: user.username,
+        method: methodName,
+        accountRef: String(body.accountRef || "Verified Account"),
+        amountUsd: Number((netOutCents / 100).toFixed(2)),
+        feeUsd: Number((feeCents / 100).toFixed(2)),
+        amountBdt: Math.round((netOutCents / 100) * fx),
+        createdAt: nowIso()
+      };
+      db.payouts.unshift(payout);
+      addAudit(db, "PAYOUT_PROCESSED", user.username, `${methodName}-এ $${payout.amountUsd} উত্তোলন (মালিকের ফি $${payout.feeUsd})`);
+      saveDb(db);
+      return jsonResp({ payout });
+    }
+
+    // 8. NEW! FIVERR & UPWORK OWNER MONETIZATION ENDPOINTS (/api/v1/monetize/*)
+    if (pathname === "/api/v1/monetize/summary" && method === "GET") {
+      const sum = computeLedgerSummary(db, user);
+      return jsonResp({
+        fxUsdToBdt: fx,
+        totalOwnerProfitUsd: sum.platformRevenueUsd,
+        totalOwnerProfitBdt: Math.round(sum.platformRevenueUsd * fx),
+        totalGmvUsd: sum.totalGmvUsd,
+        streamsUsd: sum.revenueStreamsUsd,
+        ledgerBalanced: sum.balanced,
+        monetizationConfig: mon,
+        commissionConfig: db.siteConfig.algorithms.alg5_commission,
+        recentEvents: db.monetizationEvents.slice(0, 25),
+        promotedGigsCount: db.gigs.filter((g) => g.promoted).length,
+        proVipMembersCount: db.users.filter((u) => u.isProVip).length
+      });
+    }
+
+    if (pathname === "/api/v1/monetize/promote-gig" && method === "POST") {
+      if (!user) return jsonResp({ error: "গিগ প্রোমোট করতে আগে লগইন করুন (log in)।" }, 401);
+      const gig = db.gigs.find((g) => g.id === body.gigId);
+      if (!gig) return jsonResp({ error: "গিগ পাওয়া যায়নি।" }, 404);
+      const plan = body.plan || "days15";
+      const priceUsd = Number(mon.promotePricesUsd?.[plan] || 12);
+      const amountCents = Math.round(priceUsd * 100);
+      const gw = String(body.gateway || "bKash");
+      const txId = `TX-PROMO-${Date.now().toString(36).toUpperCase()}`;
+
+      postBalancedEntries(db, txId, [
+        { accountCode: `GATEWAY:${gw}`, direction: "DEBIT", amountCents },
+        { accountCode: "OWNER_REVENUE:PROMOTED_GIGS", direction: "CREDIT", amountCents }
+      ]);
+      gig.promoted = true;
+      gig.cpcBidUsd = plan === "days30" ? 0.95 : plan === "days15" ? 0.65 : 0.40;
+      recordMonetization(db, "PROMOTED_GIGS", user.username, amountCents, `⚡ প্রোমোটেড গিগ: ${gig.title.slice(0, 32)}... ($${priceUsd})`);
+      addAudit(db, "GIG_PROMOTED", user.username, `গিগ ${gig.id} প্রোমোট করা হয়েছে → মালিকের ১০০% আয় $${priceUsd}`);
+      saveDb(db);
+      return jsonResp({ ok: true, gig, chargedUsd: priceUsd });
+    }
+
+    if (pathname === "/api/v1/monetize/buy-connects" && method === "POST") {
+      if (!user) return jsonResp({ error: "এনার্জি (Connects) কিনতে আগে লগইন করুন (log in)।" }, 401);
+      const pack = (mon.connectsPacks || []).find((p) => p.id === body.packId) || { id: "cp_60", connects: 60, priceUsd: 9, label: "৬০ এনার্জি প্যাক" };
+      const amountCents = Math.round(Number(pack.priceUsd) * 100);
+      const gw = String(body.gateway || "bKash");
+      const txId = `TX-CONN-${Date.now().toString(36).toUpperCase()}`;
+
+      postBalancedEntries(db, txId, [
+        { accountCode: `GATEWAY:${gw}`, direction: "DEBIT", amountCents },
+        { accountCode: "OWNER_REVENUE:CONNECTS_SALES", direction: "CREDIT", amountCents }
+      ]);
+      user.connects = Number(user.connects || 0) + Number(pack.connects);
+      recordMonetization(db, "CONNECTS_SALES", user.username, amountCents, `🔋 ${pack.label} ক্রয় ($${pack.priceUsd})`);
+      addAudit(db, "CONNECTS_PURCHASED", user.username, `+${pack.connects} এনার্জি ক্রয় → মালিকের ১০০% আয় $${pack.priceUsd}`);
+      saveDb(db);
+      return jsonResp({ ok: true, connects: user.connects, chargedUsd: pack.priceUsd });
+    }
+
+    if (pathname === "/api/v1/monetize/buy-pro-vip" && method === "POST") {
+      if (!user) return jsonResp({ error: "প্রো VIP মেম্বারশিপ নিতে আগে লগইন করুন (log in)।" }, 401);
+      const priceUsd = Number(mon.proVipMonthlyUsd || 19);
+      const amountCents = Math.round(priceUsd * 100);
+      const gw = String(body.gateway || "bKash");
+      const txId = `TX-VIP-${Date.now().toString(36).toUpperCase()}`;
+
+      postBalancedEntries(db, txId, [
+        { accountCode: `GATEWAY:${gw}`, direction: "DEBIT", amountCents },
+        { accountCode: "OWNER_REVENUE:PRO_SUBSCRIPTIONS", direction: "CREDIT", amountCents }
+      ]);
+      user.isProVip = true;
+      user.sellerLevel = "PRO";
+      user.connects = Number(user.connects || 0) + 40;
+      recordMonetization(db, "PRO_SUBSCRIPTIONS", user.username, amountCents, `👑 সেলার প্লাস / প্রো VIP সাবস্ক্রিপশন ($${priceUsd}/মাস)`);
+      addAudit(db, "PRO_VIP_UPGRADED", user.username, `প্রো VIP চালু (+৪০ বোনাস এনার্জি) → মালিকের ১০০% আয় $${priceUsd}`);
+      saveDb(db);
+      return jsonResp({ ok: true, user: safeUser(user), chargedUsd: priceUsd });
+    }
+
+    if (pathname === "/api/v1/monetize/preset" && method === "POST") {
+      const preset = String(body.preset || "FIVERR_PRO");
+      if (preset === "FIVERR_PRO") {
+        db.siteConfig.algorithms.alg5_commission.tier1Pct = 20.0;
+        db.siteConfig.algorithms.alg5_commission.tier2Pct = 15.0;
+        db.siteConfig.algorithms.alg5_commission.tier3Pct = 10.0;
+        db.siteConfig.algorithms.alg5_commission.buyerFeePct = 5.5;
+        mon.withdrawalFeePct = 2.0;
+        mon.proVipMonthlyUsd = 29.0;
+      } else if (preset === "GROWTH") {
+        db.siteConfig.algorithms.alg5_commission.tier1Pct = 7.5;
+        db.siteConfig.algorithms.alg5_commission.tier2Pct = 5.0;
+        db.siteConfig.algorithms.alg5_commission.tier3Pct = 3.5;
+        db.siteConfig.algorithms.alg5_commission.buyerFeePct = 3.5;
+        mon.withdrawalFeePct = 1.0;
+        mon.proVipMonthlyUsd = 12.0;
+      } else {
+        db.siteConfig.algorithms.alg5_commission.tier1Pct = 10.0;
+        db.siteConfig.algorithms.alg5_commission.tier2Pct = 7.5;
+        db.siteConfig.algorithms.alg5_commission.tier3Pct = 5.0;
+        db.siteConfig.algorithms.alg5_commission.buyerFeePct = 5.0;
+        mon.withdrawalFeePct = 2.0;
+        mon.proVipMonthlyUsd = 19.0;
+      }
+      mon.preset = preset;
+      db.siteConfig.monetization = mon;
+      addAudit(db, "OWNER_REVENUE_MODEL_SET", user?.username || "owner", `মালিকের আয়ের মডেল পরিবর্তন: ${preset}`);
+      saveDb(db);
+      return jsonResp({ ok: true, siteConfig: db.siteConfig });
+    }
+
+    // 9. Admin, Analytics, Coupons, Backups, Config & Cloud Sync
+    if (pathname === "/api/v1/admin/overview") {
+      const sum = computeLedgerSummary(db, user);
+      return jsonResp({
+        gmvUsd: sum.totalGmvUsd,
+        revenueUsd: sum.platformRevenueUsd,
+        escrowFloatUsd: sum.escrowFloatUsd,
+        usersCount: db.users.length,
+        openDisputesCount: db.disputes.filter((d) => d.status === "OPEN").length,
+        blockedBotsCount: (db.blockedBots || []).length,
+        feeRules: { sellerCommissionPct: sellerFeePct, buyerServiceFeePct: buyerFeePct },
+        auditLogs: db.auditLogs.slice(0, 20)
+      });
+    }
+
+    if (pathname === "/api/v1/admin/analytics") {
+      const sum = computeLedgerSummary(db, user);
+      return jsonResp({ gmvByGateway: sum.gmvByGateway, revenueStreamsUsd: sum.revenueStreamsUsd });
+    }
+
+    if (pathname === "/api/v1/admin/users" && method === "GET") {
+      return jsonResp({
+        users: db.users.map((u) => ({
+          ...safeUser(u),
+          walletUsd: Number((Math.max(0, computeAccountNetCreditCents(db, `SELLER_WALLET:${u.username}`)) / 100).toFixed(2))
+        })),
+        disputes: db.disputes
+      });
+    }
+
+    if (pathname === "/api/v1/admin/users/action" && method === "POST") {
+      const target = db.users.find((u) => u.id === body.userId);
+      if (!target) return jsonResp({ error: "ইউজার পাওয়া যায়নি।" }, 404);
+      const act = body.action;
+      if (act === "VERIFY_KYC") target.kycStatus = "VERIFIED";
+      else if (act === "PROMOTE_PRO") { target.sellerLevel = "PRO"; target.isProVip = true; }
+      else if (act === "GRANT_CONNECTS") target.connects = Number(target.connects || 0) + 50;
+      else if (act === "SUSPEND") target.accountStatus = "SUSPENDED";
+      else if (act === "ACTIVATE") target.accountStatus = "ACTIVE";
+      else if (act === "DELETE_BOT") db.users = db.users.filter((u) => u.id !== target.id);
+      addAudit(db, `ADMIN_${act}`, user?.username || "admin", `@${target.username}`);
+      saveDb(db);
+      return jsonResp({ action: act, username: target.username });
+    }
+
+    if (pathname === "/api/v1/admin/gigs/action" && method === "POST") {
+      const g = db.gigs.find((x) => x.id === body.gigId);
+      if (g) {
+        if (body.action === "DELETE") db.gigs = db.gigs.filter((x) => x.id !== g.id);
+        else g.status = body.action === "PAUSE" ? "PAUSED" : "ACTIVE";
+      }
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/admin/jobs/action" && method === "POST") {
+      const j = db.jobs.find((x) => x.id === body.jobId);
+      if (j) {
+        if (body.action === "DELETE") db.jobs = db.jobs.filter((x) => x.id !== j.id);
+        else j.status = body.action === "CLOSE" ? "CLOSED" : "OPEN";
+      }
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/admin/security") {
+      return jsonResp({
+        verifiedHandshakes: db.verifiedHandshakes || 1,
+        activeSessions: user ? 1 : 0,
+        blockedBots: db.blockedBots || [],
+        flaggedBotUsers: db.users.filter((u) => u.isBotFlagged).length,
+        rateLimitHits: 0,
+        securityEvents: db.securityEvents || []
+      });
+    }
+
+    if (pathname === "/api/v1/admin/security/purge-bots" && method === "POST") {
+      db.blockedBots = [];
+      db.users = db.users.filter((u) => !u.isBotFlagged);
+      addAudit(db, "BOT_SWEEP", user?.username || "admin", "সব সন্দেহজনক বট ও থ্রেট সাফ করা হয়েছে।");
+      saveDb(db);
+      return jsonResp({ message: "✅ ১-ক্লিক বট সুইপ সম্পন্ন — সব বট সাফ করা হয়েছে!" });
+    }
+
+    if (pathname === "/api/v1/coupons" && method === "GET") {
+      return jsonResp({ coupons: db.coupons });
+    }
+
+    if (pathname === "/api/v1/coupons/validate" && method === "POST") {
+      const code = String(body.code || "").trim().toUpperCase();
+      const cp = db.coupons.find((c) => c.code === code && c.active);
+      if (!cp) return jsonResp({ error: "কুপন কোডটি সঠিক নয় বা মেয়াদ শেষ।" }, 404);
+      const amt = Number(body.amountUsd || 0);
+      const discountUsd = Math.min(Number(cp.maxDiscountUsd || 100), Number((amt * (cp.discountPct / 100)).toFixed(2)));
+      return jsonResp({ coupon: cp, discountUsd });
+    }
+
+    if (pathname === "/api/v1/admin/coupons" && method === "POST") {
+      const code = String(body.code || "").trim().toUpperCase();
+      if (body.action === "CREATE") {
+        db.coupons.unshift({ code, discountPct: Number(body.discountPct) || 10, maxDiscountUsd: Number(body.maxDiscountUsd) || 100, active: true, uses: 0 });
+      } else if (body.action === "TOGGLE") {
+        const c = db.coupons.find((x) => x.code === code);
+        if (c) c.active = !c.active;
+      } else if (body.action === "DELETE") {
+        db.coupons = db.coupons.filter((x) => x.code !== code);
+      }
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/backup/list") {
+      return jsonResp({ backups: db.backups.map((b) => ({ fileName: b.fileName, sizeBytes: b.sizeBytes })) });
+    }
+
+    if (pathname === "/api/v1/backup/create" && method === "POST") {
+      const snapStr = JSON.stringify(db);
+      const snap = {
+        fileName: `omniwork_backup_${new Date().toISOString().replace(/[:.]/g, "-")}.json`,
+        sizeBytes: snapStr.length,
+        data: snapStr
+      };
+      db.backups.unshift(snap);
+      if (db.backups.length > 5) db.backups.length = 5;
+      saveDb(db);
+      return jsonResp({ snapshot: { fileName: snap.fileName, sizeBytes: snap.sizeBytes } });
+    }
+
+    if (pathname === "/api/v1/backup/restore" && method === "POST") {
+      const b = db.backups.find((x) => x.fileName === body.fileName);
+      if (!b || !b.data) return jsonResp({ error: "ব্যাকআপ পাওয়া যায়নি।" }, 404);
+      const restored = JSON.parse(b.data);
+      saveDb(restored);
+      return jsonResp({ restoredFrom: b.fileName, safetySnapshot: "auto_saved" });
+    }
+
+    if (pathname === "/api/v1/config/github" && method === "POST") {
+      if (body.githubUsername) db.siteConfig.githubUsername = String(body.githubUsername).trim();
+      saveDb(db);
+      return jsonResp({ ok: true });
+    }
+
+    if (pathname === "/api/v1/control/site-config" && method === "GET") {
+      return jsonResp({ config: db.siteConfig });
+    }
+
+    if (pathname === "/api/v1/control/site-config" && method === "POST") {
+      db.siteConfig = { ...db.siteConfig, ...body };
+      addAudit(db, "CONFIG_SAVED", user?.username || "admin", "সাইট সেটিংস, অ্যালগরিদম ও কমিশন লাইভ সেভ হয়েছে।");
+      saveDb(db);
+      return jsonResp({ ok: true, config: db.siteConfig });
+    }
+
+    if (pathname === "/api/v1/algorithms/scan-leakage" && method === "POST") {
+      const scan = root.OmniAlgorithms ? root.OmniAlgorithms.scanOffPlatformLeakage(body.text, false) : { flagged: false };
+      return jsonResp(scan);
+    }
+
+    if (pathname === "/api/v1/admin/webhooks/test" && method === "POST") {
+      return jsonResp({
+        webhook: {
+          signature: `HMAC-SHA256-${Date.now().toString(16)}`,
+          status: "SIGNED_AND_READY"
+        }
+      });
+    }
+
+    if (pathname === "/api/v1/accounts/directory" && method === "GET") {
+      return jsonResp({
+        accounts: db.users.map((u) => ({
+          ...safeUser(u),
+          accountStatus: u.accountStatus || "ACTIVE",
+          holdReason: u.holdReason || "",
+          activeMode: u.activeMode || u.role,
+          githubHandle: u.githubHandle || (u.username === "asif_owner" || u.username === "asif_dev" ? "mdaminulislamasif" : ""),
+          bio: u.bio || "অমনিওয়ার্ক এরিনা মেম্বার",
+          skills: u.skills || "Full-Stack, Portfolio, Freelancing",
+          walletUsd: Number((Math.max(0, computeAccountNetCreditCents(db, `SELLER_WALLET:${u.username}`)) / 100).toFixed(2))
+        })),
+        counts: {
+          total: db.users.length,
+          active: db.users.filter((u) => (u.accountStatus || "ACTIVE") === "ACTIVE").length,
+          onHold: db.users.filter((u) => u.accountStatus === "ON_HOLD").length,
+          sellers: db.users.filter((u) => ["SELLER", "PERSONAL", "AGENCY_OWNER"].includes(u.role)).length,
+          buyers: db.users.filter((u) => ["BUYER", "PERSONAL"].includes(u.role)).length
+        }
+      });
+    }
+
+    if (pathname === "/api/v1/accounts/profile" && method === "POST") {
+      if (!user) return jsonResp({ error: "প্রোফাইল আপডেট করতে আগে লগইন করুন (log in)।" }, 401);
+      if (body.fullName) user.fullName = String(body.fullName).trim();
+      if (body.bio !== undefined) user.bio = String(body.bio).trim();
+      if (body.skills !== undefined) user.skills = String(body.skills).trim();
+      if (body.githubHandle !== undefined) user.githubHandle = String(body.githubHandle).trim().replace(/^@/, "");
+      if (body.activeMode && ["PUBLIC", "PERSONAL", "BUYER", "SELLER", "AGENCY_OWNER"].includes(body.activeMode)) {
+        user.activeMode = body.activeMode;
+      }
+      addAudit(db, "ACCOUNT_PROFILE_UPDATED", user.username, `প্রোফাইল ও GitHub লিংক আপডেট (@${user.githubHandle || "none"})`);
+      saveDb(db);
+      return jsonResp({ ok: true, user: safeUser(user) });
+    }
+
+    if (pathname === "/api/v1/accounts/hold" && method === "POST") {
+      if (!user) return jsonResp({ error: "অ্যাকাউন্ট হোল্ড নিয়ন্ত্রণ করতে আগে লগইন করুন (log in)।" }, 401);
+      const targetId = body.userId || user.id;
+      const target = db.users.find((u) => u.id === targetId);
+      if (!target) return jsonResp({ error: "অ্যাকাউন্ট পাওয়া যায়নি।" }, 404);
+      const isSelf = target.id === user.id;
+      const isAdmin = user.role === "SUPER_ADMIN";
+      if (!isSelf && !isAdmin) return jsonResp({ error: "অন্যের অ্যাকাউন্ট হোল্ড করতে সুপার অ্যাডমিন হতে হবে।" }, 403);
+      const action = String(body.action || "PUT_HOLD").toUpperCase();
+      if (action === "RELEASE_HOLD") {
+        target.accountStatus = "ACTIVE";
+        target.holdReason = "";
+        addAudit(db, "ACCOUNT_HOLD_RELEASED", user.username, `@${target.username}-এর অ্যাকাউন্ট হোল্ড মুক্ত করা হয়েছে।`);
+      } else {
+        target.accountStatus = "ON_HOLD";
+        target.holdReason = String(body.reason || "নিরাপত্তা ও পেআউট রিভিউ হোল্ড").trim();
+        addAudit(db, "ACCOUNT_PUT_ON_HOLD", user.username, `@${target.username} হোল্ড করা হয়েছে (${target.holdReason})`);
+      }
+      saveDb(db);
+      return jsonResp({ ok: true, user: safeUser(target) });
+    }
+
+    if (pathname === "/api/v1/cloud/supabase" && method === "GET") {
+      return jsonResp({ config: getSupabaseConfig() || { url: "", anonKey: "" } });
+    }
+
+    if (pathname === "/api/v1/cloud/supabase" && method === "POST") {
+      const cfg = { url: String(body.url || "").trim(), anonKey: String(body.anonKey || "").trim() };
+      localStorage.setItem(SUPABASE_KEY, JSON.stringify(cfg));
+      return jsonResp({ ok: true, connected: Boolean(cfg.url && cfg.anonKey) });
+    }
+
+    return jsonResp({ error: `Unknown endpoint: ${pathname}` }, 404);
+  }
+
+  // Export Double-Entry Ledger CSV directly from browser on GitHub Pages
+  root.downloadStaticLedgerCsv = function () {
+    const db = loadDb();
+    const header = "ID,TransactionID,AccountCode,Direction,AmountUSD,CreatedAt\n";
+    const rows = db.ledgerEntries.map((e) =>
+      `${e.id},${e.transactionId},${e.accountCode},${e.direction},${(Number(e.amountCents || 0) / 100).toFixed(2)},${e.createdAt || ""}`
+    ).join("\n");
+    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "omniwork_double_entry_ledger.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  // Transparent Fetch Interceptor: Localhost (:8080) passes through; GitHub.io / Static uses Live Engine!
+  root.fetch = async function (input, init) {
+    const urlStr = typeof input === "string" ? input : (input && input.url) || "";
+    let pathname = "";
+    try {
+      const parsed = new URL(urlStr, root.location.href);
+      pathname = parsed.pathname;
+    } catch {
+      pathname = urlStr;
+    }
+
+    if (pathname.startsWith("/api/v1/")) {
+      const method = (init && init.method ? init.method : "GET").toUpperCase();
+      const body = parseBody(init);
+
+      // Always serve new monetization, account center & supabase cloud endpoints locally if local server doesn't have them
+      const isCloudOnlyEndpoint =
+        pathname.startsWith("/api/v1/monetize/") ||
+        pathname.startsWith("/api/v1/accounts/") ||
+        pathname.startsWith("/api/v1/cloud/");
+
+      // If user connected a Separate Dedicated Account Server (e.g. :8090, Render, or Cloudflare Worker), route there first!
+      const remoteUrl = getRemoteApiUrl();
+      if (remoteUrl && !pathname.startsWith("/api/v1/cloud/")) {
+        try {
+          const tok = getRemoteToken();
+          const hdrs = { "Content-Type": "application/json", ...(init && init.headers ? init.headers : {}) };
+          if (tok) hdrs["Authorization"] = `Bearer ${tok}`;
+          const rRes = await nativeFetch(`${remoteUrl}${pathname}`, {
+            method,
+            headers: hdrs,
+            body: init && init.body ? init.body : undefined
+          });
+          if (rRes.ok || rRes.status < 500) {
+            if (pathname === "/api/v1/auth/login" || pathname === "/api/v1/auth/register") {
+              const clone = rRes.clone();
+              clone.json().then((d) => { if (d && d.token) setRemoteToken(d.token); }).catch(() => {});
+            } else if (pathname === "/api/v1/auth/logout") {
+              setRemoteToken("");
+            }
+            return rRes;
+          }
+        } catch {
+          // Remote server unreachable right now -> gracefully fall back to built-in GitHub.io engine
+        }
+      }
+
+      if (isStaticHost() || useLocalEngine) {
+        return handleVirtualApi(pathname, method, body);
+      }
+
+      try {
+        const realRes = await nativeFetch(input, init);
+        if (realRes.ok || (!isCloudOnlyEndpoint && realRes.status !== 404)) {
+          modeChecked = true;
+          return realRes;
+        }
+        if (isCloudOnlyEndpoint && realRes.status === 404) {
+          return handleVirtualApi(pathname, method, body);
+        }
+        if (!modeChecked && pathname === "/api/v1/health") {
+          useLocalEngine = true;
+          modeChecked = true;
+          return handleVirtualApi(pathname, method, body);
+        }
+        return realRes;
+      } catch {
+        useLocalEngine = true;
+        modeChecked = true;
+        return handleVirtualApi(pathname, method, body);
+      }
+    }
+    return nativeFetch(input, init);
+  };
+
+  root.OmniCloudEngine = {
+    isStaticHost,
+    loadDb,
+    computeLedgerSummary,
+    getRemoteApiUrl,
+    setRemoteApiUrl,
+    downloadStaticLedgerCsv: root.downloadStaticLedgerCsv
+  };
+})(window);

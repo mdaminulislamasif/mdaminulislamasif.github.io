@@ -1,0 +1,21 @@
+{
+  "agent": "Hermes Agent AI (GitHub Server + Browser Persistent Memory)",
+  "updatedAt": "2026-12-20T14:00:00+06:00",
+  "notes": [
+    {
+      "id": "mem_gh_1",
+      "text": "মূল ওয়েবসাইট ও পোর্টফোলিও: https://mdaminulislamasif.github.io (GitHub Server + Alien Gaming Classic ডিজাইন)।",
+      "createdAt": "2026-12-20T14:00:00+06:00"
+    },
+    {
+      "id": "mem_gh_2",
+      "text": "অ্যাকাউন্ট সিস্টেম: Public, Personal, Buyer, Seller, Agency + Account Hold (ON_HOLD / RELEASE_HOLD) + আলাদা SQLite/Cloud সার্ভার।",
+      "createdAt": "2026-12-20T14:00:00+06:00"
+    },
+    {
+      "id": "mem_gh_3",
+      "text": "মালিকের ৬টি আয়ের উৎস: Seller Commission, Buyer Fee, Promoted Gigs, Connects Packs, Seller Plus Pro VIP, Withdrawal Fee।",
+      "createdAt": "2026-12-20T14:00:00+06:00"
+    }
+  ]
+}

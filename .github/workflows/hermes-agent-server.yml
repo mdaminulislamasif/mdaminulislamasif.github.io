@@ -1,0 +1,49 @@
+name: Hermes Agent AI — GitHub Cloud Server
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "হারমাস এজেন্ট এআই-কে বাংলায় প্রশ্ন বা নির্দেশ লিখুন"
+        required: false
+        default: "অমনিওয়ার্ক এরিনা মার্কেটপ্লেসের হেলথ ও আজকের ফ্রিল্যান্সিং টিপস দাও।"
+
+permissions:
+  contents: write
+  issues: write
+  models: read
+
+jobs:
+  hermes-agent:
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      contains(github.event.comment.body, '@hermes') ||
+      contains(github.event.issue.body, '@hermes') ||
+      contains(github.event.issue.title, 'hermes')
+    steps:
+      - name: Checkout OmniWork GitHub Server
+        uses: actions/checkout@v4
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Hermes Agent AI on GitHub Server
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HERMES_PROMPT: ${{ github.event.inputs.prompt || github.event.comment.body || github.event.issue.body || '' }}
+          HERMES_ISSUE_NUMBER: ${{ github.event.issue.number || '' }}
+        run: python hermes-github-server/hermes_github_agent.py
+      - name: Publish live Hermes Server Heartbeat to GitHub Pages
+        run: |
+          git config user.name "Hermes Agent AI [bot]"
+          git config user.email "hermes-agent@users.noreply.github.com"
+          git add data/github-server-status.json
+          git diff --cached --quiet || (git commit -m "chore(hermes): update GitHub Server heartbeat" && git push)

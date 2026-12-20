@@ -1,0 +1,192 @@
+{
+    "siteName": "অমনিওয়ার্ক এরিনা",
+    "tagline": "কোনো স্ক্যাম নেই — পছন্দের গিগ বা গেমিং সার্ভিস অর্ডার দাও, টাকা নিরাপদে এসক্রো ভল্টে জমা থাকবে। কাজ বুঝে পেলে তবেই পেমেন্ট রিলিজ হবে!",
+    "defaultTheme": "alien-classic",
+    "githubUsername": "mdaminulislamasif",
+    "customDomain": "mdaminulislamasif.github.io",
+    "maintenanceMode": false,
+    "registrationOpen": true,
+    "security": {
+        "handshakeEnforced": true,
+        "antiBotEnabled": true,
+        "honeypotEnabled": true,
+        "rateLimitPerMin": 120,
+        "autoBlockSuspiciousAgents": true,
+        "strictAiBlock": true,
+        "aiContentScanner": true,
+        "blockHeadlessBrowsers": true,
+        "humanProofRequired": true,
+        "maxLoginAttempts": 5,
+        "sessionTtlHours": 72,
+        "ipBlacklist": ""
+    },
+    "advanced": {
+        "announcementText": "🎮 অমনিওয়ার্ক গেমিং এরিনা চালু — প্রোমো কোড OMNI10 বা GAMER15 ব্যবহার করে ১০%-১৫% ছাড় পাও!",
+        "announcementEnabled": true,
+        "minWithdrawalUsd": 10,
+        "maxWithdrawalUsd": 10000,
+        "vatTaxPct": 0,
+        "promoCodesEnabled": true,
+        "webhookUrl": "",
+        "webhookEvents": "ORDER_CREATED,ESCROW_RELEASED,PAYOUT_PROCESSED,BOT_BLOCKED",
+        "featureFlags": {
+            "gigs": true,
+            "jobs": true,
+            "contests": true,
+            "digitalShop": true,
+            "agencies": true,
+            "gamerMode": true,
+            "orderChat": true,
+            "reviews": true
+        }
+    },
+    "gatewaysEnabled": {
+        "Stripe": true,
+        "PayPal": true,
+        "Payoneer": true,
+        "Wise": true,
+        "SSLCommerz": true,
+        "bKash": true,
+        "Nagad": true,
+        "LocalBankEFT": true
+    },
+    "algorithms": {
+        "alg1_gigWeights": {
+            "bm25": 0.3,
+            "conversion": 0.22,
+            "bayesian": 0.2,
+            "onTime": 0.12,
+            "replySpeed": 0.08,
+            "freshness": 0.05,
+            "sellerLevel": 0.03
+        },
+        "alg2_bayesian": {
+            "globalMeanC": 4.65,
+            "priorWeightM": 10,
+            "lostDisputePenalty": 0.4
+        },
+        "alg4_security": {
+            "leakageScannerEnabled": true,
+            "autoAllowMaxRisk": 39,
+            "freezeMinRisk": 70,
+            "customBlockedKeywords": "whatsapp,telegram,bkash personal,nagad personal,send direct"
+        },
+        "alg5_commission": {
+            "tier1LimitUsd": 500,
+            "tier1Pct": 10.0,
+            "tier2LimitUsd": 10000,
+            "tier2Pct": 7.5,
+            "tier3Pct": 5.0,
+            "buyerFeePct": 5.0,
+            "fxUsdToBdt": 120.0
+        },
+        "alg6_connects": {
+            "budgetDivisorUsd": 250,
+            "minConnects": 2,
+            "maxConnects": 16,
+            "boostedSlotsTopK": 3
+        },
+        "alg7_escrow": {
+            "proClearanceDays": 5,
+            "level12ClearanceDays": 7,
+            "newSellerClearanceDays": 14,
+            "autoAcceptHours": 72
+        }
+    },
+    "companyRules": [
+        {
+            "code": "R-01",
+            "category": "Identity & Eligibility",
+            "title": "18+ Verified Single Identity",
+            "detail": "Strictly one personal account per human; seamlessly switch between Buyer, Seller, and Agency modes.",
+            "active": true
+        },
+        {
+            "code": "R-02",
+            "category": "KYC & AML Compliance",
+            "title": "3-Tier KYC Verification",
+            "detail": "Tier 0 ($0 payout) -> Tier 1 Basic ID ($500 / 50,000 BDT cap) -> Tier 2 Full NID/Passport + Selfie + Tax ID (Unlimited).",
+            "active": true
+        },
+        {
+            "code": "R-03",
+            "category": "Escrow Mandate",
+            "title": "100% Upfront Escrow Lock",
+            "detail": "Every Gig, Fixed Milestone, and Contest Prize Pool must be funded in Escrow before work starts.",
+            "active": true
+        },
+        {
+            "code": "R-04",
+            "category": "Anti-Circumvention",
+            "title": "Zero Off-Platform Payments",
+            "detail": "Soliciting WhatsApp, Telegram, personal bKash/Nagad, or direct bank transfers before Escrow voids protection and triggers 3-Strike penalties.",
+            "active": true
+        },
+        {
+            "code": "R-05",
+            "category": "Intellectual Property",
+            "title": "Pay-to-Transfer Copyright",
+            "detail": "Commercial copyright transfers to Buyer strictly upon final Escrow release; watermarked previews protect Seller IP prior.",
+            "active": true
+        },
+        {
+            "code": "R-06",
+            "category": "Tax & Remittance",
+            "title": "Bangladesh ITES & Global W-8BEN",
+            "detail": "Downloadable export remittance certificates for Bangladesh Bank ITES compliance, local BDT VAT/TIN invoices, and W-8BEN/W-9 statements.",
+            "active": true
+        },
+        {
+            "code": "R-07",
+            "category": "Review & Strike Policy",
+            "title": "Dual-Blind Reviews & 3-Strike Rule",
+            "detail": "Reviews publish simultaneously (or after 14d). Strike 1: Warning + 7d rank drop | Strike 2: 14d freeze | Strike 3: Permanent Ban.",
+            "active": true
+        }
+    ],
+    "learningRoadmap": [
+        {
+            "id": "learn_1",
+            "stage": "Weeks 1-6: Skill Foundation",
+            "task": "Master ONE high-income track (Full-Stack/AI, UI/UX, Video, SEO, or Automation) and ship 3 real working demos."
+        },
+        {
+            "id": "learn_2",
+            "stage": "Weeks 7-8: GitHub Proof-of-Work",
+            "task": "Publish 3+ documented GitHub repos, sync to your github.io portfolio, and write measurable Case Studies."
+        },
+        {
+            "id": "learn_3",
+            "stage": "Weeks 9-10: Offer Engineering",
+            "task": "Publish 3 Fiverr-style Gig tiers (Basic/Standard/Premium) and prepare 5 tailored Upwork 4P Proposal frameworks."
+        },
+        {
+            "id": "learn_4",
+            "stage": "Weeks 11-16: Client Acquisition",
+            "task": "Apply to 5-10 targeted jobs daily using the 4P Formula; maintain < 1h reply time and 100% on-time Escrow delivery."
+        },
+        {
+            "id": "learn_5",
+            "stage": "Month 5+: Agency & Passive Scale",
+            "task": "Increase rates +25% per 5 reviews, launch Digital Shop templates, and form a 3-5 specialist Agency with auto-splits."
+        }
+    ],
+    "usingGuides": [
+        {
+            "role": "Freelancer / Seller",
+            "steps": "1) Complete KYC early -> 2) Sync GitHub Portfolio -> 3) Publish 3-tier Gigs -> 4) Keep all chats/files in Order Room -> 5) Deliver clean work -> 6) Withdraw via bKash/Nagad/BD Bank or Payoneer/Wise/PayPal."
+        },
+        {
+            "role": "Buyer / Employer",
+            "steps": "1) Post clear Fixed Milestone or Hourly Job -> 2) Verify Seller JSS & GitHub demos -> 3) Fund Escrow -> 4) Inspect staged delivery -> 5) Approve & Release (or Revision) -> 6) Manage Team spend caps."
+        },
+        {
+            "role": "Agency / Group Studio",
+            "steps": "1) Create Studio -> 2) Invite Specialists -> 3) Set Revenue Split % (sum=100%) -> 4) Run Internal QA Kanban -> 5) Push QA-approved delivery -> 6) Atomic wallet split on release."
+        },
+        {
+            "role": "Admin & Hosting Operator",
+            "steps": "1) Check /api/v1/health (ledger balanced) -> 2) Tune Algorithms, Rules & Gateways in Hosting Control Center -> 3) Export Ready-to-Host ZIP -> 4) Drag-and-drop to Netlify/Cloudflare/GitHub Pages -> 5) Run daily Backup Snapshot."
+        }
+    ]
+}

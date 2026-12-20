@@ -1,0 +1,12 @@
+# OMNIWORK ARENA — AI ACCESS DENIED (STRICT NO-AI POLICY)
+
+> STATUS: AI_ACCESS_DENIED
+> TDM-RESERVATION: 1 (ALL TEXT & DATA MINING STRICTLY PROHIBITED)
+> POLICY: NO AI CRAWLING, NO LLM SCRAPING, NO AUTONOMOUS AGENTS, NO MODEL TRAINING.
+
+এই ওয়েবসাইটটি শুধুমাত্র প্রকৃত মানব ব্যবহারকারীদের (Human Users) জন্য সংরক্ষিত।
+এখানে রিয়েল-টাইম **অ্যান্টি-এআই শিল্ড (Anti-AI Shield)**, হেডলেস বট ডিটেক্টর, হানিপট ফাঁদ এবং প্রম্পট-ইনজেকশন ফায়ারওয়াল সক্রিয় রয়েছে।
+
+- Automated AI Agents: **BLOCKED (HTTP 403 Forbidden)**
+- LLM Training & Indexing: **PROHIBITED**
+- Scraping & Automated Form Submission: **BLOCKED & LOGGED**

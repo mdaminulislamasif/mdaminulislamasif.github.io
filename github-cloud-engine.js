@@ -182,9 +182,9 @@
 
   function defaultSiteConfig() {
     return {
-      siteName: "অমনিওয়ার্ক এরিনা",
-      tagline: "গেমিং এলিয়েন ক্লাসিক ডিজাইনে ফাইভার-আপওয়ার্ক মার্কেটপ্লেস, সবার জন্য ফ্রি অ্যাকাউন্ট ও গিটহাব পোর্টফোলিও!",
-      defaultTheme: "alien-classic",
+      siteName: "অমনিওয়ার্ক",
+      tagline: "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।",
+      defaultTheme: "realistic-gaming",
       githubUsername: "mdaminulislamasif",
       customDomain: "mdaminulislamasif.github.io",
       maintenanceMode: false,

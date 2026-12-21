@@ -1,0 +1,221 @@
+/**
+ * ============================================================================
+ * OMNIWORK ARENA — ANTIGRAVITY.GOOGLE-INSPIRED MOTION & AURORA SYSTEM (v27.0)
+ * Weightless levitation, cursor-reactive spotlight borders, aurora gradient
+ * typography, 3D subtle glass tilt, magnetic buttons & scroll-reveal physics.
+ * ============================================================================
+ */
+
+:root {
+  --ag-mx: 50vw;
+  --ag-my: 30vh;
+  --ag-blue: #4285f4;
+  --ag-violet: #a855f7;
+  --ag-cyan: #06b6d4;
+  --ag-mint: #10b981;
+  --ag-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Weightless Interactive Particle Canvas (non-blocking background layer) */
+#antigravityBgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  transition: opacity 0.4s ease;
+}
+
+body.ag-motion-off #antigravityBgCanvas,
+body.ag-motion-off #antigravityCursorAura {
+  display: none !important;
+}
+
+/* 2. Soft Ambient Cursor Spotlight Aura */
+#antigravityCursorAura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    520px circle at var(--ag-mx) var(--ag-my),
+    rgba(66, 133, 244, 0.11),
+    rgba(168, 85, 247, 0.05) 38%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* Ensure main layout sits cleanly above background canvas */
+.app-shell {
+  position: relative;
+  z-index: 2;
+}
+
+/* 3. Antigravity Aurora Gradient Shimmer on Hero Headlines */
+body:not(.ag-motion-off) .hero-title,
+body:not(.ag-motion-off) .page-head h1 {
+  background: linear-gradient(
+    115deg,
+    var(--text, #f8fafc) 0%,
+    #93c5fd 28%,
+    #c084fc 52%,
+    #34d399 76%,
+    var(--text, #f8fafc) 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: agAuroraFlow 9s linear infinite;
+}
+
+@keyframes agAuroraFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 240% 50%; }
+}
+
+/* 4. Weightless Levitation for Brand Emblem & Featured Badges */
+body:not(.ag-motion-off) .brand-mark,
+body:not(.ag-motion-off) .site-logo-img {
+  animation: agLevitate 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes agLevitate {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+/* 5. Light-Reactive Glass Card Borders & Smooth Lift */
+body:not(.ag-motion-off) .panel,
+body:not(.ag-motion-off) .stat-card,
+body:not(.ag-motion-off) .gig-card {
+  position: relative;
+  transition:
+    transform 0.35s var(--ag-ease),
+    box-shadow 0.35s var(--ag-ease),
+    border-color 0.35s var(--ag-ease);
+}
+
+body:not(.ag-motion-off) .stat-card:hover,
+body:not(.ag-motion-off) .gig-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(96, 165, 250, 0.52);
+  box-shadow:
+    0 18px 42px -12px rgba(66, 133, 244, 0.25),
+    0 0 0 1px rgba(168, 85, 247, 0.22);
+}
+
+/* Subtle Card Pointer Sheen */
+.ag-sheen-card {
+  overflow: hidden;
+}
+
+.ag-sheen-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--card-mx, 50%) var(--card-my, 50%),
+    rgba(255, 255, 255, 0.085),
+    rgba(66, 133, 244, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.28s ease;
+  border-radius: inherit;
+}
+
+body:not(.ag-motion-off) .ag-sheen-card:hover::after {
+  opacity: 1;
+}
+
+/* 6. Magnetic Tactile Buttons with Orbit Glow */
+body:not(.ag-motion-off) .btn-brand,
+body:not(.ag-motion-off) .btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s var(--ag-ease),
+    box-shadow 0.28s var(--ag-ease),
+    filter 0.22s ease;
+}
+
+body:not(.ag-motion-off) .btn-brand::before,
+body:not(.ag-motion-off) .btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s var(--ag-ease);
+  pointer-events: none;
+}
+
+body:not(.ag-motion-off) .btn-brand:hover::before,
+body:not(.ag-motion-off) .btn-primary:hover::before {
+  left: 140%;
+}
+
+body:not(.ag-motion-off) .btn-brand:hover,
+body:not(.ag-motion-off) .btn-primary:hover {
+  box-shadow: 0 10px 28px -6px rgba(66, 133, 244, 0.48);
+}
+
+/* 7. Scroll & Tab-Switch Antigravity Reveal */
+.ag-reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  filter: blur(3px);
+  transition:
+    opacity 0.55s var(--ag-ease),
+    transform 0.55s var(--ag-ease),
+    filter 0.55s var(--ag-ease);
+}
+
+.ag-reveal.ag-visible,
+body.ag-motion-off .ag-reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* 8. Tab Panel Smooth Weightless Entrance */
+body:not(.ag-motion-off) .tab-panel.active {
+  animation: agTabFloatIn 0.42s var(--ag-ease) both;
+}
+
+@keyframes agTabFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 9. Respect OS Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  #antigravityBgCanvas,
+  #antigravityCursorAura {
+    display: none !important;
+  }
+  .ag-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

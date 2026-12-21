@@ -5,12 +5,13 @@
  *  - Images & Icons: Cache-First (fast mobile repeat loads)
  *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
  */
-const CACHE_NAME = "omniwork-arena-v26.0.0";
+const CACHE_NAME = "omniwork-arena-v27.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./themes.css",
+  "./antigravity-motion.css",
   "./manifest.json",
   "./favicon.svg",
   "./algorithms.js",
@@ -53,6 +54,7 @@ const CORE_ASSETS = [
   "./jarvis-power-book.js",
   "./master-libraries-hub.js",
   "./shopify-pro-engine.js",
+  "./antigravity-motion.js",
   "./assets/images/hero-arena-banner.jpg",
   "./assets/images/brand-emblem-pro.jpg"
 ];

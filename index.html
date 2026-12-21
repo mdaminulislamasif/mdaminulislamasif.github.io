@@ -61,10 +61,13 @@
     rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./themes.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./antigravity-motion.css" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body class="easy-mode">
+  <canvas id="antigravityBgCanvas" aria-hidden="true"></canvas>
+  <div id="antigravityCursorAura" aria-hidden="true"></div>
   <div id="announcementBar" class="announce-bar hidden">
     <span id="announcementText">🟢 অমনিওয়ার্ক প্রফেশনাল ফ্রিল্যান্স মার্কেটপ্লেস লাইভ — OMNI10 বা GAMER15 কোডে ১০%-১৫% ছাড়!</span>
     <button id="dismissAnnounceBtn" class="announce-close" type="button">✕</button>
@@ -354,6 +357,7 @@
           </select>
           <div class="row-actions" style="margin-top:8px;">
             <button id="currencyBtn" class="btn btn-outline btn-sm" style="flex:1;" type="button">টাকা (৳) / $</button>
+            <button id="agMotionToggleBtn" class="btn btn-outline btn-sm" style="flex:1;" type="button" onclick="OmniAntigravityFX.toggle()">✨ মোশন: ON</button>
             <button id="openEasyHelpBtn" class="btn btn-outline btn-sm" style="flex:1;" type="button"
               data-agent-action="open-guide">❓ গাইড</button>
           </div>
@@ -5588,6 +5592,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./jarvis-power-book.js"></script>
   <script src="./master-libraries-hub.js"></script>
   <script src="./shopify-pro-engine.js"></script>
+  <script src="./antigravity-motion.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

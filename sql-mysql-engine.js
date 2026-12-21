@@ -250,7 +250,7 @@
       { setting_key: "vat_tax_pct", setting_value: String(s.vatPct), category: "TAX" },
       { setting_key: "withdrawal_fee_pct", setting_value: String(s.withdrawalFeePct), category: "FINANCE" },
       { setting_key: "theme", setting_value: s.theme || "realistic-gaming", category: "UI" },
-      { setting_key: "platform_version", setting_value: "26.0.0", category: "SYSTEM" }
+      { setting_key: "platform_version", setting_value: "27.0.0", category: "SYSTEM" }
     ];
 
     const acts = JSON.parse(localStorage.getItem(ACT_KEY) || "[]");

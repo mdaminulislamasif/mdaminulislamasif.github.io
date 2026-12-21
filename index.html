@@ -128,6 +128,13 @@
             <span>🦈 Wireshark, SQL, Nmap ও ফরেনসিকস</span>
             <span class="side-pill">২৫+</span>
           </button>
+          <button class="side-btn" data-tab="owner-control" style="border-color:rgba(250,204,21,0.45);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z" />
+            </svg>
+            <span>👑 ওনার ফুল কন্ট্রোল</span>
+            <span class="side-pill">OWNER</span>
+          </button>
           <button class="side-btn" data-tab="academy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
@@ -3310,6 +3317,130 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
         </section>
 
+        <section id="tab-owner-control" class="tab-panel">
+          <div class="easy-tip-bar">👑 <strong>ওনার ফুল কন্ট্রোল মাস্টার কনসোল (v17.0 — ১০০% রিয়েল Cloudflare D1):</strong> এক প্যানেল থেকেই নতুন Gmail/Microsoft/Apple/GitHub অ্যাকাউন্ট তৈরি, যেকোনো ইউজারের রোল/ওয়ালেট/পাসওয়ার্ড/হোল্ড/ডিলিট, প্ল্যাটফর্ম সুইচ, ফি রেট, এসক্রো ওভাররাইড এবং বিকাশ অ্যাপ্রুভাল — সবকিছুর ১০০% নিয়ন্ত্রণ!</div>
+          <div class="page-head">
+            <div>
+              <h1>👑 ওনার ফুল কন্ট্রোল মাস্টার কনসোল</h1>
+              <p>প্ল্যাটফর্ম মালিক (আসিফ)-এর জন্য সম্পূর্ণ ক্লাউড কন্ট্রোল সেন্টার — পৃথিবীর যেকোনো দেশ ও ডিভাইস থেকে রিয়েল-টাইমে নিয়ন্ত্রণযোগ্য।</p>
+            </div>
+            <div class="row-actions" style="gap:8px;">
+              <button id="ofcRefreshBtn" class="btn btn-outline btn-sm" type="button">🔄 লাইভ ডাটা রিফ্রেশ</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="window.downloadStaticLedgerCsv && window.downloadStaticLedgerCsv()">📊 D1 লেজার CSV</button>
+            </div>
+          </div>
+
+          <div id="ownerFcAuthGate" class="panel" style="text-align:center;padding:32px;border-color:var(--brand);">
+            <div style="font-size:2.4rem;margin-bottom:8px;">👑🔒</div>
+            <h3 class="panel-title">ওনার ফুল কন্ট্রোল আনলক করুন</h3>
+            <p class="panel-sub">এই প্যানেলটি শুধুমাত্র প্ল্যাটফর্ম মালিক (<code>SUPER_ADMIN</code>)-এর জন্য সুরক্ষিত।</p>
+            <button id="ofcQuickLoginBtn" class="btn btn-brand" type="button">👑 সুপার অ্যাডমিন হিসেবে লগইন করো →</button>
+          </div>
+
+          <div id="ownerFcMainArea" class="hidden">
+            <div class="kpi-grid" style="margin-bottom:16px;">
+              <div class="kpi-card"><div class="kpi-label">মোট রিয়েল D1 ইউজার</div><div id="ofcKpiUsers" class="kpi-value">0</div><div class="kpi-foot">সকল দেশ ও প্রোভাইডার</div></div>
+              <div class="kpi-card"><div class="kpi-label">মোট এসক্রো অর্ডার</div><div id="ofcKpiOrders" class="kpi-value">0</div><div class="kpi-foot">রিয়েল D1 অর্ডার</div></div>
+              <div class="kpi-card"><div class="kpi-label">মালিকের নেট রেভিনিউ</div><div id="ofcKpiRev" class="kpi-value" style="color:var(--brand);">$0.00</div><div class="kpi-foot">ডাবল-এন্ট্রি ভেরিফায়েড</div></div>
+              <div class="kpi-card"><div class="kpi-label">লেজার ইন্টেগ্রিটি</div><div id="ofcKpiLedger" class="kpi-value" style="color:var(--brand);font-size:1.05rem;">100% BALANCED ✓</div><div class="kpi-foot">SUM(DEBIT) == SUM(CREDIT)</div></div>
+            </div>
+
+            <div class="two-col" style="margin-bottom:16px;align-items:start;">
+              <!-- মডিউল ১: ১-ক্লিক ডিরেক্ট অ্যাকাউন্ট ক্রিয়েটর (Gmail / Microsoft / Apple / GitHub) -->
+              <div class="panel" style="border-color:var(--brand);">
+                <h3 class="panel-title">➕ ১-ক্লিক ডিরেক্ট অ্যাকাউন্ট তৈরি (Gmail / Microsoft / Apple / GitHub)</h3>
+                <p class="panel-sub">ওনার হিসেবে যেকোনো Gmail, Microsoft Outlook/Hotmail, Apple বা GitHub ইমেইল দিয়ে ১ ক্লিকেই ভেরিফায়েড অ্যাকাউন্ট তৈরি করুন (কোনো OTP অপেক্ষা ছাড়াই)!</p>
+                <div class="field-grid-2">
+                  <label class="field">ইমেইল ঠিকানা (Gmail / Outlook / যেকোনো)
+                    <input id="ofcNewEmail" type="email" placeholder="user@gmail.com বা user@outlook.com" />
+                  </label>
+                  <label class="field">অ্যাকাউন্ট প্রোভাইডার
+                    <select id="ofcNewProvider">
+                      <option value="google">🔴 Google / Gmail</option>
+                      <option value="microsoft">🪟 Microsoft / Outlook / Hotmail</option>
+                      <option value="apple">🍎 Apple / iCloud</option>
+                      <option value="github">🐙 GitHub</option>
+                      <option value="custom_email">📧 কাস্টম ইমেইল</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="field-grid-2" style="margin-top:8px;">
+                  <label class="field">পুরো নাম
+                    <input id="ofcNewName" type="text" placeholder="যেমন: আসিফ আহমেদ" />
+                  </label>
+                  <label class="field">অ্যাকাউন্ট রোল
+                    <select id="ofcNewRole">
+                      <option value="PERSONAL">👤 পার্সোনাল (বায়ার + সেলার)</option>
+                      <option value="SELLER">💼 সেলার</option>
+                      <option value="BUYER">🛒 বায়ার</option>
+                      <option value="AGENCY_OWNER">🛡️ এজেন্সি</option>
+                      <option value="SUPER_ADMIN">👑 সুপার অ্যাডমিন</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="field-grid-2" style="margin-top:8px;">
+                  <label class="field">পাসওয়ার্ড (ডিফল্ট: Omni@12345)
+                    <input id="ofcNewPass" type="text" value="Omni@12345" />
+                  </label>
+                  <label class="field">ফোন / ওয়ালেট নম্বর (ঐচ্ছিক, যেকোনো দেশ)
+                    <input id="ofcNewPhone" type="text" placeholder="017XXXXXXXX বা +1/+44/+91..." />
+                  </label>
+                </div>
+                <div class="row-actions" style="margin-top:10px;justify-content:space-between;align-items:center;">
+                  <label class="small" style="display:flex;align-items:center;gap:6px;">শুরুর এনার্জি:
+                    <input id="ofcNewConnects" type="number" value="50" style="width:76px;padding:4px 8px;" />
+                  </label>
+                  <button id="ofcCreateAccBtn" class="btn btn-brand" type="button">🚀 ইনস্ট্যান্ট অ্যাকাউন্ট তৈরি করো</button>
+                </div>
+              </div>
+
+              <!-- মডিউল ২: গ্লোবাল প্ল্যাটফর্ম সুইচ ও ফি কন্ট্রোল -->
+              <div class="panel">
+                <h3 class="panel-title">⚡ গ্লোবাল প্ল্যাটফর্ম সুইচ, ফি ও নোটিশ কন্ট্রোল</h3>
+                <p class="panel-sub">সব পরিবর্তন সরাসরি Cloudflare D1-এ সেভ হয়ে সারা বিশ্বের সব ইউজারের জন্য কার্যকর হবে।</p>
+                <div class="row-actions" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <label class="toggle-chip"><input id="ofcSwRegOpen" type="checkbox" checked /> ✅ নতুন রেজিস্ট্রেশন চালু</label>
+                  <label class="toggle-chip"><input id="ofcSwInstantSocial" type="checkbox" checked /> 🚀 ১-ক্লিক Gmail/Microsoft সাইনআপ</label>
+                  <label class="toggle-chip"><input id="ofcSwMaint" type="checkbox" /> 🚧 মেইনটেন্যান্স মোড</label>
+                </div>
+                <div class="field-grid-2">
+                  <label class="field">সেলার কমিশন (%)<input id="ofcSellerFee" type="number" step="0.5" value="10" /></label>
+                  <label class="field">বায়ার ফি (%)<input id="ofcBuyerFee" type="number" step="0.5" value="5.5" /></label>
+                  <label class="field">উইথড্রয়াল ফি (%)<input id="ofcWdFee" type="number" step="0.5" value="2" /></label>
+                  <label class="field">ডলার রেট (BDT/$1)<input id="ofcFxBdt" type="number" value="120" /></label>
+                </div>
+                <label class="field" style="margin-top:8px;">ওনার বিকাশ / রিসিভার নম্বর<input id="ofcOwnerBkash" type="text" value="01773860372" /></label>
+                <label class="field" style="margin-top:8px;">গ্লোবাল অ্যানাউন্সমেন্ট বার্তা<input id="ofcAnnouncement" type="text" /></label>
+                <button id="ofcSaveSettingsBtn" class="btn btn-brand" style="margin-top:10px;width:100%;" type="button">💾 সব মাস্টার সেটিংস D1-এ সেভ করো</button>
+              </div>
+            </div>
+
+            <!-- মডিউল ৩: ফুল ইউজার কন্ট্রোল টেবিল -->
+            <div class="panel" style="margin-bottom:16px;">
+              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <div>
+                  <h3 class="panel-title" style="margin:0;">👥 সকল ইউজার ফুল কন্ট্রোল (রোল • ওয়ালেট +/- • পাসওয়ার্ড • ভেরিফাই • ডিলিট)</h3>
+                  <p class="panel-sub" style="margin:2px 0 0;">যেকোনো ইউজারের ওয়ালেট অ্যাডজাস্ট করলে অটোমেটিক ব্যালেন্সড ডাবল-এন্ট্রি লেজার আপডেট হবে।</p>
+                </div>
+                <input id="ofcUserSearch" type="search" placeholder="ইউজারনেম বা ইমেইল খুঁজুন..." style="min-width:220px;" />
+              </div>
+              <div id="ofcUsersList" class="stack-list" style="max-height:380px;overflow-y:auto;"></div>
+            </div>
+
+            <!-- মডিউল ৪: এসক্রো অর্ডার ও বিকাশ মাস্টার ওভাররাইড -->
+            <div class="two-col">
+              <div class="panel">
+                <h3 class="panel-title">🛡️ এসক্রো অর্ডার মাস্টার ওভাররাইড (ফোর্স রিলিজ / রিফান্ড)</h3>
+                <div id="ofcOrdersList" class="stack-list" style="max-height:300px;overflow-y:auto;"></div>
+              </div>
+              <div class="panel">
+                <h3 class="panel-title">💗 বিকাশ পেমেন্ট অ্যাপ্রুভাল কিউ (রিয়েল D1)</h3>
+                <div id="ofcBkashList" class="stack-list" style="max-height:300px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== ট্যাব ৯.৬: 🎓 মাস্টার স্কিল ট্রি ও রোডম্যাপ একাডেমি (v15.0) ==================== -->
         <section id="tab-academy" class="tab-panel">
           <div class="easy-tip-bar">🎓 <strong>মাস্টার স্কিল ট্রি ও রোডম্যাপ একাডেমি (৫টি পূর্ণাঙ্গ ব্লুপ্রিন্ট):</strong> Web Design • Full-Stack Web Dev • 30 AI Algorithms • Cyber Security 10-Level Tree • Multi-Vendor Marketplace Blueprint — প্রতিটি স্কিলে ক্লিক করে নিজের শেখার অগ্রগতি (%) সেভ করুন!</div>
@@ -3954,8 +4085,9 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <label class="field">আপনার নাম (নতুন অ্যাকাউন্টের জন্য, ঐচ্ছিক)
           <input id="socialNameInput" type="text" placeholder="যেমন: আসিফ আহমেদ" />
         </label>
-        <div class="row-actions">
-          <button id="socialSendOtpBtn" class="btn btn-brand btn-sm" type="button">📨 ভেরিফিকেশন OTP পাঠাও</button>
+        <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+          <button id="socialInstantCreateBtn" class="btn btn-brand" type="button" style="flex:1;">🚀 ১-ক্লিকে নতুন অ্যাকাউন্ট খুলুন ও সাইন-ইন →</button>
+          <button id="socialSendOtpBtn" class="btn btn-outline btn-sm" type="button">📧 OTP দিয়ে ভেরিফাই লগইন</button>
         </div>
         <div id="socialOtpInboxCard" class="easy-tip-bar hidden" style="margin:0;"></div>
         <div id="socialOtpVerifyBlock" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
@@ -4463,6 +4595,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./hermes-ai.js"></script>
   <script src="./creator-academy-hub.js"></script>
   <script src="./global-country-engine.js"></script>
+  <script src="./owner-full-control.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

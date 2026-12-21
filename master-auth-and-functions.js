@@ -218,6 +218,50 @@
     }
   }
 
+  async function instantSocialCreate() {
+    const email = ($("socialEmailInput")?.value || "").trim().toLowerCase();
+    const fullName = ($("socialNameInput")?.value || "").trim();
+    const btn = $("socialInstantCreateBtn");
+    if ($("authMsg")) $("authMsg").textContent = "";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.endsWith(".local")) {
+      if ($("authMsg")) $("authMsg").textContent = "সঠিক ইমেইল ঠিকানা দিন (যেমন: yourname@gmail.com বা name@outlook.com)।";
+      return toast("⚠️ সঠিক Gmail বা Microsoft ইমেইল দিন।");
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ অ্যাকাউন্ট তৈরি হচ্ছে..."; }
+    try {
+      const res = await api("/api/v1/auth/social-instant-signup", {
+        method: "POST",
+        body: JSON.stringify({ provider: activeSocialProvider, email, fullName })
+      });
+      if (res.instantCreated && res.token && res.user) {
+        if (root.state) root.state.user = res.user;
+        if (typeof root.updateAuthUI === "function") root.updateAuthUI();
+        document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
+        toast(res.message || `🎉 @${res.user.username} ১ ক্লিকে তৈরি ও লগইন সম্পন্ন!`);
+        if (root.OmniActivity) root.OmniActivity.log("REGISTER", `🚀 ১-ক্লিক ${activeSocialProvider.toUpperCase()} সাইনআপ`, `ইমেইল: ${email} (@${res.user.username})`, res.user.username);
+        if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+        return;
+      }
+      // If email already exists, smoothly show the 6-digit OTP verify box!
+      if ($("socialOtpVerifyBlock")) $("socialOtpVerifyBlock").classList.remove("hidden");
+      if ($("socialOtpInboxCard")) {
+        $("socialOtpInboxCard").classList.remove("hidden");
+        $("socialOtpInboxCard").innerHTML = res.otpCode
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">` +
+            `<div><strong>🔐 এই ইমেইলে আগেই অ্যাকাউন্ট আছে — OTP দিয়ে লগইন করুন</strong>` +
+            `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:17px;">${esc(res.otpCode)}</strong></div></div>` +
+            `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল</button></div>`
+          : `<div><strong>📧 এই ইমেইলে আগেই অ্যাকাউন্ট আছে (${esc(email)})</strong><div class="small muted">নিরাপত্তার জন্য আপনার Gmail/Outlook ইনবক্সে (বা Spam ফোল্ডারে) ৬-ডিজিট OTP পাঠানো হয়েছে — নিচে বসিয়ে লগইন করুন!</div></div>`;
+      }
+      toast(res.message || "📧 ইনবক্স থেকে ৬-ডিজিট OTP বসিয়ে লগইন করুন।");
+    } catch (e) {
+      if ($("authMsg")) $("authMsg").textContent = e.message;
+      toast(`⚠️ ${e.message}`);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "🚀 ১-ক্লিকে নতুন অ্যাকাউন্ট খুলুন ও সাইন-ইন →"; }
+    }
+  }
+
   async function sendSocialSignInOtp() {
     const email = ($("socialEmailInput")?.value || "").trim().toLowerCase();
     const btn = $("socialSendOtpBtn");
@@ -631,6 +675,7 @@
       const cur = ($("otpLoginEmail")?.value || "").trim().toLowerCase();
       if (cur !== lastOtpEmail) resetOtpCooldown();
     });
+    $("socialInstantCreateBtn")?.addEventListener("click", instantSocialCreate);
     $("socialSendOtpBtn")?.addEventListener("click", sendSocialSignInOtp);
     $("socialVerifyBtn")?.addEventListener("click", verifySocialSignInOtp);
     $("socialOtpCodeInput")?.addEventListener("keydown", (e) => {

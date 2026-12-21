@@ -1244,6 +1244,7 @@ function updateAuthUI() {
   if (window.OmniUnifiedHub) window.OmniUnifiedHub.sync();
   if (typeof window.refreshAccountCenter === "function") window.refreshAccountCenter();
   if (window.OmniMessaging) window.OmniMessaging.refresh();
+  if (window.OmniOwnerControl) window.OmniOwnerControl.refresh();
 }
 window.updateAuthUI = updateAuthUI;
 
@@ -1320,7 +1321,9 @@ async function handleRegisterSubmit() {
       showToast(`🎉 @${res.user.username} তৈরি হয়েছে! ভেরিফিকেশন OTP (${res.verificationOtp}) অটো-ফিল করা হয়েছে!`);
     } else {
       closeAllModals();
-      showToast(`🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট + বিকাশ (${res.user.bkashNumber || "রেডি"}) সেভ ও +২৫ এনার্জি যুক্ত হয়েছে!`);
+      showToast(res.deliveredByRealEmail
+        ? `🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট তৈরি ও লগইন সফল (+২৫ এনার্জি) — আপনার ইমেইল ইনবক্সে ভেরিফিকেশন কোড পাঠানো হয়েছে!`
+        : `🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট তৈরি ও +২৫ এনার্জি যুক্ত হয়েছে!`);
     }
     await loadEscrowAndAdmin();
   } catch (e) {

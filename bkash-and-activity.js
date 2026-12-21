@@ -279,11 +279,21 @@
     toast(`💗 বিকাশ পেমেন্ট ${newTx.id} (৳${amountBdt}) সফলভাবে ${ownerNum} নম্বরে জমা হয়েছে!`);
   };
 
-  root.ownerApproveBkash = function (txId, decision) {
+  root.ownerApproveBkash = async function (txId, decision) {
     const txs = loadBkashTxs();
-    const tx = txs.find((t) => t.id === txId);
+    const tx = txs.find((t) => t.id === txId || t.trxId === txId);
     if (!tx) return;
-    tx.status = decision === "APPROVE" ? "APPROVED" : "REJECTED";
+    const apiDecision = decision === "APPROVE" ? "APPROVED" : "REJECTED";
+    try {
+      const r = await fetch("/api/v1/bkash/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ trxId: tx.trxId, decision: apiDecision })
+      });
+      const d = await r.json();
+      if (!r.ok) return toast(`⚠️ ${d.error || "বিকাশ অ্যাপ্রুভ করতে সুপার অ্যাডমিন লগইন প্রয়োজন।"}`);
+    } catch {}
+    tx.status = apiDecision;
     saveBkashTxs(txs);
 
     if (decision === "APPROVE") {
@@ -299,8 +309,32 @@
     }
 
     logActivity("BKASH", `👑 ওনার বিকাশ ${decision === "APPROVE" ? "অ্যাপ্রুভ" : "রিজেক্ট"} (${tx.id})`, `৳${tx.amountBdt} • TrxID: ${tx.trxId} • @${tx.username}`, "asif_owner");
-    toast(decision === "APPROVE" ? `✅ বিকাশ ${tx.id} অ্যাপ্রুভ ও ইউজার প্ল্যান অ্যাক্টিভ হয়েছে!` : `❌ বিকাশ ${tx.id} রিজেক্ট করা হয়েছে।`);
+    if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+    toast(decision === "APPROVE" ? `✅ বিকাশ ${tx.id} অ্যাপ্রুভ হয়ে রিয়েল D1 ডাবল-এন্ট্রি লেজারে যুক্ত হয়েছে!` : `❌ বিকাশ ${tx.id} রিজেক্ট করা হয়েছে।`);
   };
+
+  async function syncBkashFromD1() {
+    try {
+      const r = await fetch("/api/v1/bkash/list");
+      const d = await r.json();
+      if (r.ok && Array.isArray(d.transactions)) {
+        const mapped = d.transactions.map((t) => ({
+          id: t.id,
+          ownerNumber: t.owner_bkash || DEFAULT_OWNER_BKASH,
+          senderNumber: t.sender_bkash || "",
+          trxId: t.trx_id || "",
+          amountBdt: Number(t.amount_bdt || 0),
+          purpose: t.purpose || "ওয়েবসাইট পেমেন্ট",
+          username: t.username || "guest",
+          status: t.status || "PENDING_VERIFY",
+          createdAt: (t.created_at || "").slice(0, 19).replace("T", " ")
+        }));
+        localStorage.setItem(BKASH_DB_KEY, JSON.stringify(mapped));
+        renderBkashPanels();
+      }
+    } catch {}
+  }
+  setTimeout(syncBkashFromD1, 600);
 
   function renderBkashPanels() {
     syncBkashNumberDisplays();

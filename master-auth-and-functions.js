@@ -18,8 +18,19 @@
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
   const EMAILJS_CFG_KEY = "omniwork_emailjs_config_v80";
+  const GOOGLE_CID_KEY = "omniwork_google_client_id_v14";
   let otpCooldownTimer = null;
   let otpCooldownLeft = 0;
+  let lastOtpEmail = "";
+  let activeSocialProvider = "google";
+
+  const PROVIDER_META = {
+    google: { label: "🔴 Google / Gmail", placeholder: "yourname@gmail.com" },
+    apple: { label: "🍎 Apple / iCloud", placeholder: "yourname@icloud.com" },
+    microsoft: { label: "🪟 Microsoft / Outlook", placeholder: "yourname@outlook.com" },
+    github: { label: "🐙 GitHub", placeholder: "your-github-email@gmail.com" },
+    yahoo: { label: "🟣 Yahoo Mail", placeholder: "yourname@yahoo.com" }
+  };
 
   async function api(url, opts = {}) {
     const res = await fetch(url, {
@@ -99,10 +110,21 @@
     otpCooldownTimer = setInterval(tick, 1000);
   }
 
+  function resetOtpCooldown() {
+    clearInterval(otpCooldownTimer);
+    otpCooldownLeft = 0;
+    const btn = $("otpSendBtn");
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "📨 ৬-ডিজিট OTP পাঠাও";
+    }
+  }
+
   async function sendModalEmailOtp() {
     const email = ($("otpLoginEmail")?.value || "").trim().toLowerCase();
     const purpose = $("otpResetModeToggle")?.checked ? "PASSWORD_RESET" : "LOGIN";
     const statusBox = $("otpLiveInboxCard");
+    const sendBtn = $("otpSendBtn");
     if ($("authMsg")) $("authMsg").textContent = "";
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -110,33 +132,191 @@
       return toast("⚠️ সঠিক ইমেইল ঠিকানা দিন।");
     }
 
+    lastOtpEmail = email;
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "⏳ OTP পাঠানো হচ্ছে..."; }
+
     try {
       const res = await api("/api/v1/auth/send-otp", {
         method: "POST",
         body: JSON.stringify({ email, purpose })
       });
+      const emailJsSent = res.otpCode ? await maybeSendRealEmail(email, res.otpCode, purpose) : false;
+      const realSent = Boolean(res.deliveredByRealEmail || emailJsSent);
       if (statusBox) {
         statusBox.classList.remove("hidden");
-        statusBox.innerHTML =
-          `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">` +
-          `<div><strong>📬 লাইভ ইমেইল OTP ইনবক্স (${esc(email)})</strong>` +
-          `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:16px;letter-spacing:2px;">${esc(res.otpCode)}</strong> • মেয়াদ ৫ মিনিট</div></div>` +
-          `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল OTP</button>` +
-          `</div>`;
+        statusBox.innerHTML = res.otpCode
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">` +
+            `<div><strong>📬 লাইভ D1 ক্লাউড OTP (${esc(email)})</strong>` +
+            `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:17px;letter-spacing:2px;">${esc(res.otpCode)}</strong> • মেয়াদ ৫ মিনিট ${realSent ? "• 📧 আসল ইমেইলেও পাঠানো হয়েছে ✓" : "• (ইনস্ট্যান্ট ক্লাউড OTP মোড)"}</div></div>` +
+            `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল OTP</button>` +
+            `</div>`
+          : `<div><strong>📧 আসল ইমেইল ইনবক্সে OTP পাঠানো হয়েছে (${esc(email)})</strong><div class="small muted">আপনার Gmail/Outlook ইনবক্স (বা Spam) চেক করে ৬-ডিজিট কোডটি নিচে বসান।</div></div>`;
       }
-      startOtpCooldown(60);
-      toast(`📨 ${email}-এ ৬-ডিজিট OTP পাঠানো হয়েছে!`);
-      maybeSendRealEmail(email, res.otpCode, purpose);
-      refreshInbox();
+      startOtpCooldown(45);
+      toast(res.message || `📨 ${email}-এ ৬-ডিজিট OTP পাঠানো হয়েছে!`);
+      refreshInbox(email);
     } catch (e) {
+      resetOtpCooldown();
       if ($("authMsg")) $("authMsg").textContent = e.message;
       toast(`⚠️ ${e.message}`);
     }
   }
 
+  // ==================== 2B. VERIFIED SOCIAL SIGN-IN (GOOGLE / APPLE / MICROSOFT / GITHUB) ====================
+  function openSocialSignIn(provider = "google", prefillEmail = "") {
+    activeSocialProvider = PROVIDER_META[provider] ? provider : "google";
+    const meta = PROVIDER_META[activeSocialProvider];
+    if (typeof root.openAuthModal === "function") root.openAuthModal("social");
+    if ($("socialProviderBadge")) $("socialProviderBadge").textContent = meta.label;
+    if ($("socialEmailInput")) {
+      $("socialEmailInput").placeholder = meta.placeholder;
+      if (prefillEmail && prefillEmail.includes("@") && !prefillEmail.endsWith(".local")) {
+        $("socialEmailInput").value = prefillEmail;
+      }
+      setTimeout(() => $("socialEmailInput")?.focus(), 40);
+    }
+    if ($("socialOtpCodeInput")) $("socialOtpCodeInput").value = "";
+    if ($("socialOtpInboxCard")) $("socialOtpInboxCard").classList.add("hidden");
+    if ($("socialOtpVerifyBlock")) $("socialOtpVerifyBlock").classList.add("hidden");
+    if ($("authMsg")) $("authMsg").textContent = "";
+
+    // If Google Client ID is configured, also expose real Google Identity Services button
+    const gWrap = $("realGoogleGisWrap");
+    if (gWrap) {
+      const cid = localStorage.getItem(GOOGLE_CID_KEY) || "";
+      if (activeSocialProvider === "google" && cid && root.google?.accounts?.id) {
+        gWrap.classList.remove("hidden");
+        try {
+          root.google.accounts.id.initialize({
+            client_id: cid,
+            callback: async (resp) => {
+              if (!resp?.credential) return;
+              try {
+                const res = await api("/api/v1/auth/google-idtoken", {
+                  method: "POST",
+                  body: JSON.stringify({ credential: resp.credential })
+                });
+                if (root.state && res.user) root.state.user = res.user;
+                if (typeof root.updateAuthUI === "function") root.updateAuthUI();
+                document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
+                toast(`✅ আসল Google অ্যাকাউন্ট (@${res.user.username}) সাইন-ইন সম্পন্ন!`);
+                if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+              } catch (err) {
+                toast(`⚠️ Google যাচাই ব্যর্থ: ${err.message}`);
+              }
+            }
+          });
+          const btnEl = $("realGoogleGisBtn");
+          if (btnEl) {
+            btnEl.innerHTML = "";
+            root.google.accounts.id.renderButton(btnEl, { theme: "filled_black", size: "large", width: 320 });
+          }
+        } catch {}
+      } else {
+        gWrap.classList.add("hidden");
+      }
+    }
+  }
+
+  async function sendSocialSignInOtp() {
+    const email = ($("socialEmailInput")?.value || "").trim().toLowerCase();
+    const btn = $("socialSendOtpBtn");
+    if ($("authMsg")) $("authMsg").textContent = "";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.endsWith(".local")) {
+      if ($("authMsg")) $("authMsg").textContent = "অনুগ্রহ করে আপনার আসল ইমেইল ঠিকানা দিন (যেমন: yourname@gmail.com)।";
+      return toast("⚠️ আসল ইমেইল ঠিকানা দিন।");
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ যাচাই কোড পাঠানো হচ্ছে..."; }
+    try {
+      const res = await api("/api/v1/auth/oauth-login", {
+        method: "POST",
+        body: JSON.stringify({ provider: activeSocialProvider, email })
+      });
+      if (res.token && res.user && !res.requiresOtp) {
+        if (root.state) root.state.user = res.user;
+        if (typeof root.updateAuthUI === "function") root.updateAuthUI();
+        document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
+        toast(res.message || "✅ সাইন-ইন সম্পন্ন হয়েছে!");
+        if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+        return;
+      }
+      if (res.otpCode) await maybeSendRealEmail(email, res.otpCode, `OAUTH_${activeSocialProvider.toUpperCase()}`);
+      if ($("socialOtpVerifyBlock")) $("socialOtpVerifyBlock").classList.remove("hidden");
+      if ($("socialOtpInboxCard")) {
+        $("socialOtpInboxCard").classList.remove("hidden");
+        $("socialOtpInboxCard").innerHTML = res.otpCode
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">` +
+            `<div><strong>🔐 ${esc(PROVIDER_META[activeSocialProvider]?.label || activeSocialProvider)} যাচাই OTP</strong>` +
+            `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:17px;letter-spacing:2px;">${esc(res.otpCode)}</strong> • ইমেইল: ${esc(email)}</div></div>` +
+            `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল</button></div>`
+          : `<div><strong>📧 আপনার ইমেইল ইনবক্সে ৬-ডিজিট OTP পাঠানো হয়েছে (${esc(email)})</strong></div>`;
+      }
+      toast(res.message || "📨 ৬-ডিজিট যাচাই কোড তৈরি হয়েছে!");
+      refreshInbox(email);
+    } catch (e) {
+      if ($("authMsg")) $("authMsg").textContent = e.message;
+      toast(`⚠️ ${e.message}`);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "📨 ভেরিফিকেশন OTP পাঠাও"; }
+    }
+  }
+
+  async function verifySocialSignInOtp() {
+    const email = ($("socialEmailInput")?.value || "").trim().toLowerCase();
+    const otp = ($("socialOtpCodeInput")?.value || "").trim();
+    const fullName = ($("socialNameInput")?.value || "").trim();
+    const btn = $("socialVerifyBtn");
+    if ($("authMsg")) $("authMsg").textContent = "";
+    if (!/^\d{6}$/.test(otp)) {
+      if ($("authMsg")) $("authMsg").textContent = "সঠিক ৬-ডিজিট OTP কোড বসান।";
+      return toast("⚠️ সঠিক ৬-ডিজিট OTP কোড দিন।");
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ ভেরিফাই ও সাইন-ইন হচ্ছে..."; }
+    try {
+      const res = await api("/api/v1/auth/oauth-verify", {
+        method: "POST",
+        body: JSON.stringify({ provider: activeSocialProvider, email, otp, fullName })
+      });
+      if (root.state && res.user) root.state.user = res.user;
+      if (typeof root.updateAuthUI === "function") root.updateAuthUI();
+      document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
+      toast(res.message || `✅ ${activeSocialProvider.toUpperCase()} সাইন-ইন ও বাইন্ডিং সম্পন্ন!`);
+      if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 ${activeSocialProvider.toUpperCase()} ভেরিফায়েড সাইন-ইন`, `ইমেইল: ${email} (@${res.user?.username || ""})`, res.user?.username || email);
+      if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+      refreshInbox(email);
+    } catch (e) {
+      if ($("authMsg")) $("authMsg").textContent = e.message;
+      toast(`⚠️ ${e.message}`);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✅ ভেরিফাই করে সাইন-ইন সম্পন্ন করো →"; }
+    }
+  }
+
+  async function runServerBindingDiagnosticUI() {
+    const out = $("srvBindingTestOut");
+    const accOut = $("accServerBindingOut");
+    const target = out || accOut;
+    if (out) out.innerHTML = `<p class="small muted">🧪 ৫-স্তরের লাইভ সার্ভার বাইন্ডিং টেস্ট চলছে...</p>`;
+    if (accOut) accOut.innerHTML = `<p class="small muted">🧪 লাইভ সার্ভার বাইন্ডিং যাচাই চলছে...</p>`;
+    if (!root.OmniServerBinding) return;
+    const checks = await root.OmniServerBinding.runFullBindingTest();
+    const passCnt = checks.filter((c) => c.ok).length;
+    const html =
+      `<div class="easy-tip-bar" style="margin:0 0 8px;"><strong>🔗 সার্ভার বাইন্ডিং রেজাল্ট: ${passCnt}/${checks.length} স্তর ১০০% কানেক্টেড ✓</strong></div>` +
+      checks.map((c) =>
+        `<div class="list-row"><div><strong>${c.ok ? "✅" : "❌"} ${esc(c.name)}</strong>` +
+        `<div class="small muted">${esc(c.detail)} (${c.ms}ms)</div></div>` +
+        `<span class="pill ${c.ok ? "pill-green" : "pill-red"}">${c.ok ? "BOUND ✓" : "ERROR"}</span></div>`
+      ).join("");
+    if (out) out.innerHTML = html;
+    if (accOut) accOut.innerHTML = html;
+    if (target) toast(`🔗 সার্ভার বাইন্ডিং ভেরিফায়েড: ${passCnt}/${checks.length} পাস!`);
+  }
+
   function autofillOtp(code) {
     if ($("otpCodeInput")) $("otpCodeInput").value = code;
     if ($("phpOtpInput")) $("phpOtpInput").value = code;
+    if ($("socialOtpCodeInput")) $("socialOtpCodeInput").value = code;
     toast("📋 ৬-ডিজিট OTP কোড অটো-ফিল হয়েছে — এখন ভেরিফাই বাটনে চাপুন!");
   }
 
@@ -147,8 +327,10 @@
     const role = $("otpLoginRole")?.value || "PERSONAL";
     const isReset = Boolean($("otpResetModeToggle")?.checked);
     const newPassword = $("otpNewPassInput")?.value || "";
+    const btn = $("otpVerifyLoginBtn");
     if ($("authMsg")) $("authMsg").textContent = "";
 
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ ভেরিফাই ও লগইন হচ্ছে..."; }
     try {
       let res;
       if (isReset) {
@@ -170,10 +352,15 @@
       toast(res.message || "✅ ইমেইল OTP লগইন সফল হয়েছে!");
       if (root.OmniActivity) root.OmniActivity.log("LOGIN", "📧 ইমেইল OTP লগইন সফল", `ইমেইল: ${email} (@${res.user?.username || ""})`, res.user?.username || email);
       if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
-      refreshInbox();
+      refreshInbox(email);
     } catch (e) {
       if ($("authMsg")) $("authMsg").textContent = e.message;
       toast(`⚠️ ${e.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = isReset ? "🔑 OTP দিয়ে পাসওয়ার্ড রিসেট ও লগইন →" : "✅ OTP ভেরিফাই ও লগইন করো →";
+      }
     }
   }
 
@@ -185,14 +372,16 @@
     if (btnEl) btnEl.textContent = isPass ? "🙈" : "👁️";
   }
 
-  async function refreshInbox() {
+  async function refreshInbox(overrideEmail) {
     const box = $("liveOtpInboxList");
     if (!box) return;
+    const targetEmail = (overrideEmail || lastOtpEmail || $("otpLoginEmail")?.value || $("multiProvEmailInput")?.value || root.state?.user?.email || "").trim().toLowerCase();
     try {
-      const data = await api("/api/v1/auth/inbox");
+      const q = targetEmail && targetEmail.includes("@") ? `?email=${encodeURIComponent(targetEmail)}` : "";
+      const data = await api(`/api/v1/auth/inbox${q}`);
       const list = data.messages || [];
       if (!list.length) {
-        box.innerHTML = `<p class="small muted" style="margin:0;">এখনো কোনো OTP ইমেইল পাঠানো হয়নি — যেকোনো ইমেইল দিয়ে '📨 OTP পাঠাও' চাপলেই এখানে মেসেজ আসবে।</p>`;
+        box.innerHTML = `<p class="small muted" style="margin:0;">আপনার ইমেইলে এখনো কোনো সক্রিয় OTP নেই — ইমেইল লিখে '🔄 অটো-রিসেন্ড' বা '📨 OTP পাঠাও' চাপলেই এখানে কোড আসবে।</p>`;
         return;
       }
       box.innerHTML = list
@@ -202,7 +391,7 @@
             `<div class="list-row" style="gap:8px;flex-wrap:wrap;">` +
             `<div style="flex:1;min-width:200px;"><strong>${esc(m.subject)}</strong>` +
             `<div class="small muted">প্রাপক: ${esc(m.to)} • ${esc((m.sentAt || "").slice(11, 19))}</div></div>` +
-            `<button class="btn btn-outline btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(m.code)}')">📋 কোড বসাও (${esc(m.code)})</button>` +
+            (m.code ? `<button class="btn btn-outline btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(m.code)}')">📋 কোড বসাও (${esc(m.code)})</button>` : `<span class="pill pill-green">📧 ইমেইলে গেছে</span>`) +
             `</div>`
         )
         .join("");
@@ -388,6 +577,23 @@
   function init() {
     $("otpSendBtn")?.addEventListener("click", sendModalEmailOtp);
     $("otpVerifyLoginBtn")?.addEventListener("click", verifyModalEmailOtp);
+    $("otpLoginEmail")?.addEventListener("input", () => {
+      const cur = ($("otpLoginEmail")?.value || "").trim().toLowerCase();
+      if (cur !== lastOtpEmail) resetOtpCooldown();
+    });
+    $("socialSendOtpBtn")?.addEventListener("click", sendSocialSignInOtp);
+    $("socialVerifyBtn")?.addEventListener("click", verifySocialSignInOtp);
+    $("socialOtpCodeInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); verifySocialSignInOtp(); }
+    });
+    $("srvBindingTestBtn")?.addEventListener("click", runServerBindingDiagnosticUI);
+    $("accBindingTestBtn")?.addEventListener("click", runServerBindingDiagnosticUI);
+    $("saveGoogleCidBtn")?.addEventListener("click", () => {
+      const cid = ($("googleCidInput")?.value || "").trim();
+      try { localStorage.setItem(GOOGLE_CID_KEY, cid); } catch {}
+      toast(cid ? "✅ Google OAuth Client ID সেভ হয়েছে!" : "ℹ️ Google Client ID রিসেট হয়েছে (ইনস্ট্যান্ট OTP ভেরিফায়েড Google সাইন-ইন চালু)।");
+    });
+    if ($("googleCidInput")) $("googleCidInput").value = localStorage.getItem(GOOGLE_CID_KEY) || "";
     $("otpResetModeToggle")?.addEventListener("change", (e) => {
       $("otpNewPassWrap")?.classList.toggle("hidden", !e.target.checked);
       if ($("otpVerifyLoginBtn")) {
@@ -432,6 +638,10 @@
     init,
     sendModalEmailOtp,
     verifyModalEmailOtp,
+    openSocialSignIn,
+    sendSocialSignInOtp,
+    verifySocialSignInOtp,
+    runServerBindingDiagnosticUI,
     autofillOtp,
     togglePasswordVisibility,
     refreshInbox,

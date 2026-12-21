@@ -790,9 +790,9 @@
               <div class="panel">
                 <h3 class="panel-title">📬 GitHub সার্ভার অটো-মেইল, OTP ভেরিফিকেশন ও অটো-রিসেন্ড</h3>
                 <p class="panel-sub">১০০% পিওর GitHub Server (<code>mdaminulislamasif.github.io</code>) অটো ৬-ডিজিট OTP ভেরিফিকেশন ও অটো-রিসেন্ড — কোনো নরমাল সার্ভার প্রয়োজন নেই।</p>
-                <label class="field">অফিশিয়াল GitHub Server এন্ডপয়েন্ট (লকড)
+                <label class="field">বাউন্ড প্রোডাকশন Auth ও D1 সার্ভার (Cloudflare Edge — লকড)
                   <input id="phpAuthUrlInput" type="text" readonly
-                    value="https://mdaminulislamasif.github.io" />
+                    value="https://omniwork-arena-api.omniwork-arena-api.workers.dev" />
                 </label>
                 <div class="row-actions" style="margin-top:10px;">
                   <input id="phpOtpInput" type="text" placeholder="৬-ডিজিট OTP কোড" style="width:165px;" />
@@ -824,27 +824,36 @@
             </div>
           </div>
 
-          <!-- ==================== বিভাগ ৩: গিটহাব সার্ভার সেন্টার, অ্যাকাউন্ট হোল্ড ও ডিরেক্টরি ==================== -->
+          <!-- ==================== বিভাগ ৩: লাইভ সার্ভার বাইন্ডিং সেন্টার, অ্যাকাউন্ট হোল্ড ও ডিরেক্টরি ==================== -->
           <div id="accPane-server" class="acc-subpane hidden">
-            <!-- শুধুমাত্র গিটহাব সার্ভার স্ট্যাটাস কার্ড -->
-            <div class="data-server-grid" style="margin-bottom:18px;">
-              <div class="panel ds-card" style="border-color:var(--brand);">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong>🐙 ১. গিটহাব পেজেস ও ক্লাউড ইঞ্জিন</strong>
-                  <span class="pill pill-green">সক্রিয় ✓</span>
+            <!-- ক্লিয়ার সার্ভার বাইন্ডিং আর্কিটেকচার কার্ড (GitHub Pages ↔ Cloudflare Edge ↔ D1 SQL) -->
+            <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <div>
+                  <h3 class="panel-title" style="margin:0;">🔗 অফিশিয়াল সার্ভার বাইন্ডিং সেন্টার (GitHub Pages ↔ Cloudflare Workers + D1 SQL)</h3>
+                  <p class="panel-sub" style="margin:2px 0 0;">ফ্রন্টএন্ড, প্রোডাকশন Edge API, ১৭-টেবিল APAC D1 SQL, CORS এবং ডাবল-এন্ট্রি লেজার ১০০% সরাসরি বাউন্ড করা।</p>
                 </div>
-                <p class="muted small" style="margin:6px 0 10px;">$০ খরচে শুধুমাত্র গিটহাব সার্ভারে (GitHub Pages) অ্যাকাউন্ট, এসক্রো, বিকাশ (`01773860372`) ও ডাবল-এন্ট্রি লেজার চলছে।</p>
-                <div class="small muted">হোস্ট: <code>mdaminulislamasif.github.io</code></div>
+                <button id="accBindingTestBtn" class="btn btn-brand btn-sm" type="button">🧪 সার্ভার বাইন্ডিং লাইভ টেস্ট</button>
               </div>
-
-              <div class="panel ds-card" style="border-color:var(--brand);">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong>🪽 ২. গিটহাব হারমাস এজেন্ট AI সার্ভার</strong>
-                  <span class="pill pill-green">GitHub Actions ✓</span>
+              <div class="data-server-grid" style="margin-bottom:12px;">
+                <div class="panel ds-card" style="border-color:var(--brand);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>🐙 ১. ফ্রন্টএন্ড CDN (GitHub Pages)</strong>
+                    <span class="pill pill-green">BOUND ✓</span>
+                  </div>
+                  <p class="muted small" style="margin:6px 0 6px;">অফিশিয়াল স্ট্যাটিক হোস্ট ও PWA শেল (<code>sw.js v14.0.0</code> Network-First)।</p>
+                  <div class="small muted">Origin: <code>https://mdaminulislamasif.github.io</code></div>
                 </div>
-                <p class="muted small" style="margin:6px 0 10px;">NousResearch/hermes-agent + GitHub Models + GitHub Actions অটোমেশন সরাসরি গিটহাব রিপোজিটরিতে।</p>
-                <div class="small muted">ফোল্ডার: <code>hermes-github-server/</code></div>
+                <div class="panel ds-card" style="border-color:var(--brand);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>⚡ ২. প্রোডাকশন Edge API + D1 SQL</strong>
+                    <span class="pill pill-green">TLSv1.3 • 17 টেবিল ✓</span>
+                  </div>
+                  <p class="muted small" style="margin:6px 0 6px;">৬০টি রিয়েল D1 রাউট (Auth, OTP, OAuth, Wallet, Escrow, Ledger, Messaging, bKash)।</p>
+                  <div class="small muted">API: <code>omniwork-arena-api.workers.dev</code></div>
+                </div>
               </div>
+              <div id="accServerBindingOut" class="stack-list"></div>
             </div>
 
             <!-- ফিল্টার ও সার্চসহ সব অ্যাকাউন্ট ডিরেক্টরি ও Account Hold কন্ট্রোল -->
@@ -2659,6 +2668,25 @@ const site = "mdaminulislamasif.github.io";</textarea>
             </div>
           </div>
 
+          <!-- ==================== ক্লিয়ার সার্ভার বাইন্ডিং ও Google OAuth কনফিগ (v14.0) ==================== -->
+          <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">🔗 প্রোডাকশন সার্ভার বাইন্ডিং ও OAuth ডায়াগনস্টিক্স (v14.0)</h3>
+                <p class="panel-sub" style="margin:2px 0 0;"><code>https://mdaminulislamasif.github.io</code> ↔ <code>https://omniwork-arena-api.omniwork-arena-api.workers.dev</code> ↔ Cloudflare D1 APAC (<code>omniwork-arena-db</code>, ১৭ টেবিল, ৬০ রিয়েল API রাউট)</p>
+              </div>
+              <button id="srvBindingTestBtn" class="btn btn-brand btn-sm" type="button">🧪 ৫-স্তর সার্ভার বাইন্ডিং টেস্ট</button>
+            </div>
+            <div id="srvBindingTestOut" class="stack-list" style="margin-bottom:12px;"></div>
+            <details>
+              <summary class="small muted" style="cursor:pointer;font-weight:700;">⚙️ ঐচ্ছিক: আসল Google One-Tap পপআপের জন্য Google OAuth Client ID সেটআপ</summary>
+              <div class="row-actions" style="margin-top:8px;">
+                <input id="googleCidInput" type="text" placeholder="1234567890-xxxx.apps.googleusercontent.com" style="flex:1;" />
+                <button id="saveGoogleCidBtn" class="btn btn-outline btn-sm" type="button">💾 Google Client ID সেভ</button>
+              </div>
+            </details>
+          </div>
+
           <!-- ==================== ৬-স্তরের রিয়েল-টাইম অ্যান্টি-এআই শিল্ড ও স্ক্যানার ==================== -->
           <div class="panel ai-shield-panel" style="margin-bottom:18px;">
             <div class="row-actions" style="justify-content:space-between;margin-bottom:8px;">
@@ -3819,6 +3847,41 @@ const site = "mdaminulislamasif.github.io";</textarea>
         </div>
       </div>
 
+      <!-- নতুন ভেরিফায়েড সোশ্যাল সাইন-ইন প্যানেল (Google / Apple / Microsoft / GitHub — জিরো হাইজ্যাক!) -->
+      <div id="socialOAuthPane" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span id="socialProviderBadge" class="pill pill-green">🔴 Google / Gmail</span>
+            <h3 class="panel-title" style="font-size:17px;margin:4px 0 2px;">ভেরিফায়েড সোশ্যাল সাইন-ইন ও অ্যাকাউন্ট বাইন্ডিং</h3>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="openAuthModal('login')">← পেছনে যান</button>
+        </div>
+        <p class="panel-sub" style="margin:0;">আপনার আসল ইমেইল দিন → ৬-ডিজিট OTP যাচাই করলেই রিয়েল Cloudflare D1-এ অ্যাকাউন্ট সাইন-ইন ও প্রোভাইডার বাইন্ড হবে!</p>
+        <div id="realGoogleGisWrap" class="hidden" style="padding:8px 0;">
+          <div id="realGoogleGisBtn"></div>
+          <div class="small muted" style="margin-top:4px;">অথবা নিচে ইমেইল + OTP দিয়ে সাইন-ইন করুন:</div>
+        </div>
+        <label class="field">আপনার আসল ইমেইল ঠিকানা
+          <input id="socialEmailInput" type="email" placeholder="yourname@gmail.com" />
+        </label>
+        <label class="field">আপনার নাম (নতুন অ্যাকাউন্টের জন্য, ঐচ্ছিক)
+          <input id="socialNameInput" type="text" placeholder="যেমন: আসিফ আহমেদ" />
+        </label>
+        <div class="row-actions">
+          <button id="socialSendOtpBtn" class="btn btn-brand btn-sm" type="button">📨 ভেরিফিকেশন OTP পাঠাও</button>
+        </div>
+        <div id="socialOtpInboxCard" class="easy-tip-bar hidden" style="margin:0;"></div>
+        <div id="socialOtpVerifyBlock" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <label class="field">৬-ডিজিট ভেরিফিকেশন OTP বসান
+            <input id="socialOtpCodeInput" type="text" maxlength="6" placeholder="যেমন: 482910" class="code-box" />
+          </label>
+          <div class="row-actions" style="justify-content:flex-end;">
+            <button class="btn btn-ghost close-modal-btn" type="button">বাতিল</button>
+            <button id="socialVerifyBtn" class="btn btn-brand" type="button">✅ ভেরিফাই করে সাইন-ইন সম্পন্ন করো →</button>
+          </div>
+        </div>
+      </div>
+
       <!-- নতুন ট্যাব: 📧 পাসওয়ার্ডলেস ইমেইল OTP লগইন ও পাসওয়ার্ড রিসেট -->
       <div id="otpFormPane" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
         <div>
@@ -4277,7 +4340,13 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+        let reloaded = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (!reloaded) { reloaded = true; location.reload(); }
+        });
       });
     }
   </script>

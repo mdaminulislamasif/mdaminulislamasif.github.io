@@ -42,14 +42,32 @@
     } catch {}
   }
 
-  function getActiveUser(db) {
-    if (root.state && root.state.user) return root.state.user;
-    const sid = localStorage.getItem(SESSION_KEY);
-    if (sid && Array.isArray(db.users)) {
-      const found = db.users.find((u) => u.id === sid);
-      if (found) return found;
-    }
-    return null;
+  function getActiveUser() {
+    // Single Source of Truth: ONLY real Cloudflare D1 authenticated session (never ghost localStorage!)
+    return (root.state && root.state.user) ? root.state.user : null;
+  }
+
+  let liveD1Accounting = { loaded: false, balanced: true, platformRevenueUsd: 0, approvedBkashBdt: 0, lastFetchMs: 0 };
+
+  async function refreshLiveD1Accounting() {
+    if (Date.now() - liveD1Accounting.lastFetchMs < 5000) return;
+    liveD1Accounting.lastFetchMs = Date.now();
+    try {
+      const [wRes, bRes] = await Promise.all([
+        fetch("/api/v1/wallet").then((r) => r.json()).catch(() => null),
+        fetch("/api/v1/bkash/list").then((r) => r.json()).catch(() => null)
+      ]);
+      if (wRes && wRes.ok) {
+        liveD1Accounting.loaded = true;
+        liveD1Accounting.balanced = Boolean(wRes.ledgerIntegrity?.balanced !== false);
+        liveD1Accounting.platformRevenueUsd = Number(wRes.platformRevenueUsd || 0);
+      }
+      if (bRes && Array.isArray(bRes.transactions)) {
+        liveD1Accounting.approvedBkashBdt = bRes.transactions
+          .filter((t) => t.status === "APPROVED")
+          .reduce((sum, t) => sum + Number(t.amount_bdt ?? t.amountBdt ?? 0), 0);
+      }
+    } catch {}
   }
 
   function getUserProviders(user) {
@@ -154,12 +172,16 @@
   function syncUnifiedHub() {
     const db = loadDb();
     const s = getUnifiedSettings();
-    const user = getActiveUser(db);
+    const user = getActiveUser();
     const providers = getUserProviders(user);
     const score = calcUserBindScore(user);
+    refreshLiveD1Accounting();
     const bks = JSON.parse(localStorage.getItem(BKASH_DB_KEY) || "[]");
-    const approvedBdt = bks.filter((t) => t.status === "APPROVED").reduce((sum, t) => sum + Number(t.amountBdt || 0), 0);
-    const led = root.OmniCloudEngine ? root.OmniCloudEngine.computeLedgerSummary(db) : { balanced: true, platformRevenueUsd: 0 };
+    const localApprovedBdt = bks.filter((t) => t.status === "APPROVED").reduce((sum, t) => sum + Number(t.amountBdt || 0), 0);
+    const approvedBdt = liveD1Accounting.loaded ? liveD1Accounting.approvedBkashBdt : localApprovedBdt;
+    const led = liveD1Accounting.loaded
+      ? { balanced: liveD1Accounting.balanced, platformRevenueUsd: liveD1Accounting.platformRevenueUsd }
+      : (root.OmniCloudEngine ? root.OmniCloudEngine.computeLedgerSummary(db) : { balanced: true, platformRevenueUsd: 0 });
 
     // Top 4 Synced KPI Cards
     if ($("uhKpiBoundUser")) {

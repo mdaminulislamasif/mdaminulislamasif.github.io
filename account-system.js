@@ -339,25 +339,13 @@
     const altEmail = ($("otpLoginEmail")?.value || $("multiProvEmailInput")?.value || "").trim().toLowerCase();
     const pickedEmail = (rawLoginEmail && !rawLoginEmail.endsWith(".local") && rawLoginEmail.includes("@"))
       ? rawLoginEmail
-      : (altEmail.includes("@") ? altEmail : "");
-    try {
-      const res = await api("/api/v1/auth/oauth-login", {
-        method: "POST",
-        body: JSON.stringify({ provider, email: pickedEmail })
-      });
-      if (root.state && res.user) root.state.user = res.user;
-      if (typeof root.updateAuthUI === "function") root.updateAuthUI();
-      document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
-      if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 রিয়েল D1 ${provider.toUpperCase()} দিয়ে ১-ক্লিক লগইন`, `ইউজার: @${res.user.username} (${res.user.email})`, res.user.username);
-      toast(res.message || `✅ ${provider.toUpperCase()} (@${res.user.username}) রিয়েল D1-এ সফলভাবে লগইন হয়েছে!`);
-      if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
-      await refreshAccountCenter();
-      await renderConnectedProviders();
-      if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
-      if (root.OmniAuthPro) root.OmniAuthPro.refreshAutomationStatus();
-    } catch (e) {
-      toast(`⚠️ ${e.message}`);
+      : (altEmail.includes("@") && !altEmail.endsWith(".local") ? altEmail : "");
+    // Open the clean, secure verified Social Sign-In drawer inside #authModal (zero hijack, zero fake emails!)
+    if (root.OmniAuthPro && typeof root.OmniAuthPro.openSocialSignIn === "function") {
+      root.OmniAuthPro.openSocialSignIn(provider, pickedEmail);
+      return;
     }
+    toast("আগে আপনার আসল ইমেইল দিয়ে OTP ভেরিফাই করুন।");
   };
 
   async function renderConnectedProviders() {
@@ -386,7 +374,9 @@
 
   root.verifyPhpOtp = async function () {
     const otp = ($("phpOtpInput")?.value || "").trim();
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "");
+    const typedEmail = ($("multiProvEmailInput")?.value || "").trim().toLowerCase();
+    const email = (typedEmail && typedEmail.includes("@")) ? typedEmail : (root.state?.user?.email || cachedMe?.email || "");
+    if (!email || !email.includes("@")) return toast("আগে ইমেইল ঠিকানা লিখুন (বাম পাশের ঘরে) অথবা লগইন করুন।");
     if (!otp || !/^\d{6}$/.test(otp)) return toast("সঠিক ৬-ডিজিট OTP কোড লিখুন।");
     try {
       const res = await api("/api/v1/auth/verify-otp-login", {
@@ -399,7 +389,7 @@
       if (typeof root.updateAuthUI === "function") root.updateAuthUI();
       await refreshAccountCenter();
       if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
-      if (root.OmniAuthPro) root.OmniAuthPro.refreshInbox();
+      if (root.OmniAuthPro) root.OmniAuthPro.refreshInbox(email);
     } catch (e) {
       if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = `⚠️ ${e.message}`;
       toast(`⚠️ ${e.message}`);
@@ -407,7 +397,8 @@
   };
 
   root.resendPhpOtp = async function () {
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "") || ($("loginEmail")?.value || "").trim().toLowerCase();
+    const typedEmail = ($("multiProvEmailInput")?.value || "").trim().toLowerCase();
+    const email = (typedEmail && typedEmail.includes("@")) ? typedEmail : (root.state?.user?.email || cachedMe?.email || "");
     if (!email || !email.includes("@")) return toast("OTP পাঠাতে আগে সঠিক ইমেইল ঠিকানা লিখুন (যেমন: name@gmail.com)।");
     try {
       const res = await api("/api/v1/auth/send-otp", {
@@ -416,12 +407,14 @@
       });
       if (res.otpCode && $("phpOtpInput")) $("phpOtpInput").value = res.otpCode;
       if ($("phpMailStatusOut")) {
-        $("phpMailStatusOut").innerHTML = `✅ <strong>${esc(email)}</strong>-এ ৬-ডিজিট OTP পাঠানো হয়েছে! কোড: <strong style="color:var(--brand);font-size:15px;">${esc(res.otpCode)}</strong> (মেয়াদ ৫ মিনিট • অটো-ফিল করা হয়েছে — এখন '✅ OTP ভেরিফাই' চাপুন!)`;
+        $("phpMailStatusOut").innerHTML = res.otpCode
+          ? `✅ <strong>${esc(email)}</strong>-এ রিয়েল D1 ৬-ডিজিট OTP তৈরি হয়েছে! কোড: <strong style="color:var(--brand);font-size:15px;">${esc(res.otpCode)}</strong> (মেয়াদ ৫ মিনিট • অটো-ফিল করা হয়েছে — এখন '✅ OTP ভেরিফাই' চাপুন!)`
+          : `📧 আপনার আসল ইমেইল ইনবক্সে (${esc(email)}) ৬-ডিজিট OTP পাঠানো হয়েছে!`;
       }
       toast(res.message);
       if (root.OmniAuthPro) {
-        root.OmniAuthPro.maybeSendRealEmail(email, res.otpCode, "EMAIL_VERIFY_LOGIN");
-        root.OmniAuthPro.refreshInbox();
+        if (res.otpCode) root.OmniAuthPro.maybeSendRealEmail(email, res.otpCode, "EMAIL_VERIFY_LOGIN");
+        root.OmniAuthPro.refreshInbox(email);
       }
     } catch (e) {
       toast(`⚠️ ${e.message}`);

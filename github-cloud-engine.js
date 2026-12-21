@@ -81,6 +81,8 @@
     "POST:/api/v1/admin/gigs/action",
     "POST:/api/v1/admin/jobs/action",
     "GET:/api/v1/admin/analytics",
+    "GET:/api/v1/admin/email-bridge",
+    "POST:/api/v1/admin/email-bridge",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",

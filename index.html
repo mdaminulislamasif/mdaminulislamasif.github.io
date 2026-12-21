@@ -2689,6 +2689,23 @@ const site = "mdaminulislamasif.github.io";</textarea>
               <button class="btn btn-outline btn-sm" type="button" onclick="OmniGlobal.selectCountry('GLOBAL')">🌐 Global USD</button>
             </div>
             <div id="globalCountryControlBox"></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <strong>📧 ৪-লেয়ার গ্লোবাল ইমেইল অটোমেশন (Gmail Bridge → Brevo → Resend → Cloud D1)</strong>
+                <div id="emailBridgeStatusPills" class="row-actions" style="gap:6px;flex-wrap:wrap;"></div>
+              </div>
+              <div class="field-grid-2" style="gap:8px;">
+                <div style="display:flex;gap:6px;">
+                  <input id="gmailBridgeUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;" />
+                  <button id="bindGmailBridgeBtn" class="btn btn-brand btn-sm" type="button">🔗 Gmail বাইন্ড</button>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <input id="testEmailToInput" type="email" value="asifgk.hacker@gmail.com" placeholder="যেকোনো টেস্ট ইমেইল..." style="flex:1;" />
+                  <button id="sendTestEmailBtn" class="btn btn-outline btn-sm" type="button">📧 টেস্ট ইমেইল</button>
+                </div>
+              </div>
+              <div id="emailBridgeActionOut" class="small muted" style="margin-top:6px;">Brevo ছাড়াই আপনার নিজের Gmail (Apps Script) বাইন্ড করলে পৃথিবীর যেকোনো ইমেইলে ফ্রি OTP যাবে!</div>
+            </div>
           </div>
 
           <!-- ==================== ক্লিয়ার সার্ভার বাইন্ডিং ও Google OAuth কনফিগ (v14.0) ==================== -->

@@ -573,6 +573,56 @@
     }
   }
 
+  async function refreshEmailBridgeStatus() {
+    const box = $("emailBridgeStatusPills");
+    if (!box) return;
+    try {
+      const d = await api("/api/v1/admin/email-bridge");
+      const L = d.layers || {};
+      box.innerHTML =
+        `<span class="pill ${L.gmailBridge?.active ? "pill-green" : "pill-warn"}">১. Gmail Bridge: ${L.gmailBridge?.active ? "সক্রিয় ✓" : "URL বাকি"}</span>` +
+        `<span class="pill ${L.brevo?.active ? "pill-green" : "pill-outline"}">২. Brevo: ${L.brevo?.active ? "সক্রিয় ✓" : "ঐচ্ছিক"}</span>` +
+        `<span class="pill ${L.resend?.active ? "pill-green" : "pill-warn"}">৩. Resend: ${L.resend?.active ? "সক্রিয় ✓" : "বন্ধ"}</span>` +
+        `<span class="pill pill-green">৪. Cloud D1 Inbox: সক্রিয় ✓</span>` +
+        `<span class="pill pill-blue">প্রাইমারি: ${esc(d.activeLayer || "RESEND")}</span>`;
+    } catch {}
+  }
+
+  async function bindGmailBridgeUrl() {
+    const gUrl = ($("gmailBridgeUrlInput")?.value || "").trim();
+    const out = $("emailBridgeActionOut");
+    if (!gUrl) return toast("⚠️ Google Apps Script Web App URL দিন।");
+    try {
+      const res = await api("/api/v1/admin/email-bridge", {
+        method: "POST",
+        body: JSON.stringify({ action: "SAVE_GMAIL", gmailWebhookUrl: gUrl })
+      });
+      if (out) out.textContent = res.message;
+      toast(res.message);
+      refreshEmailBridgeStatus();
+    } catch (e) {
+      if (out) out.textContent = `⚠️ ${e.message}`;
+      toast(`⚠️ ${e.message}`);
+    }
+  }
+
+  async function sendEmailBridgeTest() {
+    const toEmail = ($("testEmailToInput")?.value || "").trim();
+    const out = $("emailBridgeActionOut");
+    if (!toEmail || !toEmail.includes("@")) return toast("⚠️ সঠিক টেস্ট ইমেইল ঠিকানা দিন।");
+    try {
+      const res = await api("/api/v1/admin/email-bridge", {
+        method: "POST",
+        body: JSON.stringify({ action: "TEST", toEmail })
+      });
+      if (out) out.textContent = res.message;
+      toast(res.message);
+    } catch (e) {
+      if (out) out.textContent = `⚠️ ${e.message}`;
+      toast(`⚠️ ${e.message}`);
+    }
+  }
+
   // ==================== INIT ====================
   function init() {
     $("otpSendBtn")?.addEventListener("click", sendModalEmailOtp);
@@ -588,6 +638,9 @@
     });
     $("srvBindingTestBtn")?.addEventListener("click", runServerBindingDiagnosticUI);
     $("accBindingTestBtn")?.addEventListener("click", runServerBindingDiagnosticUI);
+    $("bindGmailBridgeBtn")?.addEventListener("click", bindGmailBridgeUrl);
+    $("sendTestEmailBtn")?.addEventListener("click", sendEmailBridgeTest);
+    refreshEmailBridgeStatus();
     $("saveGoogleCidBtn")?.addEventListener("click", () => {
       const cid = ($("googleCidInput")?.value || "").trim();
       try { localStorage.setItem(GOOGLE_CID_KEY, cid); } catch {}

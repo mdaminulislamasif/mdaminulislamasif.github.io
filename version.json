@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "12.1.0",
-  "releaseTag": "v12.1-real-cloudflare-edge-browser",
+  "version": "13.0.0",
+  "releaseTag": "v13.0-pure-perfect-freelance-marketplace",
   "releaseDate": "2026-12-21",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

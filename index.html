@@ -166,7 +166,7 @@
               <circle cx="12" cy="8" r="4" />
               <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
             </svg>
-            <span>🏆 প্রফেশনাল পোর্টফোলিও ও এজেন্সি</span>
+            <span>🏢 এজেন্সি ও ফ্রিল্যান্সার টিম</span>
           </button>
         </div>
 
@@ -462,9 +462,9 @@
                 </div>
               </button>
               <button class="cat-card" type="button"
-                onclick="setGigCategory('Portfolio & UI/UX'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
-                <img src="./assets/images/gig-portfolio.jpg" alt="পোর্টফোলিও ও ডিজাইন"  loading="lazy" decoding="async" />
-                <div class="cat-card-body"><strong>🏆 পোর্টফোলিও</strong><span>GitHub.io ও প্রো ব্র্যান্ডিং</span></div>
+                onclick="setGigCategory('UI/UX & Design'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
+                <img src="./assets/images/gig-portfolio.jpg" alt="UI/UX ও গ্রাফিক ডিজাইন"  loading="lazy" decoding="async" />
+                <div class="cat-card-body"><strong>🎨 UI/UX ও ডিজাইন</strong><span>লোগো, Figma ও ব্র্যান্ডিং</span></div>
               </button>
             </div>
           </div>
@@ -504,19 +504,41 @@
             <div id="gigsGrid" class="gigs-grid"></div>
           </div>
 
-          <!-- ৩.৫. 🐙 গিটহাব ১৪-প্রজেক্ট ইকোসিস্টেম বুস্টার (সব প্রজেক্ট থেকে প্রুফ-অফ-ওয়ার্ক) -->
+          <!-- ৩.৫. 🛡️ মার্কেটপ্লেস ট্রাস্ট, এসক্রো গ্যারান্টি ও সরাসরি বায়ার↔সেলার কানেক্ট -->
           <div class="home-section">
             <div class="section-head">
               <div>
-                <h2>🐙 আমার গিটহাব প্রজেক্ট ইকোসিস্টেম (১৪টি ভেরিফায়েড রিপো বুস্ট)</h2>
-                <p>JARVIS-AI (Python), JarvisAI_Android (Kotlin), Langflow (RAG AI), Audio Attenuator, System32 (TypeScript) — সব প্রজেক্ট এখন এই সাইটের প্রুফ-অফ-ওয়ার্ক!</p>
+                <h2>🛡️ কেন অমনিওয়ার্ক বাংলাদেশের সবচেয়ে নির্ভরযোগ্য ফ্রিল্যান্স মার্কেটপ্লেস?</h2>
+                <p>ফাইভার ও আপওয়ার্কের সেরা ফিচার এক প্ল্যাটফর্মে — রিয়েল Cloudflare D1 ডাটাবেজ, নিরাপদ এসক্রো ও বাংলাদেশি পেমেন্ট সাপোর্ট!</p>
               </div>
               <div class="row-actions">
-                <button class="btn btn-brand btn-sm" type="button" onclick="OmniGithubBooster.boostAllFlagshipGigs()">🔥 ৪টি ফ্ল্যাগশিপ গিগ বুস্ট</button>
-                <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('portfolio')">সব ১৪টি প্রজেক্ট দেখো →</button>
+                <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('jobs')">⚔️ খোলা জব দেখুন</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('messages')">💬 লাইভ মেসেজ</button>
               </div>
             </div>
-            <div id="ghBoostHomeStrip" class="data-server-grid"></div>
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">১০০% এসক্রো সুরক্ষা</div>
+                <div class="kpi-value" style="font-size:1.08rem;color:var(--brand);">DEBIT == CREDIT ✓</div>
+                <div class="kpi-foot">কাজ বুঝে পাওয়ার আগে সেলারকে টাকা রিলিজ হয় না</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">বাংলাদেশ + গ্লোবাল পেমেন্ট</div>
+                <div class="kpi-value" style="font-size:1.08rem;">বিকাশ • নগদ • কার্ড</div>
+                <div class="kpi-foot">বিকাশ (01773860372), ব্যাংক EFT, Payoneer ও Stripe</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">ডিরেক্ট বায়ার↔সেলার চ্যাট</div>
+                <div class="kpi-value" style="font-size:1.08rem;">রিয়েল-টাইম D1 ইনবক্স</div>
+                <div class="kpi-foot">চ্যাটেই কাস্টম অফার ($/৳), রিড রিসিপ্ট ও ফলো</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">ভেরিফায়েড ফ্রিল্যান্সার</div>
+                <div class="kpi-value" style="font-size:1.08rem;">ইমেইল OTP + Google ✓</div>
+                <div class="kpi-foot">প্রতিটি অ্যাকাউন্ট OTP ও বাইন্ডিং স্কোর যাচাইকৃত</div>
+              </div>
+            </div>
+            <div id="ghBoostHomeStrip" class="hidden"></div>
           </div>
 
           <!-- ৪. সবার জন্য সহজ ৪-ধাপের গাইডেড ওয়ার্কফ্লো (বায়ার / ফ্রিল্যান্সার / ওনার-ডেভ) -->
@@ -640,7 +662,7 @@
               </div>
               <div class="account-type-card" data-pick-role="PUBLIC" onclick="selectInlineAccountRole('PUBLIC', this)">
                 <strong>🌐 পাবলিক অ্যাকাউন্ট</strong>
-                <span class="muted small">গিটহাবের মতো সবার জন্য ফ্রি @username পোর্টফোলিও।</span>
+                <span class="muted small">সবার জন্য ফ্রি ভেরিফায়েড @username মার্কেটপ্লেস প্রোফাইল।</span>
                 <span class="alien-badge" style="width:fit-content;margin-top:4px;">ফ্রি প্রোফাইল</span>
               </div>
               <div class="account-type-card" data-pick-role="SELLER" onclick="selectInlineAccountRole('SELLER', this)">
@@ -665,8 +687,7 @@
               <!-- বাম কার্ড: সরাসরি পেজের ভেতরেই নতুন অ্যাকাউন্ট তৈরি -->
               <div class="panel">
                 <h3 class="panel-title">✨ দ্রুত ফ্রি অ্যাকাউন্ট তৈরি করো</h3>
-                <p class="panel-sub">উপর থেকে ধরন বেছে নাও — অ্যাকাউন্ট খুললেই +২৫ ফ্রি এনার্জি ও গিটহাব পোর্টফোলিও লিংক
-                  পাবে।</p>
+                <p class="panel-sub">উপর থেকে ধরন বেছে নিন — অ্যাকাউন্ট খুললেই +২৫ ফ্রি এনার্জি (Connects) ও ভেরিফায়েড মার্কেটপ্লেস প্রোফাইল পাবেন।</p>
                 <div class="field-grid-2">
                   <label class="field">ইউজারনেম<input id="inlineRegUser" type="text"
                       placeholder="যেমন tanvir_pro" /></label>
@@ -721,7 +742,7 @@
                       <option value="PERSONAL">👤 পার্সোনাল (সব সুবিধা)</option>
                       <option value="SELLER">💼 সেলার / ফ্রিল্যান্সার মোড</option>
                       <option value="BUYER">🛒 বায়ার / ক্লায়েন্ট মোড</option>
-                      <option value="PUBLIC">🌐 পাবলিক পোর্টফোলিও মোড</option>
+                      <option value="PUBLIC">🌐 পাবলিক ফ্রিল্যান্সার প্রোফাইল</option>
                       <option value="AGENCY_OWNER">🛡️ এজেন্সি লিডার মোড</option>
                     </select>
                   </label>
@@ -976,75 +997,45 @@
           </div>
         </section>
 
-        <!-- ==================== ট্যাব ৩: প্লেয়ার প্রোফাইল ও গিল্ড/ক্ল্যান ==================== -->
+        <!-- ==================== ট্যাব ৩: 🏢 এজেন্সি ও ফ্রিল্যান্সার টিম স্টুডিও ==================== -->
         <section id="tab-portfolio" class="tab-panel">
-          <div class="easy-tip-bar">💡 সহজ নিয়ম: ১) তোমার GitHub ইউজারনেম দিয়ে 'রিপো সিঙ্ক করো' চাপো → সব প্রজেক্ট অটো
-            দেখাবে → ২) নিচে বন্ধুদের নিয়ে গিল্ড/এজেন্সি বানাও (আয় অটো ভাগ হবে)।</div>
-          <div class="editorial-hero" style="grid-template-columns: 1.55fr 1fr;">
+          <div class="easy-tip-bar">🏢 <strong>এজেন্সি ও টিম স্টুডিও:</strong> ফ্রিল্যান্সাররা টিম/এজেন্সি তৈরি করে বড় প্রজেক্ট নিতে পারবেন — অর্ডার কমপ্লিট হলেই প্রতি সদস্যের ওয়ালেটে অটোমেটিক পার্সেন্টেজ অনুযায়ী আয় ভাগ হয়ে যাবে!</div>
+
+          <div class="section-divider" style="margin-top:0;">
             <div>
-              <span class="eyebrow">🏆 ভেরিফায়েড GitHub ডেভেলপার পোর্টফোলিও</span>
-              <h1>তোমার সব প্রজেক্ট ও কাজের প্রমাণ এক জায়গায়!</h1>
-              <p>গিটহাবে যেকোনো পাবলিক প্রজেক্ট আপলোড করলেই এখানে স্টার, কোড ব্যাজ আর সরাসরি লিংকসহ অটোমেটিক চলে আসবে।
-              </p>
-              <div class="row-actions">
-                <input id="githubUserInput" type="text" placeholder="GitHub ইউজারনেম (যেমন mdaminulislamasif)"
-                  style="min-width:250px;" />
-                <button id="syncGithubBtn" class="btn btn-primary">🔄 রিপো সিঙ্ক করো</button>
-              </div>
-              <p id="repoStatus" class="small muted" style="margin-top:10px;">গিটহাব রিপো সিঙ্ক করার জন্য প্রস্তুত।</p>
+              <h1>🏢 এজেন্সি ও ফ্রিল্যান্সার টিম স্টুডিও (অটো রেভিনিউ স্প্লিট)</h1>
+              <p>টিম মিলে বড় প্রজেক্ট করুন — অর্ডার কমপ্লিট হলেই প্রতি মেম্বারের ওয়ালেটে এক পয়সাও এদিক-সেদিক না হয়ে টাকা ভাগ হয়ে যাবে!</p>
             </div>
-            <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
-              <div class="seller-row" style="margin:0;">
-                <div id="ghAvatarWrap" class="avatar" style="width:46px;height:46px;font-size:18px;">আ</div>
-                <div>
-                  <strong id="ghDisplayName">আসিফ স্টুডিও</strong><br />
-                  <span class="pill pill-green">KYC ভেরিফায়েড ✓</span>
-                  <span class="pill pill-blue">টপ রেটেড</span>
-                </div>
-              </div>
-              <div id="ghBioText" class="small muted">ফুল-স্ট্যাক ইঞ্জিনিয়ার ও গেমিং/ফিনটেক বিল্ডার।</div>
-              <div class="small muted">
-                পাবলিক লিংক: <a id="ghPagesLink" href="https://mdaminulislamasif.github.io" target="_blank"
-                  rel="noopener" style="color:var(--primary);font-weight:800;">mdaminulislamasif.github.io</a> • ডোমেইন:
-                <strong id="kpiDomain">প্রস্তুত</strong>
-              </div>
+            <div class="row-actions">
+              <button class="btn btn-brand" type="button" onclick="document.getElementById('openAgencyModalBtn')?.click()">+ নতুন এজেন্সি তৈরি করুন</button>
+              <button class="btn btn-outline" type="button" onclick="switchTab('messages')">💬 টিমের সাথে মেসেজ</button>
             </div>
           </div>
-          <!-- 🐙 ১৪-প্রজেক্ট গিটহাব ইকোসিস্টেম বুস্টার হাব -->
-          <div class="panel" style="border-color:var(--brand);margin-bottom:20px;">
-            <div class="row-actions" style="justify-content:space-between;margin-bottom:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">🚀 গিটহাব ১৪-প্রজেক্ট ইকোসিস্টেম বুস্টার (mdaminulislamasif)</h2>
-                <p class="panel-sub" style="margin:0;">তোমার গিটহাবের সব প্রজেক্ট (`JARVIS-AI`, `JarvisAI_Android`, `langflow`, `audio-attenuator`, `System32`, `AutoHotkeyDocs`) দিয়ে ১ ক্লিকে গিগ তৈরি ও ট্রাফিক বুস্ট করো!</p>
-              </div>
-              <div class="row-actions">
-                <button class="btn btn-brand btn-sm" type="button" onclick="OmniGithubBooster.boostAllFlagshipGigs()">🔥 ৪টি ফ্ল্যাগশিপ গিগ বুস্ট</button>
-                <button class="btn btn-outline btn-sm" type="button" onclick="OmniGithubBooster.copyCrossRepoBanner()">📋 ক্রস-রিপো README ব্যানার</button>
-              </div>
-            </div>
-            <div class="kpi-grid" style="margin-bottom:12px;">
-              <div class="kpi-card"><div class="kpi-label">যুক্ত গিটহাব রিপো</div><div id="ghEcoRepoCount" class="kpi-value">১৪টি রিপো</div><div class="kpi-foot">লাইভ API সিঙ্কড ✓</div></div>
-              <div class="kpi-card"><div class="kpi-label">মোট ইকোসিস্টেম কোড</div><div id="ghEcoTotalSize" class="kpi-value">549 MB</div><div class="kpi-foot">সব প্রজেক্ট একত্রে</div></div>
-              <div class="kpi-card"><div class="kpi-label">প্রমাণিত টেক স্ট্যাক</div><div id="ghEcoTechStack" class="kpi-value">৭+ স্ট্যাক</div><div class="kpi-foot">JS, Python, Kotlin, TS, RAG</div></div>
-              <div class="kpi-card"><div class="kpi-label">SEO ও ব্যাকলিংক</div><div class="kpi-value" style="color:var(--brand);">INDEX ✓</div><div class="kpi-foot">Schema.org + ক্রস-রিপো লিংক</div></div>
-            </div>
-            <div class="row-actions" style="margin-bottom:12px;gap:6px;">
-              <button class="btn btn-brand btn-sm" type="button" data-gheco-filter="ALL" onclick="OmniGithubBooster.setFilter('ALL', this)">সব ১৪টি প্রজেক্ট</button>
-              <button class="btn btn-outline btn-sm" type="button" data-gheco-filter="AI_JARVIS" onclick="OmniGithubBooster.setFilter('AI_JARVIS', this)">🤖 AI ও Jarvis</button>
-              <button class="btn btn-outline btn-sm" type="button" data-gheco-filter="WEB_MARKET" onclick="OmniGithubBooster.setFilter('WEB_MARKET', this)">💻 Web, TS ও Audio</button>
-              <button class="btn btn-outline btn-sm" type="button" data-gheco-filter="MOBILE_ANDROID" onclick="OmniGithubBooster.setFilter('MOBILE_ANDROID', this)">📱 Android Kotlin</button>
-              <button class="btn btn-outline btn-sm" type="button" data-gheco-filter="AUTOMATION" onclick="OmniGithubBooster.setFilter('AUTOMATION', this)">🐍 Python ও অটোমেশন</button>
-            </div>
-            <div id="ghBoostPortfolioGrid" class="data-server-grid"></div>
-          </div>
 
-          <div id="reposGrid" class="card-grid"></div>
+          <details class="panel" style="margin-bottom:18px;">
+            <summary style="cursor:pointer;font-weight:800;font-size:14px;">🔗 ঐচ্ছিক: ফ্রিল্যান্সার ওয়ার্ক স্যাম্পল ও প্রুফ-অফ-ওয়ার্ক সিঙ্ক (GitHub)</summary>
+            <div style="margin-top:12px;">
+              <div class="row-actions" style="margin-bottom:10px;">
+                <input id="githubUserInput" type="text" placeholder="ফ্রিল্যান্সার GitHub ইউজারনেম" style="min-width:240px;" />
+                <button id="syncGithubBtn" class="btn btn-primary btn-sm" type="button">🔄 ওয়ার্ক স্যাম্পল সিঙ্ক</button>
+              </div>
+              <p id="repoStatus" class="small muted" style="margin:0 0 10px;">যেকোনো ফ্রিল্যান্সারের পাবলিক প্রজেক্ট প্রুফ দেখতে ইউজারনেম দিন।</p>
+              <div id="ghAvatarWrap" class="hidden"></div>
+              <div id="ghDisplayName" class="hidden"></div>
+              <div id="ghBioText" class="hidden"></div>
+              <a id="ghPagesLink" class="hidden" href="https://mdaminulislamasif.github.io"></a>
+              <strong id="kpiDomain" class="hidden"></strong>
+              <div id="ghEcoRepoCount" class="hidden"></div>
+              <div id="ghEcoTotalSize" class="hidden"></div>
+              <div id="ghEcoTechStack" class="hidden"></div>
+              <div id="ghBoostPortfolioGrid" class="data-server-grid"></div>
+              <div id="reposGrid" class="card-grid" style="margin-top:10px;"></div>
+            </div>
+          </details>
 
-          <div class="section-divider">
+          <div class="section-divider hidden">
             <div>
-              <h2>🛡️ গিল্ড / ক্ল্যান ও এজেন্সি স্টুডিও (অটো টাকা ভাগ)</h2>
-              <p>টিম মিলে কাজ করো — অর্ডার কমপ্লিট হলেই প্রতি মেম্বারের ওয়ালেটে এক পয়সাও এদিক-সেদিক না হয়ে টাকা ভাগ হয়ে
-                যাবে!</p>
+              <h2>🛡️ এজেন্সি ও টিম</h2>
             </div>
             <button id="openAgencyModalBtn" class="btn btn-brand btn-sm">+ নতুন গিল্ড / টিম বানাও</button>
           </div>
@@ -3414,7 +3405,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
               <span class="site-logo-text">অমনিওয়ার্ক <em>এরিনা</em></span>
             </div>
             <p class="muted small" style="margin:0 0 12px;max-width:320px;">বাংলাদেশ ও গ্লোবাল গেমার এবং
-              ফ্রিল্যান্সারদের জন্য নিরাপদ এসক্রো মার্কেটপ্লেস, পোর্টফোলিও ও বিল্ট-ইন ওয়েব ব্রাউজার।</p>
+              ফ্রিল্যান্সার ও ক্লায়েন্টদের জন্য ১০০% নিরাপদ ডাবল-এন্ট্রি এসক্রো, বিকাশ পেমেন্ট ও লাইভ মেসেজিং মার্কেটপ্লেস।</p>
             <span class="pill pill-green">🛡️ ৬-স্তরের অ্যান্টি-এআই শিল্ড সক্রিয়</span>
           </div>
 
@@ -3425,7 +3416,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
             <button type="button" onclick="switchTab('revenue')">💰 মালিকের আয়</button>
             <button type="button" onclick="switchTab('jobs')">জব ও টুর্নামেন্ট</button>
             <button type="button" onclick="switchTab('escrow')">অর্ডার ও ওয়ালেট</button>
-            <button type="button" onclick="switchTab('portfolio')">🏆 পোর্টফোলিও ও গিল্ড</button>
+            <button type="button" onclick="switchTab('portfolio')">🏢 এজেন্সি ও টিম</button>
           </div>
 
           <div class="footer-col">
@@ -3629,8 +3620,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
       হোস্টিং</button>
     <button class="tb-app-btn" type="button" data-tb-tab="activity" onclick="switchTab('activity')">📜
       অ্যাক্টিভিটি</button>
-    <button class="tb-app-btn" type="button" data-tb-tab="portfolio" onclick="switchTab('portfolio')">🏆
-      পোর্টফোলিও</button>
+    <button class="tb-app-btn" type="button" data-tb-tab="portfolio" onclick="switchTab('portfolio')">🏢
+      এজেন্সি</button>
     <button class="tb-app-btn" type="button" data-tb-tab="revenue" onclick="switchTab('revenue')">💰 আয়</button>
     <button class="tb-app-btn" type="button" data-tb-tab="hosting" onclick="switchTab('hosting')">👑 ওনার</button>
     <button class="tb-app-btn" type="button" onclick="openBkashModal('বিকাশ পেমেন্ট', 499)">💗 বিকাশ</button>
@@ -3904,14 +3895,14 @@ const site = "mdaminulislamasif.github.io";</textarea>
           <label class="field">অ্যাকাউন্টের ধরন
             <select id="regRole">
               <option value="PERSONAL">👤 পার্সোনাল অ্যাকাউন্ট (বায়ার + সেলার)</option>
-              <option value="PUBLIC">🌐 পাবলিক অ্যাকাউন্ট (গিটহাব পোর্টফোলিও)</option>
+              <option value="PUBLIC">🌐 পাবলিক ফ্রিল্যান্সার অ্যাকাউন্ট</option>
               <option value="SELLER">💼 সেলার / ফ্রিল্যান্সার অ্যাকাউন্ট</option>
               <option value="BUYER">🛒 বায়ার / ক্লায়েন্ট অ্যাকাউন্ট</option>
               <option value="AGENCY_OWNER">🛡️ এজেন্সি / গিল্ড অ্যাকাউন্ট</option>
             </select>
           </label>
         </div>
-        <label class="field">🐙 GitHub ইউজারনেম (ঐচ্ছিক — পোর্টফোলিও লিংক করতে)<input id="regGithub" type="text"
+        <label class="field">🐙 GitHub ইউজারনেম (ঐচ্ছিক — কাজের প্রমাণ যুক্ত করতে)<input id="regGithub" type="text"
             placeholder="যেমন mdaminulislamasif" /></label>
         <div class="row-actions" style="justify-content:flex-end;margin-top:4px;">
           <button class="btn btn-ghost close-modal-btn" type="button">বাতিল</button>
@@ -3937,7 +3928,9 @@ const site = "mdaminulislamasif.github.io";</textarea>
           <select id="newGigCat">
             <option>Gaming &amp; Esports</option>
             <option>Web Development</option>
-            <option>Portfolio &amp; UI/UX</option>
+            <option>UI/UX &amp; Design</option>
+            <option>Digital Marketing</option>
+            <option>AI &amp; Mobile Apps</option>
             <option>Payments &amp; FinTech</option>
             <option>AI &amp; Automation</option>
             <option>Video &amp; Design</option>

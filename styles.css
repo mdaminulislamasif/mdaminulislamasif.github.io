@@ -2686,3 +2686,88 @@ select:focus {
   font-weight: 800;
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
 }
+
+/* ==================== v15.0 WEB DESIGN BEST PRACTICES, SKILL TREE ACADEMY & MULTI-VENDOR CART ==================== */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.skill-tree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.slash-cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.skill-node-card {
+  background: var(--surface-2, rgba(15, 23, 42, 0.72));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.skill-node-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.skill-node-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.skill-chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skill-chip-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.45);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.skill-chip-check:hover {
+  border-color: var(--brand);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.skill-chip-check.done {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2, rgba(15, 23, 42, 0.65));
+}

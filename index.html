@@ -128,6 +128,14 @@
             <span>🦈 Wireshark, SQL, Nmap ও ফরেনসিকস</span>
             <span class="side-pill">২৫+</span>
           </button>
+          <button class="side-btn" data-tab="academy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <span>🎓 স্কিল ট্রি একাডেমি</span>
+            <span class="side-pill">৫ ট্রি</span>
+          </button>
           <button class="side-btn" data-tab="hermes">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
@@ -365,6 +373,7 @@
             <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার">💬</button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
               title="কুইক সেটিংস ও পারমিশন">⚙️</button>
+            <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
             <button class="btn btn-bkash btn-sm" type="button"
               onclick="openBkashModal('হোস্টিং / সার্ভিস বিকাশ পেমেন্ট', 499)">💗 বিকাশ পে</button>
             <button id="openAuthBtn" class="btn btn-brand btn-sm" type="button">লগইন / জয়েন</button>
@@ -3252,6 +3261,53 @@ const site = "mdaminulislamasif.github.io";</textarea>
               </div>
             </div>
           </div>
+          <!-- ==================== ক্রিয়েটর প্রম্পট, ২৫ ভাইরাল হুক, Faceless YouTube ও ১২ Google AI টুলস হাব (v15.0) ==================== -->
+          <div class="panel" style="margin-top:18px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">✨ ক্রিয়েটর প্রম্পট, ২৫ ভাইরাল হুক, Faceless YouTube ও ১২ Google AI হাব</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">১ ক্লিকে ইমেজ স্ল্যাশ প্রম্পট, A+B+C ভাইরাল হুক, ইউটিউব স্ক্রিপ্ট ও ফ্রি Google AI টুলস ব্যবহার করুন!</p>
+              </div>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-brand btn-sm" type="button" data-creator-tab="slash" onclick="OmniCreatorStudio.switchTab('slash')">🖼️ ২৩ ইমেজ কমান্ড</button>
+                <button class="btn btn-outline btn-sm" type="button" data-creator-tab="hooks" onclick="OmniCreatorStudio.switchTab('hooks')">🔥 ২৫ ভাইরাল হুক</button>
+                <button class="btn btn-outline btn-sm" type="button" data-creator-tab="youtube" onclick="OmniCreatorStudio.switchTab('youtube')">🎬 Faceless YouTube</button>
+                <button class="btn btn-outline btn-sm" type="button" data-creator-tab="google-ai" onclick="OmniCreatorStudio.switchTab('google-ai')">✨ ১২ Google AI</button>
+              </div>
+            </div>
+            <div id="creatorAiSuperHub"></div>
+          </div>
+        </section>
+
+        <!-- ==================== ট্যাব ৯.৬: 🎓 মাস্টার স্কিল ট্রি ও রোডম্যাপ একাডেমি (v15.0) ==================== -->
+        <section id="tab-academy" class="tab-panel">
+          <div class="easy-tip-bar">🎓 <strong>মাস্টার স্কিল ট্রি ও রোডম্যাপ একাডেমি (৫টি পূর্ণাঙ্গ ব্লুপ্রিন্ট):</strong> Web Design • Full-Stack Web Dev • 30 AI Algorithms • Cyber Security 10-Level Tree • Multi-Vendor Marketplace Blueprint — প্রতিটি স্কিলে ক্লিক করে নিজের শেখার অগ্রগতি (%) সেভ করুন!</div>
+          <div class="page-head">
+            <div>
+              <h1>🎓 মাস্টার স্কিল ট্রি, AI অ্যালগরিদম ও ক্যারিয়ার একাডেমি</h1>
+              <p>ফ্রিল্যান্সার, ডেভেলপার ও মার্কেটপ্লেস নির্মাতাদের জন্য সম্পূর্ণ ইন্টারেক্টিভ রোডম্যাপ ও চেকলিস্ট।</p>
+            </div>
+            <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+              <input id="academySearchInput" type="search" placeholder="যেকোনো স্কিল বা অ্যালগরিদম খুঁজুন (যেমন: Transformer, React, SIEM)..." style="min-width:250px;" />
+              <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('hermes')">✨ ক্রিয়েটর প্রম্পট ও হুক হাব →</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong id="academyMasteryText">মোট অগ্রগতি: 0%</strong>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-brand btn-sm" type="button" data-academy-track="web-design" onclick="OmniSkillAcademy.switchTrack('web-design', this)">🎨 Web Design</button>
+                <button class="btn btn-outline btn-sm" type="button" data-academy-track="web-dev" onclick="OmniSkillAcademy.switchTrack('web-dev', this)">💻 Web Dev Skills</button>
+                <button class="btn btn-outline btn-sm" type="button" data-academy-track="ai-algorithms" onclick="OmniSkillAcademy.switchTrack('ai-algorithms', this)">🤖 30 AI Algorithms</button>
+                <button class="btn btn-outline btn-sm" type="button" data-academy-track="cyber-security" onclick="OmniSkillAcademy.switchTrack('cyber-security', this)">🛡️ Cyber Security Tree</button>
+                <button class="btn btn-outline btn-sm" type="button" data-academy-track="marketplace-blueprint" onclick="OmniSkillAcademy.switchTrack('marketplace-blueprint', this)">🏪 Multi-Vendor Blueprint</button>
+              </div>
+            </div>
+            <div class="analytics-track"><div id="academyMasteryBar" class="analytics-fill" style="width:0%;"></div></div>
+          </div>
+
+          <div id="academyTreeBody" class="panel"></div>
         </section>
 
         <!-- ==================== ট্যাব ১০: 🌐 অমনিওয়ার্ক গেমিং ওয়েব ব্রাউজার ==================== -->
@@ -4181,6 +4237,43 @@ const site = "mdaminulislamasif.github.io";</textarea>
   </div>
 
   <div id="toast" class="toast hidden"></div>
+
+  <!-- ==================== মাল্টি-ভেন্ডর শপিং কার্ট ও এসক্রো চেকআউট মোডাল (v15.0) ==================== -->
+  <div id="multiVendorCartModal" class="modal hidden">
+    <div class="modal-card modal-lg">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 class="panel-title" style="margin:0;">🛒 মাল্টি-ভেন্ডর মার্কেটপ্লেস কার্ট (নিরাপদ D1 এসক্রো চেকআউট)</h3>
+          <p class="panel-sub" style="margin:2px 0 0;">একাধিক সেলারের সার্ভিস ও প্রোডাক্ট একসাথে ডাবল-এন্ট্রি এসক্রোতে অর্ডার করুন।</p>
+        </div>
+        <button class="btn btn-ghost btn-sm close-modal-btn" type="button">✕</button>
+      </div>
+      <div id="mvCartItemsList" class="stack-list" style="margin-bottom:12px;max-height:260px;overflow-y:auto;"></div>
+      <div class="field-grid-2" style="margin-bottom:12px;">
+        <label class="field">পেমেন্ট গেটওয়ে
+          <select id="mvCartGateway">
+            <option value="bKash">💗 বিকাশ (bKash — 01773860372)</option>
+            <option value="Nagad">🟠 নগদ (Nagad)</option>
+            <option value="SSLCommerz">🏦 SSLCommerz / কার্ড</option>
+            <option value="Stripe">💳 Stripe (Global)</option>
+            <option value="Payoneer">🌐 Payoneer</option>
+          </select>
+        </label>
+        <label class="field">প্রোমো কোড (ঐচ্ছিক: OMNI10 / GAMER15)
+          <input id="mvCartPromoInput" type="text" placeholder="যেমন: OMNI10" />
+        </label>
+      </div>
+      <div id="mvCartSummaryBox" class="stack-list" style="margin-bottom:12px;"></div>
+      <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <button id="mvCartClearBtn" class="btn btn-danger btn-sm" type="button">🧹 কার্ট খালি করো</button>
+        <div class="row-actions" style="gap:8px;">
+          <button class="btn btn-ghost close-modal-btn" type="button">বন্ধ</button>
+          <button id="mvCartCheckoutBtn" class="btn btn-brand" type="button">🛡️ সব অর্ডার এসক্রো চেকআউট করো →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== স্টুডিও মিডিয়া, ভিডিও, থিম ও প্রোগ্রামিং প্ল্যান গ্যালারি মোডাল ==================== -->
   <div id="mediaStudioModal" class="modal hidden">
     <div class="modal-card modal-lg">
@@ -4337,6 +4430,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./web-browser.js"></script>
   <script src="./auto-res.js"></script>
   <script src="./hermes-ai.js"></script>
+  <script src="./creator-academy-hub.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

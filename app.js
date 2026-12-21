@@ -347,7 +347,8 @@ function renderGigs() {
         </div>
         <div class="gig-card-footer" style="display:flex;gap:6px;">
           <button class="btn btn-brand btn-sm gig-order-btn" style="flex:1;" onclick="openGigDetail('${esc(g.id)}','basicUsd')">প্যাকেজ ও অর্ডার</button>
-          <button class="btn btn-outline btn-sm" type="button" title="ফাইভারের মতো গিগ প্রোমোট করুন ($12 → মালিকের আয়)" onclick="event.stopPropagation();window.promoteGigDirect && window.promoteGigDirect('${esc(g.id)}','days15')">⚡ প্রোমোট</button>
+          <button class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্টে যোগ করুন" onclick="event.stopPropagation();window.OmniCart && window.OmniCart.add({id:'${esc(g.id)}',type:'GIG',title:'${esc(g.title)}',sellerUsername:'${esc(g.sellerUsername)}',tier:'basicUsd',priceUsd:${Number(g.packages.basicUsd || 50)}})">🛒</button>
+          <button class="btn btn-outline btn-sm" type="button" title="ফাইভারের মতো গিগ প্রোমোট করুন ($12 → মালিকের আয়)" onclick="event.stopPropagation();window.promoteGigDirect && window.promoteGigDirect('${esc(g.id)}','days15')">⚡</button>
         </div>
       </div>
     </div>

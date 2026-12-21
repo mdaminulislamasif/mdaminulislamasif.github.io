@@ -13,15 +13,15 @@
 (function (root) {
   "use strict";
 
-  const PREF_KEY = "omniwork_complete_settings_v53";
+  const PREF_KEY = "omniwork_complete_settings_v22";
   const NOTIF_KEY = "omniwork_notifications_v53";
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
   const DEFAULT_PREFS = {
-    showTaskbar: true,
-    showPopupBar: true,
+    showTaskbar: false,
+    showPopupBar: false,
     reducedMotion: false,
     compactCards: false,
     soundEffects: true,

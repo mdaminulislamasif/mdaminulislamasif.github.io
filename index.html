@@ -106,6 +106,16 @@
             <span>🏛️ সব হাব (২৮টি মাস্টার হাব)</span>
             <span class="side-pill">২৮</span>
           </button>
+          <button class="side-btn" data-tab="documents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>📄 ডকুমেন্ট ও ফাইল সেন্টার</span>
+            <span class="side-pill">D1</span>
+          </button>
           <button class="side-btn" data-tab="dns">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
@@ -362,28 +372,12 @@
             </a>
             <nav class="site-nav" aria-label="মূল নেভিগেশন">
               <button class="nav-link active" type="button" data-nav-tab="explore"
-                onclick="switchTab('explore')">হোম</button>
+                onclick="switchTab('explore')">মার্কেটপ্লেস</button>
+              <button class="nav-link" type="button" data-nav-tab="jobs" onclick="switchTab('jobs')">জব বোর্ড</button>
+              <button class="nav-link" type="button" data-nav-tab="messages" onclick="switchTab('messages')">মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
+              <button class="nav-link" type="button" data-nav-tab="escrow" onclick="switchTab('escrow')">অর্ডার ও এসক্রো</button>
+              <button class="nav-link" type="button" data-nav-tab="documents" onclick="switchTab('documents')">📄 ডকুমেন্ট</button>
               <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="switchTab('all-hubs')">🏛️ সব হাব</button>
-              <button class="nav-link" type="button" data-nav-tab="dns" onclick="switchTab('dns')">🌐 লাইভ DNS</button>
-              <button class="nav-link" type="button" data-nav-tab="unified-hub" onclick="switchTab('unified-hub')">🎛️
-                ইউনিফায়েড হাব</button>
-              <button class="nav-link" type="button" data-nav-tab="messages" onclick="switchTab('messages')">💬 মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
-              <button class="nav-link" type="button" data-nav-tab="sql-studio" onclick="switchTab('sql-studio')">🗄️
-                SQL ও টুলস</button>
-              <button class="nav-link" type="button" data-nav-tab="hermes" onclick="switchTab('hermes')">🪽 হারমাস
-                AI</button>
-              <button class="nav-link" type="button" data-nav-tab="accounts" onclick="switchTab('accounts')">👤
-                অ্যাকাউন্ট</button>
-              <button class="nav-link" type="button" data-nav-tab="user-hosting" onclick="switchTab('user-hosting')">🚀
-                হোস্টিং ও বিকাশ</button>
-              <button class="nav-link" type="button" data-nav-tab="activity" onclick="switchTab('activity')">📜
-                অ্যাক্টিভিটি</button>
-              <button class="nav-link" type="button" data-nav-tab="portfolio" onclick="switchTab('portfolio')">🏢
-                এজেন্সি</button>
-              <button class="nav-link" type="button" data-nav-tab="revenue" onclick="switchTab('revenue')">💰 মালিকের
-                আয়</button>
-              <button class="nav-link" type="button" data-nav-tab="hosting" onclick="switchTab('hosting')">👑 ওনার
-                প্যানেল</button>
             </nav>
           </div>
 
@@ -501,105 +495,12 @@
             </div>
           </div>
 
-          <!-- ১.৫ অ্যাডভান্সড প্রো গেমিং এরিনা HUD ও ডেইলি ওয়ার্ক মিশন স্ট্রিপ (v20.0) -->
-          <div id="proGamingHudStrip" class="pro-gaming-hud-strip">
-            <div class="pgh-top">
-              <div class="hud-left">
-                <strong id="pghPlayerTag" style="font-size:1rem;">🎮 প্রো এরিনা ওয়ার্কস্পেস</strong>
-                <span id="pghRankBadge" class="hud-rank">🥈 সিলভার অ্যারেনা</span>
-                <div class="hud-xp-wrap">
-                  <span id="pghLevelLabel">লেভেল ৪ • ৪৫০ / ৭০০ XP</span>
-                  <div class="hud-xp-track"><div id="pghXpBarFill" class="hud-xp-fill" style="width:64%;"></div></div>
-                </div>
-                <span id="pghPingBadge" class="pill pill-green" style="font-size:11px;">⚡ Edge DAC • 38ms</span>
-              </div>
-              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
-                <button id="pghThemeCycleBtn" class="btn btn-outline btn-sm" type="button">🎨 থিম পাল্টাও</button>
-                <button id="pghCursorToggleBtn" class="btn btn-outline btn-sm" type="button">🎯 কার্সার FX: চালু</button>
-                <button id="pghFocusToggleBtn" class="btn btn-brand btn-sm" type="button">⚡ ফোকাস মোড</button>
-              </div>
-            </div>
-            <div class="pgh-missions">
-              <button id="pghBtn_m_market" class="pgh-mission-card" type="button">
-                <div><strong>🛍️ মার্কেটপ্লেস এক্সপ্লোর</strong><div class="small muted">ভেরিফায়েড সার্ভিস দেখুন • +50 XP</div></div>
-                <span id="pghStat_m_market" class="pill pill-green">ক্লিক করুন</span>
-              </button>
-              <button id="pghBtn_m_hubs" class="pgh-mission-card" type="button">
-                <div><strong>🏛️ ২৮টি মাস্টার হাব ভিজিট</strong><div class="small muted">DNS, API, ইনভয়েস ও AI হাব • +75 XP</div></div>
-                <span id="pghStat_m_hubs" class="pill pill-blue">ক্লিক করুন</span>
-              </button>
-              <button id="pghBtn_m_msg" class="pgh-mission-card" type="button">
-                <div><strong>💬 বায়ার-সেলার লাইভ মেসেজ</strong><div class="small muted">সরাসরি ক্লায়েন্ট চ্যাট ও ডিল • +100 XP</div></div>
-                <span id="pghStat_m_msg" class="pill pill-warn">ক্লিক করুন</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- ১.৬ ডাইনামিক অ্যাডভান্সড SVG অ্যানালিটিক্স গ্রাফ ও লাইভ চার্ট (v21.0) -->
-          <div id="dynamicProGraphsPanel" class="pro-charts-grid">
-            <div class="panel">
-              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                <div>
-                  <h3 class="panel-title" style="margin:0;">📈 লাইভ মার্কেটপ্লেস গ্রোথ ও রেভিনিউ গ্রাফ</h3>
-                  <div id="proChartTipBar" class="small muted" style="margin-top:2px;">পয়েন্টে মাউস রাখুন — লাইভ ডেটা দেখুন</div>
-                </div>
-                <div class="row-actions" style="gap:4px;">
-                  <button class="filter-chip active" type="button" data-chart-range="7d">৭ দিন</button>
-                  <button class="filter-chip" type="button" data-chart-range="30d">৩০ দিন</button>
-                  <button class="filter-chip" type="button" data-chart-range="all">সব সময়</button>
-                </div>
-              </div>
-              <div id="proLineChartSvgWrap" class="svg-chart-wrap"></div>
-            </div>
-            <div class="panel">
-              <h3 class="panel-title" style="margin:0 0 4px;">🍩 রিয়েল-টাইম ডিস্ট্রিবিউশন চার্ট</h3>
-              <p class="panel-sub" style="margin:0 0 12px;">Cloudflare D1 গিগ, জব, অর্ডার ও অ্যাক্টিভিটি রেশিও</p>
-              <div id="proDonutChartSvgWrap"></div>
-            </div>
-          </div>
-
-          <!-- ২. জনপ্রিয় ক্যাটাগরি বেন্টো গ্রিড -->
-          <div class="home-section">
-            <div class="section-head">
-              <div>
-                <h2>জনপ্রিয় ক্যাটাগরি</h2>
-                <p>যে সার্ভিস দরকার, এক ক্লিকেই সরাসরি চলে যাও।</p>
-              </div>
-              <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('jobs')">সব জব ও টুর্নামেন্ট
-                →</button>
-            </div>
-            <div class="category-bento-grid">
-              <button class="cat-card" type="button"
-                onclick="setGigCategory('Gaming & Esports'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
-                <img src="./assets/images/gig-gaming.jpg" alt="গেমিং ও স্ট্রিম"  loading="lazy" decoding="async" />
-                <div class="cat-card-body"><strong>🎮 গেমিং ও স্ট্রিম</strong><span>ওভারলে, লোগো ও ইস্পোর্টস</span>
-                </div>
-              </button>
-              <button class="cat-card" type="button"
-                onclick="setGigCategory('Python & Bots'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
-                <img src="./assets/images/gig-bot.jpg" alt="পাইথন ও বট"  loading="lazy" decoding="async" />
-                <div class="cat-card-body"><strong>🐍 পাইথন ও বট</strong><span>ডিসকর্ড, টেলিগ্রাম ও অটোমেশন</span></div>
-              </button>
-              <button class="cat-card" type="button"
-                onclick="setGigCategory('Web Development'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
-                <img src="./assets/images/gig-saas.jpg" alt="ওয়েব ও SaaS"  loading="lazy" decoding="async" />
-                <div class="cat-card-body"><strong>💻 ওয়েব ও SaaS</strong><span>ফুল-স্ট্যাক ওয়েবসাইট ও পেমেন্ট</span>
-                </div>
-              </button>
-              <button class="cat-card" type="button"
-                onclick="setGigCategory('UI/UX & Design'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
-                <img src="./assets/images/gig-portfolio.jpg" alt="UI/UX ও গ্রাফিক ডিজাইন"  loading="lazy" decoding="async" />
-                <div class="cat-card-body"><strong>🎨 UI/UX ও ডিজাইন</strong><span>লোগো, Figma ও ব্র্যান্ডিং</span></div>
-              </button>
-            </div>
-          </div>
-
-          <!-- ৩. জনপ্রিয় সার্ভিস ও গিগস (পরিষ্কার ৩-কলাম স্টোরফ্রন্ট) -->
+          <!-- ২. জনপ্রিয় সার্ভিস ও গিগস (সরাসরি হিরোর নিচেই — পরিষ্কার Fiverr/Upwork স্টোরফ্রন্ট!) -->
           <div class="home-section">
             <div class="section-head">
               <div>
                 <h2>জনপ্রিয় সার্ভিস ও গিগস</h2>
-                <p>যেকোনো কার্ডে ক্লিক করলে ৩টি প্যাকেজ, প্রোমো কোড (OMNI10 / GAMER15) ও রিভিউ দেখতে পারবে।</p>
+                <p>যেকোনো কার্ডে ক্লিক করলে ৩টি প্যাকেজ, প্রোমো কোড (OMNI10 / GAMER15) ও রিভিউ দেখতে পাবেন।</p>
               </div>
               <button id="openGigModalBtn" class="btn btn-brand btn-sm" type="button">+ নতুন সার্ভিস যোগ করুন</button>
             </div>
@@ -628,6 +529,104 @@
 
             <div id="gigsGrid" class="gigs-grid"></div>
           </div>
+
+          <!-- ৩. জনপ্রিয় ক্যাটাগরি বেন্টো গ্রিড -->
+          <div class="home-section">
+            <div class="section-head">
+              <div>
+                <h2>জনপ্রিয় ক্যাটাগরি</h2>
+                <p>যে সার্ভিস দরকার, এক ক্লিকেই সরাসরি চলে যান।</p>
+              </div>
+              <div class="row-actions" style="gap:6px;">
+                <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('documents')">📄 সব ডকুমেন্ট</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('jobs')">সব জব ও বিডিং →</button>
+              </div>
+            </div>
+            <div class="category-bento-grid">
+              <button class="cat-card" type="button"
+                onclick="setGigCategory('Gaming & Esports'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
+                <img src="./assets/images/gig-gaming.jpg" alt="গেমিং ও স্ট্রিম" loading="lazy" decoding="async" />
+                <div class="cat-card-body"><strong>🎮 গেমিং ও স্ট্রিম</strong><span>ওভারলে, লোগো ও ইস্পোর্টস</span>
+                </div>
+              </button>
+              <button class="cat-card" type="button"
+                onclick="setGigCategory('Python & Bots'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
+                <img src="./assets/images/gig-bot.jpg" alt="পাইথন ও বট" loading="lazy" decoding="async" />
+                <div class="cat-card-body"><strong>🐍 পাইথন ও বট</strong><span>ডিসকর্ড, টেলিগ্রাম ও অটোমেশন</span></div>
+              </button>
+              <button class="cat-card" type="button"
+                onclick="setGigCategory('Web Development'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
+                <img src="./assets/images/gig-saas.jpg" alt="ওয়েব ও SaaS" loading="lazy" decoding="async" />
+                <div class="cat-card-body"><strong>💻 ওয়েব ও SaaS</strong><span>ফুল-স্ট্যাক ওয়েবসাইট ও পেমেন্ট</span>
+                </div>
+              </button>
+              <button class="cat-card" type="button"
+                onclick="setGigCategory('UI/UX & Design'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
+                <img src="./assets/images/gig-portfolio.jpg" alt="UI/UX ও গ্রাফিক ডিজাইন" loading="lazy" decoding="async" />
+                <div class="cat-card-body"><strong>🎨 UI/UX ও ডিজাইন</strong><span>লোগো, Figma ও ব্র্যান্ডিং</span></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- ৩.২ ডাইনামিক অ্যাডভান্সড SVG অ্যানালিটিক্স গ্রাফ ও লাইভ চার্ট -->
+          <div id="dynamicProGraphsPanel" class="pro-charts-grid">
+            <div class="panel">
+              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <div>
+                  <h3 class="panel-title" style="margin:0;">📈 লাইভ মার্কেটপ্লেস গ্রোথ ও রেভিনিউ গ্রাফ</h3>
+                  <div id="proChartTipBar" class="small muted" style="margin-top:2px;">পয়েন্টে মাউস রাখুন — লাইভ ডেটা দেখুন</div>
+                </div>
+                <div class="row-actions" style="gap:4px;">
+                  <button class="filter-chip active" type="button" data-chart-range="7d">৭ দিন</button>
+                  <button class="filter-chip" type="button" data-chart-range="30d">৩০ দিন</button>
+                  <button class="filter-chip" type="button" data-chart-range="all">সব সময়</button>
+                </div>
+              </div>
+              <div id="proLineChartSvgWrap" class="svg-chart-wrap"></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title" style="margin:0 0 4px;">🍩 রিয়েল-টাইম ডিস্ট্রিবিউশন চার্ট</h3>
+              <p class="panel-sub" style="margin:0 0 12px;">Cloudflare D1 গিগ, জব, অর্ডার ও অ্যাক্টিভিটি রেশিও</p>
+              <div id="proDonutChartSvgWrap"></div>
+            </div>
+          </div>
+
+          <!-- ৩.৩ কমপ্যাক্ট কলাপসিবল র‍্যাংক ও ডেইলি মিশন বার (কোনো কনজেশন ছাড়াই!) -->
+          <details class="panel" style="margin-bottom:18px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:14px;">🏆 ফ্রিল্যান্সার র‍্যাংক, XP ও ডেইলি মিশন প্যানেল (ক্লিক করে খুলুন)</summary>
+            <div id="proGamingHudStrip" class="pro-gaming-hud-strip" style="margin:12px 0 0;">
+              <div class="pgh-top">
+                <div class="hud-left">
+                  <strong id="pghPlayerTag" style="font-size:1rem;">🏆 প্রো ওয়ার্কস্পেস</strong>
+                  <span id="pghRankBadge" class="hud-rank">🥈 সিলভার প্রো</span>
+                  <div class="hud-xp-wrap">
+                    <span id="pghLevelLabel">লেভেল ৪ • ৪৫০ / ৭০০ XP</span>
+                    <div class="hud-xp-track"><div id="pghXpBarFill" class="hud-xp-fill" style="width:64%;"></div></div>
+                  </div>
+                  <span id="pghPingBadge" class="pill pill-green" style="font-size:11px;">⚡ Edge DAC • 38ms</span>
+                </div>
+                <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                  <button id="pghThemeCycleBtn" class="btn btn-outline btn-sm" type="button">🎨 থিম পাল্টাও</button>
+                  <button id="pghCursorToggleBtn" class="btn btn-outline btn-sm" type="button">🎯 কার্সার FX</button>
+                  <button id="pghFocusToggleBtn" class="btn btn-brand btn-sm" type="button">⚡ ফোকাস মোড</button>
+                </div>
+              </div>
+              <div class="pgh-missions">
+                <button id="pghBtn_m_market" class="pgh-mission-card" type="button">
+                  <div><strong>🛍️ মার্কেটপ্লেস এক্সপ্লোর</strong><div class="small muted">ভেরিফায়েড সার্ভিস দেখুন • +50 XP</div></div>
+                  <span id="pghStat_m_market" class="pill pill-green">ক্লিক করুন</span>
+                </button>
+                <button id="pghBtn_m_hubs" class="pgh-mission-card" type="button">
+                  <div><strong>🏛️ ২৮টি মাস্টার হাব ভিজিট</strong><div class="small muted">DNS, API, ইনভয়েস ও AI হাব • +75 XP</div></div>
+                  <span id="pghStat_m_hubs" class="pill pill-blue">ক্লিক করুন</span>
+                </button>
+                <button id="pghBtn_m_msg" class="pgh-mission-card" type="button">
+                  <div><strong>💬 বায়ার-সেলার লাইভ মেসেজ</strong><div class="small muted">সরাসরি ক্লায়েন্ট চ্যাট ও ডিল • +100 XP</div></div>
+                  <span id="pghStat_m_msg" class="pill pill-warn">ক্লিক করুন</span>
+                </button>
+              </div>
+            </div>
+          </details>
 
           <!-- ৩.৫. 🛡️ মার্কেটপ্লেস ট্রাস্ট, এসক্রো গ্যারান্টি ও সরাসরি বায়ার↔সেলার কানেক্ট -->
           <div class="home-section">
@@ -3441,6 +3440,66 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
         </section>
 
+        <!-- ==================== ট্যাব ২৪: 📄 ফুল-স্ট্যাক ডকুমেন্ট ও ফাইল আপলোড সেন্টার (Cloudflare D1) (v22.0) ==================== -->
+        <section id="tab-documents" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>📄 অফিশিয়াল ডকুমেন্ট ও ফাইল আপলোড সেন্টার</h1>
+              <p>কোম্পানির সব ডকুমেন্ট, নীতিমালা, গাইড, প্রজেক্ট ফাইল ও KYC ডকুমেন্ট সরাসরি Cloudflare D1 ক্লাউডে আপলোড, প্রিভিউ ও ডাউনলোড করুন।</p>
+            </div>
+            <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+              <input id="docSearchInput" type="text" placeholder="ডকুমেন্ট খুঁজুন..." style="min-width:190px;" />
+              <span id="docsCountBadge" class="pill pill-green">0টি ডকুমেন্ট</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniDocs.refresh()">🔄 রিফ্রেশ</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <h3 class="panel-title" style="margin:0 0 8px;">☁️ নতুন ডকুমেন্ট / ফাইল আপলোড করুন (Cloudflare D1)</h3>
+            <div class="two-col" style="align-items:start;">
+              <div class="stack-list">
+                <div class="field-grid-2">
+                  <label class="field">ডকুমেন্টের শিরোনাম<input id="docTitleInput" type="text" placeholder="যেমন: প্রজেক্ট কন্ট্রাক্ট ও ডেলিভারি স্পেক" /></label>
+                  <label class="field">ক্যাটাগরি
+                    <select id="docCatSelect">
+                      <option value="LEGAL">📜 লিগ্যাল ও নীতিমালা</option>
+                      <option value="GUIDE">📘 ইউজার গাইড ও স্পেক</option>
+                      <option value="PROJECT">💼 প্রজেক্ট ডেলিভারেবল</option>
+                      <option value="KYC">🧾 KYC ও ভেরিফিকেশন</option>
+                      <option value="REPORT">📊 অডিট ও রিপোর্ট</option>
+                      <option value="DOCS">📄 সাধারণ ডকুমেন্ট</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">সংক্ষিপ্ত বিবরণ<input id="docSummaryInput" type="text" placeholder="ডকুমেন্টটিতে কী আছে তা ১ লাইনে লিখুন..." /></label>
+                <label class="field">কম্পিউটার থেকে ফাইল বাছুন (PDF, DOCX, MD, TXT, CSV, JSON, PNG, JPG — সর্বোচ্চ ৫০০ KB)
+                  <input id="docFileInput" type="file" accept=".pdf,.doc,.docx,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp" />
+                </label>
+              </div>
+              <div class="stack-list">
+                <label class="field">অথবা সরাসরি টেক্সট / Markdown ডকুমেন্ট লিখুন
+                  <textarea id="docTextInput" rows="5" placeholder="# ডকুমেন্ট শিরোনাম&#10;এখানে আপনার ডকুমেন্টের বিস্তারিত লিখুন..."></textarea>
+                </label>
+                <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                  <div id="docUploadStatusOut" class="small muted"></div>
+                  <button id="docUploadSubmitBtn" class="btn btn-brand btn-sm" type="button">☁️ ডকুমেন্ট আপলোড করুন →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="filter-chip active" type="button" data-doc-cat="ALL">সব ডকুমেন্ট</button>
+            <button class="filter-chip" type="button" data-doc-cat="LEGAL">📜 লিগ্যাল ও নীতিমালা</button>
+            <button class="filter-chip" type="button" data-doc-cat="GUIDE">📘 গাইড ও স্পেক</button>
+            <button class="filter-chip" type="button" data-doc-cat="PROJECT">💼 প্রজেক্ট ফাইল</button>
+            <button class="filter-chip" type="button" data-doc-cat="KYC">🧾 KYC ডকুমেন্ট</button>
+            <button class="filter-chip" type="button" data-doc-cat="REPORT">📊 রিপোর্ট</button>
+          </div>
+
+          <div id="docsListGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;"></div>
+        </section>
+
         <!-- ==================== ট্যাব ৯: 🐍 পাইথন বট হাব (লোকাল + ব্রাউজার + অনলাইন Pyodide + ক্লাউড) ==================== -->
         <section id="tab-pybot" class="tab-panel">
           <div class="easy-tip-bar">🐍 পাইথন বট হাব: ১) লোকাল Python 3.12 বট দিয়ে সার্ভার মনিটরিং ও হ্যান্ডশেক → ২)
@@ -4226,7 +4285,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© ২০২৬ অমনিওয়ার্ক এরিনা (mdaminulislamasif) • <strong>v7.0 Final Release</strong> — সর্বস্বত্ব সংরক্ষিত</span>
+          <span>© ২০২৬ অমনিওয়ার্ক গ্লোবাল মার্কেটপ্লেস (OmniWork) • <strong>Production v22.0 Full-Stack Cloud</strong> — সর্বস্বত্ব সংরক্ষিত</span>
           <span>নিরাপদ পেমেন্ট ও নীতিমালা: বিকাশ (01773860372) • SSLCommerz Ready • Privacy &amp; Refund Protected</span>
         </div>
       </footer>
@@ -4478,8 +4537,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
     </div>
   </div>
 
-  <!-- ==================== রিয়েলিস্টিক গেমিং ডেস্কটপ টাস্ক বার (Task Bar) ==================== -->
-  <div id="omniTaskbar" class="omni-taskbar" role="toolbar" aria-label="অমনিওয়ার্ক টাস্ক বার">
+  <!-- ==================== রিয়েলিস্টিক ডেস্কটপ টাস্ক বার (ক্লিন ভিউয়ের জন্য ডিফল্ট হাইড — সেটিংস থেকে অন করা যাবে) ==================== -->
+  <div id="omniTaskbar" class="omni-taskbar hidden" role="toolbar" aria-label="অমনিওয়ার্ক টাস্ক বার">
     <button class="tb-app-btn active" type="button" data-tb-tab="explore" onclick="switchTab('explore')">🏠 হোম</button>
     <button class="tb-app-btn" type="button" data-tb-tab="unified-hub" onclick="switchTab('unified-hub')">🎛️ ইউনিফায়েড</button>
     <button class="tb-app-btn" type="button" data-tb-tab="messages" onclick="switchTab('messages')">💬 মেসেজ <span id="tbUnreadMsgBadge" style="font-size:10px;">লাইভ</span></button>
@@ -4656,14 +4715,14 @@ const site = "mdaminulislamasif.github.io";</textarea>
           <h3 class="panel-title" style="font-size:18px;">🎮 অমনিওয়ার্ক এরিনায় স্বাগতম</h3>
           <p class="panel-sub" style="margin:0;">পাসওয়ার্ড দিয়ে লগইন করুন অথবা <strong>📧 ইমেইল OTP</strong> ট্যাবে যেকোনো ইমেইল দিয়ে ১ ক্লিকে ঢুকুন!</p>
         </div>
-        <div class="row-actions">
-          <button class="btn btn-brand btn-sm" type="button" onclick="fillDemo('admin@omniwork.local','Admin@1234')">👑
-            সুপার অ্যাডমিন</button>
-          <button class="btn btn-primary btn-sm" type="button"
-            onclick="fillDemo('seller@omniwork.local','Seller@1234')">💼 ভেরিফায়েড সেলার</button>
-          <button class="btn btn-outline btn-sm" type="button"
-            onclick="fillDemo('buyer@omniwork.local','Buyer@1234')">🛒 বায়ার</button>
-        </div>
+        <details style="margin:2px 0;">
+          <summary class="small muted" style="cursor:pointer;">🔑 অ্যাডমিন / টেস্ট অ্যাকাউন্ট কুইক অ্যাক্সেস</summary>
+          <div class="row-actions" style="margin-top:8px;">
+            <button class="btn btn-brand btn-sm" type="button" onclick="fillDemo('admin@omniwork.local','Admin@1234')">👑 সুপার অ্যাডমিন</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="fillDemo('seller@omniwork.local','Seller@1234')">💼 সেলার</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="fillDemo('buyer@omniwork.local','Buyer@1234')">🛒 বায়ার</button>
+          </div>
+        </details>
         <label class="field">ইমেইল, বিকাশ নম্বর অথবা ইউজারনেম<input id="loginEmail" type="text"
             value="admin@omniwork.local" placeholder="email@gmail.com বা 017XXXXXXXX" /></label>
         <label class="field">পাসওয়ার্ড
@@ -5225,6 +5284,48 @@ const site = "mdaminulislamasif.github.io";</textarea>
     </form>
   </aside>
 
+  <!-- ==================== ডকুমেন্ট প্রিভিউ মোডাল (v22.0) ==================== -->
+  <div id="docPreviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Document Preview">
+    <div class="modal-card modal-lg">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 id="docPreviewTitle" style="margin:0;">ডকুমেন্ট প্রিভিউ</h3>
+          <div id="docPreviewMeta" class="small muted" style="margin-top:3px;"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm close-modal-btn" type="button">✕</button>
+      </div>
+      <div id="docPreviewBody"></div>
+      <div class="row-actions" style="justify-content:flex-end;margin-top:12px;gap:8px;">
+        <a id="docPreviewDownloadBtn" class="btn btn-brand btn-sm" href="#" target="_blank" rel="noopener">📥 ডাউনলোড করুন</a>
+        <button class="btn btn-outline btn-sm close-modal-btn" type="button">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ভেরিফায়েড ফ্রিল্যান্সার প্রোফাইল মোডাল (v22.0) ==================== -->
+  <div id="sellerProfileModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Verified Seller Profile">
+    <div class="modal-card modal-lg">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="spAvatar" class="avatar" style="width:52px;height:52px;font-size:20px;">S</div>
+          <div>
+            <h3 id="spName" style="margin:0;">@seller</h3>
+            <span id="spRolePill" class="pill pill-green" style="margin-top:4px;">VERIFIED PRO</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm close-modal-btn" type="button">✕</button>
+      </div>
+      <p id="spBio" class="small" style="margin:0 0 8px;line-height:1.6;"></p>
+      <div class="small muted" style="margin-bottom:12px;"><strong>স্কিলসমূহ:</strong> <span id="spSkills"></span></div>
+      <div class="row-actions" style="gap:8px;margin-bottom:14px;">
+        <button id="spChatBtn" class="btn btn-brand btn-sm" type="button">💬 সরাসরি চ্যাট করুন</button>
+        <button id="spMailBtn" class="btn btn-outline btn-sm" type="button">📧 ইমেইল পাঠান</button>
+      </div>
+      <strong style="font-size:13px;">🛍️ এই ফ্রিল্যান্সারের লাইভ সার্ভিসসমূহ</strong>
+      <div id="spGigsList" class="stack-list" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
   <!-- ==================== রাইট-সাইড স্লাইডিং অ্যাক্টিভিটি ড্রয়ার (v20.1) ==================== -->
   <div id="slidingActivityBackdrop" class="sa-drawer-backdrop hidden" aria-hidden="true"></div>
   <aside id="slidingActivityDrawer" class="sa-drawer" aria-label="স্লাইডিং অ্যাক্টিভিটি প্যানেল">
@@ -5297,6 +5398,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./pro-apps-suite.js"></script>
   <script src="./oauth-providers-engine.js"></script>
   <script src="./card-payment-gateway.js"></script>
+  <script src="./documents-and-ux.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

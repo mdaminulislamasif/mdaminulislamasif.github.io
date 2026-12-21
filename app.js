@@ -402,7 +402,7 @@ function renderGigs() {
       </div>
       <div class="gig-body">
         <div>
-          <div class="seller-row">
+          <div class="seller-row" style="cursor:pointer;" title="ভেরিফায়েড ফ্রিল্যান্সার প্রোফাইল দেখুন" onclick="event.stopPropagation();window.OmniDocs && window.OmniDocs.openSellerProfile('${esc(g.sellerUsername)}')">
             <div class="avatar">${esc((g.sellerUsername || "S")[0].toUpperCase())}</div>
             <strong>@${esc(g.sellerUsername)}</strong>
             <span class="pill pill-green" style="margin-left:auto;">${lvlBadge}</span>

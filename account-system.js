@@ -127,7 +127,13 @@
       ]);
       const me = meRes.user;
       const accs = dirRes.accounts || [];
-      const c = dirRes.counts || {};
+      const c = dirRes.counts || {
+        total: accs.length,
+        active: accs.filter((a) => (a.accountStatus || "ACTIVE") === "ACTIVE").length,
+        onHold: accs.filter((a) => a.accountStatus === "ON_HOLD").length,
+        sellers: accs.filter((a) => ["SELLER", "PERSONAL", "AGENCY_OWNER"].includes(a.role)).length,
+        buyers: accs.filter((a) => ["BUYER", "PERSONAL"].includes(a.role)).length
+      };
 
       if ($("accTotalCount")) $("accTotalCount").textContent = c.total ?? accs.length;
       if ($("accActiveCount")) $("accActiveCount").textContent = c.active ?? 0;
@@ -147,6 +153,7 @@
       if ($("myProfileSummary")) {
         if (meFull) {
           const isHold = meFull.accountStatus === "ON_HOLD";
+          const emailOk = Boolean(meFull.bindings?.emailVerified);
           $("myProfileSummary").innerHTML = `
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
               <div class="avatar" style="width:48px;height:48px;font-size:19px;">${esc((meFull.username || "U")[0].toUpperCase())}</div>
@@ -154,10 +161,12 @@
                 <strong style="font-size:16px;">${esc(meFull.fullName)} (@${esc(meFull.username)})</strong><br/>
                 <span class="pill pill-blue">${ROLE_LABELS[meFull.role] || esc(meFull.role)}</span>
                 <span class="pill ${isHold ? "pill-red" : "pill-green"}">${isHold ? "⏸️ ON HOLD" : "✅ ACTIVE"}</span>
+                <span class="pill ${emailOk ? "pill-green" : "pill-warn"}">${emailOk ? "📧 ইমেইল ভেরিফায়েড ✓" : "⚠️ ইমেইল ভেরিফাই বাকি"}</span>
                 ${meFull.githubHandle ? `<a class="pill pill-blue" href="https://github.com/${encodeURIComponent(meFull.githubHandle)}" target="_blank" rel="noopener">🐙 @${esc(meFull.githubHandle)}</a>` : ""}
               </div>
             </div>
             <div class="row-actions">
+              ${!emailOk ? `<button class="btn btn-brand btn-sm" type="button" onclick="switchAccountSubTab('mail');resendPhpOtp();">📧 এখনই ইমেইল OTP ভেরিফাই করো</button>` : ""}
               <button class="btn btn-outline btn-sm" type="button" onclick="toggleMyAccountHold('${isHold ? "RELEASE_HOLD" : "PUT_HOLD"}')">
                 ${isHold ? "✅ আমার অ্যাকাউন্ট হোল্ড ছাড়ো" : "⏸️ নিরাপত্তা হোল্ড (Account Hold) দাও"}
               </button>
@@ -291,15 +300,22 @@
   }
 
   root.connectExternalProvider = async function (provider) {
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "");
+    const activeUser = root.state?.user || cachedMe;
+    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (activeUser?.email || "");
+    // If user is not logged in yet, seamlessly sign in + bind with 1-click OAuth on real D1!
+    if (!activeUser) {
+      if ($("multiProvEmailInput") && email) $("multiProvEmailInput").value = email;
+      return root.oauthBoundLogin(provider);
+    }
     if (!email || !email.includes("@")) {
       return toast("আগে সঠিক ইমেইল ঠিকানা (Gmail / Apple / Outlook / Yahoo / Custom) লিখুন।");
     }
     try {
       const res = await api("/api/v1/accounts/bind", {
         method: "POST",
-        body: JSON.stringify({ type: "provider", provider, email, handle: provider === "github" ? (cachedMe?.githubHandle || "") : "" })
+        body: JSON.stringify({ type: "provider", provider, email, handle: provider === "github" ? (activeUser?.githubHandle || "") : "" })
       });
+      if (res.user && root.state) root.state.user = res.user;
       if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = res.message;
       if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 ${provider.toUpperCase()} বাইন্ড সম্পন্ন`, `ইমেইল: ${email}`);
       toast(res.message || `✅ ${provider.toUpperCase()} বাইন্ড হয়েছে!`);
@@ -317,6 +333,7 @@
         method: "POST",
         body: JSON.stringify({ type: "provider", provider })
       });
+      if (res.user && root.state) root.state.user = res.user;
       toast(res.message || `🔌 ${provider.toUpperCase()} আনবাইন্ড হয়েছে।`);
       await renderConnectedProviders();
       await refreshAccountCenter();

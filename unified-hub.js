@@ -298,6 +298,7 @@
       });
       const pd = await pr.json();
       if (!pr.ok) throw new Error(pd.error || "আগে লগইন করুন।");
+      if (pd.user && root.state) root.state.user = pd.user;
 
       // 2) Bind email with uniqueness check if changed
       if (email && email.includes("@")) {
@@ -308,6 +309,7 @@
         });
         const ed = await er.json();
         if (!er.ok) throw new Error(ed.error);
+        if (ed.user && root.state) root.state.user = ed.user;
       }
 
       // 3) Bind bKash with strict per-user conflict check & OTP verification
@@ -320,6 +322,7 @@
         });
         const bd = await br.json();
         if (!br.ok) throw new Error(bd.error);
+        if (bd.user && root.state) root.state.user = bd.user;
         if (bd.demoOtp) {
           otpNote = ` — যাচাই OTP: ${bd.demoOtp}`;
           if ($("uhBindOtpInput")) $("uhBindOtpInput").value = bd.demoOtp;
@@ -349,6 +352,7 @@
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
+      if (d.user && root.state) root.state.user = d.user;
       if ($("uhBindOtpInput")) $("uhBindOtpInput").value = "";
       if ($("uhBindOtpRow")) $("uhBindOtpRow").classList.add("hidden");
       if (root.OmniActivity) root.OmniActivity.log("SECURITY", "✅ অ্যাকাউন্ট বাইন্ডিং OTP ভেরিফায়েড", d.message);
@@ -363,7 +367,10 @@
   async function toggleBindProvider(provider) {
     const db = loadDb();
     const user = getActiveUser(db);
-    if (!user) return toast("প্রোভাইডার বাইন্ড করতে আগে লগইন করুন।");
+    if (!user) {
+      if (typeof root.oauthBoundLogin === "function") return root.oauthBoundLogin(provider);
+      return toast("প্রোভাইডার বাইন্ড করতে আগে লগইন করুন।");
+    }
     const email = ($("uhBindEmail")?.value || user.email || "").trim().toLowerCase();
     const linked = getUserProviders(user).some((x) => x.provider === provider);
     try {
@@ -375,6 +382,7 @@
         });
         const d = await r.json();
         if (!r.ok) throw new Error(d.error);
+        if (d.user && root.state) root.state.user = d.user;
         toast(d.message);
       } else {
         const r = await fetch("/api/v1/accounts/bind", {
@@ -384,6 +392,7 @@
         });
         const d = await r.json();
         if (!r.ok) throw new Error(d.error);
+        if (d.user && root.state) root.state.user = d.user;
         toast(d.message);
       }
       if (typeof root.refreshAccountCenter === "function") await root.refreshAccountCenter();

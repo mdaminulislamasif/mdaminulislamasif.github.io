@@ -96,6 +96,15 @@
             </svg>
             <span>🏠 হোম ও মার্কেটপ্লেস</span>
           </button>
+          <button class="side-btn" data-tab="shopify-store" style="border-color:rgba(16,185,129,0.55);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>🛒 Shopify প্রো স্টোর</span>
+            <span class="side-pill">SHOP</span>
+          </button>
           <button class="side-btn" data-tab="all-hubs" style="border-color:var(--brand);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -391,6 +400,10 @@
             <nav class="site-nav" aria-label="মূল নেভিগেশন">
               <button class="nav-link active" type="button" data-nav-tab="explore"
                 onclick="switchTab('explore')">মার্কেটপ্লেস</button>
+              <button class="nav-link" type="button" data-nav-tab="shopify-store"
+                onclick="switchTab('shopify-store')">🛒 স্টোর</button>
+              <button id="navShopCartBtn" class="nav-link" type="button"
+                onclick="OmniShopifyPro.openCartDrawer()" title="শপিং কার্ট খুলুন">🛍️ কার্ট <span id="navShopCartCount" class="pill pill-green" style="font-size:10px;padding:1px 6px;margin-left:3px;">0</span></button>
               <button class="nav-link" type="button" data-nav-tab="jobs" onclick="switchTab('jobs')">জব বোর্ড</button>
               <button class="nav-link" type="button" data-nav-tab="messages" onclick="switchTab('messages')">মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
               <button class="nav-link" type="button" data-nav-tab="escrow" onclick="switchTab('escrow')">অর্ডার ও এসক্রো</button>
@@ -4361,6 +4374,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="masterLibrariesRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ২৭: 🛒 Shopify-Pro অ্যাডভান্সড কমার্স ইঞ্জিন (v26.0) ==================== -->
+        <section id="tab-shopify-store" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>🛒 Shopify-Pro অ্যাডভান্সড কমার্স ও স্টোরফ্রন্ট ইঞ্জিন</h1>
+              <p>মাল্টি-ভ্যারিয়েন্ট প্রোডাক্ট ক্যাটালগ, লাইভ স্লাইড-ওভার কার্ট, ডিসকাউন্ট কুপন, ডাবল-এন্ট্রি কার্ড/বিকাশ/এসক্রো চেকআউট, অর্ডার ফুলফিলমেন্ট, ট্যাক্স ইনভয়েস ও কনভার্শন অ্যানালিটিক্স—সবকিছু রিয়েল Cloudflare D1 SQL-এ!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">⚡ Shopify Plus Engine (v26.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniShopifyPro.setView('products')">➕ প্রোডাক্ট যোগ</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniShopifyPro.openCartDrawer()">🛒 কার্ট (<span id="shopDrawerCount">0</span>)</button>
+            </div>
+          </div>
+          <div id="shopifyProRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5506,6 +5535,19 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div id="slidingActivityList" class="sa-drawer-body"></div>
   </aside>
 
+  <!-- ==================== Shopify-Pro স্লাইড-ওভার কার্ট ও এক্সপ্রেস চেকআউট ড্রয়ার (v26.0) ==================== -->
+  <div id="shopifyCartBackdrop" class="sa-drawer-backdrop hidden" aria-hidden="true" onclick="OmniShopifyPro.closeCartDrawer()"></div>
+  <aside id="shopifyCartDrawer" class="sa-drawer" aria-label="Shopify Shopping Cart">
+    <div class="sa-drawer-head">
+      <div>
+        <strong style="font-size:1rem;">🛒 শপিং কার্ট ও এক্সপ্রেস চেকআউট</strong>
+        <div class="small muted" style="font-size:11.5px;">Cloudflare D1 • ডাবল-এন্ট্রি লেজার • অটো Gmail ইনভয়েস</div>
+      </div>
+      <button class="btn btn-outline btn-sm" type="button" onclick="OmniShopifyPro.closeCartDrawer()" title="বন্ধ করুন">✕</button>
+    </div>
+    <div id="shopifyCartItemsBox" class="sa-drawer-body" style="padding:14px;"></div>
+  </aside>
+
   <script src="./algorithms.js"></script>
   <script src="./rules-guidelines.js"></script>
   <script src="./github-cloud-engine.js"></script>
@@ -5545,6 +5587,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./hermes-ai-advanced.js"></script>
   <script src="./jarvis-power-book.js"></script>
   <script src="./master-libraries-hub.js"></script>
+  <script src="./shopify-pro-engine.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

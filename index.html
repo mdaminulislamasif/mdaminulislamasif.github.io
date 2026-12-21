@@ -2718,6 +2718,53 @@ const site = "mdaminulislamasif.github.io";</textarea>
             </div>
           </div>
 
+          <!-- ==================== লাইভ DNS (Cloudflare 1.1.1.1 DoH) ও কাস্টম ডোমেইন বাইন্ডিং সেন্টার (v18.1) ==================== -->
+          <div id="dnsCenterPanel" class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">🌐 লাইভ DNS (Cloudflare 1.1.1.1 DoH) ও কাস্টম ডোমেইন বাইন্ডিং সেন্টার</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">যেকোনো ডোমেইনের রিয়েল A, AAAA, CNAME, MX, TXT (SPF/DMARC), NS ও DNSSEC চেক করুন এবং কাস্টম ডোমেইনের সম্পূর্ণ DNS রেকর্ড তৈরি করুন!</p>
+              </div>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('mdaminulislamasif.github.io')">🐙 সাইট DNS চেক</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('omniwork-arena-api.omniwork-arena-api.workers.dev')">⚡ API DNS চেক</button>
+              </div>
+            </div>
+            <div class="two-col" style="align-items:start;">
+              <div>
+                <h4 style="margin:0 0 8px;">🔍 ১. লাইভ রিয়েল-টাইম DNS লুকআপ</h4>
+                <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                  <input id="dnsLookupDomainInput" type="text" value="mdaminulislamasif.github.io" placeholder="যেকোনো ডোমেইন লিখুন..." style="flex:1;min-width:170px;" />
+                  <select id="dnsLookupTypeSelect" style="width:92px;">
+                    <option value="ALL">ALL</option>
+                    <option value="A">A</option>
+                    <option value="AAAA">AAAA</option>
+                    <option value="CNAME">CNAME</option>
+                    <option value="MX">MX</option>
+                    <option value="TXT">TXT</option>
+                    <option value="NS">NS</option>
+                    <option value="CAA">CAA</option>
+                  </select>
+                  <button id="dnsLookupBtn" class="btn btn-brand btn-sm" type="button">🔍 DNS চেক</button>
+                </div>
+                <div id="dnsLookupResultBox" class="stack-list">
+                  <p class="small muted" style="margin:0;">উপরের '🔍 DNS চেক' বাটনে ক্লিক করে রিয়েল Cloudflare 1.1.1.1 DNS রেকর্ড দেখুন।</p>
+                </div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 8px;">⚙️ ২. কাস্টম ডোমেইন DNS জেনারেটর (GitHub + API + Email)</h4>
+                <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                  <input id="dnsCustomDomainInput" type="text" placeholder="যেমন: omniworkbd.com বা yourbrand.xyz" style="flex:1;min-width:170px;" />
+                  <button id="dnsGenPlanBtn" class="btn btn-primary btn-sm" type="button">📋 DNS রেকর্ড বানাও</button>
+                  <button id="dnsSaveDomainBtn" class="btn btn-outline btn-sm" type="button">💾 D1-এ সেভ</button>
+                </div>
+                <div id="dnsPlanResultBox" class="stack-list">
+                  <p class="small muted" style="margin:0;">যেকোনো ডোমেইন লিখলেই GitHub Pages (`A` x4 + `www CNAME`), Worker API (`api CNAME`) এবং ইমেইল (`SPF` + `DMARC`) রেকর্ড অটো তৈরি হবে।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ==================== ক্লিয়ার সার্ভার বাইন্ডিং ও Google OAuth কনফিগ (v14.0) ==================== -->
           <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
             <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -4599,6 +4646,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./creator-academy-hub.js"></script>
   <script src="./global-country-engine.js"></script>
   <script src="./owner-full-control.js"></script>
+  <script src="./dns-center.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

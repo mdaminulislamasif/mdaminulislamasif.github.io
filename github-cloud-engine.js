@@ -88,6 +88,8 @@
     "POST:/api/v1/owner/settings",
     "POST:/api/v1/owner/create-account",
     "POST:/api/v1/owner/user-control",
+    "GET:/api/v1/dns/lookup",
+    "POST:/api/v1/dns/domain-plan",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",

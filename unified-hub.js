@@ -304,12 +304,13 @@
   async function saveAccountBinding() {
     const name = ($("uhBindName")?.value || "").trim();
     const email = ($("uhBindEmail")?.value || "").trim().toLowerCase();
-    const bkash = ($("uhBindBkash")?.value || "").replace(/\D/g, "");
+    const bkash = ($("uhBindBkash")?.value || "").trim();
     const gh = ($("uhBindGithub")?.value || "").trim().replace(/^@/, "");
     const payout = $("uhBindPayout")?.value || "bKash";
 
-    if (bkash && !/^01[3-9]\d{8}$/.test(bkash)) {
-      return toast("⚠️ সঠিক ১১ ডিজিটের বিকাশ নম্বর দিন (যেমন 017XXXXXXXX)।");
+    const bkDigits = bkash.replace(/\D/g, "");
+    if (bkash && !(bkDigits.length >= 7 && bkDigits.length <= 15)) {
+      return toast("⚠️ সঠিক ফোন/ওয়ালেট নম্বর দিন (BD: 017XXXXXXXX বা গ্লোবাল: +1 / +44 / +91...)।");
     }
     try {
       // 1) Update profile name & github via API

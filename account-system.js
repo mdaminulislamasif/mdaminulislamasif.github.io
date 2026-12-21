@@ -229,7 +229,7 @@
               username: ($("inlineRegUser")?.value || "").trim(),
               fullName: ($("inlineRegName")?.value || "").trim(),
               email: ($("inlineRegEmail")?.value || "").trim(),
-              bkashNumber: ($("inlineRegBkash")?.value || "").replace(/\D/g, ""),
+              bkashNumber: ($("inlineRegBkash")?.value || "").trim(),
               payoutMethod: $("inlineRegPayout")?.value || "bKash",
               password: $("inlineRegPass")?.value || "",
               role: $("inlineRegRole")?.value || "PERSONAL",

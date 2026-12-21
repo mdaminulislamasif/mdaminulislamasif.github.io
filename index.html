@@ -373,6 +373,7 @@
             <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার">💬</button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
               title="কুইক সেটিংস ও পারমিশন">⚙️</button>
+            <select id="globalCountrySelect" class="theme-select" title="দেশ ও কারেন্সি নির্বাচন করুন (অটো-ডিটেক্ট)" style="max-width:138px;padding:6px 8px;font-size:12px;"></select>
             <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
             <button class="btn btn-bkash btn-sm" type="button"
               onclick="openBkashModal('হোস্টিং / সার্ভিস বিকাশ পেমেন্ট', 499)">💗 বিকাশ পে</button>
@@ -2677,6 +2678,19 @@ const site = "mdaminulislamasif.github.io";</textarea>
             </div>
           </div>
 
+          <!-- ==================== গ্লোবাল মাল্টি-কান্ট্রি ও Resend রিয়েল ইমেইল কন্ট্রোল (v16.0) ==================== -->
+          <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">🌍 গ্লোবাল মাল্টি-কান্ট্রি অটো-সিস্টেম ও রিয়েল Resend ইমেইল (২০ দেশ + Global)</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">পৃথিবীর যেকোনো দেশ থেকে ঢুকলেই Cloudflare Edge অটো দেশ শনাক্ত করে সেই দেশের কারেন্সি, ফোন কোড ও লোকাল পেমেন্ট গেটওয়ে চালু করবে — আপনি যেকোনো দেশ থেকে কন্ট্রোল করতে পারবেন!</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniGlobal.selectCountry('BD')">🇧🇩 বাংলাদেশ</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniGlobal.selectCountry('GLOBAL')">🌐 Global USD</button>
+            </div>
+            <div id="globalCountryControlBox"></div>
+          </div>
+
           <!-- ==================== ক্লিয়ার সার্ভার বাইন্ডিং ও Google OAuth কনফিগ (v14.0) ==================== -->
           <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
             <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -3886,8 +3900,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-ghost btn-sm" type="button" style="padding:4px 6px;font-size:12px;" onclick="openAuthModal('otp')">📧 ইমেইল OTP দিয়ে পাসওয়ার্ড ছাড়াই লগইন / রিসেট →</button>
         </div>
-        <label class="field">💗 বিকাশ নম্বর (ঐচ্ছিক — অটো প্রোফাইল ও পেমেন্ট সেভের জন্য)<input id="loginBkash"
-            type="text" placeholder="যেমন 01773860372" maxlength="11" /></label>
+        <label class="field">📱 ফোন / ওয়ালেট নম্বর (ঐচ্ছিক — BD বা যেকোনো দেশের নম্বর)<input id="loginBkash"
+            type="text" placeholder="🇧🇩 01773860372 বা +1 / +44 / +91..." maxlength="18" /></label>
         <div style="border-top:1px solid var(--border);padding-top:10px;">
           <div class="small muted" style="margin-bottom:6px;font-weight:700;">🔗 ১-ক্লিক সোশ্যাল সাইন ইন (অটো অ্যাকাউন্ট ও বাইন্ডিং):</div>
           <div class="row-actions" style="gap:6px;">
@@ -3948,8 +3962,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
           <input id="otpLoginEmail" type="email" placeholder="yourname@gmail.com" />
         </label>
         <div class="field-grid-2">
-          <label class="field">💗 বিকাশ নম্বর (ঐচ্ছিক)
-            <input id="otpLoginBkash" type="text" placeholder="017XXXXXXXX" maxlength="11" />
+          <label class="field">📱 ফোন / ওয়ালেট নম্বর (ঐচ্ছিক — যেকোনো দেশ)
+            <input id="otpLoginBkash" type="text" placeholder="017XXXXXXXX বা +1 / +44..." maxlength="18" />
           </label>
           <label class="field">অ্যাকাউন্ট রোল
             <select id="otpLoginRole">
@@ -3992,8 +4006,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <label class="field">ইমেইল ঠিকানা (Gmail / Apple / Outlook / Yahoo)<input id="regEmail" type="email"
             placeholder="rafi@gmail.com" /></label>
         <div class="field-grid-2">
-          <label class="field">💗 বিকাশ নম্বর (১১ ডিজিট — পেমেন্ট ও উত্তোলনের জন্য)<input id="regBkash" type="text"
-              placeholder="017XXXXXXXX" maxlength="11" /></label>
+          <label class="field">📱 ফোন / ওয়ালেট নম্বর (BD বা যেকোনো দেশের নম্বর)<input id="regBkash" type="text"
+              placeholder="017XXXXXXXX বা +1 / +44 / +91..." maxlength="18" /></label>
           <label class="field">পছন্দের পেমেন্ট মাধ্যম
             <select id="regPayoutMethod">
               <option value="bKash">💗 বিকাশ (bKash)</option>
@@ -4431,6 +4445,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./auto-res.js"></script>
   <script src="./hermes-ai.js"></script>
   <script src="./creator-academy-hub.js"></script>
+  <script src="./global-country-engine.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

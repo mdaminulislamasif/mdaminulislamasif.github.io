@@ -30,6 +30,7 @@
   const REAL_JWT_KEY = "omniwork_cf_d1_jwt_v90";
   const REAL_D1_ROUTES = new Set([
     "GET:/api/v1/health",
+    "GET:/api/v1/geo/config",
     "GET:/api/v1/server/binding",
     "GET:/api/v1/auth/me",
     "POST:/api/v1/auth/register",

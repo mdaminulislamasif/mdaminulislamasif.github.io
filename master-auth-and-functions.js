@@ -323,7 +323,7 @@
   async function verifyModalEmailOtp() {
     const email = ($("otpLoginEmail")?.value || "").trim().toLowerCase();
     const otp = ($("otpCodeInput")?.value || "").trim();
-    const bkashNumber = ($("otpLoginBkash")?.value || "").replace(/\D/g, "");
+    const bkashNumber = ($("otpLoginBkash")?.value || "").trim();
     const role = $("otpLoginRole")?.value || "PERSONAL";
     const isReset = Boolean($("otpResetModeToggle")?.checked);
     const newPassword = $("otpNewPassInput")?.value || "";

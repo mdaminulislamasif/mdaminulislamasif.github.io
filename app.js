@@ -72,6 +72,9 @@ function esc(val) {
 }
 
 function fmtMoney(usd) {
+  if (window.OmniGlobal && typeof window.OmniGlobal.formatMoney === "function") {
+    return window.OmniGlobal.formatMoney(usd);
+  }
   const num = Number(usd) || 0;
   if (state.currency === "BDT") return `৳${Math.round(num * state.fxRate).toLocaleString()}`;
   return `$${num.toFixed(2)}`;
@@ -1260,7 +1263,7 @@ async function handleLoginSubmit() {
       body: JSON.stringify({
         email: emailVal,
         password: passVal,
-        bkashNumber: ($("loginBkash")?.value || "").replace(/\D/g, ""),
+        bkashNumber: ($("loginBkash")?.value || "").trim(),
         _hp_website: ""
       })
     });
@@ -1292,7 +1295,7 @@ async function handleRegisterSubmit() {
         username: ($("regUser")?.value || "").trim(),
         fullName: ($("regName")?.value || "").trim(),
         email: ($("regEmail")?.value || "").trim(),
-        bkashNumber: ($("regBkash")?.value || "").replace(/\D/g, ""),
+        bkashNumber: ($("regBkash")?.value || "").trim(),
         payoutMethod: $("regPayoutMethod")?.value || "bKash",
         password: $("regPass")?.value || "",
         role: $("regRole")?.value || "PERSONAL",

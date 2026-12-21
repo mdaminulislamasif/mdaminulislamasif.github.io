@@ -100,6 +100,8 @@
     "POST:/api/v1/dns/domain-plan",
     "POST:/api/v1/mail/send",
     "GET:/api/v1/mail/logs",
+    "POST:/api/v1/payments/card-checkout",
+    "GET:/api/v1/payments/list",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",
@@ -286,8 +288,10 @@
         }
       },
       gatewaysEnabled: {
-        Stripe: true, PayPal: true, Payoneer: true, Wise: true,
-        SSLCommerz: true, bKash: true, Nagad: true, LocalBankEFT: true
+        VisaCard: true, MasterCard: true, DebitCard: true, CreditCard: true, AmexCard: true,
+        ApplePay: true, GooglePay: true,
+        bKash: true, Nagad: true, Rocket: true, Upay: true, SSLCommerz: true,
+        Stripe: true, PayPal: true, Payoneer: true, Wise: true, LocalBankEFT: true
       },
       algorithms: {
         alg1_gigWeights: { bm25: 0.30, conversion: 0.22, bayesian: 0.20, onTime: 0.12, replySpeed: 0.08, freshness: 0.05, sellerLevel: 0.03 },

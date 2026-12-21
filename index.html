@@ -409,6 +409,7 @@
               title="কুইক সেটিংস ও পারমিশন"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button>
             <select id="globalCountrySelect" class="theme-select" title="দেশ ও কারেন্সি নির্বাচন করুন (অটো-ডিটেক্ট)" style="max-width:138px;padding:6px 8px;font-size:12px;"></select>
             <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
+            <button id="hdrCardPayBtn" class="btn btn-primary btn-sm" type="button" title="Visa, MasterCard, Debit ও Credit কার্ড পেমেন্ট">💳 কার্ড পে</button>
             <button class="btn btn-bkash btn-sm" type="button"
               onclick="openBkashModal('হোস্টিং / সার্ভিস বিকাশ পেমেন্ট', 499)">💗 বিকাশ পে</button>
             <button id="openAuthBtn" class="btn btn-brand btn-sm" type="button">লগইন / জয়েন</button>
@@ -480,10 +481,21 @@
                 <span>•</span>
                 <span>ডলার রেট: <strong id="kpiFx">৳120</strong></span>
                 <select id="gatewaySelect" class="hero-gw-select" title="পেমেন্ট মাধ্যম">
-                  <option value="bKash">বিকাশ (BDT)</option>
-                  <option value="SSLCommerz">SSLCommerz / নগদ</option>
-                  <option value="Stripe">Stripe (USD)</option>
-                  <option value="PayPal">PayPal (USD)</option>
+                  <option value="VisaCard">💳 Visa Card (Credit / Debit)</option>
+                  <option value="MasterCard">💳 MasterCard (Credit / Debit)</option>
+                  <option value="DebitCard">💳 Debit Card (BD / Global)</option>
+                  <option value="CreditCard">💳 Credit Card (BD / Global)</option>
+                  <option value="AmexCard">💳 American Express (Amex)</option>
+                  <option value="bKash">💗 বিকাশ (bKash BDT)</option>
+                  <option value="Nagad">🟠 নগদ (Nagad BDT)</option>
+                  <option value="Rocket">🟣 রকেট (Rocket DBBL)</option>
+                  <option value="Upay">🔵 উপায় (Upay BDT)</option>
+                  <option value="SSLCommerz">🛡️ SSLCommerz (সব BD কার্ড/MFS)</option>
+                  <option value="Stripe">⚡ Stripe (Global USD)</option>
+                  <option value="PayPal">🅿️ PayPal (Global)</option>
+                  <option value="Payoneer">🌐 Payoneer</option>
+                  <option value="Wise">⚡ Wise</option>
+                  <option value="LocalBankEFT">🏦 Local Bank EFT</option>
                 </select>
               </div>
             </div>
@@ -4336,6 +4348,89 @@ const site = "mdaminulislamasif.github.io";</textarea>
     </div>
   </div>
 
+  <!-- ==================== 💳 ইউনিভার্সাল কার্ড ও অল-পেমেন্ট গেটওয়ে মোডাল (Visa / MasterCard / Debit / Credit / Amex / MFS) (v21.2) ==================== -->
+  <div id="universalCardPayModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Universal Card Payment Gateway">
+    <div class="modal-card modal-lg">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span class="pill pill-green">🔒 PCI-DSS TOKENIZED • 3D SECURE • ALL PAYMENT RAILS</span>
+          <h3 style="margin:6px 0 0;">💳 ইউনিভার্সাল কার্ড ও পেমেন্ট গেটওয়ে (Visa • MasterCard • Debit • Credit)</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm close-modal-btn" type="button">✕</button>
+      </div>
+
+      <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin:10px 0;">
+        <button class="btn btn-brand btn-sm" type="button" data-uc-preset="VISA_DEBIT" onclick="OmniCardPay.pickPreset('VISA','DEBIT')">💳 Visa Debit</button>
+        <button class="btn btn-outline btn-sm" type="button" data-uc-preset="VISA_CREDIT" onclick="OmniCardPay.pickPreset('VISA','CREDIT')">💳 Visa Credit</button>
+        <button class="btn btn-outline btn-sm" type="button" data-uc-preset="MASTERCARD_DEBIT" onclick="OmniCardPay.pickPreset('MASTERCARD','DEBIT')">🟠 MasterCard Debit</button>
+        <button class="btn btn-outline btn-sm" type="button" data-uc-preset="MASTERCARD_CREDIT" onclick="OmniCardPay.pickPreset('MASTERCARD','CREDIT')">🔴 MasterCard Credit</button>
+        <button class="btn btn-outline btn-sm" type="button" data-uc-preset="AMEX_CREDIT" onclick="OmniCardPay.pickPreset('AMEX','CREDIT')">🟢 Amex</button>
+        <button class="btn btn-bkash btn-sm" type="button" onclick="document.getElementById('universalCardPayModal').classList.add('hidden');openBkashModal('মার্কেটপ্লেস পেমেন্ট', 499);">💗 বিকাশ / MFS</button>
+      </div>
+
+      <div class="two-col" style="align-items:start;">
+        <div>
+          <!-- 3D Live Virtual Card Preview -->
+          <div id="ucVirtualCard" style="border-radius:16px;padding:18px 20px;color:#ffffff;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#06b6d4 100%);box-shadow:0 16px 36px rgba(0,0,0,0.45);margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <span style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:0.9;">OMNIWORK SECURE PAY</span>
+              <span id="ucPreviewBrand" style="font-size:13px;font-weight:900;background:rgba(0,0,0,0.28);padding:3px 10px;border-radius:999px;">VISA • DEBIT</span>
+            </div>
+            <div id="ucPreviewNumber" class="mono" style="font-size:18px;letter-spacing:2.5px;font-weight:700;margin-bottom:18px;">•••• •••• •••• ••••</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;">
+              <div><div style="opacity:0.7;font-size:10px;">CARD HOLDER</div><strong id="ucPreviewHolder">YOUR NAME</strong></div>
+              <div><div style="opacity:0.7;font-size:10px;">EXPIRES</div><strong id="ucPreviewExp" class="mono">12/29</strong></div>
+            </div>
+          </div>
+
+          <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <span id="ucLuhnBadge" class="pill pill-outline">🔒 PCI-DSS টোকেনাইজড</span>
+            <button class="btn btn-outline btn-sm" type="button" onclick="OmniCardPay.fillTestCard('VISA')">🧪 Visa টেস্ট</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="OmniCardPay.fillTestCard('MASTERCARD')">🧪 MasterCard টেস্ট</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="OmniCardPay.fillTestCard('AMEX')">🧪 Amex টেস্ট</button>
+          </div>
+
+          <div class="small muted" style="line-height:1.55;">
+            🛡️ <strong>নিরাপত্তা গ্যারান্টি:</strong> আপনার আসল ১৬-ডিজিট কার্ড নম্বর বা CVV কখনোই সার্ভারে বা ডাটাবেজে সেভ হয় না—ব্রাউজারেই টোকেনাইজ হয়ে শুধু শেষ ৪ ডিজিট ও ব্যালেন্সড D1 রসিদ সেভ হয়।
+          </div>
+        </div>
+
+        <div class="stack-list">
+          <div class="field-grid-2">
+            <label class="field">কার্ডের ধরন
+              <select id="ucCardTypeSelect">
+                <option value="DEBIT">💳 ডেবিট কার্ড (Debit Card)</option>
+                <option value="CREDIT">💳 ক্রেডিট কার্ড (Credit Card)</option>
+                <option value="PREPAID">💳 প্রিপেইড / ডুয়াল কারেন্সি কার্ড</option>
+                <option value="VIRTUAL">🌐 ভার্চুয়াল কার্ড</option>
+              </select>
+            </label>
+            <label class="field">পরিমাণ (USD $)<input id="ucAmountUsdInput" type="number" value="25" min="1" /></label>
+          </div>
+          <label class="field">কার্ড নম্বর (Visa / MasterCard / Amex / UnionPay)
+            <input id="ucCardNumberInput" type="text" maxlength="19" autocomplete="off" placeholder="4242 4242 4242 4242" class="mono" />
+          </label>
+          <div class="field-grid-2">
+            <label class="field">মেয়াদ (MM/YY)<input id="ucCardExpInput" type="text" maxlength="5" autocomplete="off" placeholder="12/29" class="mono" /></label>
+            <label class="field">CVV / CVC<input id="ucCardCvvInput" type="password" maxlength="4" autocomplete="off" placeholder="•••" class="mono" /></label>
+          </div>
+          <label class="field">কার্ডহোল্ডারের নাম<input id="ucCardHolderInput" type="text" placeholder="ASIF AHMED" /></label>
+          <div class="field-grid-2">
+            <label class="field">পেমেন্টের উদ্দেশ্য<input id="ucPurposeInput" type="text" value="মার্কেটপ্লেস সার্ভিস / হোস্টিং পেমেন্ট" /></label>
+            <label class="field">রসিদ ইমেইল (Gmail)<input id="ucReceiptEmailInput" type="email" placeholder="yourname@gmail.com" /></label>
+          </div>
+          <p id="ucStatusMsg" class="small" style="color:var(--danger);margin:0;font-weight:700;"></p>
+          <button id="ucSubmitBtn" class="btn btn-brand" type="button" style="width:100%;">🛡️ নিরাপদ কার্ড পেমেন্ট কনফার্ম করো →</button>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;">
+        <strong style="font-size:13px;">🧾 সাম্প্রতিক কার্ড পেমেন্ট রসিদ (Cloudflare D1 ডাবল-এন্ট্রি)</strong>
+        <div id="ucRecentPaymentsBox" class="stack-list" style="margin-top:8px;max-height:150px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 💗 বিকাশ পেমেন্ট ও হোস্টিং চেকআউট ইমুলেটর মোডাল (01773860372) ==================== -->
   <div id="bkashPayModal" class="modal hidden">
     <div class="modal-card bkash-card">
@@ -4706,11 +4801,18 @@ const site = "mdaminulislamasif.github.io";</textarea>
               placeholder="017XXXXXXXX বা +1 / +44 / +91..." maxlength="18" /></label>
           <label class="field">পছন্দের পেমেন্ট মাধ্যম
             <select id="regPayoutMethod">
+              <option value="VisaCard">💳 Visa Card (Debit / Credit)</option>
+              <option value="MasterCard">💳 MasterCard (Debit / Credit)</option>
+              <option value="DebitCard">💳 ব্যাংক ডেবিট কার্ড (Debit Card)</option>
+              <option value="CreditCard">💳 ক্রেডিট কার্ড (Credit Card)</option>
               <option value="bKash">💗 বিকাশ (bKash)</option>
               <option value="Nagad">🟠 নগদ (Nagad)</option>
-              <option value="LocalBankEFT">🏦 বাংলাদেশ ব্যাংক EFT</option>
-              <option value="Payoneer">💳 পেওনিয়ার (Global)</option>
-              <option value="Wise">🌐 ওয়াইজ (Wise)</option>
+              <option value="Rocket">🟣 রকেট (Rocket DBBL)</option>
+              <option value="Upay">🔵 উপায় (Upay)</option>
+              <option value="LocalBankEFT">🏦 বাংলাদেশ ব্যাংক EFT / NPSB</option>
+              <option value="Payoneer">🌐 পেওনিয়ার (Global)</option>
+              <option value="Wise">⚡ ওয়াইজ (Wise)</option>
+              <option value="PayPal">🅿️ পেপাল (PayPal)</option>
             </select>
           </label>
         </div>
@@ -4856,11 +4958,18 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <label class="field">পরিমাণ ($ ডলার)<input id="wdAmount" type="number" step="0.01" value="25" min="1" /></label>
         <label class="field">টাকা তোলার মাধ্যম
           <select id="wdMethod">
-            <option value="bKash">বিকাশ (তাৎক্ষণিক টাকা)</option>
-            <option value="Nagad">নগদ (তাৎক্ষণিক টাকা)</option>
-            <option value="LocalBankEFT">বাংলাদেশ ব্যাংক EFT</option>
-            <option value="Payoneer">পেওনিয়ার (গ্লোবাল)</option>
-            <option value="Wise">ওয়াইজ (গ্লোবাল)</option>
+            <option value="VisaCard">💳 Visa Card (Debit / Credit)</option>
+            <option value="MasterCard">💳 MasterCard (Debit / Credit)</option>
+            <option value="DebitCard">💳 ব্যাংক ডেবিট কার্ড (Debit Card)</option>
+            <option value="CreditCard">💳 ক্রেডিট কার্ড (Credit Card)</option>
+            <option value="bKash">💗 বিকাশ (তাৎক্ষণিক টাকা)</option>
+            <option value="Nagad">🟠 নগদ (তাৎক্ষণিক টাকা)</option>
+            <option value="Rocket">🟣 রকেট (DBBL)</option>
+            <option value="Upay">🔵 উপায় (Upay)</option>
+            <option value="LocalBankEFT">🏦 বাংলাদেশ ব্যাংক EFT / NPSB</option>
+            <option value="Payoneer">🌐 পেওনিয়ার (গ্লোবাল)</option>
+            <option value="Wise">⚡ ওয়াইজ (গ্লোবাল)</option>
+            <option value="PayPal">🅿️ পেপাল (গ্লোবাল)</option>
           </select>
         </label>
       </div>
@@ -5187,6 +5296,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./sliding-activity-engine.js"></script>
   <script src="./pro-apps-suite.js"></script>
   <script src="./oauth-providers-engine.js"></script>
+  <script src="./card-payment-gateway.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

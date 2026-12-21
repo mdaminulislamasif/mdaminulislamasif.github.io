@@ -254,26 +254,46 @@ async function syncGithubRepos(username) {
 }
 $("syncGithubBtn").addEventListener("click", () => syncGithubRepos($("githubUserInput").value));
 
-// Dynamic Gateway Sync
+// Dynamic Gateway Sync (All Cards + MFS + Global Wallets + Banks)
 function syncGatewayUI(gatewaysEnabled) {
   if (!gatewaysEnabled) return;
   const labels = {
-    Stripe: "Stripe (Global USD)", PayPal: "PayPal (Global)", Payoneer: "Payoneer (Global)",
-    Wise: "Wise (Multi-Currency)", SSLCommerz: "SSLCommerz (BD Cards/MFS)",
-    bKash: "bKash (Bangladesh)", Nagad: "Nagad (Bangladesh)", LocalBankEFT: "Local Bank EFT (BD)"
+    VisaCard: "💳 Visa Card (Credit / Debit)",
+    MasterCard: "💳 MasterCard (Credit / Debit)",
+    DebitCard: "💳 Debit Card (BD / Global)",
+    CreditCard: "💳 Credit Card (BD / Global)",
+    AmexCard: "💳 American Express (Amex)",
+    ApplePay: "🍎 Apple Pay",
+    GooglePay: "🟢 Google Pay",
+    bKash: "💗 bKash (Bangladesh)",
+    Nagad: "🟠 Nagad (Bangladesh)",
+    Rocket: "🟣 Rocket (DBBL)",
+    Upay: "🔵 Upay (Bangladesh)",
+    SSLCommerz: "🛡️ SSLCommerz (All BD Cards/MFS)",
+    Stripe: "⚡ Stripe (Global Cards USD)",
+    PayPal: "🅿️ PayPal (Global)",
+    Payoneer: "🌐 Payoneer (Global)",
+    Wise: "⚡ Wise (Multi-Currency)",
+    LocalBankEFT: "🏦 Local Bank EFT / NPSB"
   };
-  const enabled = Object.keys(gatewaysEnabled).filter((k) => gatewaysEnabled[k]);
+  const merged = {
+    VisaCard: true, MasterCard: true, DebitCard: true, CreditCard: true, AmexCard: true,
+    bKash: true, Nagad: true, Rocket: true, Upay: true, SSLCommerz: true,
+    Stripe: true, PayPal: true, Payoneer: true, Wise: true, LocalBankEFT: true,
+    ...gatewaysEnabled
+  };
+  const enabled = Object.keys(merged).filter((k) => merged[k]);
   if ($("gatewaySelect")) {
     const prev = $("gatewaySelect").value;
     $("gatewaySelect").innerHTML = enabled.length
-      ? enabled.map((gw) => `<option value="${esc(gw)}">Checkout: ${esc(labels[gw] || gw)}</option>`).join("")
-      : `<option value="Stripe">No Gateways Enabled</option>`;
+      ? enabled.map((gw) => `<option value="${esc(gw)}">${esc(labels[gw] || gw)}</option>`).join("")
+      : `<option value="VisaCard">Visa / MasterCard</option>`;
     if (enabled.includes(prev)) $("gatewaySelect").value = prev;
   }
   if ($("trustStrip")) {
-    const bdRails = ["bKash", "Nagad", "SSLCommerz", "LocalBankEFT"];
-    $("trustStrip").innerHTML = `<span>Active Rails (${enabled.length}):</span>` +
-      enabled.map((gw) => `<span class="pill ${bdRails.includes(gw) ? "pill-green" : "pill-blue"}">${esc(gw)}</span>`).join("");
+    const bdRails = ["bKash", "Nagad", "Rocket", "Upay", "SSLCommerz", "LocalBankEFT"];
+    $("trustStrip").innerHTML = `<span>পেমেন্ট মাধ্যম (${enabled.length}):</span>` +
+      enabled.map((gw) => `<span class="pill ${bdRails.includes(gw) ? "pill-green" : "pill-blue"}" style="cursor:pointer;" onclick="OmniCardPay && OmniCardPay.open('মার্কেটপ্লেস পেমেন্ট', 25)">${esc(labels[gw] || gw)}</span>`).join("");
   }
 }
 

@@ -190,6 +190,15 @@
             <span>🤖 JARVIS পাওয়ার বুক</span>
             <span class="side-pill">AUTO</span>
           </button>
+          <button class="side-btn" data-tab="libraries" style="border-color:rgba(16,185,129,0.45);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M10 8h6M10 12h6" />
+            </svg>
+            <span>📚 লাইব্রেরি ফ্যাক্টরি (SDK)</span>
+            <span class="side-pill">১২+</span>
+          </button>
           <button class="side-btn" data-tab="fiverr-catalog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -4336,6 +4345,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="jarvisPowerBookRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ২৬: 📚 মাস্টার লাইব্রেরি ফ্যাক্টরি ও ১২+ SDK রেজিস্ট্রি (v25.0) ==================== -->
+        <section id="tab-libraries" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>📚 মাস্টার লাইব্রেরি ফ্যাক্টরি ও ১২+ প্রোডাকশন SDK রেজিস্ট্রি</h1>
+              <p>JavaScript, TypeScript, Python, CSS ও SQL—সব ধরনের রেডি-টু-ইউজ প্রোডাকশন লাইব্রেরি, লাইভ স্যান্ডবক্স টেস্ট, NPM/PyPI প্যাকেজ এক্সপোর্ট এবং নিজের কাস্টম লাইব্রেরি বানিয়ে Cloudflare D1-এ পাবলিশ করুন!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">☁️ D1 Live Registry (v25.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniMasterLibraries.setView('builder')">➕ নতুন লাইব্রেরি বানান</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniMasterLibraries.downloadAll12Bundle()">📦 সব ১২টি ডাউনলোড</button>
+            </div>
+          </div>
+          <div id="masterLibrariesRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5519,6 +5544,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./i18n-language-fonts.js"></script>
   <script src="./hermes-ai-advanced.js"></script>
   <script src="./jarvis-power-book.js"></script>
+  <script src="./master-libraries-hub.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

@@ -33,9 +33,12 @@
     "GET:/api/v1/auth/me",
     "POST:/api/v1/auth/register",
     "POST:/api/v1/auth/login",
+    "POST:/api/v1/auth/oauth-login",
+    "POST:/api/v1/auth/google-idtoken",
     "POST:/api/v1/auth/send-otp",
     "POST:/api/v1/auth/verify-otp-login",
     "POST:/api/v1/auth/reset-password",
+    "GET:/api/v1/auth/inbox",
     "POST:/api/v1/auth/logout",
     "GET:/api/v1/gigs",
     "POST:/api/v1/gigs",
@@ -45,7 +48,12 @@
     "GET:/api/v1/accounts/directory",
     "GET:/api/v1/accounts/bindings",
     "POST:/api/v1/accounts/bind",
-    "GET:/api/v1/escrow/ledger"
+    "POST:/api/v1/accounts/unbind",
+    "POST:/api/v1/accounts/profile",
+    "POST:/api/v1/accounts/hold",
+    "GET:/api/v1/escrow/ledger",
+    "GET:/api/v1/automation/status",
+    "POST:/api/v1/automation/run"
   ]);
   const DB_KEY = "omniwork_live_marketplace_db_v51";
   const SESSION_KEY = "omniwork_live_session_user_id_v51";
@@ -2218,8 +2226,12 @@
             if (parsed.token) {
               try { localStorage.setItem(REAL_JWT_KEY, parsed.token); } catch {}
             }
+            if (parsed.user && root.state) {
+              root.state.user = parsed.user;
+            }
             if (pathname === "/api/v1/auth/logout") {
               try { localStorage.removeItem(REAL_JWT_KEY); } catch {}
+              if (root.state) root.state.user = null;
             }
             // Mirror live OTP into local inbox preview when no SMTP key set yet
             if (pathname === "/api/v1/auth/send-otp" && parsed.ok && parsed.otpCode) {

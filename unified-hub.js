@@ -43,16 +43,13 @@
   }
 
   function getActiveUser(db) {
+    if (root.state && root.state.user) return root.state.user;
     const sid = localStorage.getItem(SESSION_KEY);
     if (sid && Array.isArray(db.users)) {
       const found = db.users.find((u) => u.id === sid);
       if (found) return found;
     }
-    if (root.state?.user && Array.isArray(db.users)) {
-      const found = db.users.find((u) => u.id === root.state.user.id || u.username === root.state.user.username);
-      if (found) return found;
-    }
-    return (db.users || [])[0] || null;
+    return null;
   }
 
   function getUserProviders(user) {

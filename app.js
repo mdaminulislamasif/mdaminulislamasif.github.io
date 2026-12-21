@@ -1276,8 +1276,21 @@ async function handleRegisterSubmit() {
     if (res.user?.bkashNumber && $("bkSenderInput")) $("bkSenderInput").value = res.user.bkashNumber;
     if (res.user?.bkashNumber && $("wdAccountRef")) $("wdAccountRef").value = res.user.bkashNumber;
     updateAuthUI();
-    closeAllModals();
-    showToast(`🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট + বিকাশ (${res.user.bkashNumber || "রেডি"}) সেভ ও +২৫ এনার্জি যুক্ত হয়েছে!`);
+    if (res.requiresVerification && res.verificationOtp && window.OmniAuthPro) {
+      openAuthModal("otp");
+      if ($("otpLoginEmail")) $("otpLoginEmail").value = res.user.email || "";
+      if ($("otpCodeInput")) $("otpCodeInput").value = res.verificationOtp;
+      if ($("otpLiveInboxCard")) {
+        $("otpLiveInboxCard").classList.remove("hidden");
+        $("otpLiveInboxCard").innerHTML =
+          `<div><strong>🎉 @${esc(res.user.username)} তৈরি হয়েছে! এখনই ভেরিফাই করুন:</strong>` +
+          `<div class="small muted">আপনার রিয়েল D1 ভেরিফিকেশন OTP: <strong style="color:var(--brand);font-size:16px;">${esc(res.verificationOtp)}</strong> (অটো-ফিল করা হয়েছে — নিচের '✅ OTP ভেরিফাই' চাপুন!)</div></div>`;
+      }
+      showToast(`🎉 @${res.user.username} তৈরি হয়েছে! ভেরিফিকেশন OTP (${res.verificationOtp}) অটো-ফিল করা হয়েছে!`);
+    } else {
+      closeAllModals();
+      showToast(`🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট + বিকাশ (${res.user.bkashNumber || "রেডি"}) সেভ ও +২৫ এনার্জি যুক্ত হয়েছে!`);
+    }
     await loadEscrowAndAdmin();
   } catch (e) {
     if ($("authMsg")) $("authMsg").textContent = e.message;

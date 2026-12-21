@@ -348,6 +348,42 @@
     refreshInbox();
   }
 
+  async function refreshAutomationStatus() {
+    const box = $("cfAutoStatusBox");
+    const logsBox = $("cfAutoLogsBox");
+    if (!box) return;
+    try {
+      const d = await api("/api/v1/automation/status");
+      box.innerHTML =
+        `<div class="row-actions" style="gap:6px;flex-wrap:wrap;">` +
+        `<span class="pill pill-green">⚡ Cron: ${esc(d.cronSchedule || "*/15 * * * *")}</span>` +
+        `<span class="pill pill-green">👤 রিয়েল D1 ইউজার: ${d.stats?.totalUsers ?? 0}</span>` +
+        `<span class="pill ${d.stats?.pendingVerificationUsers ? "pill-warn" : "pill-green"}">📧 পেন্ডিং ভেরিফাই: ${d.stats?.pendingVerificationUsers ?? 0}</span>` +
+        `<span class="pill pill-green">🔑 অ্যাক্টিভ OTP: ${d.stats?.activeOtps ?? 0}</span>` +
+        `<span class="pill ${d.ledgerBalanced ? "pill-green" : "pill-red"}">⚖️ লেজার: ${d.ledgerBalanced ? "DEBIT==CREDIT ✓" : "সতর্কতা"}</span>` +
+        `</div>`;
+      if (logsBox) {
+        const logs = d.recentLogs || [];
+        logsBox.innerHTML = logs.length
+          ? logs.slice(0, 6).map((l) => `<div class="list-row"><div><strong>[${esc(l.category)}] ${esc(l.title)}</strong><div class="small muted">${esc(l.detail)} • ${esc((l.created_at || "").slice(0, 19).replace("T", " "))}</div></div></div>`).join("")
+          : `<p class="small muted" style="margin:0;">এখনো অটোমেশন লগ নেই — '⚡ এখনই অটোমেশন রান করো' চাপুন।</p>`;
+      }
+    } catch (e) {
+      box.innerHTML = `<span class="pill pill-warn">⚠️ অটোমেশন স্ট্যাটাস লোড হচ্ছে...</span>`;
+    }
+  }
+
+  async function runAutomationNow() {
+    try {
+      const res = await api("/api/v1/automation/run", { method: "POST", body: JSON.stringify({}) });
+      toast(res.message || "⚡ Cloudflare অটোমেশন সফলভাবে সম্পন্ন হয়েছে!");
+      await refreshAutomationStatus();
+      await refreshInbox();
+    } catch (e) {
+      toast(`⚠️ ${e.message}`);
+    }
+  }
+
   // ==================== INIT ====================
   function init() {
     $("otpSendBtn")?.addEventListener("click", sendModalEmailOtp);
@@ -384,9 +420,12 @@
     });
     $("masterFuncSearch")?.addEventListener("input", (e) => renderMasterFunctionList(activeCat, e.target.value));
     $("masterSelfTestBtn")?.addEventListener("click", runLiveFunctionsSelfTest);
+    $("cfRunAutomationBtn")?.addEventListener("click", runAutomationNow);
+    $("cfRefreshAutomationBtn")?.addEventListener("click", refreshAutomationStatus);
 
     renderMasterFunctionList("ALL", "");
     refreshInbox();
+    refreshAutomationStatus();
   }
 
   root.OmniAuthPro = {
@@ -396,6 +435,8 @@
     autofillOtp,
     togglePasswordVisibility,
     refreshInbox,
+    refreshAutomationStatus,
+    runAutomationNow,
     maybeSendRealEmail,
     saveEmailJsCfg
   };

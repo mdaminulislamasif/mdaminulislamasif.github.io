@@ -225,9 +225,18 @@
               githubHandle: ($("inlineRegGithub")?.value || "").trim()
             })
           });
-          if ($("inlineRegMsg")) $("inlineRegMsg").textContent = `✅ অভিনন্দন @${res.user.username}! ইমেইল ও বিকাশ (${res.user.bkashNumber || "সেভড"}) সহ ফ্রি অ্যাকাউন্ট তৈরি হয়েছে (+২৫ এনার্জি)।`;
+          if ($("inlineRegMsg")) {
+            $("inlineRegMsg").innerHTML = res.verificationOtp
+              ? `✅ @${esc(res.user.username)} রিয়েল D1-এ তৈরি হয়েছে! ভেরিফিকেশন OTP: <strong style="color:var(--brand);">${esc(res.verificationOtp)}</strong> — নিচের OTP ঘরে বসিয়ে '✅ OTP ভেরিফাই' চাপুন!`
+              : `✅ অভিনন্দন @${esc(res.user.username)}! ইমেইল ও বিকাশ (${esc(res.user.bkashNumber || "সেভড")}) সহ ফ্রি অ্যাকাউন্ট তৈরি হয়েছে (+২৫ এনার্জি)।`;
+          }
+          if (res.verificationOtp && $("phpOtpInput")) $("phpOtpInput").value = res.verificationOtp;
+          if (res.user?.email && $("multiProvEmailInput")) $("multiProvEmailInput").value = res.user.email;
+          if (root.state && res.user) root.state.user = res.user;
+          if (typeof root.updateAuthUI === "function") root.updateAuthUI();
           ["inlineRegUser", "inlineRegName", "inlineRegEmail", "inlineRegBkash", "inlineRegPass"].forEach((id) => { if ($(id)) $(id).value = ""; });
-          toast(`🎉 নতুন অ্যাকাউন্ট @${res.user.username} সফলভাবে তৈরি হয়েছে!`);
+          toast(res.message || `🎉 নতুন অ্যাকাউন্ট @${res.user.username} সফলভাবে তৈরি হয়েছে!`);
+          if (root.OmniAuthPro) root.OmniAuthPro.refreshInbox();
           await refreshAccountCenter();
           if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
         } catch (e) {
@@ -315,21 +324,26 @@
   };
 
   root.oauthBoundLogin = async function (provider) {
-    const email = ($("loginEmail")?.value || "").trim().toLowerCase();
-    const cleanEmail = email.includes("@") ? email : "";
+    const rawLoginEmail = ($("loginEmail")?.value || "").trim().toLowerCase();
+    const altEmail = ($("otpLoginEmail")?.value || $("multiProvEmailInput")?.value || "").trim().toLowerCase();
+    const pickedEmail = (rawLoginEmail && !rawLoginEmail.endsWith(".local") && rawLoginEmail.includes("@"))
+      ? rawLoginEmail
+      : (altEmail.includes("@") ? altEmail : "");
     try {
       const res = await api("/api/v1/auth/oauth-login", {
         method: "POST",
-        body: JSON.stringify({ provider, email: cleanEmail })
+        body: JSON.stringify({ provider, email: pickedEmail })
       });
-      if (root.state) root.state.user = res.user;
+      if (root.state && res.user) root.state.user = res.user;
+      if (typeof root.updateAuthUI === "function") root.updateAuthUI();
       document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
-      if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 বাউন্ড ${provider.toUpperCase()} দিয়ে ১-ক্লিক লগইন`, `ইউজার: @${res.user.username}`, res.user.username);
-      toast(`✅ ${provider.toUpperCase()} বাউন্ড অ্যাকাউন্ট (@${res.user.username}) দিয়ে সফলভাবে লগইন হয়েছে!`);
+      if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 রিয়েল D1 ${provider.toUpperCase()} দিয়ে ১-ক্লিক লগইন`, `ইউজার: @${res.user.username} (${res.user.email})`, res.user.username);
+      toast(res.message || `✅ ${provider.toUpperCase()} (@${res.user.username}) রিয়েল D1-এ সফলভাবে লগইন হয়েছে!`);
       if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
       await refreshAccountCenter();
       await renderConnectedProviders();
       if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
+      if (root.OmniAuthPro) root.OmniAuthPro.refreshAutomationStatus();
     } catch (e) {
       toast(`⚠️ ${e.message}`);
     }

@@ -181,18 +181,19 @@ $("currencyBtn").addEventListener("click", () => {
   if (state.apiOnline) loadEscrowAndAdmin();
 });
 
-// ৬টি রিয়েলিস্টিক ও গেমিং থিম সুইচার (ডিফল্ট: realistic-gaming)
+// ৭টি মডার্ন ক্লাসিক ও ডার্ক/গেমিং থিম সুইচার (ডিফল্ট: classic-modern)
 function initThemeSwitcher() {
-  const valid = ["realistic-gaming", "alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"];
-  let saved = localStorage.getItem("omniwork_gaming_theme");
-  if (!valid.includes(saved)) saved = "realistic-gaming";
+  const valid = ["classic-modern", "realistic-gaming", "alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"];
+  let saved = localStorage.getItem("omniwork_theme_v18");
+  if (!valid.includes(saved)) saved = "classic-modern";
   document.documentElement.dataset.theme = saved;
   if ($("themeSelect")) {
     $("themeSelect").value = saved;
     $("themeSelect").addEventListener("change", (e) => {
       document.documentElement.dataset.theme = e.target.value;
+      localStorage.setItem("omniwork_theme_v18", e.target.value);
       localStorage.setItem("omniwork_gaming_theme", e.target.value);
-      showToast(`🎮 গেমিং থিম চালু: ${e.target.options[e.target.selectedIndex].text}`);
+      showToast(`🎨 থিম চালু: ${e.target.options[e.target.selectedIndex].text}`);
     });
   }
 }
@@ -1649,9 +1650,9 @@ function applyLiveSiteConfig() {
   $("ctrlTagline").value = c.tagline || "";
   $("ctrlGhUser").value = c.githubUsername || "";
   $("ctrlDomain").value = c.customDomain || "";
-  const validTheme = ["realistic-gaming", "alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"].includes(c.defaultTheme) ? c.defaultTheme : "realistic-gaming";
+  const validTheme = ["classic-modern", "realistic-gaming", "alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"].includes(c.defaultTheme) ? c.defaultTheme : "classic-modern";
   $("ctrlDefaultTheme").value = validTheme;
-  if (!localStorage.getItem("omniwork_gaming_theme")) {
+  if (!localStorage.getItem("omniwork_theme_v18")) {
     document.documentElement.dataset.theme = validTheme;
     if ($("themeSelect")) $("themeSelect").value = validTheme;
   }

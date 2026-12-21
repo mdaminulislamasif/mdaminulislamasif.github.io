@@ -9,7 +9,7 @@
 (function (root) {
   "use strict";
 
-  const FX_KEY = "omniwork_fx_audio_cursor_v54";
+  const FX_KEY = "omniwork_fx_audio_cursor_v18";
   const $ = (id) => document.getElementById(id);
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
@@ -19,9 +19,9 @@
   function loadFx() {
     try {
       const p = JSON.parse(localStorage.getItem(FX_KEY) || "null");
-      if (p) return { gamingCursor: true, soundFx: true, hoverSound: true, volume: 0.28, clickRipple: true, ...p };
+      if (p) return { gamingCursor: false, soundFx: false, hoverSound: false, volume: 0.25, clickRipple: false, ...p };
     } catch {}
-    return { gamingCursor: true, soundFx: true, hoverSound: true, volume: 0.28, clickRipple: true };
+    return { gamingCursor: false, soundFx: false, hoverSound: false, volume: 0.25, clickRipple: false };
   }
 
   function saveFx(cfg) {

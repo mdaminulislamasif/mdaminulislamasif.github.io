@@ -2771,3 +2771,400 @@ select:focus {
   border: 1px solid var(--border);
   background: var(--surface-2, rgba(15, 23, 42, 0.65));
 }
+
+/* ============================================================================
+ * OMNIWORK v18.0 — MODERN CLASSIC MAINSTREAM MARKETPLACE THEME (LIGHT DEFAULT)
+ * Crisp Fiverr / Upwork / Stripe Aesthetic — Clean Surfaces, High Contrast,
+ * Rounded Corners, Subtle Shadows & Comfortable All-Day Readability
+ * ============================================================================ */
+:root[data-theme="classic-modern"] body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text);
+}
+
+:root[data-theme="classic-modern"] body::before,
+:root[data-theme="classic-modern"] body::after {
+  display: none !important;
+}
+
+/* Clean White Sidebar */
+:root[data-theme="classic-modern"] .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e2e8f0 !important;
+  box-shadow: 1px 0 0 rgba(15, 23, 42, 0.03);
+}
+
+:root[data-theme="classic-modern"] .brand-name,
+:root[data-theme="classic-modern"] h1,
+:root[data-theme="classic-modern"] h2,
+:root[data-theme="classic-modern"] h3,
+:root[data-theme="classic-modern"] h4,
+:root[data-theme="classic-modern"] .panel-title,
+:root[data-theme="classic-modern"] .kpi-value,
+:root[data-theme="classic-modern"] .gig-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+:root[data-theme="classic-modern"] .brand-sub,
+:root[data-theme="classic-modern"] .nav-group-label,
+:root[data-theme="classic-modern"] .panel-sub,
+:root[data-theme="classic-modern"] .kpi-label,
+:root[data-theme="classic-modern"] .muted {
+  color: #64748b !important;
+}
+
+:root[data-theme="classic-modern"] .side-btn {
+  color: #334155 !important;
+  border-radius: 10px !important;
+  clip-path: none !important;
+  border: 1px solid transparent;
+}
+
+:root[data-theme="classic-modern"] .side-btn:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="classic-modern"] .side-btn.active {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+:root[data-theme="classic-modern"] .side-pill {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+:root[data-theme="classic-modern"] .side-btn.active .side-pill {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="classic-modern"] .sidebar-footer {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  color: #334155;
+}
+
+/* Clean Frosted White Topbar */
+:root[data-theme="classic-modern"] .topbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="classic-modern"] .nav-link {
+  color: #334155 !important;
+}
+
+:root[data-theme="classic-modern"] .nav-link:hover,
+:root[data-theme="classic-modern"] .nav-link.active {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+}
+
+/* Understated Classic Status Bar (replaces neon esports HUD) */
+:root[data-theme="classic-modern"] .gamer-hud {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="classic-modern"] .gamer-hud strong {
+  color: #0f172a !important;
+}
+
+/* Crisp White Cards, Panels, KPIs, Modals & Rows (No spiky clip-path!) */
+:root[data-theme="classic-modern"] .panel,
+:root[data-theme="classic-modern"] .kpi-card,
+:root[data-theme="classic-modern"] .gig-card,
+:root[data-theme="classic-modern"] .step-card,
+:root[data-theme="classic-modern"] .quick-card,
+:root[data-theme="classic-modern"] .cat-bento-card,
+:root[data-theme="classic-modern"] .ds-card,
+:root[data-theme="classic-modern"] .account-type-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  clip-path: none !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03) !important;
+  color: #0f172a;
+}
+
+:root[data-theme="classic-modern"] .kpi-card {
+  border-top: 3px solid #10b981 !important;
+}
+
+:root[data-theme="classic-modern"] .gig-card:hover,
+:root[data-theme="classic-modern"] .kpi-card:hover,
+:root[data-theme="classic-modern"] .cat-bento-card:hover,
+:root[data-theme="classic-modern"] .account-type-card:hover {
+  border-color: #10b981 !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08) !important;
+  transform: translateY(-2px);
+}
+
+:root[data-theme="classic-modern"] .item-row,
+:root[data-theme="classic-modern"] .list-row,
+:root[data-theme="classic-modern"] .skill-node-card,
+:root[data-theme="classic-modern"] .cart-item-row {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="classic-modern"] .skill-chip-check {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:root[data-theme="classic-modern"] .skill-chip-check.done {
+  background: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+
+/* Classic Trusted Forest-Emerald Marketplace Hero (High-Contrast White Copy like Fiverr/Upwork) */
+:root[data-theme="classic-modern"] .editorial-hero,
+:root[data-theme="classic-modern"] .store-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #0b3b36 52%, #0f172a 100%) !important;
+  border: 1px solid #065f46 !important;
+  border-radius: 18px !important;
+  clip-path: none !important;
+  box-shadow: 0 14px 36px rgba(6, 78, 59, 0.16) !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="classic-modern"] .editorial-hero h1,
+:root[data-theme="classic-modern"] .store-hero h1,
+:root[data-theme="classic-modern"] .editorial-hero h2,
+:root[data-theme="classic-modern"] .store-hero h2,
+:root[data-theme="classic-modern"] .editorial-hero .hero-title,
+:root[data-theme="classic-modern"] .store-hero .hero-title {
+  color: #ffffff !important;
+}
+
+:root[data-theme="classic-modern"] .editorial-hero p,
+:root[data-theme="classic-modern"] .store-hero p,
+:root[data-theme="classic-modern"] .editorial-hero .muted,
+:root[data-theme="classic-modern"] .store-hero .muted {
+  color: #d1fae5 !important;
+}
+
+:root[data-theme="classic-modern"] .gig-cover,
+:root[data-theme="classic-modern"] .gig-cover * {
+  color: #ffffff;
+}
+
+/* Clean White Modals */
+:root[data-theme="classic-modern"] .modal {
+  background: rgba(15, 23, 42, 0.48) !important;
+}
+
+:root[data-theme="classic-modern"] .modal-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  clip-path: none !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22) !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="classic-modern"] .modal-tabs {
+  background: #f1f5f9 !important;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+:root[data-theme="classic-modern"] .modal-tab {
+  color: #475569 !important;
+  border-radius: 8px;
+}
+
+:root[data-theme="classic-modern"] .modal-tab.active {
+  background: #ffffff !important;
+  color: #047857 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+/* Crisp Classic Form Controls */
+:root[data-theme="classic-modern"] input,
+:root[data-theme="classic-modern"] select,
+:root[data-theme="classic-modern"] textarea {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9px !important;
+}
+
+:root[data-theme="classic-modern"] input::placeholder,
+:root[data-theme="classic-modern"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Classic Mainstream Buttons */
+:root[data-theme="classic-modern"] .btn {
+  border-radius: 9px !important;
+  clip-path: none !important;
+  font-weight: 700;
+}
+
+:root[data-theme="classic-modern"] .btn-brand {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border: 1px solid #059669 !important;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.24) !important;
+}
+
+:root[data-theme="classic-modern"] .btn-brand:hover {
+  background: #059669 !important;
+}
+
+:root[data-theme="classic-modern"] .btn-primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2) !important;
+}
+
+:root[data-theme="classic-modern"] .btn-primary:hover {
+  background: #1d4ed8 !important;
+}
+
+:root[data-theme="classic-modern"] .btn-outline {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+:root[data-theme="classic-modern"] .btn-outline:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+
+:root[data-theme="classic-modern"] .btn-ghost {
+  color: #475569 !important;
+}
+
+:root[data-theme="classic-modern"] .btn-ghost:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="classic-modern"] .btn-danger {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  border: 1px solid #be123c !important;
+}
+
+/* Clean Info Bars, Pills, Tables, Code, Taskbar & Toast */
+:root[data-theme="classic-modern"] .easy-tip-bar {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 10px !important;
+}
+
+:root[data-theme="classic-modern"] .trust-banner {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+}
+
+:root[data-theme="classic-modern"] .pill {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="classic-modern"] .pill-green {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+
+:root[data-theme="classic-modern"] .pill-blue {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe !important;
+}
+
+:root[data-theme="classic-modern"] .pill-warn {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border-color: #fde68a !important;
+}
+
+:root[data-theme="classic-modern"] .pill-red {
+  background: #fff1f2 !important;
+  color: #be123c !important;
+  border-color: #fecdd3 !important;
+}
+
+:root[data-theme="classic-modern"] code,
+:root[data-theme="classic-modern"] .code-box {
+  background: #f1f5f9 !important;
+  color: #047857 !important;
+  border-color: #cbd5e1 !important;
+}
+
+:root[data-theme="classic-modern"] table {
+  color: #0f172a !important;
+}
+
+:root[data-theme="classic-modern"] th {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme="classic-modern"] td {
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+:root[data-theme="classic-modern"] .omni-taskbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05) !important;
+}
+
+:root[data-theme="classic-modern"] .omni-taskbar button,
+:root[data-theme="classic-modern"] .filter-chip,
+:root[data-theme="classic-modern"] .toggle-chip {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 99px !important;
+}
+
+:root[data-theme="classic-modern"] .filter-chip.active {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border-color: #059669 !important;
+}
+
+:root[data-theme="classic-modern"] .toast {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #10b981 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25) !important;
+}
+
+:root[data-theme="classic-modern"] .analytics-track {
+  background: #e2e8f0 !important;
+}
+
+:root[data-theme="classic-modern"] .avatar {
+  color: #ffffff !important;
+}

@@ -226,7 +226,7 @@
     return {
       siteName: "অমনিওয়ার্ক",
       tagline: "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।",
-      defaultTheme: "realistic-gaming",
+      defaultTheme: "classic-modern",
       githubUsername: "mdaminulislamasif",
       customDomain: "mdaminulislamasif.github.io",
       maintenanceMode: false,

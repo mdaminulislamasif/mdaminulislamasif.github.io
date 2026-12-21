@@ -5,7 +5,7 @@
  *  - Images & Icons: Cache-First (fast mobile repeat loads)
  *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
  */
-const CACHE_NAME = "omniwork-arena-v17.0.0";
+const CACHE_NAME = "omniwork-arena-v18.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",

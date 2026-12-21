@@ -1,10 +1,48 @@
 /* ============================================================================
- * OMNIWORK — REALISTIC NORMAL + GAMING DESIGN SYSTEM (public/themes.css)
- * Default: "realistic-gaming" (Clean Realistic Modern UI + Subtle Pro Gaming Edge)
- * Optional: "alien-classic" | "esports-arena" | "rog-crimson" | "cyber-violet" | "stealth-gold"
+ * OMNIWORK — MODERN CLASSIC MAINSTREAM MARKETPLACE DESIGN SYSTEM (public/themes.css)
+ * Default: "classic-modern" (Clean Light White/Slate/Emerald — 2026 Fiverr/Upwork/Stripe Style)
+ * Optional: "realistic-gaming" (Clean Dark) | "alien-classic" | "esports-arena" | "rog-crimson" | "cyber-violet" | "stealth-gold"
  * ============================================================================ */
 
 :root,
+:root[data-theme="classic-modern"] {
+  --bg: #f6f8fb;
+  --theme-bg-photo: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  --bg-grid: transparent;
+  --sidebar-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-fg: #ffffff;
+  --brand: #10b981;
+  --brand-dark: #059669;
+  --brand-soft: #ecfdf5;
+  --brand-soft-text: #047857;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-soft-text: #0369a1;
+  --warn-soft: #fef3c7;
+  --warn-text: #b45309;
+  --danger: #e11d48;
+  --danger-soft: #ffe4e6;
+  --glow-brand: 0 4px 14px rgba(16, 185, 129, 0.22);
+  --glow-primary: 0 4px 14px rgba(37, 99, 235, 0.2);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --hero-bg: linear-gradient(135deg, #064e3b 0%, #0f293a 58%, #0f172a 100%);
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
 :root[data-theme="realistic-gaming"] {
   --bg: #0c1118;
   --theme-bg-photo: radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.09), transparent 44%),

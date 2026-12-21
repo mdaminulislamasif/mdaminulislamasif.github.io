@@ -1,10 +1,56 @@
 /* ============================================================================
- * OMNIWORK — MODERN CLASSIC MAINSTREAM MARKETPLACE DESIGN SYSTEM (public/themes.css)
- * Default: "classic-modern" (Clean Light White/Slate/Emerald — 2026 Fiverr/Upwork/Stripe Style)
- * Optional: "realistic-gaming" (Clean Dark) | "alien-classic" | "esports-arena" | "rog-crimson" | "cyber-violet" | "stealth-gold"
+ * OMNIWORK — ADVANCED PRO GAMING ARENA & MULTI-THEME DESIGN SYSTEM (v20.0)
+ * Default: "pro-gaming-arena" (Next-Gen AAA Esports Neon Obsidian + Ultra-Readable Pro UX)
+ * Optional: "rog-crimson" | "cyber-violet" | "esports-arena" | "stealth-gold" | "alien-classic" | "realistic-gaming" | "classic-modern" (Light)
  * ============================================================================ */
 
 :root,
+:root[data-theme="pro-gaming-arena"] {
+  --bg: #050811;
+  --theme-bg-photo:
+    radial-gradient(circle at 14% 8%, rgba(0, 245, 160, 0.14), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(0, 217, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 52% 96%, rgba(139, 92, 246, 0.12), transparent 45%),
+    linear-gradient(180deg, #050811 0%, #090f20 55%, #060a15 100%);
+  --bg-grid: rgba(0, 245, 160, 0.042);
+  --sidebar-bg: #080d1b;
+  --surface: rgba(13, 20, 38, 0.92);
+  --surface-2: #131e36;
+  --surface-hover: #1a2947;
+  --border: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(0, 245, 160, 0.48);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --primary: #00d9ff;
+  --primary-hover: #38e8ff;
+  --primary-fg: #03101d;
+  --brand: #00f5a0;
+  --brand-dark: #00cc84;
+  --brand-soft: rgba(0, 245, 160, 0.15);
+  --brand-soft-text: #6effca;
+  --accent: #a855f7;
+  --accent-soft: rgba(168, 85, 247, 0.16);
+  --accent-soft-text: #d8b4fe;
+  --warn-soft: rgba(250, 204, 21, 0.16);
+  --warn-text: #fde047;
+  --danger: #ff3b6b;
+  --danger-soft: rgba(255, 59, 107, 0.16);
+  --glow-brand: 0 0 22px rgba(0, 245, 160, 0.34);
+  --glow-primary: 0 0 22px rgba(0, 217, 255, 0.34);
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(0, 245, 160, 0.12);
+  --hero-bg:
+    radial-gradient(circle at 12% 20%, rgba(0, 245, 160, 0.2), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(0, 217, 255, 0.2), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.16), transparent 46%),
+    linear-gradient(135deg, #0b1328 0%, #070c1a 100%);
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
 :root[data-theme="classic-modern"] {
   --bg: #f6f8fb;
   --theme-bg-photo: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);

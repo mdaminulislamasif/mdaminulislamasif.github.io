@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="classic-modern">
+<html lang="bn" data-theme="pro-gaming-arena">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#050811" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -304,13 +304,14 @@
 
         <div class="drawer-controls">
           <select id="themeSelect" title="থিম বাছাই করুন" style="width:100%;">
-            <option value="classic-modern">☀️ মডার্ন ক্লাসিক (নরমাল ডিফল্ট)</option>
-            <option value="realistic-gaming">🌙 ক্লিন ডার্ক মোড</option>
-            <option value="alien-classic">👽 এলিয়েন ক্লাসিক</option>
+            <option value="pro-gaming-arena">🎮 প্রো গেমিং এরিনা (অ্যাডভান্সড ডিফল্ট)</option>
+            <option value="rog-crimson">🔴 আরওজি রেড গেমিং</option>
+            <option value="cyber-violet">🟣 সাইবার ভায়োলেট গেমিং</option>
             <option value="esports-arena">🟢 ইস্পোর্টস এরিনা</option>
-            <option value="rog-crimson">🔴 আরওজি রেড</option>
-            <option value="cyber-violet">🟣 সাইবার ভায়োলেট</option>
             <option value="stealth-gold">🟡 স্টেলথ গোল্ড</option>
+            <option value="alien-classic">👽 এলিয়েন ক্লাসিক</option>
+            <option value="realistic-gaming">🌙 ক্লিন ডার্ক মোড</option>
+            <option value="classic-modern">☀️ মডার্ন ক্লাসিক (হালকা থিম)</option>
           </select>
           <div class="row-actions" style="margin-top:8px;">
             <button id="currencyBtn" class="btn btn-outline btn-sm" style="flex:1;" type="button">টাকা (৳) / $</button>
@@ -468,6 +469,40 @@
                   <option value="PayPal">PayPal (USD)</option>
                 </select>
               </div>
+            </div>
+          </div>
+
+          <!-- ১.৫ অ্যাডভান্সড প্রো গেমিং এরিনা HUD ও ডেইলি ওয়ার্ক মিশন স্ট্রিপ (v20.0) -->
+          <div id="proGamingHudStrip" class="pro-gaming-hud-strip">
+            <div class="pgh-top">
+              <div class="hud-left">
+                <strong id="pghPlayerTag" style="font-size:1rem;">🎮 প্রো এরিনা ওয়ার্কস্পেস</strong>
+                <span id="pghRankBadge" class="hud-rank">🥈 সিলভার অ্যারেনা</span>
+                <div class="hud-xp-wrap">
+                  <span id="pghLevelLabel">লেভেল ৪ • ৪৫০ / ৭০০ XP</span>
+                  <div class="hud-xp-track"><div id="pghXpBarFill" class="hud-xp-fill" style="width:64%;"></div></div>
+                </div>
+                <span id="pghPingBadge" class="pill pill-green" style="font-size:11px;">⚡ Edge DAC • 38ms</span>
+              </div>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <button id="pghThemeCycleBtn" class="btn btn-outline btn-sm" type="button">🎨 থিম পাল্টাও</button>
+                <button id="pghCursorToggleBtn" class="btn btn-outline btn-sm" type="button">🎯 কার্সার FX: চালু</button>
+                <button id="pghFocusToggleBtn" class="btn btn-brand btn-sm" type="button">⚡ ফোকাস মোড</button>
+              </div>
+            </div>
+            <div class="pgh-missions">
+              <button id="pghBtn_m_market" class="pgh-mission-card" type="button">
+                <div><strong>🛍️ মার্কেটপ্লেস এক্সপ্লোর</strong><div class="small muted">ভেরিফায়েড সার্ভিস দেখুন • +50 XP</div></div>
+                <span id="pghStat_m_market" class="pill pill-green">ক্লিক করুন</span>
+              </button>
+              <button id="pghBtn_m_hubs" class="pgh-mission-card" type="button">
+                <div><strong>🏛️ ২৮টি মাস্টার হাব ভিজিট</strong><div class="small muted">DNS, API, ইনভয়েস ও AI হাব • +75 XP</div></div>
+                <span id="pghStat_m_hubs" class="pill pill-blue">ক্লিক করুন</span>
+              </button>
+              <button id="pghBtn_m_msg" class="pgh-mission-card" type="button">
+                <div><strong>💬 বায়ার-সেলার লাইভ মেসেজ</strong><div class="small muted">সরাসরি ক্লায়েন্ট চ্যাট ও ডিল • +100 XP</div></div>
+                <span id="pghStat_m_msg" class="pill pill-warn">ক্লিক করুন</span>
+              </button>
             </div>
           </div>
 
@@ -2369,13 +2404,14 @@ const site = "mdaminulislamasif.github.io";</textarea>
                       placeholder="yourdomain.com" /></label>
                   <label class="field">ডিফল্ট গেমিং থিম
                     <select id="ctrlDefaultTheme">
-                      <option value="classic-modern">☀️ মডার্ন ক্লাসিক (নরমাল ডিফল্ট)</option>
-                      <option value="realistic-gaming">🌙 ক্লিন ডার্ক মোড</option>
+                      <option value="pro-gaming-arena">🎮 প্রো গেমিং এরিনা (অ্যাডভান্সড ডিফল্ট)</option>
+                      <option value="rog-crimson">🔴 আরওজি রেড (লাল/গোল্ড)</option>
+                      <option value="cyber-violet">🟣 সাইবার ভায়োলেট (বেগুনি)</option>
+                      <option value="esports-arena">🟢 ইস্পোর্টস এরিনা (সবুজ/সায়ান)</option>
+                      <option value="stealth-gold">🟡 স্টেলথ গোল্ড (সোনালি)</option>
                       <option value="alien-classic">👽 এলিয়েন ক্লাসিক (মডার্ন স্টাইলিশ)</option>
-                      <option value="esports-arena">ইস্পোর্টস এরিনা (সবুজ/সায়ান)</option>
-                      <option value="rog-crimson">আরওজি রেড (লাল/গোল্ড)</option>
-                      <option value="cyber-violet">সাইবার ভায়োলেট (বেগুনি)</option>
-                      <option value="stealth-gold">স্টেলথ গোল্ড (সোনালি)</option>
+                      <option value="realistic-gaming">🌙 ক্লিন ডার্ক মোড</option>
+                      <option value="classic-modern">☀️ মডার্ন ক্লাসিক (হালকা থিম)</option>
                     </select>
                   </label>
                 </div>
@@ -4888,6 +4924,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./owner-full-control.js"></script>
   <script src="./dns-center.js"></script>
   <script src="./all-hubs-master.js"></script>
+  <script src="./gaming-arena-hud.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

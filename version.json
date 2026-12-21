@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "19.2.0",
-  "releaseTag": "v19.2-hardened-owned-domains-only-asifgk-pages-dev",
+  "version": "20.0.0",
+  "releaseTag": "v20.0-advanced-pro-gaming-arena-workstation-hud",
   "releaseDate": "2026-12-21",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

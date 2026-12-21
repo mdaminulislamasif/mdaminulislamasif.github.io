@@ -26,6 +26,27 @@
 
   const GITHUB_LIVE_HOST = "mdaminulislamasif.github.io";
   const GITHUB_LIVE_URL = "https://mdaminulislamasif.github.io";
+  const REAL_CLOUDFLARE_API = "https://omniwork-arena-api.omniwork-arena-api.workers.dev";
+  const REAL_JWT_KEY = "omniwork_cf_d1_jwt_v90";
+  const REAL_D1_ROUTES = new Set([
+    "GET:/api/v1/health",
+    "GET:/api/v1/auth/me",
+    "POST:/api/v1/auth/register",
+    "POST:/api/v1/auth/login",
+    "POST:/api/v1/auth/send-otp",
+    "POST:/api/v1/auth/verify-otp-login",
+    "POST:/api/v1/auth/reset-password",
+    "POST:/api/v1/auth/logout",
+    "GET:/api/v1/gigs",
+    "POST:/api/v1/gigs",
+    "GET:/api/v1/jobs",
+    "POST:/api/v1/jobs",
+    "POST:/api/v1/bkash/submit",
+    "GET:/api/v1/accounts/directory",
+    "GET:/api/v1/accounts/bindings",
+    "POST:/api/v1/accounts/bind",
+    "GET:/api/v1/escrow/ledger"
+  ]);
   const DB_KEY = "omniwork_live_marketplace_db_v51";
   const SESSION_KEY = "omniwork_live_session_user_id_v51";
   const SUPABASE_KEY = "omniwork_supabase_bridge_v51";
@@ -2177,7 +2198,57 @@
     if (pathname.startsWith("/api/v1/")) {
       const method = (init && init.method ? init.method : "GET").toUpperCase();
       const body = parseBody(init);
-      // 100% Pure GitHub Server Mode — never routes to any normal/local server
+      const routeKey = `${method}:${pathname}`;
+
+      // 100% REAL PRODUCTION CLOUDFLARE WORKER + D1 SQL BACKEND!
+      if (REAL_D1_ROUTES.has(routeKey)) {
+        try {
+          const jwt = localStorage.getItem(REAL_JWT_KEY) || "";
+          const headers = { "Content-Type": "application/json" };
+          if (jwt) headers["Authorization"] = `Bearer ${jwt}`;
+          const fetchOpts = { method, headers };
+          if (method !== "GET" && method !== "HEAD") {
+            fetchOpts.body = JSON.stringify(body || {});
+          }
+          const liveRes = await nativeFetch(`${REAL_CLOUDFLARE_API}${pathname}`, fetchOpts);
+          const rawTxt = await liveRes.text();
+          let parsed = null;
+          try { parsed = JSON.parse(rawTxt); } catch {}
+          if (parsed && typeof parsed === "object") {
+            if (parsed.token) {
+              try { localStorage.setItem(REAL_JWT_KEY, parsed.token); } catch {}
+            }
+            if (pathname === "/api/v1/auth/logout") {
+              try { localStorage.removeItem(REAL_JWT_KEY); } catch {}
+            }
+            // Mirror live OTP into local inbox preview when no SMTP key set yet
+            if (pathname === "/api/v1/auth/send-otp" && parsed.ok && parsed.otpCode) {
+              try {
+                const db = loadDb();
+                if (!Array.isArray(db.emailInbox)) db.emailInbox = [];
+                db.emailInbox.unshift({
+                  id: uid("mail"),
+                  to: parsed.email,
+                  from: "omniwork-arena-api@cloudflare-d1",
+                  subject: `🔐 Real D1 ৬-ডিজিট OTP কোড: ${parsed.otpCode}`,
+                  code: parsed.otpCode,
+                  purpose: parsed.purpose || "LOGIN",
+                  sentAt: nowIso()
+                });
+                saveDb(db);
+              } catch {}
+            }
+          }
+          return new Response(rawTxt, {
+            status: liveRes.status,
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+          });
+        } catch (netErr) {
+          console.warn("[OmniWork D1] Network offline fallback:", netErr?.message || netErr);
+        }
+      }
+
+      // Offline / UI helper routes handled seamlessly in-browser
       return handleVirtualApi(pathname, method, body);
     }
     return nativeFetch(input, init);

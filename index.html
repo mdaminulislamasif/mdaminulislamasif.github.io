@@ -95,6 +95,16 @@
             </svg>
             <span>🏠 হোম ও মার্কেটপ্লেস</span>
           </button>
+          <button class="side-btn" data-tab="all-hubs" style="border-color:var(--brand);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>🏛️ সব হাব (২৮টি মাস্টার হাব)</span>
+            <span class="side-pill">২৮</span>
+          </button>
           <button class="side-btn" data-tab="dns">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
@@ -350,6 +360,7 @@
             <nav class="site-nav" aria-label="মূল নেভিগেশন">
               <button class="nav-link active" type="button" data-nav-tab="explore"
                 onclick="switchTab('explore')">হোম</button>
+              <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="switchTab('all-hubs')">🏛️ সব হাব</button>
               <button class="nav-link" type="button" data-nav-tab="dns" onclick="switchTab('dns')">🌐 লাইভ DNS</button>
               <button class="nav-link" type="button" data-nav-tab="unified-hub" onclick="switchTab('unified-hub')">🎛️
                 ইউনিফায়েড হাব</button>
@@ -3010,6 +3021,173 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
         </section>
 
+        <!-- ==================== ট্যাব ২৩: 🏛️ সব হাব — ২৮টি মাস্টার হাব ও ৮টি লাইভ ডেভ/বিজনেস হাব (v19.0) ==================== -->
+        <section id="tab-all-hubs" class="tab-panel">
+          <div class="easy-tip-bar">🏛️ <strong>অমনিওয়ার্ক আল্টিমেট মাস্টার হাব ডিরেক্টরি (২৮টি হাব একসাথে):</strong> মার্কেটপ্লেস, এসক্রো, বিকাশ, DNS, AI, স্কিল একাডেমি, SQL/Wireshark, পাইথন বট, API টেস্টার, ইনভয়েস, অ্যানালিটিক্স, GitHub DevOps, অ্যাফিলিয়েট, সাপোর্ট টিকেট, ক্লাউড এক্সপোর্ট ও সিকিউরিটি অডিট — সব হাব এক ক্লিকেই!</div>
+          <div class="page-head">
+            <div>
+              <h1>🏛️ সব হাব সেন্টার (২৮টি প্রফেশনাল হাব)</h1>
+              <p>যেকোনো হাব সার্চ করুন, ক্যাটাগরি অনুযায়ী ফিল্টার করুন অথবা নিচের ৮টি নতুন লাইভ হাব সরাসরি ব্যবহার করুন।</p>
+            </div>
+            <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+              <input id="allHubsSearchInput" type="text" placeholder="হাব খুঁজুন (যেমন: DNS, API, ইনভয়েস, GitHub, AI)..." style="min-width:220px;" />
+              <span id="allHubsCountBadge" class="pill pill-green">২৮ / ২৮ হাব</span>
+            </div>
+          </div>
+
+          <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="filter-chip active" type="button" data-hub-cat="ALL">🏛️ সব হাব (২৮)</button>
+            <button class="filter-chip" type="button" data-hub-cat="market">🛍️ মার্কেটপ্লেস ও ব্যবসা</button>
+            <button class="filter-chip" type="button" data-hub-cat="finance">💰 পেমেন্ট ও ফাইন্যান্স</button>
+            <button class="filter-chip" type="button" data-hub-cat="ai">🪽 AI, একাডেমি ও বট</button>
+            <button class="filter-chip" type="button" data-hub-cat="dev">⚡ ডেভ, DNS ও ক্লাউড</button>
+            <button class="filter-chip" type="button" data-hub-cat="security">🔐 সিকিউরিটি ও নেটওয়ার্ক</button>
+            <button class="filter-chip" type="button" data-hub-cat="community">💬 কমিউনিটি ও সাপোর্ট</button>
+          </div>
+
+          <div id="allHubsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;margin-bottom:22px;"></div>
+
+          <!-- ==================== ৮টি নতুন লাইভ ইন্টারেক্টিভ হাব ওয়ার্কস্পেস ==================== -->
+          <div id="builtInHubsStage" class="panel" style="border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">⚡ ৮টি নতুন লাইভ হাব ওয়ার্কস্পেস (রিয়েল টুলস)</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">যেকোনো নতুন হাবে ক্লিক করে সরাসরি লাইভ ব্যবহার করুন:</p>
+              </div>
+            </div>
+            <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+              <button class="btn btn-brand btn-sm" type="button" data-builtin-hub-btn="api">🔌 API ও ওয়েবহুক হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="invoice">🧾 ইনভয়েস ও ট্যাক্স হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="analytics">📊 লাইভ অ্যানালিটিক্স হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="github">🐙 GitHub DevOps হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="affiliate">🤝 অ্যাফিলিয়েট ও রেফারেল হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="support">🎫 সাপোর্ট ও টিকেট হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="export">📁 ডাটা এক্সপোর্ট ও ব্যাকআপ হাব</button>
+              <button class="btn btn-outline btn-sm" type="button" data-builtin-hub-btn="security">🔐 সিকিউরিটি ও SSL অডিট হাব</button>
+            </div>
+
+            <!-- ১. API & Webhook Developer Hub -->
+            <div data-builtin-hub-pane="api">
+              <h4 style="margin:0 0 8px;">🔌 API ও ওয়েবহুক ডেভেলপার হাব (লাইভ Cloudflare Edge API টেস্টার)</h4>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                <select id="ahApiEndpointSelect" style="flex:1;min-width:220px;">
+                  <option value="/api/v1/health">GET /api/v1/health — সার্ভার হেলথ ও D1 স্ট্যাটাস</option>
+                  <option value="/api/v1/gigs">GET /api/v1/gigs — লাইভ মার্কেটপ্লেস গিগ লিস্ট</option>
+                  <option value="/api/v1/jobs">GET /api/v1/jobs — লাইভ জব বোর্ড ও প্রপোজাল</option>
+                  <option value="/api/v1/dns/lookup?name=mdaminulislamasif.github.io&type=ALL">GET /api/v1/dns/lookup — লাইভ 1.1.1.1 DNS</option>
+                  <option value="/api/v1/escrow/ledger">GET /api/v1/escrow/ledger — ডাবল-এন্ট্রি লেজার</option>
+                  <option value="/api/v1/geo/config">GET /api/v1/geo/config — অটো কান্ট্রি ও কারেন্সি</option>
+                  <option value="/api/v1/server/binding">GET /api/v1/server/binding — ৫-স্তর সার্ভার বাইন্ডিং</option>
+                  <option value="/api/v1/network/ping">GET /api/v1/network/ping — Edge PoP ও লেটেন্সি</option>
+                  <option value="/api/v1/automation/status">GET /api/v1/automation/status — অটোমেশন ও ইমেইল স্ট্যাটাস</option>
+                </select>
+                <button id="ahApiRunBtn" class="btn btn-brand btn-sm" type="button">▶ লাইভ টেস্ট</button>
+                <button id="ahApiCopyCurlBtn" class="btn btn-outline btn-sm" type="button">📋 cURL কপি</button>
+              </div>
+              <pre id="ahApiResponseBox" class="code-box">উপরের এন্ডপয়েন্ট সিলেক্ট করে '▶ লাইভ টেস্ট' চাপলে Cloudflare Worker থেকে আসল JSON রেসপন্স দেখাবে।</pre>
+            </div>
+
+            <!-- ২. Invoice, Tax & Payout Calculator Hub -->
+            <div data-builtin-hub-pane="invoice" class="hidden">
+              <h4 style="margin:0 0 8px;">🧾 ইনভয়েস, ট্যাক্স ও ফ্রিল্যান্সার পেআউট ক্যালকুলেটর হাব</h4>
+              <div class="two-col" style="align-items:start;">
+                <div class="stack-list">
+                  <label class="field">ক্লায়েন্টের নাম<input id="ahInvClient" type="text" value="রহিম এন্টারপ্রাইজ লিমিটেড" /></label>
+                  <label class="field">সার্ভিসের বিবরণ<input id="ahInvService" type="text" value="ফুল-স্ট্যাক ওয়েবসাইট + Cloudflare DNS ও SSL সেটআপ" /></label>
+                  <div class="field-grid-2">
+                    <label class="field">মূল্য (USD $)<input id="ahInvAmountUsd" type="number" value="120" min="1" /></label>
+                    <label class="field">প্ল্যাটফর্ম ফি (%)<input id="ahInvFeePct" type="number" value="10" min="0" max="30" /></label>
+                  </div>
+                  <label class="field">ভ্যাট / ট্যাক্স (%)<input id="ahInvTaxPct" type="number" value="0" min="0" max="30" /></label>
+                  <button id="ahInvDownloadBtn" class="btn btn-brand btn-sm" type="button">📥 প্রিন্টযোগ্য ইনভয়েস ডাউনলোড (.html)</button>
+                </div>
+                <div id="ahInvPreviewBox"></div>
+              </div>
+            </div>
+
+            <!-- ৩. Live Analytics & Growth Hub -->
+            <div data-builtin-hub-pane="analytics" class="hidden">
+              <div class="row-actions" style="justify-content:space-between;margin-bottom:10px;">
+                <h4 style="margin:0;">📊 লাইভ Cloudflare D1 অ্যানালিটিক্স ও গ্রোথ হাব</h4>
+                <button id="ahAnalyticsRefreshBtn" class="btn btn-brand btn-sm" type="button">🔄 লাইভ ডাটা রিফ্রেশ</button>
+              </div>
+              <div id="ahAnalyticsOut"></div>
+            </div>
+
+            <!-- ৪. GitHub DevOps & CI/CD Hub -->
+            <div data-builtin-hub-pane="github" class="hidden">
+              <div class="row-actions" style="justify-content:space-between;margin-bottom:10px;">
+                <h4 style="margin:0;">🐙 GitHub DevOps ও রিপোজিটরি মনিটর হাব</h4>
+                <div class="row-actions" style="gap:6px;">
+                  <button id="ahGithubRefreshBtn" class="btn btn-brand btn-sm" type="button">🔄 GitHub সিঙ্ক</button>
+                  <a class="btn btn-outline btn-sm" href="https://github.com/mdaminulislamasif/mdaminulislamasif.github.io" target="_blank" rel="noopener">🐙 রিপো খুলুন →</a>
+                </div>
+              </div>
+              <div id="ahGithubOut"></div>
+            </div>
+
+            <!-- ৫. Affiliate, Referral & Partner Hub -->
+            <div data-builtin-hub-pane="affiliate" class="hidden">
+              <h4 style="margin:0 0 8px;">🤝 অ্যাফিলিয়েট ও রেফারেল পার্টনার হাব (১০% লাইফটাইম কমিশন)</h4>
+              <div class="row-actions" style="gap:6px;margin-bottom:10px;">
+                <input id="ahRefLinkInput" type="text" readonly style="flex:1;" />
+                <button id="ahRefCopyBtn" class="btn btn-brand btn-sm" type="button">📋 রেফারেল লিংক কপি</button>
+              </div>
+              <div class="field-grid-2" style="margin-bottom:10px;">
+                <label class="field">মাসে রেফার করা অর্ডার সংখ্যা<input id="ahRefCountInput" type="number" value="20" min="1" /></label>
+                <label class="field">গড় অর্ডার মূল্য (USD $)<input id="ahRefAvgOrderInput" type="number" value="50" min="5" /></label>
+              </div>
+              <div id="ahRefEarningsOut" class="easy-tip-bar" style="margin:0;"></div>
+            </div>
+
+            <!-- ৬. Support, Helpdesk & Ticket Hub -->
+            <div data-builtin-hub-pane="support" class="hidden">
+              <h4 style="margin:0 0 8px;">🎫 সাপোর্ট, হেল্পডেস্ক ও টিকেট হাব</h4>
+              <div class="two-col" style="align-items:start;">
+                <div class="stack-list">
+                  <label class="field">সমস্যার ধরন
+                    <select id="ahTicketCategory">
+                      <option value="পেমেন্ট / বিকাশ">পেমেন্ট / বিকাশ</option>
+                      <option value="অ্যাকাউন্ট / লগইন OTP">অ্যাকাউন্ট / লগইন OTP</option>
+                      <option value="অর্ডার ও এসক্রো ডিসপিউট">অর্ডার ও এসক্রো ডিসপিউট</option>
+                      <option value="কাস্টম ডোমেইন ও DNS">কাস্টম ডোমেইন ও DNS</option>
+                      <option value="টেকনিক্যাল / বাগ রিপোর্ট">টেকনিক্যাল / বাগ রিপোর্ট</option>
+                    </select>
+                  </label>
+                  <label class="field">টিকেটের বিষয়<input id="ahTicketSubject" type="text" placeholder="যেমন: আমার অর্ডার ডেলিভারি চেক করতে চাই" /></label>
+                  <label class="field">বিস্তারিত বিবরণ<textarea id="ahTicketDetail" rows="3" placeholder="সমস্যার বিস্তারিত লিখুন..."></textarea></label>
+                  <div class="row-actions" style="gap:8px;">
+                    <button id="ahTicketSubmitBtn" class="btn btn-brand btn-sm" type="button">🎫 নতুন টিকেট খুলুন</button>
+                    <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('messages')">💬 সরাসরি লাইভ চ্যাট</button>
+                  </div>
+                </div>
+                <div id="ahTicketListBox" class="stack-list"></div>
+              </div>
+            </div>
+
+            <!-- ৭. Cloud Data Export & Backup Hub -->
+            <div data-builtin-hub-pane="export" class="hidden">
+              <h4 style="margin:0 0 8px;">📁 ক্লাউড ডাটা এক্সপোর্ট ও ব্যাকআপ হাব</h4>
+              <p class="small muted" style="margin:0 0 12px;">এক ক্লিকে আপনার Cloudflare D1 ডাটাবেজের লাইভ স্ন্যাপশট, ডাবল-এন্ট্রি লেজার CSV ও DNS জোন ব্যাকআপ ডাউনলোড করুন।</p>
+              <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+                <button id="ahExportSnapshotBtn" class="btn btn-brand btn-sm" type="button">📦 লাইভ D1 JSON স্ন্যাপশট ডাউনলোড</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="window.downloadStaticLedgerCsv && window.downloadStaticLedgerCsv()">📊 ডাবল-এন্ট্রি লেজার CSV ডাউনলোড</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('dns')">🌐 DNS জোন ব্যাকআপ</button>
+              </div>
+            </div>
+
+            <!-- ৮. Security, SSL & Domain Compliance Hub -->
+            <div data-builtin-hub-pane="security" class="hidden">
+              <h4 style="margin:0 0 8px;">🔐 সিকিউরিটি, SSL ও ডোমেইন কমপ্লায়েন্স অডিট হাব</h4>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="ahSecDomainInput" type="text" value="mdaminulislamasif.github.io" placeholder="যেকোনো ডোমেইন লিখুন..." style="flex:1;min-width:190px;" />
+                <button id="ahSecAuditBtn" class="btn btn-brand btn-sm" type="button">🛡️ লাইভ সিকিউরিটি অডিট চালাও</button>
+              </div>
+              <div id="ahSecAuditOut"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== ট্যাব ৯: 🐍 পাইথন বট হাব (লোকাল + ব্রাউজার + অনলাইন Pyodide + ক্লাউড) ==================== -->
         <section id="tab-pybot" class="tab-panel">
           <div class="easy-tip-bar">🐍 পাইথন বট হাব: ১) লোকাল Python 3.12 বট দিয়ে সার্ভার মনিটরিং ও হ্যান্ডশেক → ২)
@@ -4709,6 +4887,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./global-country-engine.js"></script>
   <script src="./owner-full-control.js"></script>
   <script src="./dns-center.js"></script>
+  <script src="./all-hubs-master.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

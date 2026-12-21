@@ -287,6 +287,19 @@ function renderGigs() {
     `).join("");
   }
   const q = state.searchQuery;
+  const isHubIntent = Boolean(q && (/\b(hub|hubs|invoice|affiliate|ticket|analytics|devops|webhook|api)\b/i.test(q) || /হাব|ইনভয়েস|রেফারেল|অ্যাফিলিয়েট|টিকেট|অ্যানালিটিক্স/.test(q)));
+  const hubQuickCardHtml = isHubIntent
+    ? `<div class="panel" style="grid-column:1/-1;border-color:var(--brand);background:var(--surface-2,var(--surface));">
+        <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong style="font-size:1.02rem;">🏛️ সব হাব সেন্টার (২৮টি প্রফেশনাল হাব একসাথে!)</strong>
+            <div class="small muted" style="margin-top:3px;">মার্কেটপ্লেস, DNS, API টেস্টার, ইনভয়েস, অ্যানালিটিক্স, GitHub DevOps, অ্যাফিলিয়েট, সাপোর্ট টিকেট, ব্যাকআপ ও সিকিউরিটি অডিট হাব।</div>
+          </div>
+          <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('all-hubs')">🏛️ ২৮টি হাব খুলুন →</button>
+        </div>
+      </div>`
+    : "";
+
   const isDnsIntent = Boolean(
     q && (
       /\b(dns|cname|mx|spf|dmarc|nameserver|nslookup|doh|cloudflare|domain|whois|ssl)\b/i.test(q) ||
@@ -345,7 +358,7 @@ function renderGigs() {
   if ($("savedCountBadge")) $("savedCountBadge").textContent = state.favorites.size;
   if ($("kpiGigsCount")) $("kpiGigsCount").textContent = visibleGigs.length;
   const levelLabels = { PRO: "👑 প্রো VIP", TOP_RATED: "⭐ টপ রেটেড", LEVEL_2: "🔥 লেভেল ২", LEVEL_1: "⚡ লেভেল ১", NEW: "✨ নতুন" };
-  $("gigsGrid").innerHTML = dnsQuickCardHtml + (filtered.map((g, idx) => {
+  $("gigsGrid").innerHTML = hubQuickCardHtml + dnsQuickCardHtml + (filtered.map((g, idx) => {
     const isFav = state.favorites.has(g.id);
     const catL = `${g.category || ""} ${g.title || ""}`.toLowerCase();
     const coverImg = catL.includes("gam") || catL.includes("esport") || catL.includes("স্ট্রিম") || catL.includes("ওভারলে")
@@ -388,7 +401,7 @@ function renderGigs() {
       </div>
     </div>
   `;
-  }).join("") || (dnsQuickCardHtml ? "" : `<div class="panel"><p class="muted small" style="margin:0;">কোনো সার্ভিস পাওয়া যায়নি। ফিল্টার বদলে দেখুন।</p></div>`));
+  }).join("") || (dnsQuickCardHtml || hubQuickCardHtml ? "" : `<div class="panel"><p class="muted small" style="margin:0;">কোনো সার্ভিস পাওয়া যায়নি। ফিল্টার বদলে দেখুন।</p></div>`));
 }
 window.setGigCategory = (cat) => { state.gigCategory = cat; renderGigs(); };
 window.toggleFavorite = (gigId) => {
@@ -2029,6 +2042,7 @@ const CMD_ACTIONS = [
   { label: "🟣 সাইবার ভায়োলেট গেমিং থিম", kw: "theme cyber violet purple", run: () => { $("themeSelect").value = "cyber-violet"; $("themeSelect").dispatchEvent(new Event("change")); } },
   { label: "🟡 স্টেলথ গোল্ড গেমিং থিম", kw: "theme stealth gold", run: () => { $("themeSelect").value = "stealth-gold"; $("themeSelect").dispatchEvent(new Event("change")); } },
   { label: "🎮 লবি ও গিগ শপে যাও", kw: "home lobby explore gigs", run: () => window.switchTab("explore") },
+  { label: "🏛️ সব হাব সেন্টার (২৮টি হাব একসাথে) খোলো", kw: "all hubs hub api invoice analytics github affiliate support backup security সব হাব", run: () => window.switchTab("all-hubs") },
   { label: "🌐 লাইভ DNS (1.1.1.1) ও কাস্টম ডোমেইন সেন্টার খোলো", kw: "dns domain cloudflare cname mx spf dmarc nslookup ডিএনএস ডোমেইন", run: () => window.switchTab("dns") },
   { label: "🌐 ওয়েব ব্রাউজারে যাও / নতুন ট্যাব খোলো", kw: "browser web surf url search", run: () => window.switchTab("browser") },
   { label: "🎬 প্রোমো ভিডিও ও থিম গ্যালারি খোলো", kw: "video photo media theme studio gallery", run: () => $("mediaStudioModal")?.classList.remove("hidden") },

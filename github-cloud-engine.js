@@ -106,6 +106,7 @@
     "POST:/api/v1/documents/upload",
     "GET:/api/v1/documents/download",
     "POST:/api/v1/documents/delete",
+    "POST:/api/v1/ai/chat",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",

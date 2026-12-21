@@ -401,6 +401,23 @@
             <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
               title="কুইক সেটিংস ও পারমিশন"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button>
+            <select id="globalLangSelect" class="theme-select" title="ভাষা ও ফন্ট পরিবর্তন করুন (Language & Fonts)" style="max-width:112px;padding:6px 8px;font-size:12px;">
+              <option value="bn">🇧🇩 বাংলা</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+            </select>
+            <select id="globalFontSelect" class="theme-select" title="ওয়েবসাইটের ফন্ট স্টাইল বাছুন" style="max-width:128px;padding:6px 8px;font-size:12px;">
+              <option value="auto">🔤 অটো ফন্ট</option>
+              <option value="space_modern">⚡ Space Grotesk</option>
+              <option value="poppins_clean">✨ Poppins</option>
+              <option value="outfit_pro">🎯 Outfit</option>
+              <option value="cairo_bold">🌙 Cairo</option>
+              <option value="editorial_serif">📖 Playfair Serif</option>
+              <option value="tech_mono">💻 JetBrains Mono</option>
+            </select>
             <select id="globalCountrySelect" class="theme-select" title="দেশ ও কারেন্সি নির্বাচন করুন (অটো-ডিটেক্ট)" style="max-width:138px;padding:6px 8px;font-size:12px;"></select>
             <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
             <button id="hdrCardPayBtn" class="btn btn-primary btn-sm" type="button" title="Visa, MasterCard, Debit ও Credit কার্ড পেমেন্ট">💳 কার্ড পে</button>
@@ -3616,6 +3633,58 @@ const site = "mdaminulislamasif.github.io";</textarea>
 
         <!-- ==================== ট্যাব ৯.৫: 🪽 হারমাস OMNI-AI সুপার স্টুডিও (১৬+ AI ব্যাকএন্ড + পাওয়ার ইনসপেক্টর + সব এবিলিটি) ==================== -->
         <section id="tab-hermes" class="tab-panel">
+          <!-- ==================== অ্যাডভান্সড মাল্টি-এজেন্ট হারমাস AI প্রো স্টুডিও (v23.0 — লাইভ D1 + ভয়েস + কোড + অ্যাকশন ব্রিজ) ==================== -->
+          <div id="advancedHermesProStudio" class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div>
+                <span class="pill pill-green">⚡ v23.0 MULTI-AGENT EDGE AI • LIVE D1 CONTEXT • VOICE + CODE</span>
+                <h2 style="margin:6px 0 2px;">🪽 হারমাস অ্যাডভান্সড মাল্টি-এজেন্ট AI স্টুডিও</h2>
+                <p class="small muted" style="margin:0;">৬টি স্পেশালিস্ট AI এজেন্ট, বাংলা/ইংরেজি ভয়েস ইনপুট, লাইভ D1 ডাটা অ্যানালাইসিস, কোড হাইলাইট এবং ১-ক্লিকে গিগ/ইমেইল/ডকুমেন্ট তৈরি!</p>
+              </div>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <select id="aiProProviderSelect" style="min-width:165px;">
+                  <option value="auto">⚡ Auto Edge AI (ফ্রি + D1)</option>
+                  <option value="gemini">✨ Google Gemini 2.5 Flash</option>
+                  <option value="groq">🚀 Groq Llama 3.3 70B</option>
+                  <option value="openai">🤖 OpenAI GPT-4.1-mini</option>
+                  <option value="openrouter">🌐 OpenRouter Frontier</option>
+                </select>
+                <input id="aiProApiKeyInput" type="password" placeholder="ঐচ্ছিক: ফ্রি Gemini/Groq API Key" style="width:190px;" />
+                <button id="aiProClearBtn" class="btn btn-outline btn-sm" type="button">🧹 সাফ</button>
+              </div>
+            </div>
+
+            <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <button class="btn btn-brand btn-sm" type="button" data-ai-persona="architect">🧠 চিফ কোডার ও আর্কিটেক্ট</button>
+              <button class="btn btn-outline btn-sm" type="button" data-ai-persona="gig_master">✍️ ফাইভার গিগ মাস্টার</button>
+              <button class="btn btn-outline btn-sm" type="button" data-ai-persona="proposal">💼 আপওয়ার্ক প্রপোজাল ক্লোজার</button>
+              <button class="btn btn-outline btn-sm" type="button" data-ai-persona="marketing">📊 মার্কেটিং স্ট্র্যাটেজিস্ট</button>
+              <button class="btn btn-outline btn-sm" type="button" data-ai-persona="security">🛡️ সিকিউরিটি ও DNS অডিটর</button>
+              <button class="btn btn-outline btn-sm" type="button" data-ai-persona="translator">🌐 ট্রান্সলেটর ও ইমেইল</button>
+            </div>
+
+            <div id="aiProMessagesBox" class="stack-list" style="max-height:360px;overflow-y:auto;margin-bottom:12px;">
+              <div class="panel" style="padding:12px 14px;border-color:var(--border-strong);">
+                <strong>🪽 হারমাস অ্যাডভান্সড AI প্রস্তুত!</strong>
+                <div class="small muted" style="margin-top:4px;">যেকোনো প্রশ্ন করুন (বাংলা, English, العربية, हिन्दी, Español বা Français-এ) — যেমন: <em>"ওয়েব ডেভেলপমেন্টের জন্য একটি হাই-কনভার্টিং ফাইভার গিগ বানাও"</em> অথবা <em>"ক্লায়েন্টের জন্য একটি প্রফেশনাল প্রপোজাল লেখো"</em>।</div>
+              </div>
+            </div>
+
+            <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+              <input id="aiProPromptInput" type="text" placeholder="AI-কে বাংলা বা ইংরেজিতে যেকোনো কাজ দিন..." style="flex:1;min-width:220px;" />
+              <button id="aiProMicBtn" class="btn btn-outline btn-sm" type="button" title="ভয়েস দিয়ে লিখুন">🎤 ভয়েস</button>
+              <button id="aiProSpeakBtn" class="btn btn-outline btn-sm" type="button" title="AI উত্তর শুনে নিন">🔊 শুনুন</button>
+              <button id="aiProSendBtn" class="btn btn-brand btn-sm" type="button">🚀 AI-কে পাঠাও</button>
+            </div>
+
+            <div id="aiProActionBridges" class="row-actions hidden" style="gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+              <span class="small muted" style="font-weight:700;">⚡ ১-ক্লিক অ্যাকশন ব্রিজ:</span>
+              <button id="aiProBridgeGigBtn" class="btn btn-brand btn-sm" type="button">🛍️ সরাসরি গিগ ফর্মে বসাও</button>
+              <button id="aiProBridgeMailBtn" class="btn btn-outline btn-sm" type="button">📧 বায়ারকে মেইল করো</button>
+              <button id="aiProBridgeDocBtn" class="btn btn-outline btn-sm" type="button">📄 ডকুমেন্টে সেভ করো</button>
+            </div>
+          </div>
+
           <div class="easy-tip-bar">🪽 <strong>হারমাস Omni-AI সুপার হাব (NousResearch/hermes-agent আর্কিটেকচার):</strong> ১৬+ AI ব্যাকএন্ড (Hermes-3 অফলাইন, Gemini, GPT-4.1, Claude 4, DeepSeek R1, Grok-3, Groq, OpenRouter, Nous Portal, Mistral, Perplexity, Together, Ollama, LM Studio), লাইভ AI পাওয়ার ইনসপেক্টর, মাল্টি-AI অ্যারেনা এবং ১২টি এজেন্ট এবিলিটি — সব এক জায়গায়!</div>
 
           <div class="page-head">
@@ -4390,6 +4459,29 @@ const site = "mdaminulislamasif.github.io";</textarea>
       <div class="row-actions" style="margin-top:4px;">
         <button class="btn btn-outline btn-sm" type="button" onclick="requestAllSafePermissions()">🔐 সব ব্রাউজার
           পারমিশন চালু করো</button>
+      </div>
+      <div class="field-grid-2">
+        <label class="field">ভাষা (Language)
+          <select id="qsLangSelect">
+            <option value="bn">🇧🇩 বাংলা</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ar">🇸🇦 العربية (RTL)</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+          </select>
+        </label>
+        <label class="field">ফন্ট স্টাইল (Font Family)
+          <select id="qsFontFamilySelect">
+            <option value="auto">🔤 অটো (ল্যাঙ্গুয়েজ অনুযায়ী)</option>
+            <option value="space_modern">⚡ Space Grotesk + Jakarta</option>
+            <option value="poppins_clean">✨ Poppins Modern</option>
+            <option value="outfit_pro">🎯 Outfit Geometric</option>
+            <option value="cairo_bold">🌙 Cairo Bold</option>
+            <option value="editorial_serif">📖 Playfair Editorial</option>
+            <option value="tech_mono">💻 JetBrains Mono</option>
+          </select>
+        </label>
       </div>
       <label class="field">লেখার সাইজ (Font Size)
         <select id="qsFontScale">
@@ -5399,6 +5491,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./oauth-providers-engine.js"></script>
   <script src="./card-payment-gateway.js"></script>
   <script src="./documents-and-ux.js"></script>
+  <script src="./i18n-language-fonts.js"></script>
+  <script src="./hermes-ai-advanced.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

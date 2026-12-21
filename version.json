@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "22.0.0",
-  "releaseTag": "v22.0-decluttered-production-ux-fullstack-document-center",
+  "version": "23.0.0",
+  "releaseTag": "v23.0-advanced-multi-agent-ai-studio-global-language-font-switcher",
   "releaseDate": "2026-12-21",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

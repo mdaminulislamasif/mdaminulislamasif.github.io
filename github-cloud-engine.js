@@ -70,7 +70,8 @@
     "POST:/api/v1/messages/send",
     "GET:/api/v1/network/ping",
     "POST:/api/v1/network/heartbeat",
-    "POST:/api/v1/network/follow"
+    "POST:/api/v1/network/follow",
+    "POST:/api/v1/browser/fetch"
   ]);
 
   // Resilient Edge Fetch: AbortController Timeout + 3x Exponential Backoff Retry + Live RTT Tracking

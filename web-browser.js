@@ -15,10 +15,10 @@
   const BOT_API = window.location.origin;
 
   const INTERNAL_PAGES = {
-    explore:          { icon: "🎮", title: "লবি ও গিগ শপ",         url: "omni://অমনিওয়ার্ক/লবি" },
+    explore:          { icon: "🏠", title: "মার্কেটপ্লেস হোম",     url: "omni://অমনিওয়ার্ক/হোম" },
     "unified-hub":    { icon: "🎛️", title: "ইউনিফায়েড হাব",         url: "omni://অমনিওয়ার্ক/ইউনিফায়েড" },
     messages:         { icon: "💬", title: "মেসেজ ও কন্টাক্ট",      url: "omni://অমনিওয়ার্ক/মেসেজ" },
-    "sql-studio":     { icon: "🗄️", title: "SQL ও MySQL স্টুডিও",   url: "omni://অমনিওয়ার্ক/এসকিউএল" },
+    "sql-studio":     { icon: "🗄️", title: "SQL ও টুলবক্স",          url: "omni://অমনিওয়ার্ক/এসকিউএল" },
     hermes:           { icon: "🪽", title: "হারমাস AI স্টুডিও",     url: "omni://অমনিওয়ার্ক/হারমাস-এআই" },
     "fiverr-catalog": { icon: "📚", title: "ফাইভারের সব কাজ",       url: "omni://অমনিওয়ার্ক/ফাইভার-কাজ" },
     accounts:         { icon: "👤", title: "অ্যাকাউন্ট সেন্টার",     url: "omni://অমনিওয়ার্ক/অ্যাকাউন্ট" },
@@ -26,9 +26,9 @@
     "user-hosting":   { icon: "🚀", title: "ইউজার হোস্টিং ও বাটন", url: "omni://অমনিওয়ার্ক/ইউজার-হোস্টিং" },
     activity:         { icon: "📜", title: "অ্যাক্টিভিটি সেন্টার",   url: "omni://অমনিওয়ার্ক/অ্যাক্টিভিটি" },
     browser:          { icon: "🌐", title: "ওয়েব ব্রাউজার",          url: "omni://অমনিওয়ার্ক/ব্রাউজার" },
-    jobs:             { icon: "⚔️", title: "জব ও টুর্নামেন্ট",       url: "omni://অমনিওয়ার্ক/জব" },
-    portfolio:        { icon: "🏆", title: "প্লেয়ার ও গিল্ড",        url: "omni://অমনিওয়ার্ক/প্রোফাইল" },
-    escrow:           { icon: "🛡️", title: "অর্ডার ও টাকা",         url: "omni://অমনিওয়ার্ক/অর্ডার" },
+    jobs:             { icon: "⚔️", title: "জব ও প্রপোজাল",         url: "omni://অমনিওয়ার্ক/জব" },
+    portfolio:        { icon: "🏢", title: "এজেন্সি ও শোকেস",        url: "omni://অমনিওয়ার্ক/এজেন্সি" },
+    escrow:           { icon: "🛡️", title: "অর্ডার ও এসক্রো",       url: "omni://অমনিওয়ার্ক/অর্ডার" },
     guidelines:       { icon: "📘", title: "নিয়ম ও গাইড",           url: "omni://অমনিওয়ার্ক/নিয়ম" },
     algorithms:       { icon: "⚡", title: "অ্যালগরিদম ল্যাব",       url: "omni://অমনিওয়ার্ক/অ্যালগরিদম" },
     server:           { icon: "🤖", title: "অ্যাডমিন ও এআই শিল্ড",   url: "omni://অমনিওয়ার্ক/অ্যাডমিন" },
@@ -270,39 +270,17 @@
     reader.classList.add("hidden");
     edgeView.classList.add("hidden");
 
-    // Mode 1: Playwright Microsoft Edge Live View
-    if (state.mode === "edge") {
-      if (statusPill) statusPill.textContent = "📸 Edge লাইভ ব্রাউজার লোড হচ্ছে...";
-      edgeView.classList.remove("hidden");
-      try {
-        const res = await fetch(`${BOT_API}/bot/browser/run`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || "পাইথন Edge বট অফলাইন");
-        if ($("browserEdgeImg")) $("browserEdgeImg").src = data.screenshotUrl;
-        if ($("browserEdgeTitle")) $("browserEdgeTitle").textContent = `📸 ${data.title || url} (${data.durationMs}ms)`;
-        if (tabObj && data.title) { tabObj.title = data.title.slice(0, 26); renderTabs(); }
-        if (statusPill) statusPill.textContent = `✅ Edge লাইভ ভিউ (${data.durationMs}ms)`;
-        return;
-      } catch (e) {
-        if (statusPill) statusPill.textContent = "⚠️ Edge বট অফলাইন — সেফ রিডার চালু হচ্ছে";
-      }
-    }
-
-    // Mode 2: Direct Live Iframe
+    // Mode 1: Direct Live Iframe (only when user explicitly picks iframe mode)
     if (state.mode === "iframe") {
       iframe.removeAttribute("srcdoc");
       iframe.src = url;
       iframe.classList.remove("hidden");
-      if (statusPill) statusPill.textContent = "🌐 লাইভ ওয়েব ফ্রেম চালু";
+      if (statusPill) statusPill.textContent = "🌐 লাইভ ওয়েব ফ্রেম চালু (ব্লক হলে 'রিডার' বাটন চাপুন)";
       return;
     }
 
-    // Mode 3: Auto Smart OR Safe Reader Proxy
-    if (statusPill) statusPill.textContent = "🛡️ এআই-শিল্ড স্ক্যান ও পেজ লোড হচ্ছে...";
+    // Mode 2: Real Cloudflare Edge Safe Reader Proxy (Auto / Reader / Edge — never fails on X-Frame-Options!)
+    if (statusPill) statusPill.textContent = "☁️ Cloudflare Edge থেকে লাইভ পেজ লোড হচ্ছে...";
     try {
       const res = await fetch("/api/v1/browser/fetch", {
         method: "POST",
@@ -310,74 +288,68 @@
         body: JSON.stringify({ url })
       });
       const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || "প্রক্সি অফলাইন");
+      if (!res.ok || !data.ok) throw new Error(data.error || "পেজ লোড করা যায়নি");
 
       if (tabObj && data.title) {
         tabObj.title = data.title.slice(0, 26);
         renderTabs();
       }
 
-      // In AUTO mode, if remote site allows iframe, show full interactive iframe!
+      // In AUTO mode, if remote site explicitly allows iframe embedding, render live interactive iframe!
       if (state.mode === "auto" && !data.blocksIframe) {
         iframe.removeAttribute("srcdoc");
-        iframe.src = url;
+        iframe.src = data.url || url;
         iframe.classList.remove("hidden");
-        if (statusPill) statusPill.textContent = `✅ লাইভ ওয়েব (HTTP ${data.httpStatus}) • এআই-শিল্ড নিরাপদ`;
+        if (statusPill) statusPill.textContent = `✅ লাইভ ওয়েব (HTTP ${data.httpStatus}) • Cloudflare Edge ভেরিফায়েড`;
         return;
       }
 
-      // Otherwise render clean Safe Reader + Links + Safe HTML option!
+      // Otherwise render ultra-clean Cloudflare Edge Safe Reader + Real Clickable Links!
       reader.classList.remove("hidden");
       reader.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <div>
-            <span class="pill pill-green">🛡️ এআই-শিল্ড ও ট্র্যাকার ফ্রি রিডার</span>
+            <span class="pill pill-green">☁️ Cloudflare Edge সেফ রিডার • HTTP ${data.httpStatus}</span>
             <h2 style="margin:8px 0 4px;">${esc(data.title || data.host)}</h2>
-            <div class="muted small">${esc(data.url)} • HTTP ${data.httpStatus} ${data.blocksIframe ? "• (সাইটটি iframe ব্লক করে, তাই সেফ রিডার চালু হয়েছে)" : ""}</div>
+            <div class="muted small">${esc(data.url)} ${data.blocksIframe ? "• (সাইটটি iframe ব্লক করে, তাই Cloudflare সেফ রিডারে লোড হয়েছে)" : ""}</div>
           </div>
           <div class="row-actions">
-            <button id="brSwitchSafeHtmlBtn" class="btn btn-primary btn-sm" type="button">🎨 ফুল পেজ প্রিভিউ</button>
-            <button id="brSwitchEdgeBtn" class="btn btn-brand btn-sm" type="button">📸 Edge লাইভ ভিউ</button>
-            <a href="${esc(data.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ আসল ট্যাবে খোলো</a>
+            ${!data.blocksIframe ? `<button id="brTryIframeBtn" class="btn btn-primary btn-sm" type="button">🌐 লাইভ ফ্রেমে দেখো</button>` : ""}
+            <a href="${esc(data.url)}" target="_blank" rel="noopener" class="btn btn-brand btn-sm">↗ আসল ব্রাউজার ট্যাবে খোলো</a>
           </div>
         </div>
         <div class="panel" style="margin-bottom:14px;background:rgba(255,255,255,0.03);">
-          <p style="line-height:1.75;margin:0;white-space:pre-line;">${esc(data.summary || "এই পেজে কোনো টেক্সট পাওয়া যায়নি।")}</p>
+          <p style="line-height:1.8;margin:0;white-space:pre-line;font-size:14px;">${esc(data.summary || "এই পেজে কোনো টেক্সট পাওয়া যায়নি।")}</p>
         </div>
         ${(data.links && data.links.length) ? `
-          <h4 style="margin:0 0 8px;">🔗 পেজের দ্রুত লিংকসমূহ (ক্লিক করলেই এই ব্রাউজারে খুলবে):</h4>
-          <div class="row-actions" style="gap:8px;">
+          <h4 style="margin:0 0 8px;">🔗 পেজের সরাসরি লিংকসমূহ (ক্লিক করলেই এই ব্রাউজারে খুলবে):</h4>
+          <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
             ${data.links.map((l) => `<button class="bm-chip" type="button" data-reader-link="${esc(l.url)}">🔗 ${esc(l.text)}</button>`).join("")}
           </div>` : ""}`;
 
       reader.querySelectorAll("[data-reader-link]").forEach((btn) => {
         btn.addEventListener("click", () => navigateTo(btn.dataset.readerLink));
       });
-      const safeHtmlBtn = $("brSwitchSafeHtmlBtn");
-      if (safeHtmlBtn && data.safeHtml) {
-        safeHtmlBtn.addEventListener("click", () => {
+      const tryIframeBtn = $("brTryIframeBtn");
+      if (tryIframeBtn) {
+        tryIframeBtn.addEventListener("click", () => {
           reader.classList.add("hidden");
-          iframe.removeAttribute("src");
-          iframe.srcdoc = data.safeHtml;
+          iframe.removeAttribute("srcdoc");
+          iframe.src = data.url || url;
           iframe.classList.remove("hidden");
-          if (statusPill) statusPill.textContent = "🎨 স্যানিটাইজড সেফ HTML প্রিভিউ";
+          if (statusPill) statusPill.textContent = "🌐 লাইভ ওয়েব ফ্রেম চালু";
         });
       }
-      const edgeBtn = $("brSwitchEdgeBtn");
-      if (edgeBtn) {
-        edgeBtn.addEventListener("click", () => {
-          state.mode = "edge";
-          updateNavChrome();
-          renderWebUrlInViewport(url, tabObj);
-        });
-      }
-      if (statusPill) statusPill.textContent = `🛡️ সেফ রিডার প্রক্সি (HTTP ${data.httpStatus})`;
-    } catch {
-      // Static GitHub Pages fallback -> Direct Iframe
-      iframe.removeAttribute("srcdoc");
-      iframe.src = url;
-      iframe.classList.remove("hidden");
-      if (statusPill) statusPill.textContent = "🌐 ডাইরেক্ট ব্রাউজার ফ্রেম মোড";
+      if (statusPill) statusPill.textContent = `✅ Cloudflare সেফ রিডার (HTTP ${data.httpStatus} • ${(data.links || []).length} লিংক)`;
+    } catch (err) {
+      reader.classList.remove("hidden");
+      reader.innerHTML = `
+        <div class="panel" style="text-align:center;padding:24px;">
+          <h3 style="margin:0 0 8px;">🌐 সাইটটি সরাসরি এম্বেড করা যায়নি</h3>
+          <p class="small muted" style="margin:0 0 14px;">${esc(err?.message || "সাইটটি সরাসরি প্রক্সি বা ফ্রেম ব্লক করছে।")} নিচের বাটনে ক্লিক করে নতুন ট্যাবে সম্পূর্ণ সাইটটি দেখুন:</p>
+          <a href="${esc(url)}" target="_blank" rel="noopener" class="btn btn-brand">↗ নতুন ট্যাবে খোলো (${esc(url)})</a>
+        </div>`;
+      if (statusPill) statusPill.textContent = "⚠️ এক্সটারনাল ওপেন লিংক প্রস্তুত";
     }
   }
 

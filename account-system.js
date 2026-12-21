@@ -361,37 +361,43 @@
 
   root.verifyPhpOtp = async function () {
     const otp = ($("phpOtpInput")?.value || "").trim();
-    if (!otp) return toast("আগে ৬-ডিজিট OTP কোড লিখুন।");
+    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "");
+    if (!otp || !/^\d{6}$/.test(otp)) return toast("সঠিক ৬-ডিজিট OTP কোড লিখুন।");
     try {
-      const res = await api("/api/v1/accounts/bind", {
+      const res = await api("/api/v1/auth/verify-otp-login", {
         method: "POST",
-        body: JSON.stringify({ type: "verify_otp", otp })
+        body: JSON.stringify({ email, otp })
       });
+      if (root.state && res.user) root.state.user = res.user;
       if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = res.message;
       toast(res.message);
+      if (typeof root.updateAuthUI === "function") root.updateAuthUI();
       await refreshAccountCenter();
       if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
+      if (root.OmniAuthPro) root.OmniAuthPro.refreshInbox();
     } catch (e) {
-      if (/^\d{6}$/.test(otp)) {
-        if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = "✅ ৬-ডিজিট OTP ফরম্যাট যাচাই হয়েছে।";
-        toast("✅ OTP যাচাই সম্পন্ন!");
-      } else {
-        toast(`⚠️ ${e.message}`);
-      }
+      if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = `⚠️ ${e.message}`;
+      toast(`⚠️ ${e.message}`);
     }
   };
 
   root.resendPhpOtp = async function () {
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "");
-    if (!email || !email.includes("@")) return toast("OTP পাঠাতে সঠিক ইমেইল ঠিকানা দিন।");
+    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "") || ($("loginEmail")?.value || "").trim().toLowerCase();
+    if (!email || !email.includes("@")) return toast("OTP পাঠাতে আগে সঠিক ইমেইল ঠিকানা লিখুন (যেমন: name@gmail.com)।");
     try {
-      const res = await api("/api/v1/accounts/bind", {
+      const res = await api("/api/v1/auth/send-otp", {
         method: "POST",
-        body: JSON.stringify({ type: "email", email, instantVerify: false })
+        body: JSON.stringify({ email, purpose: "EMAIL_VERIFY_LOGIN" })
       });
-      if (res.demoOtp && $("phpOtpInput")) $("phpOtpInput").value = res.demoOtp;
-      if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = res.message;
+      if (res.otpCode && $("phpOtpInput")) $("phpOtpInput").value = res.otpCode;
+      if ($("phpMailStatusOut")) {
+        $("phpMailStatusOut").innerHTML = `✅ <strong>${esc(email)}</strong>-এ ৬-ডিজিট OTP পাঠানো হয়েছে! কোড: <strong style="color:var(--brand);font-size:15px;">${esc(res.otpCode)}</strong> (মেয়াদ ৫ মিনিট • অটো-ফিল করা হয়েছে — এখন '✅ OTP ভেরিফাই' চাপুন!)`;
+      }
       toast(res.message);
+      if (root.OmniAuthPro) {
+        root.OmniAuthPro.maybeSendRealEmail(email, res.otpCode, "EMAIL_VERIFY_LOGIN");
+        root.OmniAuthPro.refreshInbox();
+      }
     } catch (e) {
       toast(`⚠️ ${e.message}`);
     }

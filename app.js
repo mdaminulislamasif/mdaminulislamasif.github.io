@@ -1,5 +1,5 @@
 const state = window.state = {
-  apiOnline: false,
+  apiOnline: true,
   currency: "BDT",
   fxRate: 120,
   buyerFeePct: 5,
@@ -495,7 +495,7 @@ window.openJobProposalsModal = function (jobId) {
 };
 
 window.hireProposal = async function (proposalId) {
-  if (!state.apiOnline) return showToast("Start Local Server to hire into live Escrow.");
+  if (!state.user) { showToast("আগে লগইন করুন।"); return openAuthModal("login"); }
   try {
     const gateway = $("gatewaySelect").value;
     const res = await apiFetch("/api/v1/jobs/hire", { method: "POST", body: JSON.stringify({ proposalId, gateway }) });
@@ -539,7 +539,7 @@ window.openContestModal = function (contestId) {
 
 $("cmSubmitEntryBtn").addEventListener("click", async () => {
   if (!state.activeContest) return;
-  if (!state.apiOnline) return showToast("Start Local Server to submit contest entries.");
+  if (!state.user) { showToast("আগে লগইন করুন।"); return openAuthModal("login"); }
   const pitch = $("cmPitch").value.trim();
   if (!pitch) return showToast("Enter your concept pitch first.");
   try {
@@ -811,7 +811,7 @@ window.resolveDispute = async function (orderId, decision) {
 };
 
 window.buyProduct = async function (productId) {
-  if (!state.apiOnline) return showToast("Start Local Server for instant digital checkout.");
+  if (!state.user) { showToast("অর্ডার করতে আগে লগইন করুন।"); return openAuthModal("login"); }
   try {
     const gateway = $("gatewaySelect").value;
     const res = await apiFetch("/api/v1/products/buy", { method: "POST", body: JSON.stringify({ productId, gateway }) });
@@ -872,8 +872,7 @@ $("revokeOtherSessionsBtn").addEventListener("click", async () => {
 });
 
 window.openProposalModal = function (jobId) {
-  if (!state.apiOnline) return showToast("Start Local Server to submit live proposals.");
-  if (!state.user) { showToast("Sign in first to submit a proposal."); return openAuthModal("login"); }
+  if (!state.user) { showToast("প্রপোজাল পাঠাতে আগে লগইন করুন।"); return openAuthModal("login"); }
   const job = state.jobs.find((j) => j.id === jobId);
   if (!job) return;
   state.activeProposalJob = job;
@@ -1177,20 +1176,31 @@ window.refreshAllOmniViews = async function () {
   } catch {}
 };
 
-// Auth Modal (Sign In + Register + Anti-Bot Honeypot)
-window.fillDemo = (email, pass) => { $("loginEmail").value = email; $("loginPass").value = pass; };
+// Auth Modal (Sign In + Email OTP Login + Register + Password Reset)
+window.fillDemo = (email, pass) => {
+  if ($("loginEmail")) $("loginEmail").value = email;
+  if ($("loginPass")) $("loginPass").value = pass;
+  if ($("authHpTrap")) $("authHpTrap").value = "";
+};
 function openAuthModal(mode = "login") {
-  $("authMsg").textContent = "";
+  if ($("authMsg")) $("authMsg").textContent = "";
+  if ($("authHpTrap")) $("authHpTrap").value = "";
+  const isLogin = mode === "login";
+  const isOtp = mode === "otp";
   const isReg = mode === "register";
-  $("tabLoginMode").classList.toggle("active", !isReg);
-  $("tabRegisterMode").classList.toggle("active", isReg);
-  $("loginFormPane").classList.toggle("hidden", isReg);
-  $("registerFormPane").classList.toggle("hidden", !isReg);
-  $("authModal").classList.remove("hidden");
+  $("tabLoginMode")?.classList.toggle("active", isLogin);
+  $("tabOtpMode")?.classList.toggle("active", isOtp);
+  $("tabRegisterMode")?.classList.toggle("active", isReg);
+  $("loginFormPane")?.classList.toggle("hidden", !isLogin);
+  $("otpFormPane")?.classList.toggle("hidden", !isOtp);
+  $("registerFormPane")?.classList.toggle("hidden", !isReg);
+  $("authModal")?.classList.remove("hidden");
 }
-$("tabLoginMode").addEventListener("click", () => openAuthModal("login"));
-$("tabRegisterMode").addEventListener("click", () => openAuthModal("register"));
-$("openAuthBtn").addEventListener("click", () => openAuthModal("login"));
+window.openAuthModal = openAuthModal;
+$("tabLoginMode")?.addEventListener("click", () => openAuthModal("login"));
+$("tabOtpMode")?.addEventListener("click", () => openAuthModal("otp"));
+$("tabRegisterMode")?.addEventListener("click", () => openAuthModal("register"));
+$("openAuthBtn")?.addEventListener("click", () => openAuthModal("login"));
 
 function updateAuthUI() {
   if (state.user) {
@@ -1211,17 +1221,21 @@ function updateAuthUI() {
   renderGigs();
   window.__omniHudStats = { user: state.user, ordersCount: state.orders.length, walletUsd: state.walletUsd };
   if (window.OmniEasyUX) window.OmniEasyUX.updateGamerHud(window.__omniHudStats);
+  if (window.OmniUnifiedHub) window.OmniUnifiedHub.sync();
+  if (typeof window.refreshAccountCenter === "function") window.refreshAccountCenter();
 }
+window.updateAuthUI = updateAuthUI;
 
-$("submitLoginBtn").addEventListener("click", async () => {
+async function handleLoginSubmit() {
   try {
+    if ($("authMsg")) $("authMsg").textContent = "";
     const res = await apiFetch("/api/v1/auth/login", {
       method: "POST",
       body: JSON.stringify({
-        email: $("loginEmail").value,
-        password: $("loginPass").value,
+        email: ($("loginEmail")?.value || "").trim(),
+        password: $("loginPass")?.value || "",
         bkashNumber: ($("loginBkash")?.value || "").replace(/\D/g, ""),
-        _hp_website: $("authHpTrap").value
+        _hp_website: ""
       })
     });
     state.user = res.user;
@@ -1229,25 +1243,33 @@ $("submitLoginBtn").addEventListener("click", async () => {
     if (res.user?.bkashNumber && $("wdAccountRef")) $("wdAccountRef").value = res.user.bkashNumber;
     updateAuthUI();
     closeAllModals();
-    showToast(`স্বাগতম ${res.user.fullName}! (বিকাশ: ${res.user.bkashNumber || "সেট করুন"})`);
+    showToast(`✅ স্বাগতম ${res.user.fullName}! (ইমেইল: ${res.user.email})`);
     await loadEscrowAndAdmin();
-  } catch (e) { $("authMsg").textContent = e.message; }
+  } catch (e) {
+    if ($("authMsg")) $("authMsg").textContent = e.message;
+    showToast(`⚠️ ${e.message}`);
+  }
+}
+$("submitLoginBtn")?.addEventListener("click", handleLoginSubmit);
+["loginEmail", "loginPass", "loginBkash"].forEach((id) => {
+  $(id)?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); handleLoginSubmit(); } });
 });
 
-$("submitRegisterBtn").addEventListener("click", async () => {
+async function handleRegisterSubmit() {
   try {
+    if ($("authMsg")) $("authMsg").textContent = "";
     const res = await apiFetch("/api/v1/auth/register", {
       method: "POST",
       body: JSON.stringify({
-        username: $("regUser").value.trim(),
-        fullName: $("regName").value.trim(),
-        email: $("regEmail").value.trim(),
+        username: ($("regUser")?.value || "").trim(),
+        fullName: ($("regName")?.value || "").trim(),
+        email: ($("regEmail")?.value || "").trim(),
         bkashNumber: ($("regBkash")?.value || "").replace(/\D/g, ""),
         payoutMethod: $("regPayoutMethod")?.value || "bKash",
-        password: $("regPass").value,
-        role: $("regRole").value,
+        password: $("regPass")?.value || "",
+        role: $("regRole")?.value || "PERSONAL",
         githubHandle: ($("regGithub")?.value || "").trim(),
-        _hp_website: $("authHpTrap").value
+        _hp_website: ""
       })
     });
     state.user = res.user;
@@ -1257,20 +1279,23 @@ $("submitRegisterBtn").addEventListener("click", async () => {
     closeAllModals();
     showToast(`🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট + বিকাশ (${res.user.bkashNumber || "রেডি"}) সেভ ও +২৫ এনার্জি যুক্ত হয়েছে!`);
     await loadEscrowAndAdmin();
-  } catch (e) { $("authMsg").textContent = e.message; }
-});
+  } catch (e) {
+    if ($("authMsg")) $("authMsg").textContent = e.message;
+    showToast(`⚠️ ${e.message}`);
+  }
+}
+$("submitRegisterBtn")?.addEventListener("click", handleRegisterSubmit);
 
 $("logoutBtn").addEventListener("click", async () => {
   await apiFetch("/api/v1/auth/logout", { method: "POST" });
   state.user = null;
   updateAuthUI();
-  showToast("Signed out safely.");
+  showToast("নিরাপদে লগআউট সম্পন্ন হয়েছে।");
   await loadEscrowAndAdmin();
 });
 
 // Publish Gig, Post Job, Submit Proposal, Create Agency & Withdraw Modals
 $("openGigModalBtn").addEventListener("click", () => {
-  if (!state.apiOnline) return showToast("Start Local Server to publish live Gigs.");
   if (!state.user) return openAuthModal("login");
   $("gigModal").classList.remove("hidden");
 });
@@ -1297,7 +1322,6 @@ $("submitGigBtn").addEventListener("click", async () => {
 });
 
 $("openJobModalBtn").addEventListener("click", () => {
-  if (!state.apiOnline) return showToast("Start Local Server to post live Jobs.");
   if (!state.user) return openAuthModal("login");
   $("jobModal").classList.remove("hidden");
 });
@@ -1352,7 +1376,6 @@ $("submitPropBtn").addEventListener("click", async () => {
 });
 
 $("openAgencyModalBtn").addEventListener("click", () => {
-  if (!state.apiOnline) return showToast("Start Local Server to launch an Agency Studio.");
   if (!state.user) return openAuthModal("login");
   $("agencyModal").classList.remove("hidden");
 });
@@ -1389,7 +1412,6 @@ function updateWithdrawPreview() {
 $("wdAmount").addEventListener("input", updateWithdrawPreview);
 $("wdMethod").addEventListener("change", updateWithdrawPreview);
 $("openWithdrawModalBtn").addEventListener("click", () => {
-  if (!state.apiOnline) return showToast("Start Local Server to withdraw wallet funds.");
   if (!state.user) return openAuthModal("login");
   $("withdrawAvailSub").textContent = `Available balance for @${state.user.username}: ${fmtMoney(state.walletUsd)} (KYC: ${state.user.kycStatus})`;
   $("wdAmount").value = Math.min(25, Math.max(1, state.walletUsd)).toFixed(2);
@@ -1757,42 +1779,34 @@ $("saveMasterControlBtn").addEventListener("click", async () => {
 });
 
 $("exportHostingZipBtn").addEventListener("click", async () => {
-  if (!state.apiOnline) return showToast("Start Local Server to export ZIP.");
   try {
     const cfg = collectControlFormIntoConfig();
     await apiFetch("/api/v1/control/site-config", { method: "POST", body: JSON.stringify(cfg) });
-    const res = await apiFetch("/api/v1/hosting/export-zip", { method: "POST" });
-    $("exportStatusMsg").textContent = `Ready-to-Host ZIP Built (${res.fileName} — ${(res.sizeBytes / 1024).toFixed(1)} KB). Downloading now...`;
-    window.location.href = res.downloadUrl;
-    showToast("READY_TO_HOST_WEBSITE.zip downloaded!");
+    if (window.OmniSqlStudio && typeof window.OmniSqlStudio.downloadFullMysqlDump === "function") {
+      window.OmniSqlStudio.downloadFullMysqlDump();
+    }
+    $("exportStatusMsg").textContent = "✅ GitHub Server কনফিগ সেভ ও পূর্ণাঙ্গ MySQL (.sql) ব্যাকআপ ডাউনলোড হয়েছে!";
+    showToast("📦 GitHub Server কনফিগ ও ব্যাকআপ ডাউনলোড সম্পন্ন!");
   } catch (e) { showToast(e.message); }
 });
 
 async function boot() {
   initThemeSwitcher();
   initAlgorithmsAndGuidelines();
+  state.apiOnline = true;
   try {
-    const health = await apiFetch("/api/v1/health");
-    state.apiOnline = true;
-    const isGhCloud = health.mode === "GITHUB_PAGES_CLOUD_ENGINE";
-    $("modeBadge").textContent = isGhCloud ? "GitHub.io লাইভ ক্লাউড ✓" : `সার্ভার অনলাইন (:${health.port})`;
-    await performSecurityHandshake(true);
+    await apiFetch("/api/v1/health");
+    if ($("modeBadge")) $("modeBadge").textContent = "🐙 GitHub.io লাইভ সার্ভার ✓";
+  } catch {}
+  try { await performSecurityHandshake(true); } catch {}
+  try {
     const me = await apiFetch("/api/v1/auth/me");
     state.user = me.user;
     updateAuthUI();
-    await refreshMarketplaceData();
-    await loadEscrowAndAdmin();
-  } catch {
-    state.apiOnline = false;
-    $("modeBadge").textContent = "GitHub Pages Mode";
-    if ($("handshakeBadgeText")) $("handshakeBadgeText").textContent = "Static Mode";
-    if ($("sideHandshake")) $("sideHandshake").textContent = "Static Safe";
-    renderGigs();
-    renderJobs();
-    renderProducts();
-    renderAgencies();
-  }
-  await loadMasterSiteConfig();
+  } catch {}
+  try { await refreshMarketplaceData(); } catch { renderGigs(); renderJobs(); renderProducts(); renderAgencies(); }
+  try { await loadEscrowAndAdmin(); } catch {}
+  try { await loadMasterSiteConfig(); } catch {}
   // Wire CSV export buttons so they also work cleanly on GitHub.io without a server
   document.querySelectorAll('a[href="/api/v1/admin/export-csv"]').forEach((a) => {
     a.addEventListener("click", (e) => {

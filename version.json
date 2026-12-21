@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "7.5.0",
-  "releaseTag": "v7.5-github-server-only-lock",
+  "version": "8.0.0",
+  "releaseTag": "v8.0-email-otp-auth-and-32-functions-master",
   "releaseDate": "2026-12-21",
   "architecture": "100% Pure GitHub Server (GitHub Pages + GitHub Actions + Offline PWA Service Worker)",
   "owner": "mdaminulislamasif",

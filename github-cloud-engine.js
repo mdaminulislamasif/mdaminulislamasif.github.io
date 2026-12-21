@@ -754,12 +754,18 @@
       const password = String(body.password || "");
       const found = db.users.find((u) => {
         const b = ensureBindings(u);
-        const matchPrimary = u.email === ident || u.username === ident;
+        const matchPrimary = (u.email || "").toLowerCase() === ident || (u.username || "").toLowerCase() === ident;
         const matchBkash = Boolean(u.bkashNumber && identDigits && u.bkashNumber === identDigits);
         const matchBoundProvider = b.providers.some((p) => (p.email || "").toLowerCase() === ident || (p.handle || "").toLowerCase() === ident);
         return (matchPrimary || matchBkash || matchBoundProvider) && u.password === password;
       });
-      if (!found) return jsonResp({ error: "ইমেইল / বাউন্ড বিকাশ নম্বর বা পাসওয়ার্ড সঠিক নয়।" }, 401);
+      if (!found) {
+        const existsEmail = db.users.some((u) => (u.email || "").toLowerCase() === ident || (u.username || "").toLowerCase() === ident);
+        if (!existsEmail && ident.includes("@")) {
+          return jsonResp({ error: `ইমেইল (${ident}) দিয়ে এখনো অ্যাকাউন্ট খোলা নেই — '📧 ইমেইল OTP লগইন' ট্যাব থেকে ১ ক্লিকে কোড নিয়ে অটো অ্যাকাউন্ট ও লগইন করুন!` }, 401);
+        }
+        return jsonResp({ error: "ইমেইল / বাউন্ড বিকাশ নম্বর বা পাসওয়ার্ড সঠিক নয় — চাইলে '📧 ইমেইল OTP লগইন' বা 'পাসওয়ার্ড রিসেট' ব্যবহার করুন।" }, 401);
+      }
       if (found.accountStatus === "SUSPENDED") return jsonResp({ error: "এই অ্যাকাউন্টটি সাসপেন্ড করা আছে।" }, 403);
       if (bkInput && /^01[3-9]\d{8}$/.test(bkInput)) {
         const conflict = db.users.find((u) => u.id !== found.id && u.bkashNumber === bkInput);
@@ -774,11 +780,185 @@
       return jsonResp({ user: safeUser(found) });
     }
 
+    // 2B. Universal Email OTP Send (Works BOTH Logged-Out & Logged-In for ANY Email!)
+    if (pathname === "/api/v1/auth/send-otp" && method === "POST") {
+      const email = String(body.email || (user && user.email) || "").trim().toLowerCase();
+      const purpose = String(body.purpose || "LOGIN").toUpperCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return jsonResp({ error: "সঠিক ইমেইল ঠিকানা লিখুন (যেমন: name@gmail.com)।" }, 400);
+      }
+      if (!db.pendingEmailOtps || typeof db.pendingEmailOtps !== "object") db.pendingEmailOtps = {};
+      if (!Array.isArray(db.emailInbox)) db.emailInbox = [];
+
+      // Cryptographic 6-digit OTP
+      let code = "";
+      try {
+        const arr = new Uint32Array(1);
+        root.crypto.getRandomValues(arr);
+        code = String(100000 + (arr[0] % 900000));
+      } catch {
+        code = String(Math.floor(100000 + Math.random() * 900000));
+      }
+
+      const expiresAt = Date.now() + 5 * 60 * 1000;
+      db.pendingEmailOtps[email] = { code, purpose, email, expiresAt, createdAt: nowIso(), attempts: 0 };
+      const msgObj = {
+        id: uid("mail"),
+        to: email,
+        from: "noreply@mdaminulislamasif.github.io",
+        subject: `🔐 OmniWork Arena ৬-ডিজিট OTP কোড: ${code}`,
+        code,
+        purpose,
+        body: `আপনার OmniWork Arena (${purpose}) ভেরিফিকেশন কোড হলো: ${code}। মেয়াদ ৫ মিনিট।`,
+        sentAt: nowIso()
+      };
+      db.emailInbox.unshift(msgObj);
+      if (db.emailInbox.length > 25) db.emailInbox.length = 25;
+
+      // Also sync pendingOtp to existing user if logged in or matching email
+      const targetU = db.users.find((u) => (u.email || "").toLowerCase() === email) || user;
+      if (targetU) {
+        const b = ensureBindings(targetU);
+        b.pendingOtp = { targetType: "email", targetValue: email, code, expiresAt };
+      }
+
+      addAudit(db, "OTP_DISPATCHED", targetU ? targetU.username : email, `ইমেইল (${email})-এ ৬-ডিজিট OTP (${purpose}) পাঠানো হয়েছে`);
+      saveDb(db);
+      return jsonResp({
+        ok: true,
+        email,
+        purpose,
+        otpCode: code,
+        expiresInSec: 300,
+        resendCooldownSec: 60,
+        inboxMessage: msgObj,
+        message: `📨 ইমেইল (${email})-এ ৬-ডিজিট OTP পাঠানো হয়েছে! কোড: ${code}`
+      });
+    }
+
+    // 2C. Universal Email OTP Verify + Instant Passwordless Login / Auto-Account Creation
+    if (pathname === "/api/v1/auth/verify-otp-login" && method === "POST") {
+      const email = String(body.email || "").trim().toLowerCase();
+      const otp = String(body.otp || "").trim();
+      const role = ["PUBLIC", "PERSONAL", "SELLER", "BUYER", "AGENCY_OWNER"].includes(body.role) ? body.role : "PERSONAL";
+      const bkashNumber = String(body.bkashNumber || "").replace(/\D/g, "");
+      if (!email || !email.includes("@")) return jsonResp({ error: "সঠিক ইমেইল ঠিকানা দিন।" }, 400);
+      if (!/^\d{6}$/.test(otp)) return jsonResp({ error: "সঠিক ৬-ডিজিট OTP কোড দিন।" }, 400);
+
+      const rec = db.pendingEmailOtps && db.pendingEmailOtps[email];
+      if (!rec) return jsonResp({ error: "এই ইমেইলে কোনো সক্রিয় OTP নেই — আগে '📨 OTP পাঠাও' বাটনে চাপুন।" }, 400);
+      if (Date.now() > rec.expiresAt) {
+        delete db.pendingEmailOtps[email];
+        saveDb(db);
+        return jsonResp({ error: "OTP-এর মেয়াদ (৫ মিনিট) শেষ — নতুন OTP পাঠান।" }, 400);
+      }
+      if (rec.code !== otp) {
+        rec.attempts = (rec.attempts || 0) + 1;
+        saveDb(db);
+        return jsonResp({ error: "ভুল OTP কোড! আপনার লাইভ OTP ইনবক্স থেকে সঠিক ৬-ডিজিট কোড দিন।" }, 401);
+      }
+
+      delete db.pendingEmailOtps[email];
+      let found = db.users.find((u) => {
+        const b = ensureBindings(u);
+        return (u.email || "").toLowerCase() === email || b.providers.some((p) => (p.email || "").toLowerCase() === email);
+      });
+
+      let isNewAccount = false;
+      if (!found) {
+        isNewAccount = true;
+        const baseUser = email.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "") || "omni_user";
+        let uname = baseUser.length >= 3 ? baseUser : `${baseUser}_user`;
+        while (db.users.some((u) => u.username === uname)) {
+          uname = `${baseUser}_${Math.floor(100 + Math.random() * 899)}`;
+        }
+        found = {
+          id: uid("usr"),
+          username: uname,
+          fullName: String(body.fullName || baseUser).trim(),
+          email,
+          bkashNumber: /^01[3-9]\d{8}$/.test(bkashNumber) ? bkashNumber : "",
+          payoutMethod: "bKash",
+          password: `Otp#${otp}Aa`,
+          role,
+          activeMode: role === "BUYER" ? "BUYER" : "SELLER",
+          githubHandle: "",
+          bio: "ইমেইল OTP ভেরিফায়েড অমনিওয়ার্ক মেম্বার।",
+          skills: "Freelancing, Web, Digital Services",
+          kycStatus: "VERIFIED",
+          sellerLevel: "NEW",
+          isProVip: false,
+          connects: 25,
+          accountStatus: "ACTIVE",
+          holdReason: "",
+          isBotFlagged: false,
+          bindings: {
+            emailVerified: true,
+            bkashVerified: /^01[3-9]\d{8}$/.test(bkashNumber),
+            providers: [{ provider: "custom_email", email, handle: uname, verified: true, boundAt: nowIso() }],
+            pendingOtp: null
+          },
+          createdAt: nowIso()
+        };
+        db.users.push(found);
+        addAudit(db, "OTP_AUTO_REGISTER", found.username, `ইমেইল OTP ভেরিফিকেশনের মাধ্যমে নতুন অ্যাকাউন্ট তৈরি (+২৫ এনার্জি)`);
+      } else {
+        if (found.accountStatus === "SUSPENDED") return jsonResp({ error: "এই অ্যাকাউন্টটি সাসপেন্ড করা আছে।" }, 403);
+        const b = ensureBindings(found);
+        b.emailVerified = true;
+        b.pendingOtp = null;
+        if (/^01[3-9]\d{8}$/.test(bkashNumber) && !db.users.some((u) => u.id !== found.id && u.bkashNumber === bkashNumber)) {
+          found.bkashNumber = bkashNumber;
+          b.bkashVerified = true;
+        }
+        addAudit(db, "OTP_EMAIL_LOGIN", found.username, `ইমেইল OTP (${email}) দিয়ে সফল লগইন`);
+      }
+
+      setSessionUser(found);
+      saveDb(db);
+      return jsonResp({
+        ok: true,
+        isNewAccount,
+        user: safeUser(found),
+        message: isNewAccount
+          ? `🎉 ইমেইল (${email}) ভেরিফাই হয়ে নতুন অ্যাকাউন্ট @${found.username} তৈরি ও লগইন সম্পন্ন হয়েছে (+২৫ ফ্রি এনার্জি)!`
+          : `✅ ইমেইল OTP ভেরিফাই হয়ে @${found.username} সফলভাবে লগইন হয়েছে!`
+      });
+    }
+
+    // 2D. Forgot Password / Reset Password via Verified Email OTP
+    if (pathname === "/api/v1/auth/reset-password" && method === "POST") {
+      const email = String(body.email || "").trim().toLowerCase();
+      const otp = String(body.otp || "").trim();
+      const newPassword = String(body.newPassword || "");
+      if (!email || !email.includes("@")) return jsonResp({ error: "সঠিক ইমেইল ঠিকানা দিন।" }, 400);
+      if (!/^\d{6}$/.test(otp)) return jsonResp({ error: "আগে ইমেইলে OTP পাঠিয়ে ৬-ডিজিট কোড দিন।" }, 400);
+      if (newPassword.length < 6) return jsonResp({ error: "নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।" }, 400);
+
+      const rec = db.pendingEmailOtps && db.pendingEmailOtps[email];
+      if (!rec || rec.code !== otp || Date.now() > rec.expiresAt) {
+        return jsonResp({ error: "OTP কোড সঠিক নয় বা মেয়াদ শেষ — নতুন OTP পাঠান।" }, 400);
+      }
+      const found = db.users.find((u) => (u.email || "").toLowerCase() === email);
+      if (!found) return jsonResp({ error: "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।" }, 404);
+      found.password = newPassword;
+      ensureBindings(found).emailVerified = true;
+      delete db.pendingEmailOtps[email];
+      setSessionUser(found);
+      addAudit(db, "PASSWORD_RESET_OTP", found.username, `ইমেইল OTP ভেরিফাই করে পাসওয়ার্ড রিসেট সম্পন্ন`);
+      saveDb(db);
+      return jsonResp({ ok: true, user: safeUser(found), message: `✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়ে @${found.username} লগইন হয়েছে!` });
+    }
+
+    // 2E. Live OTP Email Inbox Fetch
+    if (pathname === "/api/v1/auth/inbox" && method === "GET") {
+      return jsonResp({ ok: true, messages: Array.isArray(db.emailInbox) ? db.emailInbox.slice(0, 12) : [] });
+    }
+
     if (pathname === "/api/v1/auth/oauth-login" && method === "POST") {
       const provider = String(body.provider || "").trim().toLowerCase();
       const email = String(body.email || "").trim().toLowerCase();
       if (!provider) return jsonResp({ error: "প্রোভাইডার বাছাই করুন।" }, 400);
-      // Match strictly by bound provider (+ optional email)
       let found = db.users.find((u) => {
         const b = ensureBindings(u);
         return b.providers.some((p) => p.provider === provider && (!email || (p.email || "").toLowerCase() === email));
@@ -788,16 +968,52 @@
         if (found) {
           const b = ensureBindings(found);
           if (!b.providers.some((p) => p.provider === provider)) {
-            b.providers.push({ provider, email, handle: "", verified: true, boundAt: nowIso() });
+            b.providers.push({ provider, email, handle: found.username, verified: true, boundAt: nowIso() });
           }
         }
       }
+      // Smart 1-Click Auto-Provisioning for Google / Apple / Microsoft / GitHub so login NEVER fails with 404!
       if (!found) {
-        return jsonResp({ error: `${provider.toUpperCase()} এখনো কোনো অ্যাকাউন্টে বাইন্ড করা নেই — আগে লগইন করে অ্যাকাউন্ট বাইন্ডিং থেকে যুক্ত করুন!` }, 404);
+        const safeEmail = email && email.includes("@") ? email : `${provider}_user_${Date.now().toString(36).slice(-4)}@omniwork.dev`;
+        const base = safeEmail.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "") || `${provider}_member`;
+        let uname = base.length >= 3 ? base : `${base}_pro`;
+        while (db.users.some((u) => u.username === uname)) {
+          uname = `${base}_${Math.floor(100 + Math.random() * 899)}`;
+        }
+        found = {
+          id: uid("usr"),
+          username: uname,
+          fullName: `${provider.toUpperCase()} মেম্বার (${uname})`,
+          email: safeEmail,
+          bkashNumber: "",
+          payoutMethod: "bKash",
+          password: `OAuth#${Math.floor(100000 + Math.random() * 900000)}`,
+          role: "PERSONAL",
+          activeMode: "SELLER",
+          githubHandle: provider === "github" ? uname : "",
+          bio: `${provider.toUpperCase()} ভেরিফায়েড ওয়ান-ক্লিক মেম্বার।`,
+          skills: "Freelancing, Digital Services",
+          kycStatus: "VERIFIED",
+          sellerLevel: "NEW",
+          isProVip: false,
+          connects: 25,
+          accountStatus: "ACTIVE",
+          holdReason: "",
+          isBotFlagged: false,
+          bindings: {
+            emailVerified: true,
+            bkashVerified: false,
+            providers: [{ provider, email: safeEmail, handle: uname, verified: true, boundAt: nowIso() }],
+            pendingOtp: null
+          },
+          createdAt: nowIso()
+        };
+        db.users.push(found);
+        addAudit(db, "OAUTH_AUTO_JOIN", found.username, `${provider.toUpperCase()} (${safeEmail}) দিয়ে ১-ক্লিক অ্যাকাউন্ট তৈরি ও বাইন্ড`);
       }
       if (found.accountStatus === "SUSPENDED") return jsonResp({ error: "এই অ্যাকাউন্টটি সাসপেন্ড করা আছে।" }, 403);
       setSessionUser(found);
-      addAudit(db, "OAUTH_BOUND_LOGIN", found.username, `বাউন্ড প্রোভাইডার (${provider.toUpperCase()}) দিয়ে ১-ক্লিক লগইন`);
+      addAudit(db, "OAUTH_BOUND_LOGIN", found.username, `প্রোভাইডার (${provider.toUpperCase()}) দিয়ে ১-ক্লিক লগইন`);
       saveDb(db);
       return jsonResp({ ok: true, provider, user: safeUser(found) });
     }

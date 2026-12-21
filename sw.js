@@ -5,7 +5,7 @@
  *  - Images & Icons: Cache-First (fast mobile repeat loads)
  *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
  */
-const CACHE_NAME = "omniwork-arena-v7.5.0";
+const CACHE_NAME = "omniwork-arena-v8.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   "./devsecops-tools.js",
   "./wireshark-pro-tools.js",
   "./forensics-hardening-tools.js",
+  "./master-auth-and-functions.js",
   "./account-system.js",
   "./bkash-and-activity.js",
   "./hermes-ai.js",

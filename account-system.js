@@ -95,6 +95,9 @@
                 </div>
               </div>
               <div class="row-actions">
+                ${cachedMe && cachedMe.id !== a.id
+                  ? `<button class="btn btn-brand btn-sm" type="button" onclick="contactMarketplaceUser('${esc(a.username)}', 'সরাসরি যোগাযোগ')">💬 মেসেজ করো</button>`
+                  : `<button class="btn btn-outline btn-sm" type="button" onclick="contactMarketplaceUser('${esc(a.username)}', 'সরাসরি যোগাযোগ')">💬 কন্টাক্ট</button>`}
                 ${canHold && a.role !== "SUPER_ADMIN"
                   ? (isHold
                       ? `<button class="btn btn-brand btn-sm" type="button" onclick="adminToggleHold('${esc(a.id)}','RELEASE_HOLD')">✅ হোল্ড ছাড়ো</button>`

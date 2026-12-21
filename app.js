@@ -1223,6 +1223,7 @@ function updateAuthUI() {
   if (window.OmniEasyUX) window.OmniEasyUX.updateGamerHud(window.__omniHudStats);
   if (window.OmniUnifiedHub) window.OmniUnifiedHub.sync();
   if (typeof window.refreshAccountCenter === "function") window.refreshAccountCenter();
+  if (window.OmniMessaging) window.OmniMessaging.refresh();
 }
 window.updateAuthUI = updateAuthUI;
 

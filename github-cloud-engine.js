@@ -53,7 +53,13 @@
     "POST:/api/v1/accounts/hold",
     "GET:/api/v1/escrow/ledger",
     "GET:/api/v1/automation/status",
-    "POST:/api/v1/automation/run"
+    "POST:/api/v1/automation/run",
+    "GET:/api/v1/messages/contacts",
+    "GET:/api/v1/messages/unread-count",
+    "GET:/api/v1/messages/conversations",
+    "POST:/api/v1/messages/start",
+    "GET:/api/v1/messages/thread",
+    "POST:/api/v1/messages/send"
   ]);
   const DB_KEY = "omniwork_live_marketplace_db_v51";
   const SESSION_KEY = "omniwork_live_session_user_id_v51";
@@ -2196,9 +2202,11 @@
   root.fetch = async function (input, init) {
     const urlStr = typeof input === "string" ? input : (input && input.url) || "";
     let pathname = "";
+    let searchStr = "";
     try {
       const parsed = new URL(urlStr, root.location.href);
       pathname = parsed.pathname;
+      searchStr = parsed.search || "";
     } catch {
       pathname = urlStr;
     }
@@ -2218,7 +2226,7 @@
           if (method !== "GET" && method !== "HEAD") {
             fetchOpts.body = JSON.stringify(body || {});
           }
-          const liveRes = await nativeFetch(`${REAL_CLOUDFLARE_API}${pathname}`, fetchOpts);
+          const liveRes = await nativeFetch(`${REAL_CLOUDFLARE_API}${pathname}${searchStr}`, fetchOpts);
           const rawTxt = await liveRes.text();
           let parsed = null;
           try { parsed = JSON.parse(rawTxt); } catch {}

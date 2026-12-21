@@ -17,6 +17,7 @@
   const INTERNAL_PAGES = {
     explore:          { icon: "🎮", title: "লবি ও গিগ শপ",         url: "omni://অমনিওয়ার্ক/লবি" },
     "unified-hub":    { icon: "🎛️", title: "ইউনিফায়েড হাব",         url: "omni://অমনিওয়ার্ক/ইউনিফায়েড" },
+    messages:         { icon: "💬", title: "মেসেজ ও কন্টাক্ট",      url: "omni://অমনিওয়ার্ক/মেসেজ" },
     "sql-studio":     { icon: "🗄️", title: "SQL ও MySQL স্টুডিও",   url: "omni://অমনিওয়ার্ক/এসকিউএল" },
     hermes:           { icon: "🪽", title: "হারমাস AI স্টুডিও",     url: "omni://অমনিওয়ার্ক/হারমাস-এআই" },
     "fiverr-catalog": { icon: "📚", title: "ফাইভারের সব কাজ",       url: "omni://অমনিওয়ার্ক/ফাইভার-কাজ" },
@@ -100,6 +101,7 @@
     const map = {
       "explore": "explore", "লবি": "explore", "home": "explore", "lobby": "explore",
       "unified-hub": "unified-hub", "ইউনিফায়েড": "unified-hub", "unified": "unified-hub",
+      messages: "messages", "মেসেজ": "messages", "chat": "messages", "inbox": "messages",
       "sql-studio": "sql-studio", "এসকিউএল": "sql-studio", "sql": "sql-studio", "mysql": "sql-studio",
       "hermes": "hermes", "হারমাস-এআই": "hermes", "ai": "hermes",
       "fiverr-catalog": "fiverr-catalog", "ফাইভার-কাজ": "fiverr-catalog", "fiverr": "fiverr-catalog",

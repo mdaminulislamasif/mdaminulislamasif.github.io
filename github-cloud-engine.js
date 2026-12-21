@@ -28,9 +28,7 @@
   const GITHUB_LIVE_URL = "https://mdaminulislamasif.github.io";
   const ALLOWED_LIVE_HOSTS = new Set([
     "mdaminulislamasif.github.io",
-    "asifgk.pages.dev",
-    "asifgk.com",
-    "www.asifgk.com"
+    "asifgk.pages.dev"
   ]);
   const REAL_CLOUDFLARE_API = "https://omniwork-arena-api.omniwork-arena-api.workers.dev";
   const REAL_JWT_KEY = "omniwork_cf_d1_jwt_v90";
@@ -163,7 +161,7 @@
   const REMOTE_TOKEN_KEY = "omniwork_remote_bearer_token_v52";
   const nativeFetch = root.fetch.bind(root);
 
-  // Strict Official Cloud-Only Enforcement: allow GitHub Pages, asifgk.pages.dev & asifgk.com only
+  // Strict Official Cloud-Only Enforcement: allow owned GitHub Pages & asifgk.pages.dev only
   function enforceGitHubServerOnly() {
     const proto = (root.location && root.location.protocol) || "";
     const host = String((root.location && root.location.hostname) || "").toLowerCase();
@@ -237,7 +235,7 @@
       tagline: "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।",
       defaultTheme: "classic-modern",
       githubUsername: "mdaminulislamasif",
-      customDomain: "asifgk.com",
+      customDomain: "asifgk.pages.dev",
       maintenanceMode: false,
       registrationOpen: true,
       monetization: {

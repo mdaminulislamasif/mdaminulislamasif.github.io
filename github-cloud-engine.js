@@ -26,6 +26,12 @@
 
   const GITHUB_LIVE_HOST = "mdaminulislamasif.github.io";
   const GITHUB_LIVE_URL = "https://mdaminulislamasif.github.io";
+  const ALLOWED_LIVE_HOSTS = new Set([
+    "mdaminulislamasif.github.io",
+    "asifgk.pages.dev",
+    "asifgk.com",
+    "www.asifgk.com"
+  ]);
   const REAL_CLOUDFLARE_API = "https://omniwork-arena-api.omniwork-arena-api.workers.dev";
   const REAL_JWT_KEY = "omniwork_cf_d1_jwt_v90";
   const REAL_D1_ROUTES = new Set([
@@ -157,12 +163,13 @@
   const REMOTE_TOKEN_KEY = "omniwork_remote_bearer_token_v52";
   const nativeFetch = root.fetch.bind(root);
 
-  // Strict GitHub-Server-Only Enforcement: block execution on any normal/local HTTP(S) server
+  // Strict Official Cloud-Only Enforcement: allow GitHub Pages, asifgk.pages.dev & asifgk.com only
   function enforceGitHubServerOnly() {
     const proto = (root.location && root.location.protocol) || "";
     const host = String((root.location && root.location.hostname) || "").toLowerCase();
     const isWebServer = proto === "http:" || proto === "https:";
-    if (isWebServer && host !== GITHUB_LIVE_HOST) {
+    const isAllowedHost = ALLOWED_LIVE_HOSTS.has(host) || host.endsWith(".asifgk.pages.dev");
+    if (isWebServer && !isAllowedHost) {
       const renderLock = () => {
         if (!document.body) return;
         document.body.innerHTML =
@@ -230,7 +237,7 @@
       tagline: "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।",
       defaultTheme: "classic-modern",
       githubUsername: "mdaminulislamasif",
-      customDomain: "mdaminulislamasif.github.io",
+      customDomain: "asifgk.com",
       maintenanceMode: false,
       registrationOpen: true,
       monetization: {

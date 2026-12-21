@@ -11,6 +11,7 @@
 
   const XP_KEY = "omniwork_gamer_xp_v20";
   const THEMES_CYCLE = [
+    { id: "ultra-pro-2026", label: "✨ আল্ট্রা-প্রো 2026 (সুপার অ্যাডভান্সড)" },
     { id: "pro-gaming-arena", label: "🎮 প্রো গেমিং এরিনা" },
     { id: "rog-crimson", label: "🔴 আরওজি রেড" },
     { id: "cyber-violet", label: "🟣 সাইবার ভায়োলেট" },
@@ -90,7 +91,7 @@
     const idx = THEMES_CYCLE.findIndex((t) => t.id === cur);
     const next = THEMES_CYCLE[(idx + 1) % THEMES_CYCLE.length];
     document.documentElement.setAttribute("data-theme", next.id);
-    try { localStorage.setItem("omniwork_theme_v20", next.id); } catch {}
+    try { localStorage.setItem("omniwork_theme_v21", next.id); } catch {}
     if ($("themeSelect")) $("themeSelect").value = next.id;
     root.OmniFX?.play?.("click");
     toast(`🎨 থিম পরিবর্তিত: ${next.label}`);

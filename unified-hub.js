@@ -119,7 +119,7 @@
       buyerFeePct: Math.max(0, Math.min(25, Number(sc.commissionConfig?.buyerFeePct ?? 5.5))),
       vatPct: Math.max(0, Math.min(30, Number(sc.advanced?.vatTaxPct ?? 0))),
       withdrawalFeePct: Math.max(0, Math.min(15, Number(sc.monetizationConfig?.withdrawalFeePct ?? 2))),
-      theme: localStorage.getItem("omniwork_theme_v20") || document.documentElement.dataset.theme || "pro-gaming-arena",
+      theme: localStorage.getItem("omniwork_theme_v21") || document.documentElement.dataset.theme || "ultra-pro-2026",
       showTaskbar: ui.showTaskbar !== false,
       showPopupBar: ui.showPopupBar !== false,
       gamingCursor: fx.gamingCursor !== false,
@@ -462,7 +462,7 @@
     document.body.classList.toggle("gaming-cursor-on", fxCfg.gamingCursor);
 
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("omniwork_theme_v20", theme);
+    localStorage.setItem("omniwork_theme_v21", theme);
     localStorage.setItem("omniwork_gaming_theme", theme);
     if ($("themeSelect")) $("themeSelect").value = theme;
     if ($("kpiFx")) $("kpiFx").textContent = `৳${fx}`;

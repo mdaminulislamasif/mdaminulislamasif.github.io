@@ -5,7 +5,7 @@
  *  - Images & Icons: Cache-First (fast mobile repeat loads)
  *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
  */
-const CACHE_NAME = "omniwork-arena-v20.2.0";
+const CACHE_NAME = "omniwork-arena-v21.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -44,6 +44,7 @@ const CORE_ASSETS = [
   "./all-hubs-master.js",
   "./gaming-arena-hud.js",
   "./sliding-activity-engine.js",
+  "./pro-apps-suite.js",
   "./assets/images/hero-arena-banner.jpg",
   "./assets/images/brand-emblem-pro.jpg"
 ];

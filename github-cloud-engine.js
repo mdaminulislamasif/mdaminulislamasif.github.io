@@ -94,6 +94,8 @@
     "POST:/api/v1/owner/user-control",
     "GET:/api/v1/dns/lookup",
     "POST:/api/v1/dns/domain-plan",
+    "POST:/api/v1/mail/send",
+    "GET:/api/v1/mail/logs",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",
@@ -233,7 +235,7 @@
     return {
       siteName: "অমনিওয়ার্ক",
       tagline: "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।",
-      defaultTheme: "pro-gaming-arena",
+      defaultTheme: "ultra-pro-2026",
       githubUsername: "mdaminulislamasif",
       customDomain: "asifgk.pages.dev",
       maintenanceMode: false,

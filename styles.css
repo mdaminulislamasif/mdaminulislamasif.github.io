@@ -3494,3 +3494,194 @@ body.work-focus-mode .pro-gaming-hud-strip .pgh-missions {
 .sa-card:hover {
   border-color: var(--brand);
 }
+
+/* ============================================================================
+ * v21.0 ULTRA-PRO 2026 LUXURY DESIGN SYSTEM (Smooth Glass, Refined Typography, Dynamic SVG Charts)
+ * Replaces harsh jagged polygons with sleek 2026 radius, soft ambient glow & crisp vector hierarchy
+ * ============================================================================ */
+:root[data-theme="ultra-pro-2026"] body {
+  background: var(--bg);
+  background-image: var(--theme-bg-photo);
+  background-attachment: fixed;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+:root[data-theme="ultra-pro-2026"] .sidebar {
+  background: linear-gradient(180deg, rgba(10, 12, 24, 0.98) 0%, rgba(6, 7, 15, 0.98) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="ultra-pro-2026"] .brand-mark,
+:root[data-theme="ultra-pro-2026"] .side-btn,
+:root[data-theme="ultra-pro-2026"] .sidebar-footer,
+:root[data-theme="ultra-pro-2026"] .search-shell,
+:root[data-theme="ultra-pro-2026"] .hud-rank,
+:root[data-theme="ultra-pro-2026"] .hud-chip,
+:root[data-theme="ultra-pro-2026"] .btn,
+:root[data-theme="ultra-pro-2026"] .editorial-hero {
+  clip-path: none !important;
+  border-radius: 11px;
+}
+
+:root[data-theme="ultra-pro-2026"] .site-header,
+:root[data-theme="ultra-pro-2026"] .topbar {
+  background: rgba(7, 9, 18, 0.78);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="ultra-pro-2026"] .nav-link {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+:root[data-theme="ultra-pro-2026"] .nav-link.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(16, 185, 129, 0.16));
+  color: #ffffff;
+  border: 1px solid rgba(129, 140, 248, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 16px rgba(99, 102, 241, 0.22);
+}
+
+:root[data-theme="ultra-pro-2026"] .side-btn.active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(16, 185, 129, 0.1));
+  color: #ffffff;
+  border-color: rgba(129, 140, 248, 0.4);
+  box-shadow: inset 3px 0 0 #6366f1;
+}
+
+:root[data-theme="ultra-pro-2026"] .panel,
+:root[data-theme="ultra-pro-2026"] .kpi-card,
+:root[data-theme="ultra-pro-2026"] .gig-card,
+:root[data-theme="ultra-pro-2026"] .cat-card,
+:root[data-theme="ultra-pro-2026"] .modal-card {
+  background: linear-gradient(180deg, rgba(18, 22, 41, 0.9) 0%, rgba(11, 14, 27, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="ultra-pro-2026"] .gig-card:hover,
+:root[data-theme="ultra-pro-2026"] .kpi-card:hover,
+:root[data-theme="ultra-pro-2026"] .cat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(16, 185, 129, 0.25);
+}
+
+:root[data-theme="ultra-pro-2026"] .kpi-value,
+:root[data-theme="ultra-pro-2026"] h1,
+:root[data-theme="ultra-pro-2026"] h2,
+:root[data-theme="ultra-pro-2026"] .panel-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme="ultra-pro-2026"] .btn-brand {
+  background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  color: #04131c;
+  font-weight: 800;
+  border: none;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-theme="ultra-pro-2026"] .btn-brand:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42);
+}
+
+:root[data-theme="ultra-pro-2026"] .btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:root[data-theme="ultra-pro-2026"] .btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+:root[data-theme="ultra-pro-2026"] .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+:root[data-theme="ultra-pro-2026"] input,
+:root[data-theme="ultra-pro-2026"] select,
+:root[data-theme="ultra-pro-2026"] textarea {
+  background: rgba(8, 10, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  color: #f8fafc;
+}
+
+:root[data-theme="ultra-pro-2026"] input:focus,
+:root[data-theme="ultra-pro-2026"] select:focus,
+:root[data-theme="ultra-pro-2026"] textarea:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+  outline: none;
+}
+
+:root[data-theme="ultra-pro-2026"] .hdr-icon-btn {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-theme="ultra-pro-2026"] .hdr-icon-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(129, 140, 248, 0.45);
+}
+
+/* Dynamic SVG Charts & Presence Status UI */
+.pro-charts-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+@media (max-width: 900px) {
+  .pro-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.svg-chart-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.presence-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.presence-online { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); }
+.presence-busy { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.6); }
+.presence-away { background: #6366f1; }
+.presence-dnd { background: #f43f5e; }
+
+.svg-ico {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}

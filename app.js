@@ -184,17 +184,17 @@ $("currencyBtn").addEventListener("click", () => {
   if (state.apiOnline) loadEscrowAndAdmin();
 });
 
-// ৮টি অ্যাডভান্সড গেমিং ও ক্লাসিক থিম সুইচার (ডিফল্ট: pro-gaming-arena)
+// ৯টি আল্ট্রা-প্রো, গেমিং ও ক্লাসিক থিম সুইচার (ডিফল্ট: ultra-pro-2026)
 function initThemeSwitcher() {
-  const valid = ["pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic", "realistic-gaming", "classic-modern"];
-  let saved = localStorage.getItem("omniwork_theme_v20");
-  if (!valid.includes(saved)) saved = "pro-gaming-arena";
+  const valid = ["ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic", "realistic-gaming", "classic-modern"];
+  let saved = localStorage.getItem("omniwork_theme_v21");
+  if (!valid.includes(saved)) saved = "ultra-pro-2026";
   document.documentElement.dataset.theme = saved;
   if ($("themeSelect")) {
     $("themeSelect").value = saved;
     $("themeSelect").addEventListener("change", (e) => {
       document.documentElement.dataset.theme = e.target.value;
-      localStorage.setItem("omniwork_theme_v20", e.target.value);
+      localStorage.setItem("omniwork_theme_v21", e.target.value);
       localStorage.setItem("omniwork_gaming_theme", e.target.value);
       showToast(`🎨 থিম চালু: ${e.target.options[e.target.selectedIndex].text}`);
     });
@@ -1712,9 +1712,9 @@ function applyLiveSiteConfig() {
   $("ctrlTagline").value = c.tagline || "";
   $("ctrlGhUser").value = c.githubUsername || "";
   $("ctrlDomain").value = c.customDomain || "";
-  const validTheme = ["pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic", "realistic-gaming", "classic-modern"].includes(c.defaultTheme) ? c.defaultTheme : "pro-gaming-arena";
+  const validTheme = ["ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic", "realistic-gaming", "classic-modern"].includes(c.defaultTheme) ? c.defaultTheme : "ultra-pro-2026";
   $("ctrlDefaultTheme").value = validTheme;
-  if (!localStorage.getItem("omniwork_theme_v20")) {
+  if (!localStorage.getItem("omniwork_theme_v21")) {
     document.documentElement.dataset.theme = validTheme;
     if ($("themeSelect")) $("themeSelect").value = validTheme;
   }

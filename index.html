@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="pro-gaming-arena">
+<html lang="bn" data-theme="ultra-pro-2026">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#050811" />
+  <meta name="theme-color" content="#06070d" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -57,7 +57,7 @@
   }
   </script>
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./themes.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -305,7 +305,8 @@
 
         <div class="drawer-controls">
           <select id="themeSelect" title="থিম বাছাই করুন" style="width:100%;">
-            <option value="pro-gaming-arena">🎮 প্রো গেমিং এরিনা (অ্যাডভান্সড ডিফল্ট)</option>
+            <option value="ultra-pro-2026">✨ আল্ট্রা-প্রো 2026 (সুপার অ্যাডভান্সড ডিফল্ট)</option>
+            <option value="pro-gaming-arena">🎮 প্রো গেমিং এরিনা</option>
             <option value="rog-crimson">🔴 আরওজি রেড গেমিং</option>
             <option value="cyber-violet">🟣 সাইবার ভায়োলেট গেমিং</option>
             <option value="esports-arena">🟢 ইস্পোর্টস এরিনা</option>
@@ -397,14 +398,15 @@
             </div>
             <span id="connectsPill" class="pill pill-blue hidden">০ এনার্জি</span>
             <span id="userPill" class="pill pill-green hidden"></span>
-            <button id="hdrSoundBtn" class="hdr-icon-btn" type="button" title="গেমিং সাউন্ড অন/অফ">🔊</button>
-            <button id="hdrNotifBtn" class="hdr-icon-btn" type="button" title="নোটিফিকেশন পপআপ">🔔<span
+            <button id="hdrSoundBtn" class="hdr-icon-btn" type="button" title="সাউন্ড FX অন/অফ"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+            <button id="hdrMailQuickBtn" class="hdr-icon-btn" type="button" title="সরাসরি কোম্পানি/বায়ার মেইল সেন্ডার"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button>
+            <button id="hdrNotifBtn" class="hdr-icon-btn" type="button" title="নোটিফিকেশন পপআপ"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span
                 id="hdrNotifBadge" class="hdr-badge-dot">2</span></button>
-            <button id="hdrActivityDrawerBtn" class="hdr-icon-btn" type="button" title="স্লাইডিং লাইভ অ্যাক্টিভিটি ড্রয়ার (Alt+A)">⚡<span
+            <button id="hdrActivityDrawerBtn" class="hdr-icon-btn" type="button" title="স্লাইডিং লাইভ অ্যাক্টিভিটি ড্রয়ার (Alt+A)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span
                 id="hdrActivityBadge" class="hdr-badge-dot">12</span></button>
-            <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার">💬</button>
+            <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
-              title="কুইক সেটিংস ও পারমিশন">⚙️</button>
+              title="কুইক সেটিংস ও পারমিশন"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button>
             <select id="globalCountrySelect" class="theme-select" title="দেশ ও কারেন্সি নির্বাচন করুন (অটো-ডিটেক্ট)" style="max-width:138px;padding:6px 8px;font-size:12px;"></select>
             <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
             <button class="btn btn-bkash btn-sm" type="button"
@@ -518,6 +520,29 @@
                 <div><strong>💬 বায়ার-সেলার লাইভ মেসেজ</strong><div class="small muted">সরাসরি ক্লায়েন্ট চ্যাট ও ডিল • +100 XP</div></div>
                 <span id="pghStat_m_msg" class="pill pill-warn">ক্লিক করুন</span>
               </button>
+            </div>
+          </div>
+
+          <!-- ১.৬ ডাইনামিক অ্যাডভান্সড SVG অ্যানালিটিক্স গ্রাফ ও লাইভ চার্ট (v21.0) -->
+          <div id="dynamicProGraphsPanel" class="pro-charts-grid">
+            <div class="panel">
+              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <div>
+                  <h3 class="panel-title" style="margin:0;">📈 লাইভ মার্কেটপ্লেস গ্রোথ ও রেভিনিউ গ্রাফ</h3>
+                  <div id="proChartTipBar" class="small muted" style="margin-top:2px;">পয়েন্টে মাউস রাখুন — লাইভ ডেটা দেখুন</div>
+                </div>
+                <div class="row-actions" style="gap:4px;">
+                  <button class="filter-chip active" type="button" data-chart-range="7d">৭ দিন</button>
+                  <button class="filter-chip" type="button" data-chart-range="30d">৩০ দিন</button>
+                  <button class="filter-chip" type="button" data-chart-range="all">সব সময়</button>
+                </div>
+              </div>
+              <div id="proLineChartSvgWrap" class="svg-chart-wrap"></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title" style="margin:0 0 4px;">🍩 রিয়েল-টাইম ডিস্ট্রিবিউশন চার্ট</h3>
+              <p class="panel-sub" style="margin:0 0 12px;">Cloudflare D1 গিগ, জব, অর্ডার ও অ্যাক্টিভিটি রেশিও</p>
+              <div id="proDonutChartSvgWrap"></div>
             </div>
           </div>
 
@@ -1030,6 +1055,76 @@
           </div>
 
           <div id="msgLiveNetBar" style="margin-bottom:12px;"></div>
+
+          <!-- ==================== লাইভ অনলাইন স্ট্যাটাস (Presence) ও অটোমেটিক জিমেইল/কোম্পানি মেইল স্টুডিও (v21.0) ==================== -->
+          <div id="presenceStatusBar" class="panel" style="margin-bottom:14px;border-color:var(--border-strong);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <div>
+                <strong>🟢 আপনার লাইভ অ্যাক্টিভিটি ও প্রেজেন্স স্ট্যাটাস:</strong>
+                <span id="presenceLiveBadge" class="pill pill-green" style="margin-left:6px;"><span class="presence-dot presence-online"></span>🟢 অনলাইন (কাজের জন্য প্রস্তুত)</span>
+              </div>
+              <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+                <select id="presenceSelect" style="min-width:190px;">
+                  <option value="online">🟢 অনলাইন (কাজের জন্য প্রস্তুত)</option>
+                  <option value="busy">🟡 ব্যস্ত (প্রজেক্টে আছি)</option>
+                  <option value="away">🌙 অ্যাওয়ে</option>
+                  <option value="dnd">🔴 ডু-নট-ডিস্টার্ব</option>
+                </select>
+                <span class="pill pill-blue">📧 অটো-জিমেইল নোটিফিকেশন: ২৪/৭ চালু ✓</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="emailAutomationHubPanel" class="panel" style="margin-bottom:16px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">📧 অটোমেটিক ওয়েবসাইট, কোম্পানি ও বায়ার↔সেলার মেইল সেন্ডার (Gmail Bridge)</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">এখান থেকেই সরাসরি বায়ার, সেলার বা যেকোনো জিমেইলে আসল ইমেইল পাঠান! অর্ডার, ডেলিভারি, মেসেজ ও বিকাশে ওয়েবসাইট নিজেই অটো জিমেইল নোটিফিকেশন পাঠায়।</p>
+              </div>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('buyer_offer')">💼 বায়ার অফার টেমপ্লেট</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('order_update')">🛡️ অর্ডার আপডেট</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('company_notice')">🏢 কোম্পানি নোটিশ</button>
+              </div>
+            </div>
+            <div class="two-col" style="align-items:start;">
+              <div class="stack-list">
+                <div class="field-grid-2">
+                  <label class="field">মেইলের ধরন
+                    <select id="mailSendMode">
+                      <option value="BUYER_SELLER">💬 বায়ার ↔ সেলার সরাসরি মেইল</option>
+                      <option value="COMPANY">🏢 কোম্পানি অফিসিয়াল মেইল</option>
+                      <option value="NOTIFICATION">🔔 অর্ডার / পেমেন্ট নোটিফিকেশন</option>
+                      <option value="OWNER">👑 ওনার প্রাইওরিটি মেইল</option>
+                    </select>
+                  </label>
+                  <label class="field">প্রাপকের ইমেইল (Gmail / Outlook / যেকোনো মেইল)
+                    <input id="mailSendTo" type="email" placeholder="client@gmail.com" />
+                  </label>
+                </div>
+                <label class="field">ইমেইলের বিষয় (Subject)
+                  <input id="mailSendSubject" type="text" placeholder="যেমন: আপনার প্রজেক্টের আপডেট ও ডেলিভারি" />
+                </label>
+                <label class="field">ইমেইলের বার্তা
+                  <textarea id="mailSendBody" rows="3" placeholder="বিস্তারিত বার্তা লিখুন..."></textarea>
+                </label>
+                <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                  <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                    <input id="mailCopyOwnerChk" type="checkbox" checked /> 👑 ওনার জিমেইলে কপি পাঠাও
+                  </label>
+                  <button id="mailSendSubmitBtn" class="btn btn-brand btn-sm" type="button">📨 আসল ইমেইল পাঠাও →</button>
+                </div>
+                <div id="mailSendStatusOut" class="small muted"></div>
+              </div>
+              <div>
+                <div class="row-actions" style="justify-content:space-between;margin-bottom:8px;">
+                  <strong>📬 পাঠানো ইমেইল ও অটো-নোটিফিকেশন হিস্ট্রি (D1)</strong>
+                  <button id="mailRefreshLogsBtn" class="btn btn-outline btn-sm" type="button">🔄 রিফ্রেশ</button>
+                </div>
+                <div id="mailSentLogsBox" class="stack-list" style="max-height:245px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
 
           <div id="msgLoginGate" class="owner-lock-box">
             <div style="font-size:2.4rem;margin-bottom:8px;">💬🔒</div>
@@ -2426,7 +2521,8 @@ const site = "mdaminulislamasif.github.io";</textarea>
                       placeholder="yourdomain.com" /></label>
                   <label class="field">ডিফল্ট গেমিং থিম
                     <select id="ctrlDefaultTheme">
-                      <option value="pro-gaming-arena">🎮 প্রো গেমিং এরিনা (অ্যাডভান্সড ডিফল্ট)</option>
+                      <option value="ultra-pro-2026">✨ আল্ট্রা-প্রো 2026 (সুপার অ্যাডভান্সড ডিফল্ট)</option>
+                      <option value="pro-gaming-arena">🎮 প্রো গেমিং এরিনা</option>
                       <option value="rog-crimson">🔴 আরওজি রেড (লাল/গোল্ড)</option>
                       <option value="cyber-violet">🟣 সাইবার ভায়োলেট (বেগুনি)</option>
                       <option value="esports-arena">🟢 ইস্পোর্টস এরিনা (সবুজ/সায়ান)</option>
@@ -3242,6 +3338,70 @@ const site = "mdaminulislamasif.github.io";</textarea>
                 <button id="ahSecAuditBtn" class="btn btn-brand btn-sm" type="button">🛡️ লাইভ সিকিউরিটি অডিট চালাও</button>
               </div>
               <div id="ahSecAuditOut"></div>
+            </div>
+          </div>
+
+          <!-- ==================== প্রো স্কিল অ্যাপ সুইট: নেটওয়ার্কিং + মার্কেটিং + লার্নিং (v21.0) ==================== -->
+          <div id="proSkillAppsSuite" class="panel" style="margin-top:18px;border-color:var(--primary);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">🚀 প্রো স্কিল অ্যাপ সুইট — নেটওয়ার্কিং, মার্কেটিং ও লার্নিং অ্যাপ</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">LinkedIn স্টাইল নেটওয়ার্কিং, ROI/প্রোমো মার্কেটিং অ্যাপ এবং ইন্টারেক্টিভ স্কিল কুইজ লার্নিং অ্যাপ — এক জায়গায়!</p>
+              </div>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-brand btn-sm" type="button" data-skill-app-btn="networking">🤝 নেটওয়ার্কিং অ্যাপ</button>
+                <button class="btn btn-outline btn-sm" type="button" data-skill-app-btn="marketing">📈 মার্কেটিং অ্যাপ</button>
+                <button class="btn btn-outline btn-sm" type="button" data-skill-app-btn="learning">🎓 লার্নিং ও কুইজ অ্যাপ</button>
+              </div>
+            </div>
+
+            <div data-skill-app-pane="networking">
+              <div class="two-col" style="align-items:start;">
+                <div>
+                  <h4 style="margin:0 0 8px;">👥 অনলাইন প্রফেশনাল নেটওয়ার্ক (ফলো, চ্যাট ও মেইল)</h4>
+                  <div id="netPeopleGrid" class="stack-list"></div>
+                </div>
+                <div>
+                  <h4 style="margin:0 0 8px;">📣 নেটওয়ার্ক স্ট্যাটাস ফিড</h4>
+                  <div class="row-actions" style="gap:6px;margin-bottom:10px;">
+                    <input id="netPostInput" type="text" placeholder="আপনার স্কিল আপডেট বা সার্ভিস অফার শেয়ার করুন..." style="flex:1;" />
+                    <button id="netPostSubmitBtn" class="btn btn-brand btn-sm" type="button">পোস্ট</button>
+                  </div>
+                  <div id="netStatusFeedBox" class="stack-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div data-skill-app-pane="marketing" class="hidden">
+              <div class="two-col" style="align-items:start;">
+                <div class="stack-list">
+                  <h4 style="margin:0;">📊 ক্যাম্পেইন ROI ও ROAS ক্যালকুলেটর</h4>
+                  <div class="field-grid-2">
+                    <label class="field">অ্যাড বাজেট ($)<input id="mktSpendUsd" type="number" value="50" min="1" /></label>
+                    <label class="field">সম্ভাব্য ক্লিক<input id="mktClicks" type="number" value="250" min="1" /></label>
+                    <label class="field">কনভার্সন রেট (%)<input id="mktConvPct" type="number" value="4" step="0.5" min="0.5" /></label>
+                    <label class="field">গড় অর্ডার মূল্য ($)<input id="mktOrderVal" type="number" value="60" min="5" /></label>
+                  </div>
+                  <div id="mktRoiOut" class="easy-tip-bar" style="margin:0;"></div>
+                </div>
+                <div class="stack-list">
+                  <h4 style="margin:0;">📣 ১-ক্লিক সোশ্যাল ও SEO প্রোমো জেনারেটর</h4>
+                  <div class="row-actions" style="gap:6px;">
+                    <input id="mktGigTopic" type="text" value="প্রফেশনাল ওয়েব ডেভেলপমেন্ট ও Cloudflare DNS" style="flex:1;" />
+                    <button id="mktGenCopyBtn" class="btn btn-brand btn-sm" type="button">✨ পোস্ট বানাও ও কপি</button>
+                  </div>
+                  <textarea id="mktCopyOut" rows="5" placeholder="এখানে রেডি মার্কেটিং পোস্ট তৈরি হবে..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div data-skill-app-pane="learning" class="hidden">
+              <h4 style="margin:0 0 8px;">🎓 ফ্রিল্যান্সিং, DNS, সিকিউরিটি ও ডেভ স্কিল কুইজ</h4>
+              <div id="skillQuizBox" class="stack-list" style="margin-bottom:10px;"></div>
+              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div id="skillQuizResult" class="small muted">উত্তর সিলেক্ট করে '✅ রেজাল্ট চেক করুন' চাপুন!</div>
+                <button id="skillQuizSubmitBtn" class="btn btn-brand btn-sm" type="button">✅ রেজাল্ট চেক করুন</button>
+              </div>
             </div>
           </div>
         </section>
@@ -4993,6 +5153,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./all-hubs-master.js"></script>
   <script src="./gaming-arena-hud.js"></script>
   <script src="./sliding-activity-engine.js"></script>
+  <script src="./pro-apps-suite.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

@@ -52,9 +52,8 @@
     $("inlineRegUser")?.focus();
   };
 
-  root.quickConnectDataServer = function (url) {
-    if ($("remoteApiUrlInput")) $("remoteApiUrlInput").value = url;
-    $("connectRemoteServerBtn")?.click();
+  root.quickConnectDataServer = function () {
+    toast("🔒 শুধুমাত্র GitHub + Cloudflare D1 সার্ভার সক্রিয় — আলাদা সার্ভার নিষ্ক্রিয়।");
   };
 
   root.setAccDirFilter = function (f, btnEl) {
@@ -287,14 +286,6 @@
           await refreshAccountCenter();
           if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
         } catch (e) { toast(e.message); }
-      });
-    }
-
-    if ($("connectRemoteServerBtn")) {
-      $("connectRemoteServerBtn").addEventListener("click", async () => {
-        if (root.OmniCloudEngine) root.OmniCloudEngine.setRemoteApiUrl("");
-        toast("🔒 শুধুমাত্র GitHub Server (mdaminulislamasif.github.io) চালু থাকবে — নরমাল সার্ভার নিষ্ক্রিয়!");
-        return refreshAccountCenter();
       });
     }
   }

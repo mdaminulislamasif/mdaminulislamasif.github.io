@@ -5,7 +5,7 @@
  *  - Images & Icons: Cache-First (fast mobile repeat loads)
  *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
  */
-const CACHE_NAME = "omniwork-arena-v13.0.0";
+const CACHE_NAME = "omniwork-arena-v13.1.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,8 +13,15 @@ const CORE_ASSETS = [
   "./themes.css",
   "./manifest.json",
   "./favicon.svg",
+  "./algorithms.js",
+  "./rules-guidelines.js",
   "./github-cloud-engine.js",
   "./app.js",
+  "./owner-profit-hub.js",
+  "./account-system.js",
+  "./ui-bars-and-settings.js",
+  "./fx-audio-and-permissions.js",
+  "./bkash-and-activity.js",
   "./unified-hub.js",
   "./sql-mysql-engine.js",
   "./devsecops-tools.js",
@@ -22,10 +29,14 @@ const CORE_ASSETS = [
   "./forensics-hardening-tools.js",
   "./master-auth-and-functions.js",
   "./messaging-hub.js",
-  "./account-system.js",
-  "./bkash-and-activity.js",
-  "./hermes-ai.js",
   "./github-ecosystem-booster.js",
+  "./fiverr-catalog.js",
+  "./easy-ux.js",
+  "./pybot-hub.js",
+  "./ai-shield.js",
+  "./web-browser.js",
+  "./auto-res.js",
+  "./hermes-ai.js",
   "./assets/images/hero-arena-banner.jpg",
   "./assets/images/brand-emblem-pro.jpg"
 ];

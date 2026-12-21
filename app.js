@@ -1965,7 +1965,7 @@ const CMD_ACTIONS = [
   { label: "🟡 স্টেলথ গোল্ড গেমিং থিম", kw: "theme stealth gold", run: () => { $("themeSelect").value = "stealth-gold"; $("themeSelect").dispatchEvent(new Event("change")); } },
   { label: "🎮 লবি ও গিগ শপে যাও", kw: "home lobby explore gigs", run: () => window.switchTab("explore") },
   { label: "🌐 ওয়েব ব্রাউজারে যাও / নতুন ট্যাব খোলো", kw: "browser web surf url search", run: () => window.switchTab("browser") },
-  { label: "🎬 প্রোমো ভিডিও ও থিম গ্যালারি খোলো", kw: "video photo media theme studio gallery", run: () => $("openMediaStudioBtn")?.click() },
+  { label: "🎬 প্রোমো ভিডিও ও থিম গ্যালারি খোলো", kw: "video photo media theme studio gallery", run: () => $("mediaStudioModal")?.classList.remove("hidden") },
   { label: "⚔️ জব, টুর্নামেন্ট ও লুট শপে যাও", kw: "jobs contests shop bounty", run: () => window.switchTab("jobs") },
   { label: "🛡️ অর্ডার রুম ও গোল্ড ভল্টে যাও", kw: "orders escrow wallet money", run: () => window.switchTab("escrow") },
   { label: "🤖 অ্যাডমিন, হ্যান্ডশেক ও বট রিমুভে যাও", kw: "admin security bots shield", run: () => window.switchTab("server") },
@@ -2008,16 +2008,9 @@ boot();
 
 // ==================== v5.0 স্টুডিও মিডিয়া, হিরো ভিডিও ও থিম গ্যালারি ====================
 (function () {
-  const openBtn = document.getElementById("openMediaStudioBtn");
-  const modal = document.getElementById("mediaStudioModal");
   const toggleVidBtn = document.getElementById("toggleHeroVideoBtn");
   const heroVid = document.getElementById("heroBgVideo");
 
-  if (openBtn && modal) {
-    openBtn.addEventListener("click", () => {
-      modal.classList.remove("hidden");
-    });
-  }
   if (toggleVidBtn && heroVid) {
     let vidOn = true;
     toggleVidBtn.addEventListener("click", () => {

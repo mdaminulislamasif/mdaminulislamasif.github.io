@@ -882,32 +882,36 @@ window.openProposalModal = function (jobId) {
   $("proposalModal").classList.remove("hidden");
 };
 
-// Refresh Marketplace Lists
+// Refresh Marketplace Lists (Fault-Tolerant Promise.allSettled)
 async function refreshMarketplaceData() {
-  const [gData, jData, pData, aData] = await Promise.all([
+  const [gR, jR, pR, aR] = await Promise.allSettled([
     apiFetch("/api/v1/gigs"),
     apiFetch("/api/v1/jobs"),
     apiFetch("/api/v1/products"),
     apiFetch("/api/v1/agencies")
   ]);
-  state.gigs = gData.gigs || [];
-  state.reviews = gData.reviews || [];
-  state.jobs = jData.jobs || [];
-  state.contests = jData.contests || [];
-  state.proposals = jData.proposals || [];
-  state.contestEntries = jData.contestEntries || [];
-  state.products = pData.products || state.products;
-  state.agencies = aData.agencies || state.agencies;
+  const gData = gR.status === "fulfilled" ? gR.value : {};
+  const jData = jR.status === "fulfilled" ? jR.value : {};
+  const pData = pR.status === "fulfilled" ? pR.value : {};
+  const aData = aR.status === "fulfilled" ? aR.value : {};
+  if (Array.isArray(gData.gigs)) state.gigs = gData.gigs;
+  if (Array.isArray(gData.reviews)) state.reviews = gData.reviews;
+  if (Array.isArray(jData.jobs)) state.jobs = jData.jobs;
+  if (Array.isArray(jData.contests)) state.contests = jData.contests;
+  if (Array.isArray(jData.proposals)) state.proposals = jData.proposals;
+  if (Array.isArray(jData.contestEntries)) state.contestEntries = jData.contestEntries;
+  if (Array.isArray(pData.products)) state.products = pData.products;
+  if (Array.isArray(aData.agencies)) state.agencies = aData.agencies;
   renderGigs();
   renderJobs();
   renderProducts();
   renderAgencies();
 }
 
-// Load Live Escrow, Wallet, Security Shield, Moderation & Server Telemetry
+// Load Live Escrow, Wallet, Security Shield, Moderation & Server Telemetry (Fault-Tolerant!)
 async function loadEscrowAndAdmin() {
   try {
-    const [wallet, ordData, admin, backups, health, adminUsers, secData, couponData, analytics] = await Promise.all([
+    const results = await Promise.allSettled([
       apiFetch("/api/v1/wallet"),
       apiFetch("/api/v1/orders"),
       apiFetch("/api/v1/admin/overview"),
@@ -918,6 +922,16 @@ async function loadEscrowAndAdmin() {
       apiFetch("/api/v1/coupons"),
       apiFetch("/api/v1/admin/analytics")
     ]);
+    const val = (i, fb) => (results[i] && results[i].status === "fulfilled" && results[i].value ? results[i].value : fb);
+    const wallet = val(0, { fxUsdToBdt: 120, walletUsd: 0, walletBdt: 0, escrowFloatUsd: 0, platformRevenueUsd: 0, ledgerIntegrity: { balanced: true }, recentEntries: [], payouts: [] });
+    const ordData = val(1, { orders: [] });
+    const admin = val(2, { gmvUsd: 0, usersCount: 0, ordersCount: 0, openDisputesCount: 0, blockedBotsCount: 0, feeRules: { sellerCommissionPct: 10, buyerServiceFeePct: 5.5 }, auditLogs: [] });
+    const backups = val(3, { backups: [] });
+    const health = val(4, { ok: false, status: "RECONNECTING", version: "14.1.0", d1Tables: 17, edgeColo: "DAC", tlsVersion: "TLSv1.3" });
+    const adminUsers = val(5, { users: [], disputes: [] });
+    const secData = val(6, { verifiedHandshakes: 0, activeSessions: 0, blockedBots: [], flaggedBotUsers: 0, rateLimitHits: 0, securityEvents: [] });
+    const couponData = val(7, { coupons: [] });
+    const analytics = val(8, { gmvByGateway: {} });
     state.coupons = couponData.coupons || [];
     state.orders = ordData.orders || [];
     state.fxRate = wallet.fxUsdToBdt || 120;

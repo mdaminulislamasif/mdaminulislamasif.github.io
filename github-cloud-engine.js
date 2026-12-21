@@ -47,6 +47,8 @@
     "POST:/api/v1/gigs",
     "GET:/api/v1/jobs",
     "POST:/api/v1/jobs",
+    "POST:/api/v1/jobs/propose",
+    "POST:/api/v1/jobs/hire",
     "POST:/api/v1/bkash/submit",
     "GET:/api/v1/bkash/list",
     "POST:/api/v1/bkash/approve",
@@ -75,8 +77,13 @@
     "GET:/api/v1/admin/overview",
     "GET:/api/v1/admin/users",
     "POST:/api/v1/admin/users/action",
+    "POST:/api/v1/admin/gigs/action",
+    "POST:/api/v1/admin/jobs/action",
     "GET:/api/v1/admin/analytics",
     "GET:/api/v1/monetize/summary",
+    "POST:/api/v1/monetize/promote-gig",
+    "POST:/api/v1/monetize/buy-connects",
+    "POST:/api/v1/monetize/buy-pro-vip",
     "GET:/api/v1/automation/status",
     "POST:/api/v1/automation/run",
     "GET:/api/v1/messages/contacts",
@@ -107,7 +114,7 @@
     let lastErr = null;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
       const t0 = performance.now();
       try {
         const res = await nativeFetch(url, ctrl ? { ...opts, signal: ctrl.signal } : opts);
@@ -511,6 +518,21 @@
   }
 
   function getSessionUser(db) {
+    // Sync real Cloudflare D1 authenticated user into helper routes (ZERO 401/403 mismatch!)
+    const live = root.state && root.state.user ? root.state.user : null;
+    if (live && live.id) {
+      let local = db.users.find((u) => u.id === live.id || (u.username && u.username === live.username) || (u.email && u.email === live.email));
+      if (!local) {
+        local = { ...live, kycStatus: live.kycStatus || "VERIFIED", isBotFlagged: false };
+        db.users.push(local);
+      } else {
+        local.role = live.role || local.role;
+        local.fullName = live.fullName || local.fullName;
+        local.connects = Number(live.connects ?? local.connects ?? 25);
+        local.accountStatus = live.accountStatus || local.accountStatus || "ACTIVE";
+      }
+      return local;
+    }
     const id = localStorage.getItem(SESSION_KEY);
     if (!id) return null;
     return db.users.find((u) => u.id === id) || null;

@@ -54,10 +54,16 @@
   }
 
   function logActivity(category, title, detail = "", actor = "") {
+    logActivitySilent(category, title, detail, actor);
+    renderActivityFeed();
+    window.dispatchEvent(new CustomEvent("omni-activity-updated"));
+  }
+
+  function logActivitySilent(category, title, detail = "", actor = "") {
     const list = loadActivities();
     const who = actor || (root.state?.user?.username) || "guest";
     list.unshift({
-      id: "act_" + Date.now().toString(36),
+      id: "act_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
       category: String(category || "SYSTEM").toUpperCase(),
       actor: who,
       title,
@@ -65,30 +71,42 @@
       device: (navigator.userAgent || "").includes("Mobile") ? "Mobile Browser" : "Desktop Browser",
       time: new Date().toLocaleString("bn-BD")
     });
-    if (list.length > 100) list.length = 100;
+    if (list.length > 150) list.length = 150;
     localStorage.setItem(ACTIVITY_KEY, JSON.stringify(list));
-    renderActivityFeed();
   }
 
   function renderActivityFeed() {
     const all = loadActivities();
     if ($("navActivityPill")) $("navActivityPill").textContent = String(all.length);
     if ($("actCountAll")) $("actCountAll").textContent = String(all.length);
-    if ($("actCountLogin")) $("actCountLogin").textContent = String(all.filter((a) => a.category === "LOGIN").length);
-    if ($("actCountBkash")) $("actCountBkash").textContent = String(all.filter((a) => a.category === "BKASH").length);
-    if ($("actCountOther")) $("actCountOther").textContent = String(all.filter((a) => a.category !== "LOGIN" && a.category !== "BKASH").length);
+    if ($("actCountLogin")) $("actCountLogin").textContent = String(all.filter((a) => a.category === "LOGIN" || a.category === "ACCOUNT").length);
+    if ($("actCountBkash")) $("actCountBkash").textContent = String(all.filter((a) => a.category === "BKASH" || a.category === "WALLET" || a.category === "ORDER").length);
+    if ($("actCountOther")) $("actCountOther").textContent = String(all.filter((a) => !["LOGIN", "ACCOUNT", "BKASH", "WALLET", "ORDER"].includes(a.category)).length);
 
     const box = $("globalActivityFeed");
     if (!box) return;
-    const list = activeActivityFilter === "ALL" ? all : all.filter((a) => a.category === activeActivityFilter);
+    const q = ($("actSearchInput")?.value || "").trim().toLowerCase();
+    const list = all.filter((a) => {
+      const mCat = activeActivityFilter === "ALL" || a.category === activeActivityFilter;
+      const mQ = !q || (a.title || "").toLowerCase().includes(q) || (a.detail || "").toLowerCase().includes(q) || (a.category || "").toLowerCase().includes(q) || (a.actor || "").toLowerCase().includes(q);
+      return mCat && mQ;
+    });
     const catPill = {
       LOGIN: { cls: "pill-blue", txt: "🔐 লগইন", btnLabel: "👤 অ্যাকাউন্ট", action: "switchTab('accounts')" },
+      ACCOUNT: { cls: "pill-blue", txt: "👤 অ্যাকাউন্ট", btnLabel: "👤 প্রোফাইল", action: "switchTab('accounts')" },
+      ORDER: { cls: "pill-green", txt: "🛍️ অর্ডার", btnLabel: "🛡️ অর্ডার রুম", action: "switchTab('escrow')" },
       BKASH: { cls: "pill-red", txt: "💗 বিকাশ", btnLabel: "💗 বিকাশ পে", action: "openBkashModal('বিকাশ পেমেন্ট', 499)" },
+      WALLET: { cls: "pill-green", txt: "💰 ওয়ালেট", btnLabel: "💰 ওয়ালেট", action: "switchTab('escrow')" },
+      MESSAGE: { cls: "pill-blue", txt: "💬 মেসেজ", btnLabel: "💬 চ্যাট", action: "switchTab('messages')" },
+      JOB: { cls: "pill-warn", txt: "⚔️ জব ও বিডিং", btnLabel: "⚔️ জব বোর্ড", action: "switchTab('jobs')" },
+      DNS: { cls: "pill-green", txt: "🌐 লাইভ DNS", btnLabel: "🌐 DNS", action: "switchTab('dns')" },
+      AI: { cls: "pill-blue", txt: "🪽 AI ও হাব", btnLabel: "🪽 হারমাস AI", action: "switchTab('hermes')" },
       HOSTING: { cls: "pill-green", txt: "🚀 হোস্টিং", btnLabel: "🚀 হোস্টিং", action: "switchTab('user-hosting')" },
-      SECURITY: { cls: "pill-warn", txt: "🛡️ সিকিউরিটি", btnLabel: "🛡️ শিল্ড", action: "switchTab('server')" }
+      SECURITY: { cls: "pill-warn", txt: "🛡️ সিকিউরিটি", btnLabel: "🛡️ শিল্ড", action: "switchTab('server')" },
+      GAMING: { cls: "pill-green", txt: "🎮 গেমিং XP", btnLabel: "🎮 এরিনা", action: "switchTab('explore')" }
     };
     box.innerHTML = list.length
-      ? list.slice(0, 40).map((a) => {
+      ? list.slice(0, 60).map((a) => {
           const p = catPill[a.category] || { cls: "pill", txt: a.category, btnLabel: "➡️ খোলো", action: "switchTab('explore')" };
           return `
             <div class="item-row" style="flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
@@ -106,6 +124,7 @@
           `;
         }).join("")
       : `<p class="muted small" style="margin:6px 0;">এই ক্যাটাগরিতে এখনো কোনো অ্যাক্টিভিটি নেই। উপরের '➕ নতুন অ্যাক্টিভিটি' বাটনে চাপো।</p>`;
+    window.dispatchEvent(new CustomEvent("omni-activity-updated"));
   }
 
   root.copyActivityItem = function (id) {
@@ -493,11 +512,13 @@
       });
     });
 
+    $("actSearchInput")?.addEventListener("input", () => renderActivityFeed());
+
     // Also periodically sync Owner Gate when auth updates asynchronously
     setInterval(syncOwnerSuperHostingGate, 1500);
   }
 
-  root.OmniActivity = { log: logActivity, refresh: renderActivityFeed };
+  root.OmniActivity = { log: logActivity, logSilent: logActivitySilent, getAll: loadActivities, refresh: renderActivityFeed };
   root.OmniBkash = { getOwnerNumber: getOwnerBkashNumber, open: root.openBkashModal, refresh: renderBkashPanels };
 
   if (document.readyState === "loading") {

@@ -1252,7 +1252,8 @@ function openAuthModal(mode = "login") {
   const isOtp = mode === "otp";
   const isReg = mode === "register";
   const isSocial = mode === "social";
-  $("tabLoginMode")?.classList.toggle("active", isLogin || isSocial);
+  $("tabLoginMode")?.classList.toggle("active", isLogin);
+  $("tabSocialMode")?.classList.toggle("active", isSocial);
   $("tabOtpMode")?.classList.toggle("active", isOtp);
   $("tabRegisterMode")?.classList.toggle("active", isReg);
   $("loginFormPane")?.classList.toggle("hidden", !isLogin);
@@ -1263,6 +1264,10 @@ function openAuthModal(mode = "login") {
 }
 window.openAuthModal = openAuthModal;
 $("tabLoginMode")?.addEventListener("click", () => openAuthModal("login"));
+$("tabSocialMode")?.addEventListener("click", () => {
+  if (window.OmniAuthPro && typeof window.OmniAuthPro.openSocialSignIn === "function") window.OmniAuthPro.openSocialSignIn("google");
+  else openAuthModal("social");
+});
 $("tabOtpMode")?.addEventListener("click", () => openAuthModal("otp"));
 $("tabRegisterMode")?.addEventListener("click", () => openAuthModal("register"));
 $("openAuthBtn")?.addEventListener("click", () => openAuthModal("login"));
@@ -1392,25 +1397,32 @@ $("openGigModalBtn").addEventListener("click", () => {
   $("gigModal").classList.remove("hidden");
 });
 $("submitGigBtn").addEventListener("click", async () => {
+  const btn = $("submitGigBtn");
+  const title = $("newGigTitle").value.trim();
+  if (title.length < 5) return showToast("⚠️ গিগের সুন্দর একটি শিরোনাম দিন (কমপক্ষে ৫ অক্ষর)।");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ পাবলিশ হচ্ছে..."; }
   try {
     await apiFetch("/api/v1/gigs", {
       method: "POST",
       body: JSON.stringify({
-        title: $("newGigTitle").value.trim(),
+        title,
         description: $("newGigDesc").value.trim(),
         category: $("newGigCat").value,
-        deliveryDays: Number($("newGigDays").value),
-        basicUsd: Number($("newGigBasic").value),
-        standardUsd: Number($("newGigStd").value),
-        premiumUsd: Number($("newGigPro").value)
+        deliveryDays: Number($("newGigDays").value) || 3,
+        basicUsd: Number($("newGigBasic").value) || 25,
+        standardUsd: Number($("newGigStd").value) || 60,
+        premiumUsd: Number($("newGigPro").value) || 120
       })
     });
     await refreshMarketplaceData();
     closeAllModals();
     $("newGigTitle").value = ""; $("newGigDesc").value = "";
-    showToast("New 3-Tier Gig published live!");
+    showToast("✅ অভিনন্দন! আপনার ৩-টিয়ার গিগ মার্কেটপ্লেসে লাইভ পাবলিশ হয়েছে!");
+    window.switchTab("explore");
+    $("gigsGrid")?.scrollIntoView({ behavior: "smooth" });
     await loadEscrowAndAdmin();
-  } catch (e) { showToast(e.message); }
+  } catch (e) { showToast(`⚠️ ${e.message}`); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "🚀 গিগ পাবলিশ করুন"; } }
 });
 
 $("openJobModalBtn").addEventListener("click", () => {
@@ -1418,22 +1430,28 @@ $("openJobModalBtn").addEventListener("click", () => {
   $("jobModal").classList.remove("hidden");
 });
 $("submitJobBtn").addEventListener("click", async () => {
+  const btn = $("submitJobBtn");
+  const title = $("newJobTitle").value.trim();
+  if (title.length < 5) return showToast("⚠️ জবের স্পষ্ট শিরোনাম দিন (কমপক্ষে ৫ অক্ষর)।");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ পোস্ট হচ্ছে..."; }
   try {
     await apiFetch("/api/v1/jobs", {
       method: "POST",
       body: JSON.stringify({
-        title: $("newJobTitle").value.trim(),
+        title,
         budgetType: $("newJobType").value,
-        budgetUsd: Number($("newJobBudget").value),
+        budgetUsd: Number($("newJobBudget").value) || 50,
         skills: $("newJobSkills").value
       })
     });
     await refreshMarketplaceData();
     closeAllModals();
     $("newJobTitle").value = "";
-    showToast("Job posted live with ALG-6 Connects pricing!");
+    showToast("✅ আপনার জব মার্কেটপ্লেসে লাইভ পোস্ট হয়েছে — এখন ফ্রিল্যান্সাররা প্রপোজাল দিতে পারবে!");
+    window.switchTab("jobs");
     await loadEscrowAndAdmin();
-  } catch (e) { showToast(e.message); }
+  } catch (e) { showToast(`⚠️ ${e.message}`); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "📝 জব পোস্ট করুন"; } }
 });
 
 $("autofill4PBtn").addEventListener("click", () => {

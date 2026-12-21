@@ -25,12 +25,29 @@
   let activeSocialProvider = "google";
 
   const PROVIDER_META = {
-    google: { label: "🔴 Google / Gmail", placeholder: "yourname@gmail.com" },
-    apple: { label: "🍎 Apple / iCloud", placeholder: "yourname@icloud.com" },
-    microsoft: { label: "🪟 Microsoft / Outlook", placeholder: "yourname@outlook.com" },
-    github: { label: "🐙 GitHub", placeholder: "your-github-email@gmail.com" },
-    yahoo: { label: "🟣 Yahoo Mail", placeholder: "yourname@yahoo.com" }
+    google: { label: "🔴 Google / Gmail", placeholder: "yourname@gmail.com", inboxUrl: "https://mail.google.com", inboxLabel: "📬 Gmail ইনবক্স খুলুন" },
+    apple: { label: "🍎 Apple / iCloud", placeholder: "yourname@icloud.com", inboxUrl: "https://www.icloud.com/mail", inboxLabel: "📬 iCloud Mail খুলুন" },
+    microsoft: { label: "🪟 Microsoft / Outlook", placeholder: "yourname@outlook.com", inboxUrl: "https://outlook.live.com/mail/", inboxLabel: "📬 Outlook ইনবক্স খুলুন" },
+    github: { label: "🐙 GitHub", placeholder: "your-github-email@gmail.com", inboxUrl: "https://github.com/login", inboxLabel: "🐙 GitHub খুলুন" },
+    yahoo: { label: "🟣 Yahoo Mail", placeholder: "yourname@yahoo.com", inboxUrl: "https://mail.yahoo.com", inboxLabel: "📬 Yahoo Mail খুলুন" }
   };
+
+  function getInboxQuickLinkHtml(email, fallbackProvider) {
+    const e = String(email || "").toLowerCase();
+    let url = "https://mail.google.com";
+    let label = "📬 Gmail ইনবক্স খুলুন";
+    if (e.includes("@outlook.") || e.includes("@hotmail.") || e.includes("@live.") || fallbackProvider === "microsoft") {
+      url = "https://outlook.live.com/mail/";
+      label = "📬 Outlook / Microsoft ইনবক্স খুলুন";
+    } else if (e.includes("@icloud.") || e.includes("@me.com") || fallbackProvider === "apple") {
+      url = "https://www.icloud.com/mail";
+      label = "📬 Apple iCloud Mail খুলুন";
+    } else if (e.includes("@yahoo.") || fallbackProvider === "yahoo") {
+      url = "https://mail.yahoo.com";
+      label = "📬 Yahoo Mail খুলুন";
+    }
+    return `<div class="row-actions" style="margin-top:8px;gap:6px;flex-wrap:wrap;"><a class="btn btn-brand btn-sm" href="${url}" target="_blank" rel="noopener">${label} →</a><span class="small muted">ইনবক্স বা Spam ফোল্ডার থেকে ৬-ডিজিট কোড কপি করে নিচে বসান।</span></div>`;
+  }
 
   async function api(url, opts = {}) {
     const res = await fetch(url, {
@@ -150,7 +167,7 @@
             `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:17px;letter-spacing:2px;">${esc(res.otpCode)}</strong> • মেয়াদ ৫ মিনিট ${realSent ? "• 📧 আসল ইমেইলেও পাঠানো হয়েছে ✓" : "• (ইনস্ট্যান্ট ক্লাউড OTP মোড)"}</div></div>` +
             `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল OTP</button>` +
             `</div>`
-          : `<div><strong>📧 আসল ইমেইল ইনবক্সে OTP পাঠানো হয়েছে (${esc(email)})</strong><div class="small muted">আপনার Gmail/Outlook ইনবক্স (বা Spam) চেক করে ৬-ডিজিট কোডটি নিচে বসান।</div></div>`;
+          : `<div><strong>📧 আসল ইমেইল ইনবক্সে OTP পাঠানো হয়েছে (${esc(email)})</strong><div class="small muted">আপনার ইমেইল ইনবক্স (বা Spam ফোল্ডার) থেকে ৬-ডিজিট কোডটি নিয়ে নিচে বসান।</div>${getInboxQuickLinkHtml(email, activeSocialProvider)}</div>`;
       }
       startOtpCooldown(45);
       toast(res.message || `📨 ${email}-এ ৬-ডিজিট OTP পাঠানো হয়েছে!`);
@@ -168,6 +185,14 @@
     const meta = PROVIDER_META[activeSocialProvider];
     if (typeof root.openAuthModal === "function") root.openAuthModal("social");
     if ($("socialProviderBadge")) $("socialProviderBadge").textContent = meta.label;
+    if ($("socialOpenInboxLink")) {
+      $("socialOpenInboxLink").href = meta.inboxUrl || "https://mail.google.com";
+      $("socialOpenInboxLink").textContent = `${meta.inboxLabel || "📬 ইনবক্স খুলুন"} ↗`;
+    }
+    document.querySelectorAll("[data-social-pick]").forEach((b) => {
+      b.classList.toggle("btn-brand", b.dataset.socialPick === activeSocialProvider);
+      b.classList.toggle("btn-outline", b.dataset.socialPick !== activeSocialProvider);
+    });
     if ($("socialEmailInput")) {
       $("socialEmailInput").placeholder = meta.placeholder;
       if (prefillEmail && prefillEmail.includes("@") && !prefillEmail.endsWith(".local")) {
@@ -251,7 +276,7 @@
             `<div><strong>🔐 এই ইমেইলে আগেই অ্যাকাউন্ট আছে — OTP দিয়ে লগইন করুন</strong>` +
             `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:17px;">${esc(res.otpCode)}</strong></div></div>` +
             `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল</button></div>`
-          : `<div><strong>📧 এই ইমেইলে আগেই অ্যাকাউন্ট আছে (${esc(email)})</strong><div class="small muted">নিরাপত্তার জন্য আপনার Gmail/Outlook ইনবক্সে (বা Spam ফোল্ডারে) ৬-ডিজিট OTP পাঠানো হয়েছে — নিচে বসিয়ে লগইন করুন!</div></div>`;
+          : `<div><strong>📧 এই ইমেইলে আগেই অ্যাকাউন্ট আছে (${esc(email)})</strong><div class="small muted">নিরাপত্তার জন্য আপনার আসল ইমেইল ইনবক্সে ৬-ডিজিট OTP পাঠানো হয়েছে — নিচে বসিয়ে লগইন করুন!</div>${getInboxQuickLinkHtml(email, activeSocialProvider)}</div>`;
       }
       toast(res.message || "📧 ইনবক্স থেকে ৬-ডিজিট OTP বসিয়ে লগইন করুন।");
     } catch (e) {
@@ -293,7 +318,7 @@
             `<div><strong>🔐 ${esc(PROVIDER_META[activeSocialProvider]?.label || activeSocialProvider)} যাচাই OTP</strong>` +
             `<div class="small muted">কোড: <strong style="color:var(--brand);font-size:17px;letter-spacing:2px;">${esc(res.otpCode)}</strong> • ইমেইল: ${esc(email)}</div></div>` +
             `<button class="btn btn-brand btn-sm" type="button" onclick="OmniAuthPro.autofillOtp('${esc(res.otpCode)}')">📋 অটো-ফিল</button></div>`
-          : `<div><strong>📧 আপনার ইমেইল ইনবক্সে ৬-ডিজিট OTP পাঠানো হয়েছে (${esc(email)})</strong></div>`;
+          : `<div><strong>📧 আপনার আসল ইমেইল ইনবক্সে ৬-ডিজিট OTP পাঠানো হয়েছে (${esc(email)})</strong>${getInboxQuickLinkHtml(email, activeSocialProvider)}</div>`;
       }
       toast(res.message || "📨 ৬-ডিজিট যাচাই কোড তৈরি হয়েছে!");
       refreshInbox(email);

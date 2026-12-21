@@ -61,6 +61,7 @@
     rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./themes.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body class="easy-mode">
@@ -399,6 +400,8 @@
             <button id="hdrSoundBtn" class="hdr-icon-btn" type="button" title="গেমিং সাউন্ড অন/অফ">🔊</button>
             <button id="hdrNotifBtn" class="hdr-icon-btn" type="button" title="নোটিফিকেশন পপআপ">🔔<span
                 id="hdrNotifBadge" class="hdr-badge-dot">2</span></button>
+            <button id="hdrActivityDrawerBtn" class="hdr-icon-btn" type="button" title="স্লাইডিং লাইভ অ্যাক্টিভিটি ড্রয়ার (Alt+A)">⚡<span
+                id="hdrActivityBadge" class="hdr-badge-dot">12</span></button>
             <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার">💬</button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
               title="কুইক সেটিংস ও পারমিশন">⚙️</button>
@@ -411,6 +414,18 @@
           </div>
         </div>
       </header>
+
+      <!-- ==================== লাইভ স্লাইডিং অ্যাক্টিভিটি টিকার বার (v20.1) ==================== -->
+      <div id="slidingActivityTicker" class="sliding-activity-bar" aria-label="লাইভ স্লাইডিং অ্যাক্টিভিটি">
+        <span class="sa-live-tag"><span class="pulse-dot" style="width:7px;height:7px;"></span>⚡ লাইভ অ্যাক্টিভিটি</span>
+        <div class="sa-ticker-viewport">
+          <div id="slidingActivityTrack" class="sa-ticker-track"></div>
+        </div>
+        <div class="row-actions" style="gap:5px;flex-shrink:0;">
+          <button id="saTickerToggleBtn" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;" type="button">⏸ পজ</button>
+          <button id="saOpenDrawerBtn" class="btn btn-brand btn-sm" style="padding:2px 9px;font-size:11px;" type="button">📜 স্লাইড ড্রয়ার</button>
+        </div>
+      </div>
 
       <main class="content-wrap">
         <!-- ==================== ট্যাব ১: মূল ওয়েবসাইট হোমপেজ ও সার্ভিস মার্কেট ==================== -->
@@ -446,10 +461,10 @@
                 <button class="btn btn-brand" type="button"
                   onclick="document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'})">🛍️ সার্ভিস
                   দেখুন</button>
-                <button class="btn btn-primary" type="button" onclick="switchTab('jobs')">⚔️ জব বোর্ড ও বিডিং</button>
+                <button class="btn btn-primary" type="button" onclick="document.getElementById('openGigModalBtn')?.click()">➕ গিগ পাবলিশ করুন</button>
+                <button class="btn btn-outline" type="button" onclick="switchTab('jobs');setTimeout(()=>document.getElementById('openJobModalBtn')?.click(),80)">📝 জব পোস্ট করুন</button>
                 <button class="btn btn-outline" type="button" onclick="switchTab('messages')">💬 বায়ার↔সেলার মেসেজ</button>
-                <button class="btn btn-outline" type="button" onclick="openQuickSignupWithRole('SELLER')">💼 ফ্রিল্যান্সার হিসেবে জয়েন</button>
-                <button class="btn btn-outline" type="button" onclick="switchTab('hermes')">🪽 হারমাস AI</button>
+                <button class="btn btn-outline" type="button" onclick="openQuickSignupWithRole('SELLER')">💼 ফ্রিল্যান্সার জয়েন</button>
                 <button id="toggleHeroVideoBtn" class="btn btn-outline btn-sm" type="button"
                   title="ব্যাকগ্রাউন্ড ভিডিও চালু বা বন্ধ করুন">🎥 ভিডিও: চালু</button>
               </div>
@@ -1571,23 +1586,30 @@
           </div>
 
           <div class="panel">
-            <div class="row-actions" style="justify-content:space-between;margin-bottom:12px;">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
               <div>
-                <h3 class="panel-title" style="margin-bottom:2px;">📋 লাইভ অ্যাক্টিভিটি টাইমলাইন ও অ্যাকশন বাটন</h3>
-                <p class="panel-sub" style="margin:0;">ক্যাটাগরি বেছে ফিল্টার করো এবং প্রতিটি অ্যাক্টিভিটির পাশের বাটন দিয়ে কাজ করো।</p>
+                <h3 class="panel-title" style="margin-bottom:2px;">📋 ১২-ক্যাটাগরি লাইভ অ্যাক্টিভিটি টাইমলাইন ও অ্যাকশন বাটন</h3>
+                <p class="panel-sub" style="margin:0;">লগইন, অ্যাকাউন্ট, অর্ডার, বিকাশ, ওয়ালেট, মেসেজ, জব, DNS, AI, হোস্টিং, সিকিউরিটি ও গেমিং XP — সব অ্যাক্টিভিটি অটো রেকর্ড হয়।</p>
               </div>
-              <div class="row-actions">
-                <button class="filter-chip active" type="button" data-act-filter="ALL"
-                  onclick="setActivityFilter('ALL', this)">সব অ্যাক্টিভিটি</button>
-                <button class="filter-chip" type="button" data-act-filter="LOGIN"
-                  onclick="setActivityFilter('LOGIN', this)">🔐 লগইন</button>
-                <button class="filter-chip" type="button" data-act-filter="BKASH"
-                  onclick="setActivityFilter('BKASH', this)">💗 বিকাশ</button>
-                <button class="filter-chip" type="button" data-act-filter="HOSTING"
-                  onclick="setActivityFilter('HOSTING', this)">🚀 হোস্টিং</button>
-                <button class="filter-chip" type="button" data-act-filter="SECURITY"
-                  onclick="setActivityFilter('SECURITY', this)">🛡️ সিকিউরিটি</button>
+              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                <input id="actSearchInput" type="text" placeholder="অ্যাক্টিভিটি খুঁজুন..." style="min-width:170px;" />
+                <button class="btn btn-brand btn-sm" type="button" onclick="OmniSlidingActivity && OmniSlidingActivity.openDrawer()">⚡ স্লাইড ড্রয়ার খুলুন</button>
               </div>
+            </div>
+            <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <button class="filter-chip active" type="button" data-act-filter="ALL" onclick="setActivityFilter('ALL', this)">সব অ্যাক্টিভিটি</button>
+              <button class="filter-chip" type="button" data-act-filter="LOGIN" onclick="setActivityFilter('LOGIN', this)">🔐 লগইন</button>
+              <button class="filter-chip" type="button" data-act-filter="ACCOUNT" onclick="setActivityFilter('ACCOUNT', this)">👤 অ্যাকাউন্ট</button>
+              <button class="filter-chip" type="button" data-act-filter="ORDER" onclick="setActivityFilter('ORDER', this)">🛍️ অর্ডার</button>
+              <button class="filter-chip" type="button" data-act-filter="BKASH" onclick="setActivityFilter('BKASH', this)">💗 বিকাশ</button>
+              <button class="filter-chip" type="button" data-act-filter="WALLET" onclick="setActivityFilter('WALLET', this)">💰 ওয়ালেট</button>
+              <button class="filter-chip" type="button" data-act-filter="MESSAGE" onclick="setActivityFilter('MESSAGE', this)">💬 মেসেজ</button>
+              <button class="filter-chip" type="button" data-act-filter="JOB" onclick="setActivityFilter('JOB', this)">⚔️ জব ও বিডিং</button>
+              <button class="filter-chip" type="button" data-act-filter="DNS" onclick="setActivityFilter('DNS', this)">🌐 লাইভ DNS</button>
+              <button class="filter-chip" type="button" data-act-filter="AI" onclick="setActivityFilter('AI', this)">🪽 AI ও হাব</button>
+              <button class="filter-chip" type="button" data-act-filter="HOSTING" onclick="setActivityFilter('HOSTING', this)">🚀 হোস্টিং</button>
+              <button class="filter-chip" type="button" data-act-filter="SECURITY" onclick="setActivityFilter('SECURITY', this)">🛡️ সিকিউরিটি</button>
+              <button class="filter-chip" type="button" data-act-filter="GAMING" onclick="setActivityFilter('GAMING', this)">🎮 গেমিং XP</button>
             </div>
             <div id="globalActivityFeed" class="stack-list"></div>
           </div>
@@ -4345,6 +4367,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div class="modal-card">
       <div class="modal-tabs">
         <button id="tabLoginMode" class="modal-tab active" type="button">🔐 লগইন</button>
+        <button id="tabSocialMode" class="modal-tab" type="button">🌐 Google/MS/Apple</button>
         <button id="tabOtpMode" class="modal-tab" type="button">📧 ইমেইল OTP</button>
         <button id="tabRegisterMode" class="modal-tab" type="button">✨ নতুন অ্যাকাউন্ট</button>
       </div>
@@ -4396,11 +4419,17 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <span id="socialProviderBadge" class="pill pill-green">🔴 Google / Gmail</span>
-            <h3 class="panel-title" style="font-size:17px;margin:4px 0 2px;">ভেরিফায়েড সোশ্যাল সাইন-ইন ও অ্যাকাউন্ট বাইন্ডিং</h3>
+            <h3 class="panel-title" style="font-size:17px;margin:4px 0 2px;">Google / Microsoft / Apple / GitHub সাইন-ইন ও বাইন্ডিং</h3>
           </div>
-          <button class="btn btn-ghost btn-sm" type="button" onclick="openAuthModal('login')">← পেছনে যান</button>
+          <a id="socialOpenInboxLink" class="btn btn-outline btn-sm" href="https://mail.google.com" target="_blank" rel="noopener">📬 Gmail ইনবক্স খুলুন ↗</a>
         </div>
-        <p class="panel-sub" style="margin:0;">আপনার আসল ইমেইল দিন → ৬-ডিজিট OTP যাচাই করলেই রিয়েল Cloudflare D1-এ অ্যাকাউন্ট সাইন-ইন ও প্রোভাইডার বাইন্ড হবে!</p>
+        <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-brand btn-sm" type="button" data-social-pick="google" onclick="oauthBoundLogin('google')">🔴 Google</button>
+          <button class="btn btn-outline btn-sm" type="button" data-social-pick="microsoft" onclick="oauthBoundLogin('microsoft')">🪟 Microsoft</button>
+          <button class="btn btn-outline btn-sm" type="button" data-social-pick="apple" onclick="oauthBoundLogin('apple')">🍎 Apple</button>
+          <button class="btn btn-outline btn-sm" type="button" data-social-pick="github" onclick="oauthBoundLogin('github')">🐙 GitHub</button>
+        </div>
+        <p class="panel-sub" style="margin:0;"><strong>নতুন ইমেইল:</strong> নিচে আপনার আসল Gmail / Outlook / iCloud লিখে <strong>🚀 ১-ক্লিকে নতুন অ্যাকাউন্ট খুলুন</strong> চাপলেই সাথে সাথে অ্যাকাউন্ট তৈরি ও বাইন্ড হবে! <strong>পুরোনো অ্যাকাউন্ট:</strong> <strong>📧 OTP পাঠান</strong> চাপলে আসল ইমেইল ইনবক্সে ৬-ডিজিট কোড যাবে।</p>
         <div id="realGoogleGisWrap" class="hidden" style="padding:8px 0;">
           <div id="realGoogleGisBtn"></div>
           <div class="small muted" style="margin-top:4px;">অথবা নিচে ইমেইল + OTP দিয়ে সাইন-ইন করুন:</div>
@@ -4895,6 +4924,44 @@ const site = "mdaminulislamasif.github.io";</textarea>
     </form>
   </aside>
 
+  <!-- ==================== রাইট-সাইড স্লাইডিং অ্যাক্টিভিটি ড্রয়ার (v20.1) ==================== -->
+  <div id="slidingActivityBackdrop" class="sa-drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="slidingActivityDrawer" class="sa-drawer" aria-label="স্লাইডিং অ্যাক্টিভিটি প্যানেল">
+    <div class="sa-drawer-head">
+      <div>
+        <strong style="font-size:1rem;">⚡ স্লাইডিং লাইভ অ্যাক্টিভিটি</strong>
+        <div class="small muted" style="font-size:11.5px;">১২ ক্যাটাগরি • রিয়েল-টাইম অটো ট্র্যাকিং (Alt+A)</div>
+      </div>
+      <div class="row-actions" style="gap:6px;">
+        <span id="saDrawerCount" class="pill pill-green" style="font-size:11px;">১২ অ্যাক্টিভিটি</span>
+        <button id="saCloseDrawerBtn" class="btn btn-outline btn-sm" type="button" title="বন্ধ করুন">✕</button>
+      </div>
+    </div>
+    <div class="sa-drawer-filters">
+      <div class="row-actions" style="gap:6px;">
+        <input id="saDrawerSearchInput" type="text" placeholder="অ্যাক্টিভিটি সার্চ করুন..." style="flex:1;" />
+        <button class="btn btn-outline btn-sm" type="button" onclick="addManualActivityNote()">➕ নোট</button>
+        <button class="btn btn-brand btn-sm" type="button" onclick="OmniSlidingActivity.closeDrawer();switchTab('activity')">ফুল পেজ</button>
+      </div>
+      <div class="sa-drawer-pills">
+        <button class="filter-chip active" type="button" data-sa-filter="ALL">সব</button>
+        <button class="filter-chip" type="button" data-sa-filter="LOGIN">🔐 লগইন</button>
+        <button class="filter-chip" type="button" data-sa-filter="ACCOUNT">👤 অ্যাকাউন্ট</button>
+        <button class="filter-chip" type="button" data-sa-filter="ORDER">🛍️ অর্ডার</button>
+        <button class="filter-chip" type="button" data-sa-filter="BKASH">💗 বিকাশ</button>
+        <button class="filter-chip" type="button" data-sa-filter="WALLET">💰 ওয়ালেট</button>
+        <button class="filter-chip" type="button" data-sa-filter="MESSAGE">💬 মেসেজ</button>
+        <button class="filter-chip" type="button" data-sa-filter="JOB">⚔️ জব</button>
+        <button class="filter-chip" type="button" data-sa-filter="DNS">🌐 DNS</button>
+        <button class="filter-chip" type="button" data-sa-filter="AI">🪽 AI</button>
+        <button class="filter-chip" type="button" data-sa-filter="HOSTING">🚀 হোস্টিং</button>
+        <button class="filter-chip" type="button" data-sa-filter="SECURITY">🛡️ সিকিউরিটি</button>
+        <button class="filter-chip" type="button" data-sa-filter="GAMING">🎮 গেমিং</button>
+      </div>
+    </div>
+    <div id="slidingActivityList" class="sa-drawer-body"></div>
+  </aside>
+
   <script src="./algorithms.js"></script>
   <script src="./rules-guidelines.js"></script>
   <script src="./github-cloud-engine.js"></script>
@@ -4925,6 +4992,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./dns-center.js"></script>
   <script src="./all-hubs-master.js"></script>
   <script src="./gaming-arena-hud.js"></script>
+  <script src="./sliding-activity-engine.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

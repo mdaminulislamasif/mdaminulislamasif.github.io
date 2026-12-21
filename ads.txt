@@ -1,3 +1,0 @@
-# Google AdSense Verification & Authorization File
-# User: mdaminulislamasif | Domain: https://mdaminulislamasif.github.io/
-google.com, pub-2821823143487845, DIRECT, f08c47fec0942fa0

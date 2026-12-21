@@ -1,0 +1,86 @@
+/**
+ * OMNIWORK ARENA — PRODUCTION PWA SERVICE WORKER (sw.js v7.0.0)
+ * Strategy:
+ *  - App Shell (HTML/CSS/JS): Stale-While-Revalidate (instant paint + background update)
+ *  - Images & Icons: Cache-First (fast mobile repeat loads)
+ *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
+ */
+const CACHE_NAME = "omniwork-arena-v7.5.0";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./themes.css",
+  "./manifest.json",
+  "./favicon.svg",
+  "./github-cloud-engine.js",
+  "./app.js",
+  "./unified-hub.js",
+  "./sql-mysql-engine.js",
+  "./devsecops-tools.js",
+  "./wireshark-pro-tools.js",
+  "./forensics-hardening-tools.js",
+  "./account-system.js",
+  "./bkash-and-activity.js",
+  "./hermes-ai.js",
+  "./github-ecosystem-booster.js",
+  "./assets/images/hero-arena-banner.jpg",
+  "./assets/images/brand-emblem-pro.jpg"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
+
+  // Cache-first for static images
+  if (url.pathname.includes("/assets/images/")) {
+    event.respondWith(
+      caches.match(req).then((cached) =>
+        cached ||
+        fetch(req).then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          }
+          return res;
+        })
+      )
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for App Shell (HTML/CSS/JS)
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const netFetch = fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || netFetch;
+    })
+  );
+});

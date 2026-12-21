@@ -1,4 +1,4 @@
-const state = {
+const state = window.state = {
   apiOnline: false,
   currency: "BDT",
   fxRate: 120,
@@ -178,11 +178,11 @@ $("currencyBtn").addEventListener("click", () => {
   if (state.apiOnline) loadEscrowAndAdmin();
 });
 
-// ৫টি গেমিং ও এলিয়েন ক্লাসিক থিম সুইচার (ডিফল্ট: alien-classic)
+// ৬টি রিয়েলিস্টিক ও গেমিং থিম সুইচার (ডিফল্ট: realistic-gaming)
 function initThemeSwitcher() {
-  const valid = ["alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"];
+  const valid = ["realistic-gaming", "alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"];
   let saved = localStorage.getItem("omniwork_gaming_theme");
-  if (!valid.includes(saved)) saved = "alien-classic";
+  if (!valid.includes(saved)) saved = "realistic-gaming";
   document.documentElement.dataset.theme = saved;
   if ($("themeSelect")) {
     $("themeSelect").value = saved;
@@ -617,7 +617,7 @@ window.placeOrder = async function (gigId, tier, requirements = "", promoCode = 
     return showToast("Platform is in Maintenance Mode — checkout temporarily paused.");
   }
   if (!state.apiOnline) {
-    return showToast("GitHub Pages Static Mode — Start Local Backup Server (localhost:8080) for live Escrow.");
+    return showToast("GitHub Pages Static Mode — লাইভ এসক্রোর জন্য সার্ভার চালু করুন।");
   }
   try {
     const gateway = $("gatewaySelect").value;
@@ -749,7 +749,7 @@ $("orSendMsgBtn").addEventListener("click", async () => {
 });
 
 window.submitRoomDelivery = async function (orderId) {
-  const note = $("orDeliverInput").value.trim() || "Final files & live preview link uploaded cleanly in Order Room.";
+  const note = ($("orDeliverInput")?.value || "").trim() || "Final files & live preview link uploaded cleanly in Order Room.";
   try {
     await apiFetch("/api/v1/orders/deliver", { method: "POST", body: JSON.stringify({ orderId, deliveryNote: note }) });
     showToast(`Delivery submitted for ${orderId}!`);
@@ -759,7 +759,7 @@ window.submitRoomDelivery = async function (orderId) {
 };
 
 window.submitRoomRevision = async function (orderId) {
-  const feedback = $("orRevisionInput").value.trim() || "Please polish the requested details.";
+  const feedback = ($("orRevisionInput")?.value || "").trim() || "Please polish the requested details.";
   try {
     await apiFetch("/api/v1/orders/revision", { method: "POST", body: JSON.stringify({ orderId, feedback }) });
     showToast(`Revision requested on ${orderId}!`);
@@ -769,7 +769,7 @@ window.submitRoomRevision = async function (orderId) {
 };
 
 window.submitRoomDispute = async function (orderId) {
-  const reason = $("orDisputeInput").value.trim() || "Requesting 4-stage Admin Arbitration review.";
+  const reason = ($("orDisputeInput")?.value || "").trim() || "Requesting 4-stage Admin Arbitration review.";
   try {
     await apiFetch("/api/v1/orders/dispute", { method: "POST", body: JSON.stringify({ orderId, reason }) });
     showToast(`Dispute opened on ${orderId} — Routed to ALG-8 Queue!`);
@@ -779,7 +779,7 @@ window.submitRoomDispute = async function (orderId) {
 };
 
 window.submitRoomReview = async function (orderId) {
-  const comment = $("orReviewInput").value.trim() || "Outstanding quality, fast delivery, and smooth Escrow experience!";
+  const comment = ($("orReviewInput")?.value || "").trim() || "Outstanding quality, fast delivery, and smooth Escrow experience!";
   try {
     await apiFetch("/api/v1/orders/review", {
       method: "POST",
@@ -1217,12 +1217,19 @@ $("submitLoginBtn").addEventListener("click", async () => {
   try {
     const res = await apiFetch("/api/v1/auth/login", {
       method: "POST",
-      body: JSON.stringify({ email: $("loginEmail").value, password: $("loginPass").value, _hp_website: $("authHpTrap").value })
+      body: JSON.stringify({
+        email: $("loginEmail").value,
+        password: $("loginPass").value,
+        bkashNumber: ($("loginBkash")?.value || "").replace(/\D/g, ""),
+        _hp_website: $("authHpTrap").value
+      })
     });
     state.user = res.user;
+    if (res.user?.bkashNumber && $("bkSenderInput")) $("bkSenderInput").value = res.user.bkashNumber;
+    if (res.user?.bkashNumber && $("wdAccountRef")) $("wdAccountRef").value = res.user.bkashNumber;
     updateAuthUI();
     closeAllModals();
-    showToast(`Signed in as ${res.user.fullName}`);
+    showToast(`স্বাগতম ${res.user.fullName}! (বিকাশ: ${res.user.bkashNumber || "সেট করুন"})`);
     await loadEscrowAndAdmin();
   } catch (e) { $("authMsg").textContent = e.message; }
 });
@@ -1235,6 +1242,8 @@ $("submitRegisterBtn").addEventListener("click", async () => {
         username: $("regUser").value.trim(),
         fullName: $("regName").value.trim(),
         email: $("regEmail").value.trim(),
+        bkashNumber: ($("regBkash")?.value || "").replace(/\D/g, ""),
+        payoutMethod: $("regPayoutMethod")?.value || "bKash",
         password: $("regPass").value,
         role: $("regRole").value,
         githubHandle: ($("regGithub")?.value || "").trim(),
@@ -1242,9 +1251,11 @@ $("submitRegisterBtn").addEventListener("click", async () => {
       })
     });
     state.user = res.user;
+    if (res.user?.bkashNumber && $("bkSenderInput")) $("bkSenderInput").value = res.user.bkashNumber;
+    if (res.user?.bkashNumber && $("wdAccountRef")) $("wdAccountRef").value = res.user.bkashNumber;
     updateAuthUI();
     closeAllModals();
-    showToast(`Welcome @${res.user.username}! Account created with 25 free Connects.`);
+    showToast(`🎉 স্বাগতম @${res.user.username}! অ্যাকাউন্ট + বিকাশ (${res.user.bkashNumber || "রেডি"}) সেভ ও +২৫ এনার্জি যুক্ত হয়েছে!`);
     await loadEscrowAndAdmin();
   } catch (e) { $("authMsg").textContent = e.message; }
 });
@@ -1569,7 +1580,7 @@ function applyLiveSiteConfig() {
   $("ctrlTagline").value = c.tagline || "";
   $("ctrlGhUser").value = c.githubUsername || "";
   $("ctrlDomain").value = c.customDomain || "";
-  const validTheme = ["alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"].includes(c.defaultTheme) ? c.defaultTheme : "alien-classic";
+  const validTheme = ["realistic-gaming", "alien-classic", "esports-arena", "rog-crimson", "cyber-violet", "stealth-gold"].includes(c.defaultTheme) ? c.defaultTheme : "realistic-gaming";
   $("ctrlDefaultTheme").value = validTheme;
   if (!localStorage.getItem("omniwork_gaming_theme")) {
     document.documentElement.dataset.theme = validTheme;
@@ -1584,7 +1595,6 @@ function applyLiveSiteConfig() {
   $("ctrlRateLimit").value = c.security?.rateLimitPerMin || 120;
   if ($("ctrlMaxLogin")) $("ctrlMaxLogin").value = c.security?.maxLoginAttempts || 5;
   if ($("ctrlSessTtl")) $("ctrlSessTtl").value = c.security?.sessionTtlHours || 72;
-  if ($("ctrlIpBlacklist")) $("ctrlIpBlacklist").value = c.security?.ipBlacklist || "";
 
   const adv = c.advanced || {};
   if ($("ctrlMinWd")) $("ctrlMinWd").value = adv.minWithdrawalUsd ?? 10;
@@ -1677,8 +1687,7 @@ function collectControlFormIntoConfig() {
     rateLimitPerMin: Number($("ctrlRateLimit").value) || 120,
     autoBlockSuspiciousAgents: true,
     maxLoginAttempts: Number($("ctrlMaxLogin")?.value) || 5,
-    sessionTtlHours: Number($("ctrlSessTtl")?.value) || 72,
-    ipBlacklist: ($("ctrlIpBlacklist")?.value || "").trim()
+    sessionTtlHours: Number($("ctrlSessTtl")?.value) || 72
   };
   const ff = {};
   document.querySelectorAll("#featureFlagsWrap input[data-ff]").forEach((cb) => { ff[cb.dataset.ff] = cb.checked; });
@@ -1936,7 +1945,7 @@ const CMD_ACTIONS = [
   { label: "⚙️ অ্যাডভান্সড সেটিংস স্টুডিওতে যাও", kw: "settings hosting webhooks flags", run: () => window.switchTab("hosting") },
   { label: "🤖 ১-ক্লিকে সব বট রিমুভ করো", kw: "bot remove purge clean", run: () => { window.switchTab("server"); $("purgeBotsBtn")?.click(); } },
   { label: "💾 ইনস্ট্যান্ট ব্যাকআপ স্ন্যাপশট নাও", kw: "backup snapshot save", run: () => $("createBackupBtn")?.click() },
-  { label: "📊 এক্সেল CSV হিসাব ডাউনলোড করো", kw: "csv excel ledger export", run: () => { window.location.href = "/api/v1/admin/export-csv"; } },
+  { label: "📊 এক্সেল CSV হিসাব ডাউনলোড করো", kw: "csv excel ledger export", run: () => { if (typeof window.downloadStaticLedgerCsv === "function") window.downloadStaticLedgerCsv(); else window.location.href = "/api/v1/admin/export-csv"; } },
   { label: "📦 রেডি-টু-হোস্ট ZIP বানাও ও ডাউনলোড", kw: "zip export host netlify", run: () => $("exportHostingZipBtn")?.click() },
   { label: "❓ ৩০ সেকেন্ডের সহজ গাইড খোলো", kw: "help guide tutorial", run: () => $("openEasyHelpBtn")?.click() }
 ];

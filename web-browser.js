@@ -12,19 +12,27 @@
   const LS_BOOKMARKS = "omniwork_browser_bookmarks_v1";
   const LS_HISTORY = "omniwork_browser_history_v1";
   const LS_OPTS = "omniwork_browser_opts_v1";
-  const BOT_API = "http://127.0.0.1:8081";
+  const BOT_API = window.location.origin;
 
   const INTERNAL_PAGES = {
-    explore:    { icon: "🎮", title: "লবি ও গিগ শপ",       url: "omni://অমনিওয়ার্ক/লবি" },
-    browser:    { icon: "🌐", title: "ওয়েব ব্রাউজার",        url: "omni://অমনিওয়ার্ক/ব্রাউজার" },
-    jobs:       { icon: "⚔️", title: "জব ও টুর্নামেন্ট",     url: "omni://অমনিওয়ার্ক/জব" },
-    portfolio:  { icon: "🏆", title: "প্লেয়ার ও গিল্ড",      url: "omni://অমনিওয়ার্ক/প্রোফাইল" },
-    escrow:     { icon: "🛡️", title: "অর্ডার ও টাকা",       url: "omni://অমনিওয়ার্ক/অর্ডার" },
-    guidelines: { icon: "📘", title: "নিয়ম ও গাইড",         url: "omni://অমনিওয়ার্ক/নিয়ম" },
-    algorithms: { icon: "⚡", title: "অ্যালগরিদম ল্যাব",     url: "omni://অমনিওয়ার্ক/অ্যালগরিদম" },
-    server:     { icon: "🤖", title: "অ্যাডমিন ও এআই শিল্ড", url: "omni://অমনিওয়ার্ক/অ্যাডমিন" },
-    pybot:      { icon: "🐍", title: "পাইথন বট হাব",        url: "omni://অমনিওয়ার্ক/পাইথন-বট" },
-    hosting:    { icon: "⚙️", title: "অ্যাডভান্সড সেটিংস",   url: "omni://অমনিওয়ার্ক/সেটিংস" }
+    explore:          { icon: "🎮", title: "লবি ও গিগ শপ",         url: "omni://অমনিওয়ার্ক/লবি" },
+    "unified-hub":    { icon: "🎛️", title: "ইউনিফায়েড হাব",         url: "omni://অমনিওয়ার্ক/ইউনিফায়েড" },
+    "sql-studio":     { icon: "🗄️", title: "SQL ও MySQL স্টুডিও",   url: "omni://অমনিওয়ার্ক/এসকিউএল" },
+    hermes:           { icon: "🪽", title: "হারমাস AI স্টুডিও",     url: "omni://অমনিওয়ার্ক/হারমাস-এআই" },
+    "fiverr-catalog": { icon: "📚", title: "ফাইভারের সব কাজ",       url: "omni://অমনিওয়ার্ক/ফাইভার-কাজ" },
+    accounts:         { icon: "👤", title: "অ্যাকাউন্ট সেন্টার",     url: "omni://অমনিওয়ার্ক/অ্যাকাউন্ট" },
+    revenue:          { icon: "💰", title: "মালিকের আয় ও প্রফিট",   url: "omni://অমনিওয়ার্ক/মালিকের-আয়" },
+    "user-hosting":   { icon: "🚀", title: "ইউজার হোস্টিং ও বাটন", url: "omni://অমনিওয়ার্ক/ইউজার-হোস্টিং" },
+    activity:         { icon: "📜", title: "অ্যাক্টিভিটি সেন্টার",   url: "omni://অমনিওয়ার্ক/অ্যাক্টিভিটি" },
+    browser:          { icon: "🌐", title: "ওয়েব ব্রাউজার",          url: "omni://অমনিওয়ার্ক/ব্রাউজার" },
+    jobs:             { icon: "⚔️", title: "জব ও টুর্নামেন্ট",       url: "omni://অমনিওয়ার্ক/জব" },
+    portfolio:        { icon: "🏆", title: "প্লেয়ার ও গিল্ড",        url: "omni://অমনিওয়ার্ক/প্রোফাইল" },
+    escrow:           { icon: "🛡️", title: "অর্ডার ও টাকা",         url: "omni://অমনিওয়ার্ক/অর্ডার" },
+    guidelines:       { icon: "📘", title: "নিয়ম ও গাইড",           url: "omni://অমনিওয়ার্ক/নিয়ম" },
+    algorithms:       { icon: "⚡", title: "অ্যালগরিদম ল্যাব",       url: "omni://অমনিওয়ার্ক/অ্যালগরিদম" },
+    server:           { icon: "🤖", title: "অ্যাডমিন ও এআই শিল্ড",   url: "omni://অমনিওয়ার্ক/অ্যাডমিন" },
+    pybot:            { icon: "🐍", title: "পাইথন বট হাব",          url: "omni://অমনিওয়ার্ক/পাইথন-বট" },
+    hosting:          { icon: "👑", title: "সুপার হোস্টিং (ওনার)",   url: "omni://অমনিওয়ার্ক/সেটিংস" }
   };
 
   const DEFAULT_BOOKMARKS = [
@@ -91,6 +99,14 @@
     const slug = clean.replace(/^omni:\/\//, "").replace(/^অমনিওয়ার্ক\//, "").replace(/^omniwork\//, "");
     const map = {
       "explore": "explore", "লবি": "explore", "home": "explore", "lobby": "explore",
+      "unified-hub": "unified-hub", "ইউনিফায়েড": "unified-hub", "unified": "unified-hub",
+      "sql-studio": "sql-studio", "এসকিউএল": "sql-studio", "sql": "sql-studio", "mysql": "sql-studio",
+      "hermes": "hermes", "হারমাস-এআই": "hermes", "ai": "hermes",
+      "fiverr-catalog": "fiverr-catalog", "ফাইভার-কাজ": "fiverr-catalog", "fiverr": "fiverr-catalog",
+      "accounts": "accounts", "অ্যাকাউন্ট": "accounts",
+      "revenue": "revenue", "মালিকের-আয়": "revenue", "profit": "revenue",
+      "user-hosting": "user-hosting", "ইউজার-হোস্টিং": "user-hosting", "bkash": "user-hosting",
+      "activity": "activity", "অ্যাক্টিভিটি": "activity", "logs": "activity",
       "browser": "browser", "ব্রাউজার": "browser", "newtab": "browser", "web": "browser",
       "jobs": "jobs", "জব": "jobs", "contests": "jobs",
       "portfolio": "portfolio", "প্রোফাইল": "portfolio", "guild": "portfolio",
@@ -112,7 +128,7 @@
     if (intKey) return { kind: "internal", internalTab: intKey };
 
     if (/^https?:\/\//i.test(text)) {
-      const normalized = (state.opts.httpsOnly && text.startsWith("http://") && !text.includes("127.0.0.1") && !text.includes("localhost"))
+      const normalized = (state.opts.httpsOnly && text.startsWith("http://") && !text.startsWith(window.location.origin))
         ? text.replace(/^http:\/\//i, "https://")
         : text;
       return { kind: "web", url: normalized };

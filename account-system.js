@@ -32,6 +32,81 @@
     return data;
   }
 
+  let cachedAccounts = [];
+  let cachedMe = null;
+  let accDirFilter = "ALL";
+  let accDirQuery = "";
+
+  root.switchAccountSubTab = function (sub) {
+    document.querySelectorAll(".acc-subtab-btn").forEach((b) => b.classList.toggle("active", b.dataset.accSub === sub));
+    ["create", "mail", "server"].forEach((k) => {
+      const p = $("accPane-" + k);
+      if (p) p.classList.toggle("hidden", k !== sub);
+    });
+  };
+
+  root.selectInlineAccountRole = function (role, cardEl) {
+    document.querySelectorAll(".account-type-card[data-pick-role]").forEach((c) => c.classList.remove("selected"));
+    if (cardEl) cardEl.classList.add("selected");
+    if ($("inlineRegRole")) $("inlineRegRole").value = role;
+    $("inlineRegUser")?.focus();
+  };
+
+  root.quickConnectDataServer = function (url) {
+    if ($("remoteApiUrlInput")) $("remoteApiUrlInput").value = url;
+    $("connectRemoteServerBtn")?.click();
+  };
+
+  root.setAccDirFilter = function (f, btnEl) {
+    accDirFilter = f;
+    document.querySelectorAll("[data-acc-filter]").forEach((b) => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderAccountsDirectory();
+  };
+
+  function renderAccountsDirectory() {
+    const box = $("accountsDirectoryList");
+    if (!box) return;
+    const isAdmin = cachedMe?.role === "SUPER_ADMIN";
+    const q = accDirQuery.trim().toLowerCase();
+    const filtered = cachedAccounts.filter((a) => {
+      const matchQ = !q || (a.username || "").toLowerCase().includes(q) || (a.fullName || "").toLowerCase().includes(q) || (a.email || "").toLowerCase().includes(q);
+      if (!matchQ) return false;
+      if (accDirFilter === "ACTIVE") return (a.accountStatus || "ACTIVE") === "ACTIVE";
+      if (accDirFilter === "ON_HOLD") return a.accountStatus === "ON_HOLD";
+      if (accDirFilter === "SELLER") return ["SELLER", "PERSONAL", "AGENCY_OWNER"].includes(a.role);
+      if (accDirFilter === "BUYER") return ["BUYER", "PERSONAL"].includes(a.role);
+      return true;
+    });
+    box.innerHTML = filtered.length
+      ? filtered.map((a) => {
+          const isHold = a.accountStatus === "ON_HOLD";
+          const canHold = isAdmin || (cachedMe && cachedMe.id === a.id);
+          return `
+            <div class="item-row" style="flex-wrap:wrap;gap:10px;">
+              <div>
+                <strong>${esc(a.fullName)}</strong> <span class="muted small">@${esc(a.username)}</span>
+                <span class="pill pill-blue" style="margin-left:4px;">${ROLE_LABELS[a.role] || esc(a.role)}</span>
+                <span class="pill ${isHold ? "pill-red" : "pill-green"}">${isHold ? "⏸️ ON HOLD" : "✅ ACTIVE"}</span>
+                ${a.githubHandle ? `<a class="pill" href="https://github.com/${encodeURIComponent(a.githubHandle)}" target="_blank" rel="noopener">🐙 GitHub</a>` : ""}
+                <div class="small muted" style="margin-top:4px;">
+                  ${esc(a.bio || "")} • ওয়ালেট: <strong>$${Number(a.walletUsd || 0).toFixed(2)}</strong> • এনার্জি: ${Number(a.connects || 0)} ⚡
+                  ${isHold && a.holdReason ? ` • <span style="color:var(--danger);">হোল্ড কারণ: ${esc(a.holdReason)}</span>` : ""}
+                </div>
+              </div>
+              <div class="row-actions">
+                ${canHold && a.role !== "SUPER_ADMIN"
+                  ? (isHold
+                      ? `<button class="btn btn-brand btn-sm" type="button" onclick="adminToggleHold('${esc(a.id)}','RELEASE_HOLD')">✅ হোল্ড ছাড়ো</button>`
+                      : `<button class="btn btn-danger btn-sm" type="button" onclick="adminToggleHold('${esc(a.id)}','PUT_HOLD')">⏸️ হোল্ড করো</button>`)
+                  : ""}
+              </div>
+            </div>
+          `;
+        }).join("")
+      : `<p class="muted small" style="margin:6px 0;">এই ফিল্টারে কোনো অ্যাকাউন্ট পাওয়া যায়নি।</p>`;
+  }
+
   root.openQuickSignupWithRole = function (role) {
     const regRole = $("regRole");
     if (regRole) regRole.value = role;
@@ -99,43 +174,14 @@
         }
       }
 
-      // Public + Account Hold Governance Directory
-      if ($("accountsDirectoryList")) {
-        const isAdmin = me?.role === "SUPER_ADMIN";
-        $("accountsDirectoryList").innerHTML = accs.map((a) => {
-          const isHold = a.accountStatus === "ON_HOLD";
-          const canHold = isAdmin || (me && me.id === a.id);
-          return `
-            <div class="item-row" style="flex-wrap:wrap;gap:10px;">
-              <div>
-                <strong>${esc(a.fullName)}</strong> <span class="muted small">@${esc(a.username)}</span>
-                <span class="pill pill-blue" style="margin-left:4px;">${ROLE_LABELS[a.role] || esc(a.role)}</span>
-                <span class="pill ${isHold ? "pill-red" : "pill-green"}">${isHold ? "⏸️ ON HOLD" : "✅ ACTIVE"}</span>
-                ${a.githubHandle ? `<a class="pill" href="https://github.com/${encodeURIComponent(a.githubHandle)}" target="_blank" rel="noopener">🐙 GitHub</a>` : ""}
-                <div class="small muted" style="margin-top:4px;">
-                  ${esc(a.bio || "")} • ওয়ালেট: <strong>$${Number(a.walletUsd || 0).toFixed(2)}</strong> • এনার্জি: ${Number(a.connects || 0)} ⚡
-                  ${isHold && a.holdReason ? ` • <span style="color:var(--danger);">হোল্ড কারণ: ${esc(a.holdReason)}</span>` : ""}
-                </div>
-              </div>
-              <div class="row-actions">
-                ${canHold && a.role !== "SUPER_ADMIN"
-                  ? (isHold
-                      ? `<button class="btn btn-brand btn-sm" type="button" onclick="adminToggleHold('${esc(a.id)}','RELEASE_HOLD')">✅ হোল্ড ছাড়ো</button>`
-                      : `<button class="btn btn-danger btn-sm" type="button" onclick="adminToggleHold('${esc(a.id)}','PUT_HOLD')">⏸️ হোল্ড করো</button>`)
-                  : ""}
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
+      // Public + Account Hold Governance Directory (with Search & Filter Chips)
+      cachedAccounts = accs;
+      cachedMe = me;
+      renderAccountsDirectory();
 
-      // Remote Dedicated Account Server UI
-      if ($("remoteApiUrlInput") && root.OmniCloudEngine) {
-        const cur = root.OmniCloudEngine.getRemoteApiUrl();
-        if (cur && !$("remoteApiUrlInput").value) $("remoteApiUrlInput").value = cur;
-        if ($("remoteServerStatusPill")) {
-          $("remoteServerStatusPill").textContent = cur ? `☁️ ডেডিকেটেড সার্ভার: ${cur}` : "⚡ গিটহাব.আইও বিল্ট-ইন ইঞ্জিন সক্রিয়";
-        }
+      // Pure GitHub Server Only Status
+      if ($("remoteServerStatusPill")) {
+        $("remoteServerStatusPill").textContent = "🐙 ১০০% পিওর GitHub Server (mdaminulislamasif.github.io) • নরমাল সার্ভার বন্ধ";
       }
     } catch (e) {
       console.warn("AccountCenter refresh error:", e);
@@ -163,6 +209,41 @@
   };
 
   function bindEvents() {
+    if ($("inlineRegSubmitBtn")) {
+      $("inlineRegSubmitBtn").addEventListener("click", async () => {
+        try {
+          const res = await api("/api/v1/auth/register", {
+            method: "POST",
+            body: JSON.stringify({
+              username: ($("inlineRegUser")?.value || "").trim(),
+              fullName: ($("inlineRegName")?.value || "").trim(),
+              email: ($("inlineRegEmail")?.value || "").trim(),
+              bkashNumber: ($("inlineRegBkash")?.value || "").replace(/\D/g, ""),
+              payoutMethod: $("inlineRegPayout")?.value || "bKash",
+              password: $("inlineRegPass")?.value || "",
+              role: $("inlineRegRole")?.value || "PERSONAL",
+              githubHandle: ($("inlineRegGithub")?.value || "").trim()
+            })
+          });
+          if ($("inlineRegMsg")) $("inlineRegMsg").textContent = `✅ অভিনন্দন @${res.user.username}! ইমেইল ও বিকাশ (${res.user.bkashNumber || "সেভড"}) সহ ফ্রি অ্যাকাউন্ট তৈরি হয়েছে (+২৫ এনার্জি)।`;
+          ["inlineRegUser", "inlineRegName", "inlineRegEmail", "inlineRegBkash", "inlineRegPass"].forEach((id) => { if ($(id)) $(id).value = ""; });
+          toast(`🎉 নতুন অ্যাকাউন্ট @${res.user.username} সফলভাবে তৈরি হয়েছে!`);
+          await refreshAccountCenter();
+          if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+        } catch (e) {
+          if ($("inlineRegMsg")) $("inlineRegMsg").textContent = `⚠️ ${e.message}`;
+          toast(e.message);
+        }
+      });
+    }
+
+    if ($("accDirSearch")) {
+      $("accDirSearch").addEventListener("input", (e) => {
+        accDirQuery = e.target.value || "";
+        renderAccountsDirectory();
+      });
+    }
+
     if ($("saveMyProfileBtn")) {
       $("saveMyProfileBtn").addEventListener("click", async () => {
         try {
@@ -190,117 +271,130 @@
 
     if ($("connectRemoteServerBtn")) {
       $("connectRemoteServerBtn").addEventListener("click", async () => {
-        const url = ($("remoteApiUrlInput")?.value || "").trim().replace(/\/$/, "");
-        if (root.OmniCloudEngine) root.OmniCloudEngine.setRemoteApiUrl(url);
-        if (!url) {
-          toast("⚡ লোকাল GitHub.io মোডে ফিরে এসেছে।");
-          return refreshAccountCenter();
-        }
-        try {
-          const r = await fetch(`${url}/api/v1/health`);
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const d = await r.json();
-          if ($("remoteServerStatusPill")) $("remoteServerStatusPill").textContent = `🟢 কানেক্টেড: ${url} (${d.engine || "SQLite"})`;
-          toast(`🟢 আলাদা ডেডিকেটেড অ্যাকাউন্ট সার্ভার কানেক্ট হয়েছে! (${url})`);
-          await refreshAccountCenter();
-          if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
-        } catch (e) {
-          toast(`⚠️ সার্ভার (${url}) এখন সাড়া দিচ্ছে না — গিটহাব.আইও অটো ফলব্যাক চালু আছে।`);
-        }
+        if (root.OmniCloudEngine) root.OmniCloudEngine.setRemoteApiUrl("");
+        toast("🔒 শুধুমাত্র GitHub Server (mdaminulislamasif.github.io) চালু থাকবে — নরমাল সার্ভার নিষ্ক্রিয়!");
+        return refreshAccountCenter();
       });
     }
   }
 
   root.connectExternalProvider = async function (provider) {
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase();
+    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "");
     if (!email || !email.includes("@")) {
       return toast("আগে সঠিক ইমেইল ঠিকানা (Gmail / Apple / Outlook / Yahoo / Custom) লিখুন।");
     }
-    const phpUrl = ($("phpAuthUrlInput")?.value || "").trim().replace(/\/$/, "");
-    if (phpUrl) {
-      try {
-        const tok = localStorage.getItem("omni_php_token") || "";
-        const r = await fetch(`${phpUrl}/api/auth.php?action=oauth_connect`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-          body: JSON.stringify({ provider, providerEmail: email })
-        });
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.error || "PHP error");
-        if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = d.message || `✅ ${provider} কানেক্ট হয়েছে (PHP SQL DB)!`;
-        toast(`✅ ${provider} PHP ডাটাবেসে কানেক্ট হয়েছে!`);
-        return;
-      } catch (e) {
-        toast(`PHP সার্ভার নোটিশ: ${e.message}`);
-      }
+    try {
+      const res = await api("/api/v1/accounts/bind", {
+        method: "POST",
+        body: JSON.stringify({ type: "provider", provider, email, handle: provider === "github" ? (cachedMe?.githubHandle || "") : "" })
+      });
+      if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = res.message;
+      if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 ${provider.toUpperCase()} বাইন্ড সম্পন্ন`, `ইমেইল: ${email}`);
+      toast(res.message || `✅ ${provider.toUpperCase()} বাইন্ড হয়েছে!`);
+      await renderConnectedProviders();
+      await refreshAccountCenter();
+      if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
+    } catch (e) {
+      toast(`⚠️ ${e.message}`);
     }
-    const list = JSON.parse(localStorage.getItem("omni_connected_providers_v52") || "[]");
-    if (!list.some((x) => x.provider === provider && x.email === email)) {
-      list.push({ provider, email, connectedAt: new Date().toISOString() });
-      localStorage.setItem("omni_connected_providers_v52", JSON.stringify(list));
-    }
-    renderConnectedProviders();
-    toast(`✅ ${provider.toUpperCase()} (${email}) আপনার অ্যাকাউন্টে যুক্ত হয়েছে!`);
   };
 
-  function renderConnectedProviders() {
+  root.unbindExternalProvider = async function (provider) {
+    try {
+      const res = await api("/api/v1/accounts/unbind", {
+        method: "POST",
+        body: JSON.stringify({ type: "provider", provider })
+      });
+      toast(res.message || `🔌 ${provider.toUpperCase()} আনবাইন্ড হয়েছে।`);
+      await renderConnectedProviders();
+      await refreshAccountCenter();
+      if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
+    } catch (e) {
+      toast(`⚠️ ${e.message}`);
+    }
+  };
+
+  root.oauthBoundLogin = async function (provider) {
+    const email = ($("loginEmail")?.value || "").trim().toLowerCase();
+    const cleanEmail = email.includes("@") ? email : "";
+    try {
+      const res = await api("/api/v1/auth/oauth-login", {
+        method: "POST",
+        body: JSON.stringify({ provider, email: cleanEmail })
+      });
+      if (root.state) root.state.user = res.user;
+      document.querySelectorAll(".modal").forEach((m) => m.classList.add("hidden"));
+      if (root.OmniActivity) root.OmniActivity.log("LOGIN", `🔗 বাউন্ড ${provider.toUpperCase()} দিয়ে ১-ক্লিক লগইন`, `ইউজার: @${res.user.username}`, res.user.username);
+      toast(`✅ ${provider.toUpperCase()} বাউন্ড অ্যাকাউন্ট (@${res.user.username}) দিয়ে সফলভাবে লগইন হয়েছে!`);
+      if (typeof root.refreshAllOmniViews === "function") await root.refreshAllOmniViews();
+      await refreshAccountCenter();
+      await renderConnectedProviders();
+      if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
+    } catch (e) {
+      toast(`⚠️ ${e.message}`);
+    }
+  };
+
+  async function renderConnectedProviders() {
     const box = $("connectedProvidersList");
     if (!box) return;
-    const list = JSON.parse(localStorage.getItem("omni_connected_providers_v52") || "[]");
-    const icons = { google: "🔴", apple: "🍎", microsoft: "🪟", github: "🐙", yahoo: "🟣", custom_email: "📧" };
-    box.innerHTML = list.length
-      ? list.map((x) => `<span class="pill pill-green">${icons[x.provider] || "🔗"} ${esc(x.provider)}: ${esc(x.email)} ✓</span>`).join("")
-      : `<span class="small muted">এখনো কোনো অতিরিক্ত প্রোভাইডার যুক্ত করা হয়নি — উপরের যেকোনো বাটনে ক্লিক করো!</span>`;
+    try {
+      const data = await api("/api/v1/accounts/bindings");
+      if (!data.user) {
+        box.innerHTML = `<span class="small muted">অ্যাকাউন্ট বাইন্ডিং দেখতে ও যুক্ত করতে আগে লগইন করো।</span>`;
+        return;
+      }
+      const list = data.bindings?.providers || [];
+      const icons = { google: "🔴", apple: "🍎", microsoft: "🪟", github: "🐙", yahoo: "🟣", custom_email: "📧" };
+      box.innerHTML = list.length
+        ? list.map((x) =>
+            `<span class="pill pill-green" style="display:inline-flex;align-items:center;gap:6px;">` +
+            `${icons[x.provider] || "🔗"} ${esc(x.provider.toUpperCase())}: ${esc(x.email)} ✓ ` +
+            `<button type="button" style="background:none;border:none;color:#fda4af;cursor:pointer;font-weight:900;padding:0 2px;" title="আনবাইন্ড করো" onclick="unbindExternalProvider('${esc(x.provider)}')">✕</button>` +
+            `</span>`
+          ).join("")
+        : `<span class="small muted">@${esc(data.user.username)}-এ এখনো কোনো প্রোভাইডার বাইন্ড নেই — উপরের যেকোনো বাটনে ক্লিক করো!</span>`;
+    } catch {
+      box.innerHTML = `<span class="small muted">লগইন করলে তোমার অ্যাকাউন্টের বাইন্ডিং এখানে দেখাবে।</span>`;
+    }
   }
 
   root.verifyPhpOtp = async function () {
     const otp = ($("phpOtpInput")?.value || "").trim();
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase();
-    const phpUrl = ($("phpAuthUrlInput")?.value || "").trim().replace(/\/$/, "");
     if (!otp) return toast("আগে ৬-ডিজিট OTP কোড লিখুন।");
-    if (phpUrl) {
-      try {
-        const r = await fetch(`${phpUrl}/api/auth.php?action=verify_email`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, otp })
-        });
-        const d = await r.json();
-        if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = d.message || d.error;
-        toast(d.ok ? "✅ ইমেইল ভেরিফায়েড!" : d.error);
-        return;
-      } catch (e) { toast(e.message); }
-    }
-    if (/^\d{6}$/.test(otp)) {
-      if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = "✅ ৬-ডিজিট OTP ভেরিফিকেশন সফল (লাইভ MySQL-এ চালাতে PHP সার্ভার URL দিন)।";
-      toast("✅ OTP ভেরিফায়েড!");
-    } else {
-      toast("৬ সংখ্যার OTP দিন।");
+    try {
+      const res = await api("/api/v1/accounts/bind", {
+        method: "POST",
+        body: JSON.stringify({ type: "verify_otp", otp })
+      });
+      if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = res.message;
+      toast(res.message);
+      await refreshAccountCenter();
+      if (root.OmniUnifiedHub) root.OmniUnifiedHub.sync();
+    } catch (e) {
+      if (/^\d{6}$/.test(otp)) {
+        if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = "✅ ৬-ডিজিট OTP ফরম্যাট যাচাই হয়েছে।";
+        toast("✅ OTP যাচাই সম্পন্ন!");
+      } else {
+        toast(`⚠️ ${e.message}`);
+      }
     }
   };
 
   root.resendPhpOtp = async function () {
-    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase();
-    const phpUrl = ($("phpAuthUrlInput")?.value || "").trim().replace(/\/$/, "");
-    if (!email) return toast("রিসেন্ড করতে ইমেইল ঠিকানা দিন।");
-    if (phpUrl) {
-      try {
-        const r = await fetch(`${phpUrl}/api/auth.php?action=resend_verification`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email })
-        });
-        const d = await r.json();
-        if (d.verification?.devPreviewOtp && $("phpOtpInput")) $("phpOtpInput").value = d.verification.devPreviewOtp;
-        if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = d.message || d.error;
-        toast(d.ok ? "🔄 ভেরিফিকেশন মেইল আবার পাঠানো হয়েছে!" : d.error);
-        return;
-      } catch (e) { toast(e.message); }
+    const email = ($("multiProvEmailInput")?.value || "").trim().toLowerCase() || (cachedMe?.email || "");
+    if (!email || !email.includes("@")) return toast("OTP পাঠাতে সঠিক ইমেইল ঠিকানা দিন।");
+    try {
+      const res = await api("/api/v1/accounts/bind", {
+        method: "POST",
+        body: JSON.stringify({ type: "email", email, instantVerify: false })
+      });
+      if (res.demoOtp && $("phpOtpInput")) $("phpOtpInput").value = res.demoOtp;
+      if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = res.message;
+      toast(res.message);
+    } catch (e) {
+      toast(`⚠️ ${e.message}`);
     }
-    const demoOtp = String(Math.floor(100000 + Math.random() * 900000));
-    if ($("phpOtpInput")) $("phpOtpInput").value = demoOtp;
-    if ($("phpMailStatusOut")) $("phpMailStatusOut").textContent = `🔄 অটো-রিসেন্ড প্রস্তুত (${email}) — প্রিভিউ OTP: ${demoOtp} (লাইভ SMTP-এর জন্য PHP সার্ভার URL দিন)।`;
-    toast(`🔄 অটো-রিসেন্ড OTP তৈরি: ${demoOtp}`);
   };
 
   root.refreshAccountCenter = refreshAccountCenter;

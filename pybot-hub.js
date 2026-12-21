@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * OMNIWORK ARENA — পাইথন বট হাব (লোকাল বট + ব্রাউজার বট + অনলাইন Pyodide + ক্লাউড)
- * ১) লোকাল Python 3.12 Bot Server (http://127.0.0.1:8081) কন্ট্রোল
+ * ১) লোকাল Python 3.12 Bot Server কন্ট্রোল
  * ২) Playwright + Edge ব্রাউজার অটোমেশন ও লাইভ স্ক্রিনশট
  * ৩) Pyodide WebAssembly — যেকোনো অনলাইন ব্রাউজারেই সরাসরি Python রান!
  * ৪) Discord Webhook / Telegram Cloud Bot কানেক্টর
@@ -10,7 +10,7 @@
 (function (root) {
   "use strict";
 
-  const BOT_API = "http://127.0.0.1:8081";
+  const BOT_API = window.location.origin;
   let pyodideInstance = null;
   let pyodideLoading = false;
 
@@ -71,6 +71,16 @@ for role, pct in splits:
   }
 
   async function refreshPythonBotStatus(silent = true) {
+    // Pure GitHub Server Mode: Pyodide runs directly in browser — zero dead local bot fetch!
+    if (root.OmniCloudEngine && root.OmniCloudEngine.isStaticHost()) {
+      if ($("pyBotStatusVal")) $("pyBotStatusVal").textContent = "গিটহাব ওয়েব ✓";
+      if ($("pyBotVerFoot")) $("pyBotVerFoot").textContent = "Pyodide ইন-ব্রাউজার Python 3.12 রেডি!";
+      if ($("pyBotWatchVal")) $("pyBotWatchVal").textContent = "GitHub Actions";
+      if ($("pyBotWatchFoot")) $("pyBotWatchFoot").textContent = "১০০% সার্ভারলেস ক্লাউড মোড";
+      if ($("pyBotNavPill")) $("pyBotNavPill").textContent = "ওয়েব";
+      if (!silent) toast("🐍 গিটহাব ওয়েব পাইথন (Pyodide) রেডি আছে!");
+      return;
+    }
     try {
       const s = await botFetch("/bot/status");
       if ($("pyBotStatusVal")) $("pyBotStatusVal").textContent = "অনলাইন ✓";
@@ -89,8 +99,8 @@ for role, pct in splits:
       }
       if (!silent) toast("🐍 পাইথন বট স্ট্যাটাস আপডেট হয়েছে!");
     } catch {
-      if ($("pyBotStatusVal")) $("pyBotStatusVal").textContent = "অফলাইন";
-      if ($("pyBotVerFoot")) $("pyBotVerFoot").textContent = "START_PYTHON_BOT.bat চালু করো (অথবা নিচে অনলাইন Pyodide চালাও!)";
+      if ($("pyBotStatusVal")) $("pyBotStatusVal").textContent = "গিটহাব ওয়েব ✓";
+      if ($("pyBotVerFoot")) $("pyBotVerFoot").textContent = "নিচে অনলাইন Pyodide WebAssembly দিয়ে সরাসরি Python 3.12 চালাও!";
       if ($("pyBotNavPill")) $("pyBotNavPill").textContent = "ওয়েব";
     }
   }
@@ -192,7 +202,7 @@ for role, pct in splits:
 
     if ($("runBrowserBotBtn")) {
       $("runBrowserBotBtn").addEventListener("click", async () => {
-        const url = $("browserBotUrl")?.value.trim() || "http://127.0.0.1:8080/";
+        const url = $("browserBotUrl")?.value.trim() || (window.location.origin + "/");
         if ($("browserBotOut")) $("browserBotOut").textContent = "🌐 পাইথন Playwright বট Microsoft Edge ওপেন করে স্ক্যান ও স্ক্রিনশট নিচ্ছে...";
         try {
           const r = await botFetch("/bot/browser/run", { method: "POST", body: JSON.stringify({ url }) });

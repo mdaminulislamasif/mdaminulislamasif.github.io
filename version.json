@@ -1,0 +1,18 @@
+{
+  "name": "OmniWork Arena",
+  "version": "7.5.0",
+  "releaseTag": "v7.5-github-server-only-lock",
+  "releaseDate": "2026-12-21",
+  "architecture": "100% Pure GitHub Server (GitHub Pages + GitHub Actions + Offline PWA Service Worker)",
+  "owner": "mdaminulislamasif",
+  "verifiedBkash": "01773860372",
+  "highlights": [
+    "18 Modular Tabs & 17 Modals with Zero-Overlap Z-Index Stack",
+    "Digital Forensics & Blue-Team Hardening Lab (Local File Magic-Byte & SHA-256/512 Integrity Verifier, Defensive YARA Rule Validator & Secret Leak Scanner, SOC Log Analyzer, 12-Point Lynis-Style Hardening Checklist + Export, Safe Sysadmin CLI Reference)",
+    "Wireshark Packet Analysis & Display Filter Lab (tshark CLI + Live Own-App Frame Inspector + Hex/ASCII Timing View)",
+    "SQL & MySQL 8.0 Studio (12 Live Relational Tables + ER Relationship Map + .sql Dump + Supabase PostgreSQL RLS Schema)",
+    "Defensive DevSecOps & Nmap Audit Lab (SQLi/XSS Defense Auditor + Prepared Statement Generator + Authorized Nmap CLI Builder + Own-Site Live Diagnostics + 14-Port Security Reference)",
+    "Master Pro Engineering Toolbox (Git, Docker Compose, Linux chmod/UFW/mysqldump, HTTP CSP Security Headers, Code Diff, Markdown Preview, SHA-256/512, CSPRNG Password, JWT, Base64/URL/HTML, JSON->SQL/CSV, RegEx, Cron, API Tester)",
+    "Unified Hub (Account Binding + Website Settings + bKash Live Calculator) + Hermes Omni-AI Studio + 14-Repo GitHub Booster + PWA"
+  ]
+}

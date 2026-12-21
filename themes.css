@@ -1,10 +1,52 @@
 /* ============================================================================
- * OMNIWORK — ALIEN GAMING CLASSIC & MODERN FASHION DESIGN SYSTEM (public/themes.css)
- * Default: "alien-classic" (Gaming Alien Style — Clean, Stylish, Modern Classic)
- * Optional: "esports-arena" | "rog-crimson" | "cyber-violet" | "stealth-gold"
+ * OMNIWORK — REALISTIC NORMAL + GAMING DESIGN SYSTEM (public/themes.css)
+ * Default: "realistic-gaming" (Clean Realistic Modern UI + Subtle Pro Gaming Edge)
+ * Optional: "alien-classic" | "esports-arena" | "rog-crimson" | "cyber-violet" | "stealth-gold"
  * ============================================================================ */
 
 :root,
+:root[data-theme="realistic-gaming"] {
+  --bg: #0c1118;
+  --theme-bg-photo: radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.09), transparent 44%),
+                    radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.08), transparent 42%),
+                    linear-gradient(180deg, #0c1118 0%, #101722 100%);
+  --bg-grid: rgba(148, 163, 184, 0.03);
+  --sidebar-bg: #0f1621;
+  --surface: #141d2b;
+  --surface-2: #1a2536;
+  --surface-hover: #212f44;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(16, 185, 129, 0.42);
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-fg: #081320;
+  --brand: #10b981;
+  --brand-dark: #059669;
+  --brand-soft: rgba(16, 185, 129, 0.13);
+  --brand-soft-text: #6ee7b7;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-soft-text: #7dd3fc;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --warn-text: #fcd34d;
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --glow-brand: 0 6px 22px rgba(16, 185, 129, 0.22);
+  --glow-primary: 0 6px 22px rgba(56, 189, 248, 0.22);
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.48);
+  --hero-bg: radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.14), transparent 46%),
+             radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.12), transparent 46%),
+             linear-gradient(145deg, #131c2b 0%, #0d131d 100%);
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
 :root[data-theme="alien-classic"] {
   --bg: #06090f;
   --theme-bg-photo: radial-gradient(circle at 20% 10%, rgba(0, 255, 136, 0.08), transparent 45%),

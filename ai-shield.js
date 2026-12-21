@@ -229,7 +229,7 @@
               <div>
                 <strong style="color:var(--danger);">🚫 ${String(it.category || "AI_BLOCKED").replace(/</g, "&lt;")} (ঝুঁকি ${it.score}/100)</strong><br/>
                 <span class="small">${String(it.reason || "").replace(/</g, "&lt;")}</span><br/>
-                <span class="muted small">IP: ${String(it.ip || "")} • রুট: ${String(it.path || "")} • UA: ${String(it.userAgent || "").slice(0, 55).replace(/</g, "&lt;")}</span>
+                <span class="muted small">রুট: ${String(it.path || "")} • UA: ${String(it.userAgent || "").slice(0, 55).replace(/</g, "&lt;")}</span>
               </div>
               <span class="pill pill-red">ব্লকড 403</span>
             </div>`).join("")

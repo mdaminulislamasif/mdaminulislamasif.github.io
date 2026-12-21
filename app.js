@@ -150,6 +150,9 @@ window.switchTab = function (tabName) {
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
   if ($("sidebarNav")) $("sidebarNav").classList.remove("open");
   if ($("sidebarBackdrop")) $("sidebarBackdrop").classList.add("hidden");
+  if (tabName === "dns" && window.OmniDnsCenter && typeof window.OmniDnsCenter.onTabOpen === "function") {
+    window.OmniDnsCenter.onTabOpen();
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 document.querySelectorAll(".side-btn").forEach((btn) => {
@@ -284,9 +287,37 @@ function renderGigs() {
     `).join("");
   }
   const q = state.searchQuery;
+  const isDnsIntent = Boolean(
+    q && (
+      /\b(dns|cname|mx|spf|dmarc|nameserver|nslookup|doh|cloudflare|domain|whois|ssl)\b/i.test(q) ||
+      /ডিএনএস|ডোমেইন|ক্লাউডফ্লেয়ার/.test(q) ||
+      /^[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.(com|net|org|io|dev|xyz|bd|co|ai|app|site|info|me|tech|online)$/i.test(q)
+    )
+  );
+  const dnsQuickTarget = /^[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.[a-z]{2,}$/i.test(q) ? q : "mdaminulislamasif.github.io";
+  const dnsQuickCardHtml = isDnsIntent
+    ? `<div class="panel" style="grid-column:1/-1;border-color:var(--brand);background:var(--surface-2,var(--surface));">
+        <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong style="font-size:1.02rem;">🌐 লাইভ Cloudflare 1.1.1.1 DNS সেন্টার সক্রিয় আছে!</strong>
+            <div class="small muted" style="margin-top:3px;">সরাসরি <code>${esc(dnsQuickTarget)}</code> বা যেকোনো ডোমেইনের রিয়েল A, AAAA, CNAME, MX, TXT, NS রেকর্ড ও কাস্টম ডোমেইন DNS জেনারেটর দেখুন।</div>
+          </div>
+          <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('dns');window.OmniDnsCenter&&window.OmniDnsCenter.lookup('${esc(dnsQuickTarget)}')">🔍 লাইভ DNS চেক (${esc(dnsQuickTarget)})</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('dns')">⚙️ কাস্টম ডোমেইন DNS জেনারেটর</button>
+          </div>
+        </div>
+      </div>`
+    : "";
+
   let filtered = visibleGigs.filter((g) => {
     const matchCat = state.gigCategory === "ALL" || g.category === state.gigCategory;
-    const matchQ = !q || g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q) || (g.sellerUsername || "").toLowerCase().includes(q);
+    const matchQ = !q ||
+      (g.title || "").toLowerCase().includes(q) ||
+      (g.description || "").toLowerCase().includes(q) ||
+      (g.category || "").toLowerCase().includes(q) ||
+      (g.sellerUsername || "").toLowerCase().includes(q) ||
+      (isDnsIntent && /dns|domain|cloudflare|ssl|সার্ভার|ডোমেইন|হোস্টিং|ডিএনএস/i.test(`${g.title} ${g.description} ${g.category}`));
     const matchDays = !state.gigMaxDays || Number(g.deliveryDays || 5) <= state.gigMaxDays;
     const matchPrice = !state.gigMaxPrice || Number(g.packages.basicUsd || 0) <= state.gigMaxPrice;
     const matchFav = !state.gigSavedOnly || state.favorites.has(g.id);
@@ -314,7 +345,7 @@ function renderGigs() {
   if ($("savedCountBadge")) $("savedCountBadge").textContent = state.favorites.size;
   if ($("kpiGigsCount")) $("kpiGigsCount").textContent = visibleGigs.length;
   const levelLabels = { PRO: "👑 প্রো VIP", TOP_RATED: "⭐ টপ রেটেড", LEVEL_2: "🔥 লেভেল ২", LEVEL_1: "⚡ লেভেল ১", NEW: "✨ নতুন" };
-  $("gigsGrid").innerHTML = filtered.map((g, idx) => {
+  $("gigsGrid").innerHTML = dnsQuickCardHtml + (filtered.map((g, idx) => {
     const isFav = state.favorites.has(g.id);
     const catL = `${g.category || ""} ${g.title || ""}`.toLowerCase();
     const coverImg = catL.includes("gam") || catL.includes("esport") || catL.includes("স্ট্রিম") || catL.includes("ওভারলে")
@@ -357,7 +388,7 @@ function renderGigs() {
       </div>
     </div>
   `;
-  }).join("") || `<div class="panel"><p class="muted small" style="margin:0;">কোনো সার্ভিস পাওয়া যায়নি। ফিল্টার বদলে দেখুন।</p></div>`;
+  }).join("") || (dnsQuickCardHtml ? "" : `<div class="panel"><p class="muted small" style="margin:0;">কোনো সার্ভিস পাওয়া যায়নি। ফিল্টার বদলে দেখুন।</p></div>`));
 }
 window.setGigCategory = (cat) => { state.gigCategory = cat; renderGigs(); };
 window.toggleFavorite = (gigId) => {
@@ -1998,6 +2029,7 @@ const CMD_ACTIONS = [
   { label: "🟣 সাইবার ভায়োলেট গেমিং থিম", kw: "theme cyber violet purple", run: () => { $("themeSelect").value = "cyber-violet"; $("themeSelect").dispatchEvent(new Event("change")); } },
   { label: "🟡 স্টেলথ গোল্ড গেমিং থিম", kw: "theme stealth gold", run: () => { $("themeSelect").value = "stealth-gold"; $("themeSelect").dispatchEvent(new Event("change")); } },
   { label: "🎮 লবি ও গিগ শপে যাও", kw: "home lobby explore gigs", run: () => window.switchTab("explore") },
+  { label: "🌐 লাইভ DNS (1.1.1.1) ও কাস্টম ডোমেইন সেন্টার খোলো", kw: "dns domain cloudflare cname mx spf dmarc nslookup ডিএনএস ডোমেইন", run: () => window.switchTab("dns") },
   { label: "🌐 ওয়েব ব্রাউজারে যাও / নতুন ট্যাব খোলো", kw: "browser web surf url search", run: () => window.switchTab("browser") },
   { label: "🎬 প্রোমো ভিডিও ও থিম গ্যালারি খোলো", kw: "video photo media theme studio gallery", run: () => $("mediaStudioModal")?.classList.remove("hidden") },
   { label: "⚔️ জব, টুর্নামেন্ট ও লুট শপে যাও", kw: "jobs contests shop bounty", run: () => window.switchTab("jobs") },

@@ -95,6 +95,14 @@
             </svg>
             <span>🏠 হোম ও মার্কেটপ্লেস</span>
           </button>
+          <button class="side-btn" data-tab="dns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>🌐 লাইভ DNS ও ডোমেইন</span>
+            <span class="side-pill">1.1.1.1</span>
+          </button>
           <button class="side-btn" data-tab="browser">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
@@ -342,6 +350,7 @@
             <nav class="site-nav" aria-label="মূল নেভিগেশন">
               <button class="nav-link active" type="button" data-nav-tab="explore"
                 onclick="switchTab('explore')">হোম</button>
+              <button class="nav-link" type="button" data-nav-tab="dns" onclick="switchTab('dns')">🌐 লাইভ DNS</button>
               <button class="nav-link" type="button" data-nav-tab="unified-hub" onclick="switchTab('unified-hub')">🎛️
                 ইউনিফায়েড হাব</button>
               <button class="nav-link" type="button" data-nav-tab="messages" onclick="switchTab('messages')">💬 মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
@@ -2718,50 +2727,14 @@ const site = "mdaminulislamasif.github.io";</textarea>
             </div>
           </div>
 
-          <!-- ==================== লাইভ DNS (Cloudflare 1.1.1.1 DoH) ও কাস্টম ডোমেইন বাইন্ডিং সেন্টার (v18.1) ==================== -->
-          <div id="dnsCenterPanel" class="panel" style="margin-bottom:18px;border-color:var(--brand);">
-            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <!-- ==================== লাইভ DNS সেন্টার কুইক শর্টকাট (মূল ট্যাব: #tab-dns) ==================== -->
+          <div class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <div>
-                <h3 class="panel-title" style="margin:0;">🌐 লাইভ DNS (Cloudflare 1.1.1.1 DoH) ও কাস্টম ডোমেইন বাইন্ডিং সেন্টার</h3>
-                <p class="panel-sub" style="margin:2px 0 0;">যেকোনো ডোমেইনের রিয়েল A, AAAA, CNAME, MX, TXT (SPF/DMARC), NS ও DNSSEC চেক করুন এবং কাস্টম ডোমেইনের সম্পূর্ণ DNS রেকর্ড তৈরি করুন!</p>
+                <h3 class="panel-title" style="margin:0;">🌐 লাইভ DNS (Cloudflare 1.1.1.1 DoH) ও কাস্টম ডোমেইন সেন্টার</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">যেকোনো ডোমেইনের রিয়েল A, AAAA, CNAME, MX, TXT, NS ও কাস্টম ডোমেইন DNS রেকর্ড জেনারেটর এখন আলাদা ডেডিকেটেড ট্যাবে!</p>
               </div>
-              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('mdaminulislamasif.github.io')">🐙 সাইট DNS চেক</button>
-                <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('omniwork-arena-api.omniwork-arena-api.workers.dev')">⚡ API DNS চেক</button>
-              </div>
-            </div>
-            <div class="two-col" style="align-items:start;">
-              <div>
-                <h4 style="margin:0 0 8px;">🔍 ১. লাইভ রিয়েল-টাইম DNS লুকআপ</h4>
-                <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                  <input id="dnsLookupDomainInput" type="text" value="mdaminulislamasif.github.io" placeholder="যেকোনো ডোমেইন লিখুন..." style="flex:1;min-width:170px;" />
-                  <select id="dnsLookupTypeSelect" style="width:92px;">
-                    <option value="ALL">ALL</option>
-                    <option value="A">A</option>
-                    <option value="AAAA">AAAA</option>
-                    <option value="CNAME">CNAME</option>
-                    <option value="MX">MX</option>
-                    <option value="TXT">TXT</option>
-                    <option value="NS">NS</option>
-                    <option value="CAA">CAA</option>
-                  </select>
-                  <button id="dnsLookupBtn" class="btn btn-brand btn-sm" type="button">🔍 DNS চেক</button>
-                </div>
-                <div id="dnsLookupResultBox" class="stack-list">
-                  <p class="small muted" style="margin:0;">উপরের '🔍 DNS চেক' বাটনে ক্লিক করে রিয়েল Cloudflare 1.1.1.1 DNS রেকর্ড দেখুন।</p>
-                </div>
-              </div>
-              <div>
-                <h4 style="margin:0 0 8px;">⚙️ ২. কাস্টম ডোমেইন DNS জেনারেটর (GitHub + API + Email)</h4>
-                <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                  <input id="dnsCustomDomainInput" type="text" placeholder="যেমন: omniworkbd.com বা yourbrand.xyz" style="flex:1;min-width:170px;" />
-                  <button id="dnsGenPlanBtn" class="btn btn-primary btn-sm" type="button">📋 DNS রেকর্ড বানাও</button>
-                  <button id="dnsSaveDomainBtn" class="btn btn-outline btn-sm" type="button">💾 D1-এ সেভ</button>
-                </div>
-                <div id="dnsPlanResultBox" class="stack-list">
-                  <p class="small muted" style="margin:0;">যেকোনো ডোমেইন লিখলেই GitHub Pages (`A` x4 + `www CNAME`), Worker API (`api CNAME`) এবং ইমেইল (`SPF` + `DMARC`) রেকর্ড অটো তৈরি হবে।</p>
-                </div>
-              </div>
+              <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('dns')">🌐 লাইভ DNS সেন্টার খুলুন →</button>
             </div>
           </div>
 
@@ -2944,6 +2917,95 @@ const site = "mdaminulislamasif.github.io";</textarea>
               <h3 class="panel-title">নিরাপত্তা ও লেনদেন অডিট টাইমলাইন</h3>
               <p class="panel-sub">লগইন, হ্যান্ডশেক, বট রিমুভ, এসক্রো ও ব্যাকআপের প্রতিটি রেকর্ড।</p>
               <div id="auditList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ট্যাব ২২: 🌐 লাইভ DNS (Cloudflare 1.1.1.1 DoH) ও কাস্টম ডোমেইন সেন্টার (v18.2) ==================== -->
+        <section id="tab-dns" class="tab-panel">
+          <div class="easy-tip-bar">🌐 <strong>লাইভ Cloudflare 1.1.1.1 DNS-over-HTTPS (DoH) ও কাস্টম ডোমেইন সেন্টার:</strong> ২-স্তরের রিয়েল অটো-ফেইলওভার (Cloudflare Edge Worker + ডাইরেক্ট 1.1.1.1 DoH)। যেকোনো ডোমেইনের আসল A, AAAA, CNAME, MX, TXT, NS, CAA ও DNSSEC রেকর্ড এখনই চেক করুন!</div>
+          <div class="page-head">
+            <div>
+              <h1>🌐 লাইভ DNS (1.1.1.1 DoH) ও কাস্টম ডোমেইন সেন্টার</h1>
+              <p>যেকোনো ওয়েবসাইট বা ডোমেইনের রিয়েল-টাইম DNS রেকর্ড লুকআপ, কাস্টম ডোমেইন বাইন্ডিং রেকর্ড জেনারেটর এবং DNS সার্ভিস—সব এক জায়গায়।</p>
+            </div>
+            <div class="row-actions" style="flex-wrap:wrap;gap:6px;">
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniDnsCenter.lookup('mdaminulislamasif.github.io')">🐙 আমার সাইট DNS</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('omniwork-arena-api.omniwork-arena-api.workers.dev')">⚡ API সার্ভার DNS</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('google.com')">🔍 google.com</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('bkash.com')">💗 bkash.com</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniDnsCenter.lookup('github.com')">🐙 github.com</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:18px;">
+            <div class="kpi-card">
+              <div class="kpi-label">DNS রিজলভার ইঞ্জিন</div>
+              <div id="dnsKpiResolver" class="kpi-value" style="font-size:1.15rem;">Cloudflare 1.1.1.1</div>
+              <div class="kpi-foot">২-স্তর DoH অটো-ফেইলওভার ✓</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">রেসপন্স স্পিড</div>
+              <div id="dnsKpiLatency" class="kpi-value">-- ms</div>
+              <div class="kpi-foot">রিয়েল-টাইম লুকআপ</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">পাওয়া DNS রেকর্ড</div>
+              <div id="dnsKpiCount" class="kpi-value">0</div>
+              <div class="kpi-foot">A / AAAA / CNAME / MX / TXT / NS</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">GitHub Pages বাইন্ডিং</div>
+              <div id="dnsKpiGithub" class="kpi-value" style="font-size:1.15rem;">চেক হচ্ছে...</div>
+              <div class="kpi-foot">mdaminulislamasif.github.io</div>
+            </div>
+          </div>
+
+          <div id="dnsCenterPanel" class="panel" style="margin-bottom:18px;border-color:var(--brand);">
+            <div class="two-col" style="align-items:start;">
+              <div>
+                <h3 class="panel-title" style="margin:0 0 8px;">🔍 ১. লাইভ রিয়েল-টাইম DNS লুকআপ</h3>
+                <p class="panel-sub" style="margin:0 0 10px;">যেকোনো ডোমেইন লিখুন (যেমন: <code>google.com</code>, <code>bkash.com</code>, <code>mdaminulislamasif.github.io</code>) এবং Enter বা '🔍 DNS চেক' চাপুন।</p>
+                <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                  <input id="dnsLookupDomainInput" type="text" value="mdaminulislamasif.github.io" placeholder="যেকোনো ডোমেইন লিখুন (যেমন: google.com)..." style="flex:1;min-width:170px;" />
+                  <select id="dnsLookupTypeSelect" style="width:92px;">
+                    <option value="ALL">ALL</option>
+                    <option value="A">A</option>
+                    <option value="AAAA">AAAA</option>
+                    <option value="CNAME">CNAME</option>
+                    <option value="MX">MX</option>
+                    <option value="TXT">TXT</option>
+                    <option value="NS">NS</option>
+                    <option value="CAA">CAA</option>
+                  </select>
+                  <button id="dnsLookupBtn" class="btn btn-brand btn-sm" type="button">🔍 DNS চেক</button>
+                </div>
+                <div id="dnsLookupResultBox" class="stack-list">
+                  <p class="small muted" style="margin:0;">উপরের '🔍 DNS চেক' বাটনে ক্লিক করে রিয়েল Cloudflare 1.1.1.1 DNS রেকর্ড দেখুন।</p>
+                </div>
+              </div>
+              <div>
+                <h3 class="panel-title" style="margin:0 0 8px;">⚙️ ২. কাস্টম ডোমেইন DNS জেনারেটর</h3>
+                <p class="panel-sub" style="margin:0 0 10px;">যেকোনো ডোমেইন লিখলেই GitHub Pages (A x4 + www CNAME), Cloudflare Worker API (api CNAME) এবং ইমেইল (SPF + DMARC) রেকর্ড অটো তৈরি হবে।</p>
+                <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                  <input id="dnsCustomDomainInput" type="text" placeholder="যেমন: omniworkbd.com বা yourbrand.xyz" style="flex:1;min-width:170px;" />
+                  <button id="dnsGenPlanBtn" class="btn btn-primary btn-sm" type="button">📋 DNS রেকর্ড বানাও</button>
+                  <button id="dnsSaveDomainBtn" class="btn btn-outline btn-sm" type="button">💾 D1-এ সেভ</button>
+                </div>
+                <div id="dnsPlanResultBox" class="stack-list">
+                  <p class="small muted" style="margin:0;">কাস্টম ডোমেইন লিখে '📋 DNS রেকর্ড বানাও' চাপলেই সাথে সাথে ৮টি কমপ্লিট DNS রেকর্ড ও Zone File তৈরি হবে।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 class="panel-title" style="margin:0;">🛍️ প্রফেশনাল DNS, ডোমেইন ও ক্লাউডফ্লেয়ার সেটআপ সার্ভিস</h3>
+                <p class="panel-sub" style="margin:2px 0 0;">নিজে সেটআপ করতে না চাইলে মার্কেটপ্লেস থেকে ভেরিফায়েড এক্সপার্ট হায়ার করে ১০০% এসক্রো সুরক্ষায় Cloudflare DNS, SSL ও ইমেইল সেটআপ করান।</p>
+              </div>
+              <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('explore'); const g=document.getElementById('globalSearch'); if(g){g.value='DNS'; g.dispatchEvent(new Event('input'));} document.getElementById('gigsGrid')?.scrollIntoView({behavior:'smooth'});">🛍️ DNS সার্ভিস দেখুন →</button>
             </div>
           </div>
         </section>

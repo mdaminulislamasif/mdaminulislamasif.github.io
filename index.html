@@ -181,6 +181,15 @@
             <span>🪽 হারমাস AI স্টুডিও</span>
             <span id="hermesSidePill" class="side-pill">AI</span>
           </button>
+          <button class="side-btn" data-tab="jarvis-powerbook" style="border-color:rgba(56,189,248,0.45);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
+              <circle cx="9" cy="14" r="1" />
+              <circle cx="15" cy="14" r="1" />
+            </svg>
+            <span>🤖 JARVIS পাওয়ার বুক</span>
+            <span class="side-pill">AUTO</span>
+          </button>
           <button class="side-btn" data-tab="fiverr-catalog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -4311,6 +4320,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
             </div>
           </div>
         </section>
+
+        <!-- ==================== ট্যাব ২৫: 🤖 JARVIS-AI ফুল অটোমেশন ও মাস্টার পাওয়ার বুক (v24.0) ==================== -->
+        <section id="tab-jarvis-powerbook" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>🤖 JARVIS-AI ফুল অটোমেশন ইঞ্জিন ও মাস্টার পাওয়ার বুক</h1>
+              <p>আপনার <strong>JARVIS-AI</strong> আর্কিটেকচারের আদলে তৈরি — Cloudflare Edge অটোমেশন, ডাউনলোডযোগ্য Python স্ক্রিপ্ট, পাওয়ার বুক কমান্ড, World AI ১০ + Google ১২ ফ্রি টুল, ২৩ স্ল্যাশ কমান্ড, ২৫ ভাইরাল হুক, ৩০ AI অ্যালগরিদম ও ৫টি মাস্টার রোডম্যাপ।</p>
+            </div>
+            <div class="row-actions">
+              <span id="jarvisEdgeStatusPill" class="pill pill-green">🟢 Edge Ready (v24.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniJarvisPowerBook.cycleMood()">🎭 মোড বদলান</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniJarvisPowerBook.runPipeline('FULL_AUDIT')">⚡ ফুল অটো-অডিট</button>
+            </div>
+          </div>
+          <div id="jarvisPowerBookRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5493,6 +5518,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./documents-and-ux.js"></script>
   <script src="./i18n-language-fonts.js"></script>
   <script src="./hermes-ai-advanced.js"></script>
+  <script src="./jarvis-power-book.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

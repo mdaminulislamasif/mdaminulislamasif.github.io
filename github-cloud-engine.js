@@ -59,8 +59,45 @@
     "GET:/api/v1/messages/conversations",
     "POST:/api/v1/messages/start",
     "GET:/api/v1/messages/thread",
-    "POST:/api/v1/messages/send"
+    "POST:/api/v1/messages/send",
+    "GET:/api/v1/network/ping",
+    "POST:/api/v1/network/heartbeat",
+    "POST:/api/v1/network/follow"
   ]);
+
+  // Resilient Edge Fetch: AbortController Timeout + 3x Exponential Backoff Retry + Live RTT Tracking
+  root.__omniNetStats = { lastRttMs: 0, edgeColo: "DAC", online: navigator.onLine !== false, retries: 0, okCount: 0 };
+
+  async function resilientEdgeFetch(url, opts, maxAttempts = 3) {
+    let lastErr = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      const t0 = performance.now();
+      try {
+        const res = await nativeFetch(url, ctrl ? { ...opts, signal: ctrl.signal } : opts);
+        if (timer) clearTimeout(timer);
+        if (res.status >= 502 && res.status <= 504 && attempt < maxAttempts) {
+          root.__omniNetStats.retries++;
+          await new Promise((r) => setTimeout(r, attempt * 400));
+          continue;
+        }
+        root.__omniNetStats.lastRttMs = Math.max(1, Math.round(performance.now() - t0));
+        root.__omniNetStats.online = true;
+        root.__omniNetStats.okCount++;
+        return res;
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        lastErr = err;
+        if (attempt < maxAttempts) {
+          root.__omniNetStats.retries++;
+          await new Promise((r) => setTimeout(r, attempt * 450));
+        }
+      }
+    }
+    root.__omniNetStats.online = navigator.onLine !== false;
+    throw lastErr || new Error("Network unreachable");
+  }
   const DB_KEY = "omniwork_live_marketplace_db_v51";
   const SESSION_KEY = "omniwork_live_session_user_id_v51";
   const SUPABASE_KEY = "omniwork_supabase_bridge_v51";
@@ -2226,7 +2263,7 @@
           if (method !== "GET" && method !== "HEAD") {
             fetchOpts.body = JSON.stringify(body || {});
           }
-          const liveRes = await nativeFetch(`${REAL_CLOUDFLARE_API}${pathname}${searchStr}`, fetchOpts);
+          const liveRes = await resilientEdgeFetch(`${REAL_CLOUDFLARE_API}${pathname}${searchStr}`, fetchOpts, method === "GET" ? 3 : 2);
           const rawTxt = await liveRes.text();
           let parsed = null;
           try { parsed = JSON.parse(rawTxt); } catch {}

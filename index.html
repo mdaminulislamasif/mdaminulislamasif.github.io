@@ -29,6 +29,8 @@
   <meta name="CCBot" content="nofollow" />
   <meta name="tdm-reservation" content="1" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="dns-prefetch" href="https://omniwork-arena-api.omniwork-arena-api.workers.dev" />
+  <link rel="preconnect" href="https://omniwork-arena-api.omniwork-arena-api.workers.dev" crossorigin />
   <link rel="preload" as="image" href="./assets/images/hero-arena-banner.jpg" fetchpriority="high" />
   <script type="application/ld+json">
   {
@@ -904,13 +906,15 @@
           <div class="page-head">
             <div>
               <h1>💬 মেসেজ ও কন্টাক্ট ইনবক্স (বায়ার ↔ সেলার লাইভ চ্যাট)</h1>
-              <p>যেকোনো রেজিস্টার্ড অ্যাকাউন্ট খুঁজে সরাসরি মেসেজ পাঠান — সব মেসেজ রিয়েল Cloudflare D1 ডাটাবেজে সুরক্ষিতভাবে সিঙ্ক হয়।</p>
+              <p>যেকোনো রেজিস্টার্ড অ্যাকাউন্ট খুঁজে ফলো ও সরাসরি মেসেজ পাঠান — সব মেসেজ Cloudflare Dhaka Edge ও D1 ডাটাবেজে সিঙ্ক হয়।</p>
             </div>
             <div class="row-actions">
               <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.refresh()">🔄 ইনবক্স রিফ্রেশ</button>
               <button class="btn btn-brand btn-sm" type="button" onclick="OmniMessaging.switchLeftPane('contacts')">➕ নতুন চ্যাট শুরু করো</button>
             </div>
           </div>
+
+          <div id="msgLiveNetBar" style="margin-bottom:12px;"></div>
 
           <div id="msgLoginGate" class="owner-lock-box">
             <div style="font-size:2.4rem;margin-bottom:8px;">💬🔒</div>

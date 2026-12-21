@@ -150,15 +150,67 @@
     box.innerHTML = list
       .map(
         (u) =>
-          `<div class="list-row" style="gap:8px;align-items:center;">` +
-          `<div style="flex:1;min-width:0;">` +
-          `<strong>${esc(u.fullName)}</strong> ${u.verified ? `<span class="pill pill-green" style="font-size:10px;">ভেরিফায়েড ✓</span>` : ""}` +
-          `<div class="small muted">@${esc(u.username)} • ${roleBadge(u.role)}</div>` +
+          `<div class="list-row" style="gap:8px;align-items:center;flex-wrap:wrap;">` +
+          `<div style="flex:1;min-width:150px;">` +
+          `<strong>${u.isOnline ? "🟢 " : ""}${esc(u.fullName)}</strong> ${u.verified ? `<span class="pill pill-green" style="font-size:10px;">✓</span>` : ""}` +
+          `<div class="small muted">@${esc(u.username)} • ${roleBadge(u.role)}${u.followersCount ? ` • 👥 ${u.followersCount}` : ""}${u.isOnline ? " • অনলাইন" : ""}</div>` +
           `</div>` +
+          `<div class="row-actions" style="gap:4px;">` +
+          `<button class="btn ${u.isFollowing ? "btn-brand" : "btn-outline"} btn-sm" type="button" onclick="OmniMessaging.toggleFollow('${esc(u.id)}')">${u.isFollowing ? "🤝 ফলোড" : "+ ফলো"}</button>` +
           `<button class="btn btn-brand btn-sm" type="button" onclick="OmniMessaging.startChatWith('${esc(u.username)}', 'সরাসরি কথোপকথন')">💬 চ্যাট</button>` +
+          `</div>` +
           `</div>`
       )
       .join("");
+  }
+
+  async function toggleFollow(targetUserId) {
+    if (!root.state?.user) {
+      toast("ফলো/কানেক্ট করতে আগে লগইন করুন।");
+      return typeof root.openAuthModal === "function" ? root.openAuthModal("login") : null;
+    }
+    try {
+      const res = await api("/api/v1/network/follow", {
+        method: "POST",
+        body: JSON.stringify({ targetUserId })
+      });
+      toast(res.message || "🤝 নেটওয়ার্ক আপডেট হয়েছে!");
+      await loadContactsAndInbox(true);
+    } catch (e) {
+      toast(`⚠️ ${e.message}`);
+    }
+  }
+
+  async function runNetworkSpeedPing(silent = false) {
+    const bar = $("msgLiveNetBar");
+    const t0 = performance.now();
+    try {
+      const d = await api("/api/v1/network/ping");
+      const rtt = Math.max(1, Math.round(performance.now() - t0));
+      if (root.__omniNetStats) {
+        root.__omniNetStats.lastRttMs = rtt;
+        root.__omniNetStats.edgeColo = d.edgeColo || "DAC";
+      }
+      if (bar) {
+        bar.innerHTML =
+          `<div class="row-actions" style="gap:6px;flex-wrap:wrap;align-items:center;">` +
+          `<span class="pill pill-green">🟢 Cloudflare Edge: ${esc(d.edgeColo)} (${esc(d.country)})</span>` +
+          `<span class="pill pill-green">⚡ Ping: ${rtt}ms (D1 SQL: ${d.d1SqlMs}ms)</span>` +
+          `<span class="pill pill-blue">🔒 ${esc(d.tlsVersion)} • Auto-Retry 3x ✓</span>` +
+          `<button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.pingNetwork(false)">📡 স্পিড টেস্ট</button>` +
+          `</div>`;
+      }
+      if (!silent) toast(`📡 নেটওয়ার্ক রেডি! Edge: ${d.edgeColo} • Ping: ${rtt}ms • D1 SQL: ${d.d1SqlMs}ms`);
+    } catch {
+      if (bar) {
+        bar.innerHTML = `<span class="pill pill-red">🔴 অফলাইন মোড — ইন্টারনেট ফিরলেই অটো রিকানেক্ট হবে</span>`;
+      }
+    }
+  }
+
+  async function sendPresenceHeartbeat() {
+    if (!root.state?.user || navigator.onLine === false) return;
+    try { await api("/api/v1/network/heartbeat", { method: "POST", body: JSON.stringify({}) }); } catch {}
   }
 
   async function loadThread(convId, silent = false) {
@@ -336,7 +388,21 @@
     });
 
     startLivePolling();
-    setTimeout(() => loadContactsAndInbox(true), 700);
+    setTimeout(() => {
+      loadContactsAndInbox(true);
+      runNetworkSpeedPing(true);
+      sendPresenceHeartbeat();
+    }, 650);
+    setInterval(sendPresenceHeartbeat, 45000);
+    root.addEventListener("online", () => {
+      toast("🟢 ইন্টারনেট রিকানেক্ট হয়েছে — লাইভ মেসেজ ও ডাটা সিঙ্ক হচ্ছে!");
+      runNetworkSpeedPing(true);
+      loadContactsAndInbox(true);
+    });
+    root.addEventListener("offline", () => {
+      toast("🔴 নেটওয়ার্ক বিচ্ছিন্ন — অফলাইন সুরক্ষা চালু, রিকানেক্টের অপেক্ষায়...");
+      runNetworkSpeedPing(true);
+    });
   }
 
   root.contactMarketplaceUser = startChatWith;
@@ -347,7 +413,9 @@
     startChatWith,
     sendMessage,
     quickFillMessage,
-    switchLeftPane
+    switchLeftPane,
+    toggleFollow,
+    pingNetwork: runNetworkSpeedPing
   };
 
   if (document.readyState === "loading") {

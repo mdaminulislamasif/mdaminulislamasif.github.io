@@ -405,8 +405,15 @@
   }
 
   function init() {
-    renderEcosystemBoost();
-    syncLiveFromGitHub();
+    let synced = false;
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 900));
+    idle(() => renderEcosystemBoost());
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && (e.detail.tab === "github-booster" || e.detail.tab === "explore" || e.detail.tab === "all-hubs") && !synced) {
+        synced = true;
+        syncLiveFromGitHub();
+      }
+    });
   }
 
   root.OmniGithubBooster = {

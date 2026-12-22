@@ -1048,7 +1048,8 @@
   }
 
   function init() {
-    render();
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 750));
+    idle(() => render());
     try {
       const sp = new URLSearchParams(root.location.search);
       const deepUser = sp.get("profile");
@@ -1065,6 +1066,11 @@
     document.addEventListener("click", (e) => {
       const btn = e.target.closest?.("[data-tab='user-profile'], [data-nav-tab='user-profile']");
       if (btn) loadProfile(root.state?.user?.username || viewingUsername || "asif_dev", true);
+    });
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && e.detail.tab === "user-profile") {
+        loadProfile(root.state?.user?.username || viewingUsername || "asif_dev", true);
+      }
     });
   }
 

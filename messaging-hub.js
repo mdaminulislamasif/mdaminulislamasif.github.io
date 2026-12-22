@@ -344,6 +344,7 @@
   function startLivePolling() {
     clearInterval(pollTimer);
     pollTimer = setInterval(() => {
+      if (document.hidden) return;
       const tab = $("tab-messages");
       if (tab && tab.classList.contains("active") && root.state?.user) {
         if (activeConvId) loadThread(activeConvId, true);
@@ -351,7 +352,7 @@
       } else if (root.state?.user) {
         refreshUnreadBadge();
       }
-    }, 6000);
+    }, 10000);
   }
 
   function init() {

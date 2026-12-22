@@ -168,6 +168,7 @@ window.switchTab = function (tabName) {
   if (tabName === "dns" && window.OmniDnsCenter && typeof window.OmniDnsCenter.onTabOpen === "function") {
     window.OmniDnsCenter.onTabOpen();
   }
+  window.dispatchEvent(new CustomEvent("omni-tab-change", { detail: { tab: tabName } }));
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 document.querySelectorAll(".side-btn").forEach((btn) => {
@@ -1943,19 +1944,12 @@ async function boot() {
   initThemeSwitcher();
   initAlgorithmsAndGuidelines();
   state.apiOnline = true;
-  try {
-    await apiFetch("/api/v1/health");
-    if ($("modeBadge")) $("modeBadge").textContent = "🐙 GitHub.io লাইভ সার্ভার ✓";
-  } catch {}
-  try { await performSecurityHandshake(true); } catch {}
-  try {
-    const me = await apiFetch("/api/v1/auth/me");
-    state.user = me.user;
-    updateAuthUI();
-  } catch {}
-  try { await refreshMarketplaceData(); } catch { renderGigs(); renderJobs(); renderProducts(); renderAgencies(); }
-  try { await loadEscrowAndAdmin(); } catch {}
-  try { await loadMasterSiteConfig(); } catch {}
+  // Paint initial marketplace cards IMMEDIATELY on frame 1 (zero blank reload delay!)
+  renderGigs();
+  renderJobs();
+  renderProducts();
+  renderAgencies();
+
   // Wire CSV export buttons so they also work cleanly on GitHub.io without a server
   document.querySelectorAll('a[href="/api/v1/admin/export-csv"]').forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -1965,6 +1959,26 @@ async function boot() {
         showToast("📊 ডাবল-এন্ট্রি লেজার CSV ডাউনলোড হয়েছে!");
       }
     });
+  });
+
+  // Fire critical boot APIs IN PARALLEL (eliminates 6x sequential network waterfall!)
+  await Promise.allSettled([
+    apiFetch("/api/v1/health").then(() => {
+      if ($("modeBadge")) $("modeBadge").textContent = "🐙 GitHub.io লাইভ সার্ভার ✓";
+    }),
+    performSecurityHandshake(true),
+    apiFetch("/api/v1/auth/me").then((me) => {
+      state.user = me.user;
+      updateAuthUI();
+    }),
+    refreshMarketplaceData(),
+    loadMasterSiteConfig()
+  ]);
+
+  // Defer secondary Escrow & Admin ledger load until main thread is idle
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 350));
+  idle(() => {
+    loadEscrowAndAdmin().catch(() => {});
   });
 }
 
@@ -2142,16 +2156,47 @@ document.addEventListener("keydown", (e) => {
 
 boot();
 
-// ==================== v5.0 স্টুডিও মিডিয়া, হিরো ভিডিও ও থিম গ্যালারি ====================
+// ==================== v5.0 স্টুডিও মিডিয়া, হিরো ভিডিও ও থিম গ্যালারি (Zero-Lag Lazy Video) ====================
 (function () {
   const toggleVidBtn = document.getElementById("toggleHeroVideoBtn");
   const heroVid = document.getElementById("heroBgVideo");
 
+  function attachHeroVideoSource() {
+    if (!heroVid || heroVid.dataset.loaded === "1") return;
+    const src = heroVid.getAttribute("data-src");
+    if (!src) return;
+    heroVid.dataset.loaded = "1";
+    const s = document.createElement("source");
+    s.src = src;
+    s.type = "video/mp4";
+    heroVid.appendChild(s);
+    heroVid.load();
+  }
+
   if (toggleVidBtn && heroVid) {
-    let vidOn = true;
+    let vidOn = false;
+    const conn = navigator.connection || {};
+    const allowAuto = !conn.saveData && window.innerWidth >= 960 && (!navigator.deviceMemory || navigator.deviceMemory >= 4);
+    if (allowAuto) {
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1800));
+      window.addEventListener("load", () => {
+        idle(() => {
+          if (document.hidden) return;
+          attachHeroVideoSource();
+          heroVid.play?.().then(() => {
+            vidOn = true;
+            toggleVidBtn.textContent = "🎥 ভিডিও: চালু";
+          }).catch(() => {});
+        });
+      }, { once: true });
+    } else {
+      toggleVidBtn.textContent = "🎥 ভিডিও: বন্ধ";
+    }
+
     toggleVidBtn.addEventListener("click", () => {
       vidOn = !vidOn;
       if (vidOn) {
+        attachHeroVideoSource();
         heroVid.classList.remove("video-paused");
         heroVid.play?.().catch(() => {});
         toggleVidBtn.textContent = "🎥 ভিডিও: চালু";

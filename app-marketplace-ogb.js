@@ -392,12 +392,26 @@
 
   function init() {
     const mount = $("appMarketplaceRoot");
-    if (mount) {
-      mount.innerHTML = `<div id="appMarketplaceBody"></div>`;
-      renderMarketplace();
-    }
-    syncD1();
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 700));
+    const mountUi = () => {
+      if (mount && !$("appMarketplaceBody")) {
+        mount.innerHTML = `<div id="appMarketplaceBody"></div>`;
+        renderMarketplace();
+      }
+    };
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && e.detail.tab === "app-marketplace") {
+        mountUi();
+        syncD1();
+      }
+    });
     handleUrlQueryRoute();
+    if (document.getElementById("tab-app-marketplace")?.classList.contains("active")) {
+      mountUi();
+      syncD1();
+    } else {
+      idle(mountUi);
+    }
   }
 
   root.OmniAppMarketplace = {

@@ -588,8 +588,17 @@
       toast("🔄 বিকাশ, সেটিংস ও অ্যাকাউন্ট বাইন্ডিং লাইভ সিঙ্ক হয়েছে!");
     });
 
-    syncUnifiedHub();
-    setInterval(syncUnifiedHub, 3500);
+    // Only run Unified Hub sync when Unified Hub tab is active (eliminates 3.5s background lag!)
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && e.detail.tab === "unified-hub") syncUnifiedHub();
+    });
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1000));
+    idle(() => syncUnifiedHub());
+    setInterval(() => {
+      if (document.hidden) return;
+      const tab = $("tab-unified-hub");
+      if (tab && tab.classList.contains("active")) syncUnifiedHub();
+    }, 8000);
   }
 
   root.openLegalModal = function (tab = "privacy") {

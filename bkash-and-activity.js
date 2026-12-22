@@ -514,8 +514,11 @@
 
     $("actSearchInput")?.addEventListener("input", () => renderActivityFeed());
 
-    // Also periodically sync Owner Gate when auth updates asynchronously
-    setInterval(syncOwnerSuperHostingGate, 1500);
+    // Sync Owner Gate on tab switch & low-overhead visibility-aware fallback (instead of 1.5s hot loop)
+    window.addEventListener("omni-tab-change", syncOwnerSuperHostingGate);
+    setInterval(() => {
+      if (!document.hidden) syncOwnerSuperHostingGate();
+    }, 12000);
   }
 
   root.OmniActivity = { log: logActivity, logSilent: logActivitySilent, getAll: loadActivities, refresh: renderActivityFeed };

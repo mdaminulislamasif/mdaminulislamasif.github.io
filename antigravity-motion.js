@@ -19,9 +19,15 @@
   let rafId = null;
   let canvas = null;
   let ctx = null;
+  let auraEl = null;
   let particles = [];
   let pointer = { x: -999, y: -999, tx: -999, ty: -999, active: false };
   let revealObserver = null;
+  let lastFrameMs = 0;
+  let isScrolling = false;
+  let scrollPauseTimer = null;
+  let pointerMoveRaf = 0;
+  let lastPointerEvent = null;
 
   function loadPref() {
     try {
@@ -37,10 +43,11 @@
   }
 
   // =========================================================================
-  // 1. ANTIGRAVITY WEIGHTLESS PARTICLE & CONSTELLATION CANVAS
+  // 1. ANTIGRAVITY WEIGHTLESS PARTICLE & CONSTELLATION CANVAS (30FPS Zero-Lag)
   // =========================================================================
   function createParticles(w, h) {
-    const count = Math.min(68, Math.max(28, Math.floor((w * h) / 26000)));
+    const isSmall = w < 768;
+    const count = isSmall ? 14 : Math.min(26, Math.max(16, Math.floor((w * h) / 52000)));
     const arr = [];
     for (let i = 0; i < count; i++) {
       arr.push({
@@ -48,9 +55,9 @@
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.32,
         vy: -0.18 - Math.random() * 0.42, // gentle upward anti-gravity drift!
-        r: 1.4 + Math.random() * 2.2,
+        r: 1.4 + Math.random() * 2.0,
         color: COLORS[i % COLORS.length],
-        alpha: 0.28 + Math.random() * 0.52,
+        alpha: 0.26 + Math.random() * 0.46,
         phase: Math.random() * Math.PI * 2
       });
     }
@@ -59,7 +66,7 @@
 
   function resizeCanvas() {
     if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = window.innerWidth;
     const h = window.innerHeight;
     canvas.width = Math.floor(w * dpr);
@@ -70,21 +77,28 @@
     particles = createParticles(w, h);
   }
 
-  function tick() {
+  function tick(now) {
     if (!enabled || document.hidden || !ctx || !canvas) {
       rafId = null;
       return;
     }
+    // Pause heavy canvas draws while actively scrolling & cap to smooth 30fps (~33ms)
+    if (isScrolling || (now && now - lastFrameMs < 33)) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    lastFrameMs = now || performance.now();
+
     const w = window.innerWidth;
     const h = window.innerHeight;
     ctx.clearRect(0, 0, w, h);
 
-    // Smooth pointer lerp for silky cursor aura
-    if (pointer.active) {
-      pointer.x += (pointer.tx - pointer.x) * 0.14;
-      pointer.y += (pointer.ty - pointer.y) * 0.14;
-      document.documentElement.style.setProperty("--ag-mx", `${pointer.x.toFixed(1)}px`);
-      document.documentElement.style.setProperty("--ag-my", `${pointer.y.toFixed(1)}px`);
+    // Update pointer CSS vars ONLY on #antigravityCursorAura (NEVER documentElement — prevents full-DOM style recalc!)
+    if (pointer.active && auraEl) {
+      pointer.x += (pointer.tx - pointer.x) * 0.16;
+      pointer.y += (pointer.ty - pointer.y) * 0.16;
+      auraEl.style.setProperty("--ag-mx", `${pointer.x.toFixed(0)}px`);
+      auraEl.style.setProperty("--ag-my", `${pointer.y.toFixed(0)}px`);
     }
 
     const repulseRadius = 145;
@@ -156,6 +170,13 @@
   // 2. MAGNETIC BUTTONS & CARD POINTER SHEEN / 3D TILT
   // =========================================================================
   function bindInteractivePhysics() {
+    // Pause canvas briefly while scrolling so scroll stays buttery 60fps
+    window.addEventListener("scroll", () => {
+      isScrolling = true;
+      clearTimeout(scrollPauseTimer);
+      scrollPauseTimer = setTimeout(() => { isScrolling = false; }, 160);
+    }, { passive: true });
+
     document.addEventListener("pointermove", (e) => {
       pointer.tx = e.clientX;
       pointer.ty = e.clientY;
@@ -164,25 +185,28 @@
         pointer.y = e.clientY;
         pointer.active = true;
       }
-      if (!enabled) return;
-
-      // Light-reactive sheen on hovered card
-      const card = e.target && e.target.closest ? e.target.closest(".stat-card, .gig-card, .panel") : null;
-      if (card) {
-        card.classList.add("ag-sheen-card");
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--card-mx", `${(e.clientX - rect.left).toFixed(0)}px`);
-        card.style.setProperty("--card-my", `${(e.clientY - rect.top).toFixed(0)}px`);
-      }
-
-      // Subtle magnetic pull on primary buttons
-      const btn = e.target && e.target.closest ? e.target.closest(".btn-brand, .btn-primary") : null;
-      if (btn) {
-        const r = btn.getBoundingClientRect();
-        const ox = ((e.clientX - (r.left + r.width / 2)) / (r.width || 1)) * 5;
-        const oy = ((e.clientY - (r.top + r.height / 2)) / (r.height || 1)) * 4;
-        btn.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
-      }
+      if (!enabled || e.pointerType === "touch") return;
+      lastPointerEvent = e;
+      if (pointerMoveRaf) return;
+      pointerMoveRaf = requestAnimationFrame(() => {
+        pointerMoveRaf = 0;
+        const ev = lastPointerEvent;
+        if (!ev || !enabled) return;
+        const card = ev.target && ev.target.closest ? ev.target.closest(".stat-card, .gig-card") : null;
+        if (card) {
+          card.classList.add("ag-sheen-card");
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--card-mx", `${(ev.clientX - rect.left).toFixed(0)}px`);
+          card.style.setProperty("--card-my", `${(ev.clientY - rect.top).toFixed(0)}px`);
+        }
+        const btn = ev.target && ev.target.closest ? ev.target.closest(".btn-brand, .btn-primary") : null;
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          const ox = ((ev.clientX - (r.left + r.width / 2)) / (r.width || 1)) * 5;
+          const oy = ((ev.clientY - (r.top + r.height / 2)) / (r.height || 1)) * 4;
+          btn.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
+        }
+      });
     }, { passive: true });
 
     document.addEventListener("pointerout", (e) => {
@@ -262,22 +286,32 @@
       ctx = canvas.getContext("2d");
     }
 
-    if (!document.getElementById("antigravityCursorAura")) {
-      const aura = document.createElement("div");
-      aura.id = "antigravityCursorAura";
-      aura.setAttribute("aria-hidden", "true");
-      document.body.prepend(aura);
+    auraEl = document.getElementById("antigravityCursorAura");
+    if (!auraEl) {
+      auraEl = document.createElement("div");
+      auraEl.id = "antigravityCursorAura";
+      auraEl.setAttribute("aria-hidden", "true");
+      document.body.prepend(auraEl);
     }
 
     document.body.classList.toggle("ag-motion-off", !enabled);
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resizeCanvas, 180);
+    }, { passive: true });
     bindInteractivePhysics();
     updateToggleUi();
 
     if (enabled) {
-      startLoop();
       scanRevealTargets();
+      // Start particle canvas AFTER initial reload paint finishes (zero FCP/TTI blocking!)
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
+      idle(() => {
+        if (!enabled) return;
+        resizeCanvas();
+        startLoop();
+      });
     }
 
     // Re-trigger smooth reveals whenever user switches tabs

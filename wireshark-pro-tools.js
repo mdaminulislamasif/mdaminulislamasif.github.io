@@ -401,14 +401,17 @@ Header always set Content-Security-Policy "default-src 'self'; img-src 'self' da
     $("proColorPicker")?.addEventListener("input", updateColorAndUnitTool);
     $("proUnitMbInput")?.addEventListener("input", updateColorAndUnitTool);
 
-    buildWiresharkFilter();
-    renderMySqlErMap();
-    generateGitCommand();
-    generateDockerStack();
-    updateChmodCalc();
-    generateSecurityHeaders();
-    renderMarkdownPreview();
-    updateColorAndUnitTool();
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1100));
+    idle(() => {
+      buildWiresharkFilter();
+      renderMySqlErMap();
+      generateGitCommand();
+      generateDockerStack();
+      updateChmodCalc();
+      generateSecurityHeaders();
+      renderMarkdownPreview();
+      updateColorAndUnitTool();
+    });
   }
 
   root.OmniProTools = {

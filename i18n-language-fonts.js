@@ -396,6 +396,8 @@
     });
   }
 
+  let hasTranslatedAway = false;
+
   function setLanguage(lang, silent = false) {
     const code = LANG_CONFIG[lang] ? lang : "bn";
     currentLang = code;
@@ -407,7 +409,18 @@
     syncLanguageSelectors(code);
     const fontPreset = localStorage.getItem(FONT_KEY) || "auto";
     applyTypography(code, fontPreset);
-    translateDom(code);
+
+    // Zero-lag reload optimization: HTML is natively Bengali ('bn'), so skip walking 5,800+ lines on initial boot!
+    if (code !== "bn") {
+      hasTranslatedAway = true;
+      if (silent) {
+        requestAnimationFrame(() => translateDom(code));
+      } else {
+        translateDom(code);
+      }
+    } else if (hasTranslatedAway) {
+      translateDom("bn");
+    }
 
     window.dispatchEvent(new CustomEvent("omni-language-changed", { detail: { lang: code, dir: cfg.dir, speech: cfg.speech } }));
     if (!silent) toast(`🌐 ভাষা পরিবর্তিত হয়েছে: ${cfg.name}`);

@@ -585,10 +585,14 @@
   }
 
   function init() {
-    render();
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 800));
+    idle(() => render());
     document.addEventListener("click", (e) => {
       const btn = e.target.closest?.("[data-tab='engineering-suite'], [data-nav-tab='engineering-suite']");
-      if (btn) refreshStatus(true);
+      if (btn) { render(); refreshStatus(true); }
+    });
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && e.detail.tab === "engineering-suite") { render(); refreshStatus(true); }
     });
   }
 

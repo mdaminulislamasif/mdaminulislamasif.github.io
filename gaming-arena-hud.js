@@ -127,8 +127,11 @@
     $("pghCursorToggleBtn")?.addEventListener("click", toggleCursor);
     $("pghFocusToggleBtn")?.addEventListener("click", toggleWorkFocus);
 
-    renderHud();
-    setInterval(renderHud, 8000);
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
+    idle(() => renderHud());
+    setInterval(() => {
+      if (!document.hidden) renderHud();
+    }, 20000);
   }
 
   root.OmniGamingHud = {

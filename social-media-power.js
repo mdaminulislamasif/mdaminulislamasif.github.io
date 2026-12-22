@@ -464,10 +464,14 @@
   }
 
   function init() {
-    render();
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 850));
+    idle(() => render());
     document.addEventListener("click", (e) => {
       const btn = e.target.closest?.("[data-tab='social-power'], [data-nav-tab='social-power']");
-      if (btn) loadAll(true);
+      if (btn) { render(); loadAll(true); }
+    });
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && e.detail.tab === "social-power") { render(); loadAll(true); }
     });
   }
 

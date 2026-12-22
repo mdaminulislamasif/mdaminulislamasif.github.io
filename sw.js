@@ -1,71 +1,20 @@
 /**
- * OMNIWORK ARENA — PRODUCTION PWA SERVICE WORKER (sw.js v7.0.0)
+ * OMNIWORK ARENA — ULTRA-FAST ZERO-LAG SERVICE WORKER (sw.js v45.0.0)
  * Strategy:
- *  - App Shell (HTML/CSS/JS): Stale-While-Revalidate (instant paint + background update)
- *  - Images & Icons: Cache-First (fast mobile repeat loads)
- *  - External APIs (GitHub, AI Cloud): Network-Only (never stale)
+ *  - Navigation (index.html): Network-First with fast 2000ms timeout fallback to cache
+ *  - Versioned Static Assets (?v=45.0.0 JS/CSS) & Images: Cache-First (0ms instant reload!)
+ *  - External APIs & /api/*: Network-Only (never stale)
+ *  - Lightweight Install: Pre-caches only critical shell (no 59-file install storm!)
  */
-const CACHE_NAME = "omniwork-arena-v44.0.0";
+const CACHE_NAME = "omniwork-arena-v45.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./themes.css",
-  "./antigravity-motion.css",
-  "./manifest.json",
-  "./favicon.svg",
-  "./algorithms.js",
-  "./rules-guidelines.js",
-  "./github-cloud-engine.js",
-  "./app.js",
-  "./owner-profit-hub.js",
-  "./account-system.js",
-  "./ui-bars-and-settings.js",
-  "./fx-audio-and-permissions.js",
-  "./bkash-and-activity.js",
-  "./unified-hub.js",
-  "./sql-mysql-engine.js",
-  "./devsecops-tools.js",
-  "./wireshark-pro-tools.js",
-  "./forensics-hardening-tools.js",
-  "./master-auth-and-functions.js",
-  "./messaging-hub.js",
-  "./github-ecosystem-booster.js",
-  "./fiverr-catalog.js",
-  "./easy-ux.js",
-  "./ai-shield.js",
-  "./web-browser.js",
-  "./auto-res.js",
-  "./hermes-ai.js",
-  "./creator-academy-hub.js",
-  "./global-country-engine.js",
-  "./owner-full-control.js",
-  "./dns-center.js",
-  "./all-hubs-master.js",
-  "./gaming-arena-hud.js",
-  "./sliding-activity-engine.js",
-  "./pro-apps-suite.js",
-  "./oauth-providers-engine.js",
-  "./card-payment-gateway.js",
-  "./documents-and-ux.js",
-  "./i18n-language-fonts.js",
-  "./hermes-ai-advanced.js",
-  "./jarvis-power-book.js",
-  "./master-libraries-hub.js",
-  "./shopify-pro-engine.js",
-  "./antigravity-motion.js",
-  "./google-power-engine.js",
-  "./youtube-database-hub.js",
-  "./app-marketplace-ogb.js",
-  "./about-manual-privacy.js",
-  "./seller-buyer-finder.js",
-  "./payment-account-system.js",
-  "./engineering-suite-hub.js",
-  "./social-media-power.js",
-  "./user-profile-hub.js",
-  "./device-mode-engine.js",
-  "./assets/images/hero-arena-banner.jpg",
-  "./assets/images/brand-emblem-pro.jpg"
+  "./themes.css?v=45.0.0",
+  "./styles.css?v=45.0.0",
+  "./antigravity-motion.css?v=45.0.0",
+  "./assets/images/brand-emblem-pro.jpg",
+  "./assets/images/hero-arena-banner.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -84,40 +33,75 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+function fetchWithTimeout(req, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    fetch(req)
+      .then((res) => { clearTimeout(timer); resolve(res); })
+      .catch((err) => { clearTimeout(timer); reject(err); });
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.endsWith("/version.json")) return;
 
-  // Cache-first for static images
-  if (url.pathname.includes("/assets/images/")) {
+  // 1. HTML Navigation: Network-First with fast 2000ms timeout so updates arrive immediately & slow networks never hang
+  const isNav = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith("/index.html");
+  if (isNav) {
     event.respondWith(
-      caches.match(req).then((cached) =>
-        cached ||
-        fetch(req).then((res) => {
-          if (res.ok) {
+      fetchWithTimeout(req, 2000)
+        .then((res) => {
+          if (res && res.ok) {
             const clone = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(req, clone));
           }
           return res;
         })
-      )
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
     );
     return;
   }
 
-  // Network-First for App Shell (HTML/CSS/JS) so users ALWAYS get fresh live auth & bug fixes immediately!
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-        }
-        return res;
+  // 2. Versioned Static Assets (?v=...) & Images: Cache-First for ~0ms instant reload!
+  const isStaticAsset =
+    url.searchParams.has("v") ||
+    url.pathname.includes("/assets/images/") ||
+    url.pathname.endsWith(".svg") ||
+    url.pathname.endsWith(".woff2");
+
+  if (isStaticAsset) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          }
+          return res;
+        });
       })
-      .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // 3. Other local files (JSON, unversioned assets): Stale-While-Revalidate
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const netFetch = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || netFetch;
+    })
   );
 });

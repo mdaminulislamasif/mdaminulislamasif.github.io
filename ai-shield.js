@@ -327,11 +327,12 @@
     trackHumanBehavior();
     installGlobalFormAiGuard();
     updateHumanBadges();
-    setTimeout(submitHumanProof, 1500);
+    setTimeout(submitHumanProof, 2200);
     setInterval(() => {
+      if (document.hidden) return;
       const chk = detectClientAiSignals();
       if (chk.blocked) triggerAiLockdown(chk.reasons);
-    }, 6000);
+    }, 15000);
 
     // 3. Wire interactive scanner UI
     if ($("runAiScanBtn")) $("runAiScanBtn").addEventListener("click", runInteractiveAiScan);

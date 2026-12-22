@@ -25,6 +25,7 @@
   pointer-events: none;
   z-index: 0;
   opacity: 0.72;
+  contain: strict;
   transition: opacity 0.4s ease;
 }
 
@@ -39,6 +40,7 @@ body.ag-motion-off #antigravityCursorAura {
   inset: 0;
   pointer-events: none;
   z-index: 1;
+  contain: strict;
   background: radial-gradient(
     520px circle at var(--ag-mx) var(--ag-my),
     rgba(66, 133, 244, 0.11),
@@ -46,6 +48,25 @@ body.ag-motion-off #antigravityCursorAura {
     transparent 70%
   );
   transition: opacity 0.3s ease;
+}
+
+/* Zero-Lag Reload & Scroll Containment (skips layout/paint for offscreen panels & reduces heavy mobile blur) */
+.tab-panel {
+  contain: layout style;
+}
+.tab-panel:not(.active) {
+  content-visibility: hidden;
+}
+@media (max-width: 768px) {
+  .site-header,
+  .topbar,
+  .panel,
+  .stat-card,
+  .gig-card,
+  .modal-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
 
 /* Ensure main layout sits cleanly above background canvas */

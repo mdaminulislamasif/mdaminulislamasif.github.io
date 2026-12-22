@@ -771,7 +771,13 @@
       const btn = e.target.closest?.("[data-tab='payment-account'], [data-nav-tab='payment-account']");
       if (btn) refreshAll(true);
     });
-    refreshAll(true);
+    window.addEventListener("omni-tab-change", (e) => {
+      if (e.detail && e.detail.tab === "payment-account") refreshAll(true);
+    });
+    // Zero-lag reload: only fetch D1 payment data when Payment tab is opened (or deep-linked)
+    if (document.getElementById("tab-payment-account")?.classList.contains("active")) {
+      refreshAll(true);
+    }
   }
 
   root.OmniPayAccount = {

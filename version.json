@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "27.0.0",
-  "releaseTag": "v27.0-antigravity-ai-60fps-motion-particles-aurora-magnetic-physics",
+  "version": "28.0.0",
+  "releaseTag": "v28.0-google-power-omni-search-ai-overview-knowledge-graph-9dot-launcher",
   "releaseDate": "2026-12-22",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

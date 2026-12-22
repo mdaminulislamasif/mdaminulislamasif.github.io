@@ -120,6 +120,7 @@
     "POST:/api/v1/shop/checkout",
     "GET:/api/v1/shop/orders",
     "POST:/api/v1/shop/orders/fulfill",
+    "GET:/api/v1/google/search",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",

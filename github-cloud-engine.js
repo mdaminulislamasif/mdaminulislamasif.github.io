@@ -200,7 +200,9 @@
     "POST:/api/v1/browser/fetch",
     "GET:/api/v1/db/power-stats",
     "POST:/api/v1/db/boost",
-    "GET:/api/v1/db/turbo-search"
+    "GET:/api/v1/db/turbo-search",
+    "GET:/api/v1/payments/pending-queue",
+    "POST:/api/v1/payments/verify-approve"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

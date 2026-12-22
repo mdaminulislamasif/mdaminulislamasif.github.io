@@ -20,10 +20,11 @@
       .replace(/'/g, "&#39;");
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
-  let activeSection = "send-money"; // send-money | mobile | banking | wireless | cards | accounts | ledger
+  let activeSection = "send-money"; // send-money | mobile | banking | wireless | cards | verify | accounts | ledger
   let accStatus = { authenticated: false, user: null, platformStats: { totalUsers: 0, totalBindings: 0, ledgerBalanced: true } };
-  let payHistory = { walletUsd: 0, ledger: { balanced: true, escrowFloatUsd: 0, platformRevenueUsd: 0 }, entries: [], bkashPayments: [], payouts: [] };
+  let payHistory = { walletUsd: 0, isOwner: false, ledger: { balanced: true, escrowFloatUsd: 0, platformRevenueUsd: 0 }, entries: [], bkashPayments: [], payouts: [] };
   let methodsData = { bankAccounts: [], transfers: [], wirelessTokens: [], rails: {} };
+  let pendingQueue = { pendingDeposits: [], pendingPayouts: [] };
   let lastWirelessQr = null;
   let lastBankReceipt = null;
   let lastSendReceipt = null;
@@ -55,6 +56,10 @@
       if (aRes && aRes.ok) accStatus = aRes;
       if (pRes && pRes.ok) payHistory = pRes;
       if (mRes && mRes.ok) methodsData = mRes;
+      if (payHistory.isOwner || accStatus.user?.role === "SUPER_ADMIN") {
+        const qRes = await api("/api/v1/payments/pending-queue").catch(() => null);
+        if (qRes && qRes.ok) pendingQueue = qRes;
+      }
     } catch {}
     updateTopStats();
     renderSection();
@@ -114,18 +119,17 @@
     return `<svg viewBox="0 0 ${size + 4} ${size + 4}" width="168" height="168" style="background:#ffffff;border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,0.35);">${rects.join("")}</svg>`;
   }
 
-  // ==================== 1. SEND MONEY ====================
+  // ==================== 1. SEND MONEY (100% REAL VERIFIED WALLET BALANCE) ====================
   async function submitSendMoney() {
     if (!requireLoginOrWarn("paSendMsg")) return;
     const recipient = ($("paSendRecipient")?.value || "").trim();
     const rail = $("paSendRail")?.value || "OmniWork Wallet";
     const amountUsd = Number($("paSendAmount")?.value || 10);
     const note = ($("paSendNote")?.value || "").trim();
-    const useWalletBalance = Boolean($("paSendUseWallet")?.checked);
     try {
       const d = await api("/api/v1/payments/send-money", {
         method: "POST",
-        body: JSON.stringify({ recipient, rail, amountUsd, note, useWalletBalance })
+        body: JSON.stringify({ recipient, rail, amountUsd, note })
       });
       lastSendReceipt = d;
       if ($("paSendMsg")) $("paSendMsg").textContent = d.message;
@@ -137,24 +141,38 @@
     }
   }
 
-  // ==================== 2. MOBILE BANKING MFS ====================
+  // ==================== 2. MOBILE BANKING MFS (WALLET OR REAL TrxID) ====================
   async function submitMobilePay() {
     if (!requireLoginOrWarn("paMobMsg")) return;
     const provider = $("paMobProvider")?.value || "bKash";
     const serviceType = $("paMobService")?.value || "MERCHANT_PAY";
     const mobileNumber = ($("paMobNumber")?.value || "").trim();
     const amountBdt = Number($("paMobAmountBdt")?.value || 500);
+    const trxId = ($("paMobTrxId")?.value || "").trim();
     const note = ($("paMobNote")?.value || "").trim();
     try {
       const d = await api("/api/v1/payments/mobile-pay", {
         method: "POST",
-        body: JSON.stringify({ provider, serviceType, mobileNumber, amountBdt, note })
+        body: JSON.stringify({ provider, serviceType, mobileNumber, amountBdt, trxId, note })
       });
       if ($("paMobMsg")) $("paMobMsg").textContent = d.message;
       toast(d.message);
       await refreshAll(true);
     } catch (e) {
       if ($("paMobMsg")) $("paMobMsg").textContent = `❌ ${e.message}`;
+      toast(`⚠️ ${e.message}`);
+    }
+  }
+
+  async function verifyPendingItem(kind, id, decision) {
+    try {
+      const d = await api("/api/v1/payments/verify-approve", {
+        method: "POST",
+        body: JSON.stringify({ kind, id, decision })
+      });
+      toast(d.message);
+      await refreshAll(true);
+    } catch (e) {
       toast(`⚠️ ${e.message}`);
     }
   }
@@ -364,7 +382,7 @@
             <label class="field">পরিমাণ ($ USD • 1$=৳120)<input id="paSendAmount" type="number" value="10" min="1" max="25000" /></label>
             <label class="field">নোট / রেফারেন্স<input id="paSendNote" type="text" placeholder="যেমন: প্রজেক্ট পেমেন্ট / গিফট" /></label>
           </div>
-          <label class="toggle-chip" style="margin:10px 0;"><input id="paSendUseWallet" type="checkbox" /> 💰 আমার ওয়ালেট ব্যালেন্স থেকে কাটুন (অফ রাখলে গেটওয়ে থেকে সরাসরি যাবে)</label>
+          <div class="small muted" style="margin:10px 0;">🔒 <strong>১০০% রিয়েল ব্যালেন্স নিয়ম:</strong> সেন্ড মানি সরাসরি আপনার ভেরিফায়েড ওয়ালেট ব্যালেন্স থেকে ডাবল-এন্ট্রি লেজারে ট্রান্সফার হবে (কোনো ২-ফ্যাক্টর OTP ঝামেলা বা ফেক সিমুলেশন নেই)।</div>
           <div id="paSendMsg" class="small" style="color:var(--brand);font-weight:700;margin-bottom:8px;"></div>
           <div class="row-actions">
             <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.submitSendMoney()">🚀 সেন্ড মানি পাঠান</button>
@@ -429,7 +447,10 @@
             <label class="field">মোবাইল / বিল অ্যাকাউন্ট নম্বর<input id="paMobNumber" type="text" value="01773860372" placeholder="017XXXXXXXX" /></label>
             <label class="field">পরিমাণ (৳ BDT)<input id="paMobAmountBdt" type="number" value="500" min="10" max="500000" /></label>
           </div>
-          <label class="field" style="margin-top:8px;">বিবরণ / রেফারেন্স<input id="paMobNote" type="text" placeholder="যেমন: হোস্টিং বিল / মোবাইল রিচার্জ" /></label>
+          <div class="field-grid-2" style="margin-top:8px;">
+            <label class="field">আসল MFS TrxID (বাইরে থেকে পাঠালে দিন — ওয়ালেট থেকে দিলে খালি রাখুন)<input id="paMobTrxId" type="text" placeholder="যেমন: আসল SMS TrxID (ঐচ্ছিক)" /></label>
+            <label class="field">বিবরণ / রেফারেন্স<input id="paMobNote" type="text" placeholder="যেমন: হোস্টিং বিল / মোবাইল রিচার্জ" /></label>
+          </div>
           <div id="paMobMsg" class="small" style="color:var(--brand);font-weight:700;margin:8px 0;"></div>
           <div class="row-actions">
             <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.submitMobilePay()">📱 মোবাইল পেমেন্ট সম্পন্ন করুন</button>
@@ -565,7 +586,6 @@
                 <div class="small muted">পরিমাণ: <strong>$${lastWirelessQr.amountUsd} (৳${lastWirelessQr.amountBdt})</strong></div>
                 <div class="row-actions" style="margin-top:8px;gap:6px;">
                   <button class="btn btn-outline btn-sm" type="button" onclick="OmniPayAccount.copyWirelessLink()">🔗 পে-লিংক কপি</button>
-                  <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.payWirelessToken('${esc(lastWirelessQr.pinCode)}')">⚡ ১-ক্লিক টেস্ট পে</button>
                 </div>
               </div>
             </div>
@@ -626,10 +646,14 @@
             </label>
             <label class="field">পরিমাণ ($ USD)<input id="paDepAmount" type="number" value="25" min="1" /></label>
           </div>
-          <label class="field" style="margin-top:8px;">TrxID / টোকেন রেফারেন্স (কাঁচা কার্ড নম্বর নয়)<input id="paDepRef" type="text" placeholder="যেমন: BKASH-9X21K বা tok_visa_4242" /></label>
+          <div class="item-row" style="margin-top:8px;justify-content:space-between;flex-wrap:wrap;gap:6px;background:rgba(226,19,110,0.08);border-color:rgba(226,19,110,0.35);">
+            <span class="small">💗 অফিসিয়াল ভেরিফায়েড বিকাশ/নগদ নম্বর: <strong>01773860372</strong></span>
+            <button class="btn btn-bkash btn-sm" type="button" onclick="copyOwnerBkash()">📋 কপি করুন</button>
+          </div>
+          <label class="field" style="margin-top:8px;">আসল TrxID / ব্যাংক ডিপোজিট স্লিপ নম্বর (বাধ্যতামূলক • কমপক্ষে ৬ অক্ষর)<input id="paDepRef" type="text" placeholder="বিকাশ/নগদ SMS বা ব্যাংক রেফারেন্স লিখুন" /></label>
           <div id="paDepMsg" class="small" style="color:var(--brand);font-weight:700;margin:8px 0;"></div>
           <div class="row-actions">
-            <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.submitDeposit()">💰 ওয়ালেট ডিপোজিট</button>
+            <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.submitDeposit()">💰 ভেরিফায়েড ডিপোজিট জমা দিন</button>
             <button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('hdrCardPayBtn')?.click()">💳 3D কার্ড গেটওয়ে</button>
             <button class="btn btn-bkash btn-sm" type="button" onclick="openBkashModal('ওয়ালেট ডিপোজিট (বিকাশ)', 1000)">💗 বিকাশ মোডাল</button>
           </div>
@@ -709,15 +733,73 @@
     `;
   }
 
+  function renderOwnerVerifySection() {
+    const deps = pendingQueue.pendingDeposits || [];
+    const pays = pendingQueue.pendingPayouts || [];
+    const isOwner = Boolean(payHistory.isOwner || accStatus.user?.role === "SUPER_ADMIN");
+    if (!isOwner) {
+      const myDeps = payHistory.bkashPayments || [];
+      return `
+        <div class="panel">
+          <h3>🧾 আপনার ডিপোজিট ও পেমেন্ট স্ট্যাটাস (${myDeps.length})</h3>
+          <p class="muted small">প্রতিটি ডিপোজিট আসল TrxID / ব্যাংক যাচাইয়ের পর আপনার ওয়ালেটে ক্রেডিট হয়। (ওনার লগইন করলে এখানে ১-ক্লিক অ্যাপ্রুভ কিউ দেখা যাবে।)</p>
+          ${myDeps.slice(0, 12).map((d) => `
+            <div class="item-row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <div><strong>৳${esc(d.amount_bdt)} • <code>${esc(d.trx_id)}</code></strong><div class="small muted">${esc(d.purpose)} • প্রেরক: ${esc(d.sender_number || "")}</div></div>
+              <span class="pill ${d.status === "APPROVED" ? "pill-green" : d.status === "REJECTED" ? "pill-red" : "pill-blue"}">${esc(d.status)}</span>
+            </div>
+          `).join("") || `<p class="small muted">কোনো ডিপোজিট রেকর্ড নেই।</p>`}
+        </div>
+      `;
+    }
+    return `
+      <div class="two-col">
+        <div class="panel">
+          <h3>👑 ওনার পেন্ডিং ডিপোজিট ভেরিফিকেশন (${deps.length})</h3>
+          <p class="muted small">আসল বিকাশ/নগদ SMS বা ব্যাংক স্টেটমেন্ট মিলিয়ে ১ ক্লিকে অ্যাপ্রুভ করুন — সাথে সাথেই ইউজারের D1 ওয়ালেটে ক্রেডিট হবে।</p>
+          ${deps.map((d) => `
+            <div class="item-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <div>
+                <strong>@${esc(d.username)} • ৳${esc(d.amount_bdt)} • <code>${esc(d.trx_id)}</code></strong>
+                <div class="small muted">${esc(d.purpose)} • প্রেরক: ${esc(d.sender_bkash)}</div>
+              </div>
+              <div class="row-actions" style="gap:5px;">
+                <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.verifyPendingItem('DEPOSIT','${esc(d.id)}','APPROVE')">✅ অ্যাপ্রুভ</button>
+                <button class="btn btn-danger btn-sm" type="button" onclick="OmniPayAccount.verifyPendingItem('DEPOSIT','${esc(d.id)}','REJECT')">❌ বাতিল</button>
+              </div>
+            </div>
+          `).join("") || `<p class="small muted" style="margin-top:8px;">🎉 কোনো পেন্ডিং ডিপোজিট বাকি নেই!</p>`}
+        </div>
+        <div class="panel">
+          <h3>🏦 পেন্ডিং উত্তোলন / ব্যাংক পেআউট সেটেলমেন্ট (${pays.length})</h3>
+          ${pays.map((p) => `
+            <div class="item-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <div>
+                <strong>@${esc(p.username)} • $${p.amountUsd} • ${esc(p.method)}</strong>
+                <div class="small muted">গন্তব্য: ${esc(p.destination)} • স্ট্যাটাস: ${esc(p.status)}</div>
+              </div>
+              <div class="row-actions" style="gap:5px;">
+                <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.verifyPendingItem('PAYOUT','${esc(p.id)}','APPROVE')">✅ সেটেলড</button>
+                <button class="btn btn-danger btn-sm" type="button" onclick="OmniPayAccount.verifyPendingItem('PAYOUT','${esc(p.id)}','REJECT')">❌ রিজেক্ট</button>
+              </div>
+            </div>
+          `).join("") || `<p class="small muted" style="margin-top:8px;">🎉 কোনো পেন্ডিং পেআউট বাকি নেই!</p>`}
+        </div>
+      </div>
+    `;
+  }
+
   function renderSection() {
     const rootEl = $("paymentAccountRoot");
     if (!rootEl) return;
+    const pendCount = (pendingQueue.pendingDeposits?.length || 0) + (pendingQueue.pendingPayouts?.length || 0);
     const tabs = [
       ["send-money", "💸 সেন্ড মানি (P2P)"],
       ["mobile", "📱 মোবাইল ব্যাংকিং (MFS)"],
       ["banking", "🏦 ব্যাংকিং (NPSB/BEFTN/SWIFT)"],
       ["wireless", "📡 ওয়্যারলেস (NFC/QR/Beam)"],
       ["cards", "💳 কার্ড, ডিপোজিট ও উত্তোলন"],
+      ["verify", `✅ ভেরিফিকেশন কিউ${pendCount ? ` (${pendCount})` : ""}`],
       ["accounts", "👤 অ্যাকাউন্ট বাইন্ডিং"],
       ["ledger", "📒 লেজার ও CSV"]
     ];
@@ -726,6 +808,7 @@
     else if (activeSection === "banking") body = renderBankingSection();
     else if (activeSection === "wireless") body = renderWirelessSection();
     else if (activeSection === "cards" || activeSection === "payments") body = renderCardsAndWalletSection();
+    else if (activeSection === "verify") body = renderOwnerVerifySection();
     else if (activeSection === "accounts") body = renderAccountsSection();
     else if (activeSection === "ledger") body = renderLedgerSection();
     else body = renderSendMoneySection();
@@ -795,6 +878,7 @@
     copyWirelessLink,
     submitDeposit,
     submitWithdraw,
+    verifyPendingItem,
     bindProviderQuick,
     exportStatementCsv
   };

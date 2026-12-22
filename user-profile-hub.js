@@ -245,7 +245,7 @@
       emailNotifications: Boolean($("profSetEmailNotif")?.checked),
       orderAlerts: Boolean($("profSetOrderAlerts")?.checked),
       socialAlerts: Boolean($("profSetSocialAlerts")?.checked),
-      twoFactorEmailOtp: Boolean($("profSet2fa")?.checked),
+      twoFactorEmailOtp: false,
       currencyPref: $("profSetCurrency")?.value || "BDT",
       autoWithdrawUsd: Number($("profSetAutoWithdraw")?.value || 50)
     };
@@ -735,7 +735,6 @@
             <label class="toggle-chip"><input id="profSetEmailNotif" type="checkbox" ${s.emailNotifications !== false ? "checked" : ""} /> 📧 ইমেইল অ্যালার্ট</label>
             <label class="toggle-chip"><input id="profSetOrderAlerts" type="checkbox" ${s.orderAlerts !== false ? "checked" : ""} /> 🛡️ অর্ডার ও এসক্রো অ্যালার্ট</label>
             <label class="toggle-chip"><input id="profSetSocialAlerts" type="checkbox" ${s.socialAlerts !== false ? "checked" : ""} /> 🔔 সোশ্যাল লাইক/কমেন্ট</label>
-            <label class="toggle-chip"><input id="profSet2fa" type="checkbox" ${s.twoFactorEmailOtp !== false ? "checked" : ""} /> 🔐 Email 2FA সুরক্ষা</label>
           </div>
           <button class="btn btn-brand btn-sm" type="button" onclick="OmniProfileHub.saveFullSettings()">💾 সব সেটিংস সেভ করুন (Cloudflare D1)</button>
         </div>

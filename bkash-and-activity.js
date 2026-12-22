@@ -213,22 +213,11 @@
     syncBkashNumberDisplays();
     if ($("bkPurposeInput")) $("bkPurposeInput").value = purpose;
     if ($("bkAmountInput")) $("bkAmountInput").value = String(amountBdt);
-    if ($("bkSenderInput") && !$("bkSenderInput").value) $("bkSenderInput").value = "017";
+    if ($("bkSenderInput") && !$("bkSenderInput").value) $("bkSenderInput").value = "";
     if ($("bkTrxInput")) $("bkTrxInput").value = "";
-    if ($("bkOtpSimInput")) $("bkOtpSimInput").value = "";
     if ($("bkStatusMsg")) $("bkStatusMsg").textContent = "";
     $("bkashPayModal")?.classList.remove("hidden");
     if (root.OmniSoundFX) root.OmniSoundFX.notify();
-  };
-
-  root.generateDemoBkashTrx = function () {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let code = "BH";
-    for (let i = 0; i < 8; i++) code += chars[Math.floor(Math.random() * chars.length)];
-    if ($("bkTrxInput")) $("bkTrxInput").value = code;
-    if ($("bkOtpSimInput")) $("bkOtpSimInput").value = String(Math.floor(100000 + Math.random() * 900000));
-    if ($("bkSenderInput") && $("bkSenderInput").value.length < 11) $("bkSenderInput").value = "01712345678";
-    toast(`⚡ ইমুলেশন ডেমো TrxID ও OTP তৈরি: ${code}`);
   };
 
   root.submitBkashPayment = async function () {
@@ -236,7 +225,6 @@
     const trxId = ($("bkTrxInput")?.value || "").trim().toUpperCase();
     const amountBdt = Math.max(10, Number($("bkAmountInput")?.value) || 0);
     const purpose = ($("bkPurposeInput")?.value || "হোস্টিং / মার্কেটপ্লেস পেমেন্ট").trim();
-    const otp = ($("bkOtpSimInput")?.value || "").trim();
 
     if (!/^01[3-9]\d{8}$/.test(sender)) {
       if (root.OmniSoundFX) root.OmniSoundFX.error();
@@ -244,10 +232,7 @@
     }
     if (trxId.length < 6) {
       if (root.OmniSoundFX) root.OmniSoundFX.error();
-      return ($("bkStatusMsg").textContent = "⚠️ সঠিক বিকাশ TrxID দিন (অথবা '⚡ ডেমো TrxID বানাও' চাপুন)।");
-    }
-    if (otp && !/^\d{6}$/.test(otp)) {
-      return ($("bkStatusMsg").textContent = "⚠️ ৬ ডিজিটের ভেরিফিকেশন OTP দিন।");
+      return ($("bkStatusMsg").textContent = "⚠️ বিকাশ SMS থেকে প্রাপ্ত আসল TrxID লিখুন (কমপক্ষে ৬ অক্ষর)।");
     }
 
     const txs = loadBkashTxs();

@@ -579,9 +579,6 @@
     });
     $("uhSaveSettingsBtn")?.addEventListener("click", saveUnifiedSettings);
     $("uhSubmitPayBtn")?.addEventListener("click", submitUnifiedBkashPayment);
-    $("uhGenTrxBtn")?.addEventListener("click", () => {
-      if ($("uhPayTrx")) $("uhPayTrx").value = "UHB" + Math.random().toString(36).slice(2, 9).toUpperCase();
-    });
     $("uhExportAllBtn")?.addEventListener("click", exportUnifiedSnapshot);
     $("uhSyncNowBtn")?.addEventListener("click", () => {
       syncUnifiedHub();

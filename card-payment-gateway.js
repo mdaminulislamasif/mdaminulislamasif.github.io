@@ -98,22 +98,6 @@
     updateCardPreview();
   }
 
-  function fillSandboxTestCard(brand = "VISA") {
-    // Official industry-standard public Stripe/SSLCommerz test card numbers (valid Luhn, non-real)
-    const testNums = {
-      VISA: "4242424242424242",
-      MASTERCARD: "5555555555554444",
-      AMEX: "378282246310005"
-    };
-    selectedBrand = brand;
-    if ($("ucCardNumberInput")) $("ucCardNumberInput").value = formatCardDisplay(testNums[brand] || testNums.VISA);
-    if ($("ucCardHolderInput")) $("ucCardHolderInput").value = (root.state?.user?.fullName || "ASIF AHMED").toUpperCase();
-    if ($("ucCardExpInput")) $("ucCardExpInput").value = "12/29";
-    if ($("ucCardCvvInput")) $("ucCardCvvInput").value = brand === "AMEX" ? "1234" : "424";
-    updateCardPreview();
-    toast(`🧪 অফিশিয়াল ${brand} টেস্ট কার্ড নম্বর বসানো হয়েছে!`);
-  }
-
   function openModal(purpose = "মার্কেটপ্লেস অর্ডার / সার্ভিস পেমেন্ট", amountUsd = 25, defaultBrand = "VISA", defaultType = "DEBIT") {
     selectedBrand = defaultBrand;
     selectedCardType = defaultType;
@@ -143,7 +127,7 @@
     const btn = $("ucSubmitBtn");
 
     if (!luhnCheck(rawDigits)) {
-      if (msgEl) msgEl.textContent = "⚠️ সঠিক ১৬ ডিজিটের Visa / MasterCard / Debit / Credit কার্ড নম্বর দিন (অথবা টেস্ট কার্ড বাটন চাপুন)।";
+      if (msgEl) msgEl.textContent = "⚠️ সঠিক ১৬ ডিজিটের Visa / MasterCard / Debit / Credit কার্ড নম্বর দিন।";
       return toast("⚠️ সঠিক কার্ড নম্বর দিন।");
     }
     const expMatch = expRaw.match(/^(\d{2})\/(\d{2})$/);
@@ -243,7 +227,6 @@
   root.OmniCardPay = {
     open: openModal,
     pickPreset,
-    fillTestCard: fillSandboxTestCard,
     submit: submitCardCheckout,
     refresh: loadRecentCardPayments
   };

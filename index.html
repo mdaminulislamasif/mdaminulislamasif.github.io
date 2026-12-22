@@ -59,9 +59,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./themes.css?v=46.0.0" />
-  <link rel="stylesheet" href="./styles.css?v=46.0.0" />
-  <link rel="stylesheet" href="./antigravity-motion.css?v=46.0.0" />
+  <link rel="stylesheet" href="./themes.css?v=47.0.0" />
+  <link rel="stylesheet" href="./styles.css?v=47.0.0" />
+  <link rel="stylesheet" href="./antigravity-motion.css?v=47.0.0" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -681,9 +681,9 @@
                 </div>
               </button>
               <button class="cat-card" type="button"
-                onclick="setGigCategory('Python & Bots'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
-                <img src="./assets/images/gig-bot.jpg" alt="পাইথন ও বট" loading="lazy" decoding="async" />
-                <div class="cat-card-body"><strong>🐍 পাইথন ও বট</strong><span>ডিসকর্ড, টেলিগ্রাম ও অটোমেশন</span></div>
+                onclick="setGigCategory('Python & Automation'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
+                <img src="./assets/images/gig-bot.jpg" alt="পাইথন ও অটোমেশন" loading="lazy" decoding="async" />
+                <div class="cat-card-body"><strong>🐍 পাইথন ও অটোমেশন</strong><span>স্ক্রিপ্ট, API ও ক্লাউড ওয়ার্কফ্লো</span></div>
               </button>
               <button class="cat-card" type="button"
                 onclick="setGigCategory('Web Development'); document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});">
@@ -1979,11 +1979,8 @@
 
               <div class="field-grid-2" style="gap:8px;margin-bottom:10px;">
                 <label class="field">প্রেরকের বিকাশ (বাউন্ড)<input id="uhPaySender" type="text" maxlength="11" placeholder="017XXXXXXXX" /></label>
-                <label class="field">বিকাশ TrxID
-                  <div class="row-actions" style="gap:4px;">
-                    <input id="uhPayTrx" type="text" style="flex:1;min-width:0;" placeholder="TrxID" />
-                    <button id="uhGenTrxBtn" class="btn btn-outline btn-sm" type="button" title="অটো TrxID">⚡</button>
-                  </div>
+                <label class="field">বিকাশ TrxID (আসল SMS থেকে দিন)
+                  <input id="uhPayTrx" type="text" placeholder="আসল TrxID লিখুন" />
                 </label>
               </div>
               <button id="uhSubmitPayBtn" class="btn btn-bkash" style="width:100%;" type="button">💗 ইউনিফায়েড বিকাশ পেমেন্ট কনফার্ম করো</button>
@@ -2965,18 +2962,18 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div><!-- /ownerSuperHostingInner -->
         </section>
 
-        <!-- ==================== ট্যাব ৮: অ্যাডমিন কমান্ড, অ্যান্টি-চিট ও বট রিমুভ ==================== -->
+        <!-- ==================== ট্যাব ৮: অ্যাডমিন কমান্ড ও সিকিউরিটি শিল্ড ==================== -->
         <section id="tab-server" class="tab-panel">
-          <div class="easy-tip-bar">💡 অ্যাডমিন কন্ট্রোল: ১) লাল 'সব বট রিমুভ' বাটনে সব বট সাফ হবে → ২) নিচে ইউজার KYC
+          <div class="easy-tip-bar">💡 অ্যাডমিন কন্ট্রোল: ১) 'স্প্যাম ও রিস্ক ক্লিন' বাটনে সন্দেহজনক অ্যাকাউন্ট সাফ হবে → ২) নিচে ইউজার KYC
             অ্যাপ্রুভ বা সাসপেন্ড করো → ৩) যেকোনো গিগ, জব, কুপন ও ব্যাকআপ ১ ক্লিকে নিয়ন্ত্রণ করো।</div>
           <div class="page-head">
             <div>
-              <h1>🤖 অ্যাডমিন কমান্ড, হ্যান্ডশেক ও বট রিমুভ সেন্টার</h1>
-              <p>ইউজার, বট, হ্যান্ডশেক, কুপন, অ্যানালিটিক্স, ডিসপিউট ও ব্যাকআপ রিস্টোর—সবকিছুর ১০০% কন্ট্রোল।</p>
+              <h1>🛡️ অ্যাডমিন কমান্ড, হ্যান্ডশেক ও সিকিউরিটি সেন্টার</h1>
+              <p>ইউজার, হ্যান্ডশেক, কুপন, অ্যানালিটিক্স, ডিসপিউট ও ব্যাকআপ রিস্টোর—সবকিছুর ১০০% কন্ট্রোল।</p>
             </div>
             <div class="row-actions">
               <button id="reHandshakeBtn" class="btn btn-primary">🔒 হ্যান্ডশেক চেক</button>
-              <button id="purgeBotsBtn" class="btn btn-danger">🤖 সব বট রিমুভ (১-ক্লিক)</button>
+              <button id="purgeBotsBtn" class="btn btn-danger">🧹 স্প্যাম ও রিস্ক ক্লিন (১-ক্লিক)</button>
               <button id="createBackupBtn" class="btn btn-brand">💾 ব্যাকআপ সেভ করো</button>
             </div>
           </div>
@@ -2985,7 +2982,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
             <div class="kpi-card">
               <div class="kpi-label">সার্ভার ও হ্যান্ডশেক</div>
               <div id="srvStatusVal" class="kpi-value">অনলাইন</div>
-              <div id="srvPortFoot" class="kpi-foot">🐙 GitHub Server Only • v7.5</div>
+              <div id="srvPortFoot" class="kpi-foot">🐙 Cloudflare + GitHub • v47.0</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">ভেরিফায়েড হ্যান্ডশেক</div>
@@ -2993,9 +2990,9 @@ const site = "mdaminulislamasif.github.io";</textarea>
               <div id="srvSessionsFoot" class="kpi-foot">০ সক্রিয় সেশন</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">বট শনাক্ত ও ব্লক</div>
+              <div class="kpi-label">সন্দেহজনক রিকোয়েস্ট ব্লক</div>
               <div id="srvBotsVal" class="kpi-value">0</div>
-              <div id="srvRateFoot" class="kpi-foot">অ্যান্টি-চিট চালু</div>
+              <div id="srvRateFoot" class="kpi-foot">সিকিউরিটি শিল্ড চালু</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">মোট বিক্রি (GMV)</div>
@@ -4758,13 +4755,11 @@ const site = "mdaminulislamasif.github.io";</textarea>
 
           <div class="row-actions" style="gap:6px;flex-wrap:wrap;margin-bottom:10px;">
             <span id="ucLuhnBadge" class="pill pill-outline">🔒 PCI-DSS টোকেনাইজড</span>
-            <button class="btn btn-outline btn-sm" type="button" onclick="OmniCardPay.fillTestCard('VISA')">🧪 Visa টেস্ট</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="OmniCardPay.fillTestCard('MASTERCARD')">🧪 MasterCard টেস্ট</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="OmniCardPay.fillTestCard('AMEX')">🧪 Amex টেস্ট</button>
+            <span class="pill pill-blue">✅ রিয়েল Luhn যাচাই • কোনো 2FA বাধা নেই</span>
           </div>
 
           <div class="small muted" style="line-height:1.55;">
-            🛡️ <strong>নিরাপত্তা গ্যারান্টি:</strong> আপনার আসল ১৬-ডিজিট কার্ড নম্বর বা CVV কখনোই সার্ভারে বা ডাটাবেজে সেভ হয় না—ব্রাউজারেই টোকেনাইজ হয়ে শুধু শেষ ৪ ডিজিট ও ব্যালেন্সড D1 রসিদ সেভ হয়।
+            🛡️ <strong>নিরাপত্তা গ্যারান্টি:</strong> আপনার আসল ১৬-ডিজিট কার্ড নম্বর বা CVV কখনোই সার্ভারে বা ডাটাবেজে সেভ হয় না—ব্রাউজারেই টোকেনাইজ হয়ে শুধু শেষ ৪ ডিজিট ও ভেরিফায়েড D1 পেমেন্ট রিকোয়েস্ট সংরক্ষিত হয়।
           </div>
         </div>
 
@@ -4781,7 +4776,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
             <label class="field">পরিমাণ (USD $)<input id="ucAmountUsdInput" type="number" value="25" min="1" /></label>
           </div>
           <label class="field">কার্ড নম্বর (Visa / MasterCard / Amex / UnionPay)
-            <input id="ucCardNumberInput" type="text" maxlength="19" autocomplete="off" placeholder="4242 4242 4242 4242" class="mono" />
+            <input id="ucCardNumberInput" type="text" maxlength="19" autocomplete="off" placeholder="XXXX XXXX XXXX XXXX" class="mono" />
           </label>
           <div class="field-grid-2">
             <label class="field">মেয়াদ (MM/YY)<input id="ucCardExpInput" type="text" maxlength="5" autocomplete="off" placeholder="12/29" class="mono" /></label>
@@ -4804,7 +4799,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
     </div>
   </div>
 
-  <!-- ==================== 💗 বিকাশ পেমেন্ট ও হোস্টিং চেকআউট ইমুলেটর মোডাল (01773860372) ==================== -->
+  <!-- ==================== 💗 বিকাশ অফিসিয়াল ভেরিফায়েড পেমেন্ট মোডাল (01773860372) ==================== -->
   <div id="bkashPayModal" class="modal hidden">
     <div class="modal-card bkash-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -4833,20 +4828,14 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <label class="field">পরিমাণ (৳ টাকা)<input id="bkAmountInput" type="number" value="499" min="10" /></label>
         <label class="field">তোমার বিকাশ নম্বর (১১ ডিজিট)<input id="bkSenderInput" type="text" placeholder="017XXXXXXXX"
             maxlength="11" /></label>
-        <label class="field">বিকাশ TrxID<input id="bkTrxInput" type="text" placeholder="যেমন BH94K7X2Q1" /></label>
+        <label class="field">আসল বিকাশ TrxID (SMS থেকে)<input id="bkTrxInput" type="text" placeholder="বিকাশ SMS-এর TrxID লিখুন" /></label>
       </div>
-      <label class="field">বিকাশ ভেরিফিকেশন কোড (ঐচ্ছিক)
-        <input id="bkOtpSimInput" type="text" placeholder="৬-ডিজিট ভেরিফিকেশন কোড (ঐচ্ছিক)" maxlength="6" />
-      </label>
+      <div class="small muted">ℹ️ কোনো টু-ফ্যাক্টর OTP লাগবে না — আসল TrxID সাবমিট করলে ওনার যাচাই করে আপনার ওয়ালেট/প্ল্যান সক্রিয় করবেন।</div>
       <p id="bkStatusMsg" class="small" style="color:#ff80b5;margin:0;font-weight:700;"></p>
 
-      <div class="row-actions" style="justify-content:space-between;margin-top:4px;">
-        <button class="btn btn-outline btn-sm" type="button" onclick="generateDemoBkashTrx()">🧾 নমুনা TrxID ফরম্যাট</button>
-        <div class="row-actions">
-          <button class="btn btn-ghost close-modal-btn" type="button">বাতিল</button>
-          <button class="btn btn-bkash" type="button" onclick="submitBkashPayment()">💗 বিকাশ পেমেন্ট কনফার্ম
-            করো</button>
-        </div>
+      <div class="row-actions" style="justify-content:flex-end;margin-top:4px;">
+        <button class="btn btn-ghost close-modal-btn" type="button">বাতিল</button>
+        <button class="btn btn-bkash" type="button" onclick="submitBkashPayment()">💗 বিকাশ পেমেন্ট সাবমিট করো</button>
       </div>
     </div>
   </div>
@@ -5771,56 +5760,56 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div id="shopifyCartItemsBox" class="sa-drawer-body" style="padding:14px;"></div>
   </aside>
 
-  <script defer src="./algorithms.js?v=46.0.0"></script>
-  <script defer src="./rules-guidelines.js?v=46.0.0"></script>
-  <script defer src="./github-cloud-engine.js?v=46.0.0"></script>
-  <script defer src="./app.js?v=46.0.0"></script>
-  <script defer src="./owner-profit-hub.js?v=46.0.0"></script>
-  <script defer src="./account-system.js?v=46.0.0"></script>
-  <script defer src="./ui-bars-and-settings.js?v=46.0.0"></script>
-  <script defer src="./fx-audio-and-permissions.js?v=46.0.0"></script>
-  <script defer src="./bkash-and-activity.js?v=46.0.0"></script>
-  <script defer src="./unified-hub.js?v=46.0.0"></script>
-  <script defer src="./sql-mysql-engine.js?v=46.0.0"></script>
-  <script defer src="./devsecops-tools.js?v=46.0.0"></script>
-  <script defer src="./wireshark-pro-tools.js?v=46.0.0"></script>
-  <script defer src="./forensics-hardening-tools.js?v=46.0.0"></script>
-  <script defer src="./master-auth-and-functions.js?v=46.0.0"></script>
-  <script defer src="./messaging-hub.js?v=46.0.0"></script>
-  <script defer src="./github-ecosystem-booster.js?v=46.0.0"></script>
-  <script defer src="./fiverr-catalog.js?v=46.0.0"></script>
-  <script defer src="./easy-ux.js?v=46.0.0"></script>
-  <script defer src="./ai-shield.js?v=46.0.0"></script>
-  <script defer src="./web-browser.js?v=46.0.0"></script>
-  <script defer src="./auto-res.js?v=46.0.0"></script>
-  <script defer src="./hermes-ai.js?v=46.0.0"></script>
-  <script defer src="./creator-academy-hub.js?v=46.0.0"></script>
-  <script defer src="./global-country-engine.js?v=46.0.0"></script>
-  <script defer src="./owner-full-control.js?v=46.0.0"></script>
-  <script defer src="./dns-center.js?v=46.0.0"></script>
-  <script defer src="./all-hubs-master.js?v=46.0.0"></script>
-  <script defer src="./gaming-arena-hud.js?v=46.0.0"></script>
-  <script defer src="./sliding-activity-engine.js?v=46.0.0"></script>
-  <script defer src="./pro-apps-suite.js?v=46.0.0"></script>
-  <script defer src="./oauth-providers-engine.js?v=46.0.0"></script>
-  <script defer src="./card-payment-gateway.js?v=46.0.0"></script>
-  <script defer src="./documents-and-ux.js?v=46.0.0"></script>
-  <script defer src="./i18n-language-fonts.js?v=46.0.0"></script>
-  <script defer src="./hermes-ai-advanced.js?v=46.0.0"></script>
-  <script defer src="./jarvis-power-book.js?v=46.0.0"></script>
-  <script defer src="./master-libraries-hub.js?v=46.0.0"></script>
-  <script defer src="./shopify-pro-engine.js?v=46.0.0"></script>
-  <script defer src="./antigravity-motion.js?v=46.0.0"></script>
-  <script defer src="./google-power-engine.js?v=46.0.0"></script>
-  <script defer src="./youtube-database-hub.js?v=46.0.0"></script>
-  <script defer src="./app-marketplace-ogb.js?v=46.0.0"></script>
-  <script defer src="./about-manual-privacy.js?v=46.0.0"></script>
-  <script defer src="./seller-buyer-finder.js?v=46.0.0"></script>
-  <script defer src="./payment-account-system.js?v=46.0.0"></script>
-  <script defer src="./engineering-suite-hub.js?v=46.0.0"></script>
-  <script defer src="./social-media-power.js?v=46.0.0"></script>
-  <script defer src="./user-profile-hub.js?v=46.0.0"></script>
-  <script defer src="./device-mode-engine.js?v=46.0.0"></script>
+  <script defer src="./algorithms.js?v=47.0.0"></script>
+  <script defer src="./rules-guidelines.js?v=47.0.0"></script>
+  <script defer src="./github-cloud-engine.js?v=47.0.0"></script>
+  <script defer src="./app.js?v=47.0.0"></script>
+  <script defer src="./owner-profit-hub.js?v=47.0.0"></script>
+  <script defer src="./account-system.js?v=47.0.0"></script>
+  <script defer src="./ui-bars-and-settings.js?v=47.0.0"></script>
+  <script defer src="./fx-audio-and-permissions.js?v=47.0.0"></script>
+  <script defer src="./bkash-and-activity.js?v=47.0.0"></script>
+  <script defer src="./unified-hub.js?v=47.0.0"></script>
+  <script defer src="./sql-mysql-engine.js?v=47.0.0"></script>
+  <script defer src="./devsecops-tools.js?v=47.0.0"></script>
+  <script defer src="./wireshark-pro-tools.js?v=47.0.0"></script>
+  <script defer src="./forensics-hardening-tools.js?v=47.0.0"></script>
+  <script defer src="./master-auth-and-functions.js?v=47.0.0"></script>
+  <script defer src="./messaging-hub.js?v=47.0.0"></script>
+  <script defer src="./github-ecosystem-booster.js?v=47.0.0"></script>
+  <script defer src="./fiverr-catalog.js?v=47.0.0"></script>
+  <script defer src="./easy-ux.js?v=47.0.0"></script>
+  <script defer src="./ai-shield.js?v=47.0.0"></script>
+  <script defer src="./web-browser.js?v=47.0.0"></script>
+  <script defer src="./auto-res.js?v=47.0.0"></script>
+  <script defer src="./hermes-ai.js?v=47.0.0"></script>
+  <script defer src="./creator-academy-hub.js?v=47.0.0"></script>
+  <script defer src="./global-country-engine.js?v=47.0.0"></script>
+  <script defer src="./owner-full-control.js?v=47.0.0"></script>
+  <script defer src="./dns-center.js?v=47.0.0"></script>
+  <script defer src="./all-hubs-master.js?v=47.0.0"></script>
+  <script defer src="./gaming-arena-hud.js?v=47.0.0"></script>
+  <script defer src="./sliding-activity-engine.js?v=47.0.0"></script>
+  <script defer src="./pro-apps-suite.js?v=47.0.0"></script>
+  <script defer src="./oauth-providers-engine.js?v=47.0.0"></script>
+  <script defer src="./card-payment-gateway.js?v=47.0.0"></script>
+  <script defer src="./documents-and-ux.js?v=47.0.0"></script>
+  <script defer src="./i18n-language-fonts.js?v=47.0.0"></script>
+  <script defer src="./hermes-ai-advanced.js?v=47.0.0"></script>
+  <script defer src="./jarvis-power-book.js?v=47.0.0"></script>
+  <script defer src="./master-libraries-hub.js?v=47.0.0"></script>
+  <script defer src="./shopify-pro-engine.js?v=47.0.0"></script>
+  <script defer src="./antigravity-motion.js?v=47.0.0"></script>
+  <script defer src="./google-power-engine.js?v=47.0.0"></script>
+  <script defer src="./youtube-database-hub.js?v=47.0.0"></script>
+  <script defer src="./app-marketplace-ogb.js?v=47.0.0"></script>
+  <script defer src="./about-manual-privacy.js?v=47.0.0"></script>
+  <script defer src="./seller-buyer-finder.js?v=47.0.0"></script>
+  <script defer src="./payment-account-system.js?v=47.0.0"></script>
+  <script defer src="./engineering-suite-hub.js?v=47.0.0"></script>
+  <script defer src="./social-media-power.js?v=47.0.0"></script>
+  <script defer src="./user-profile-hub.js?v=47.0.0"></script>
+  <script defer src="./device-mode-engine.js?v=47.0.0"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

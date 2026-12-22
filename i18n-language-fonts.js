@@ -261,12 +261,41 @@
     return localStorage.getItem(LANG_KEY) || "bn";
   }
 
-  function toggleHeaderNavBox() {
+  function positionHeaderNavBox() {
+    const menu = $("headerNavBoxMenu");
+    const btn = $("headerNavBoxBtn");
+    if (!menu || !btn || menu.classList.contains("hidden")) return;
+    const rect = btn.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const menuW = Math.min(380, vw - 20);
+    const left = Math.max(10, Math.min(rect.left, vw - menuW - 10));
+    const top = Math.max(10, Math.min(rect.bottom + 8, vh - 180));
+    menu.style.left = `${Math.round(left)}px`;
+    menu.style.top = `${Math.round(top)}px`;
+  }
+
+  function openHeaderNavBox() {
     const menu = $("headerNavBoxMenu");
     const btn = $("headerNavBoxBtn");
     if (!menu) return;
-    const open = menu.classList.toggle("hidden") === false;
-    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    menu.classList.remove("hidden");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    positionHeaderNavBox();
+  }
+
+  function toggleHeaderNavBox(ev) {
+    if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+    const menu = $("headerNavBoxMenu");
+    const btn = $("headerNavBoxBtn");
+    if (!menu) return;
+    const willOpen = menu.classList.contains("hidden");
+    if (willOpen) {
+      openHeaderNavBox();
+    } else {
+      closeHeaderNavBox();
+    }
+    if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
   }
 
   function closeHeaderNavBox() {
@@ -276,6 +305,7 @@
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
+  root.openHeaderNavBox = openHeaderNavBox;
   root.toggleHeaderNavBox = toggleHeaderNavBox;
   root.closeHeaderNavBox = closeHeaderNavBox;
 
@@ -286,12 +316,20 @@
     $("qsFontFamilySelect")?.addEventListener("change", (e) => setFontPreset(e.target.value));
 
     document.addEventListener("click", (e) => {
-      const wrap = $("headerNavBoxWrap");
       const menu = $("headerNavBoxMenu");
-      if (wrap && menu && !menu.classList.contains("hidden") && !wrap.contains(e.target)) {
+      const btn = $("headerNavBoxBtn");
+      if (!menu || menu.classList.contains("hidden")) return;
+      if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
         closeHeaderNavBox();
       }
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeHeaderNavBox();
+    });
+
+    window.addEventListener("resize", positionHeaderNavBox, { passive: true });
+    window.addEventListener("scroll", positionHeaderNavBox, { passive: true });
 
     setFontPreset(savedFont, true);
     setLanguage("bn", true);

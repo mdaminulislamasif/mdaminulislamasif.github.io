@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "37.0.0",
-  "releaseTag": "v37.0-zero-to-infinity-auto-resolution-fluid-display-engine",
+  "version": "37.1.0",
+  "releaseTag": "v37.1-header-menu-box-portal-fix-all-viewports",
   "releaseDate": "2026-12-22",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

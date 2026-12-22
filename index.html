@@ -462,30 +462,11 @@
               <span class="site-logo-text">অমনিওয়ার্ক <em>এরিনা</em></span>
             </a>
             <nav class="site-nav nav-box-wrap" id="headerNavBoxWrap" aria-label="মূল নেভিগেশন">
-              <button id="headerNavBoxBtn" class="btn btn-outline btn-sm nav-box-trigger" type="button" aria-expanded="false" aria-controls="headerNavBoxMenu" onclick="toggleHeaderNavBox()">
+              <button id="headerNavBoxBtn" class="btn btn-outline btn-sm nav-box-trigger" type="button" aria-expanded="false" aria-controls="headerNavBoxMenu" onclick="toggleHeaderNavBox(event)">
                 <span>📦 মেনু বক্স</span>
-                <span class="pill pill-green" style="font-size:10px;padding:1px 6px;">৮</span>
-                <span style="font-size:11px;opacity:0.75;">▾</span>
+                <span class="pill pill-green" style="font-size:10px;padding:1px 6px;">১২</span>
+                <span id="headerNavBoxCaret" style="font-size:11px;opacity:0.8;transition:transform 0.18s ease;">▾</span>
               </button>
-              <div id="headerNavBoxMenu" class="nav-box-menu hidden" role="menu">
-                <div class="nav-box-head">
-                  <strong>🧭 দ্রুত নেভিগেশন বক্স</strong>
-                  <button class="btn btn-ghost btn-sm" type="button" style="padding:2px 7px;" onclick="closeHeaderNavBox()">✕</button>
-                </div>
-                <div class="nav-box-grid">
-                  <button class="nav-link active" type="button" data-nav-tab="explore" onclick="closeHeaderNavBox();switchTab('explore')">🏠 মার্কেটপ্লেস</button>
-                  <button class="nav-link" type="button" data-nav-tab="shopify-store" onclick="closeHeaderNavBox();switchTab('shopify-store')">🛒 স্টোর</button>
-                  <button id="navShopCartBtn" class="nav-link" type="button" onclick="closeHeaderNavBox();OmniShopifyPro.openCartDrawer()" title="শপিং কার্ট খুলুন">🛍️ কার্ট <span id="navShopCartCount" class="pill pill-green" style="font-size:10px;padding:1px 6px;margin-left:3px;">0</span></button>
-                  <button class="nav-link" type="button" data-nav-tab="jobs" onclick="closeHeaderNavBox();switchTab('jobs')">⚔️ জব বোর্ড</button>
-                  <button class="nav-link" type="button" data-nav-tab="messages" onclick="closeHeaderNavBox();switchTab('messages')">💬 মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
-                  <button class="nav-link" type="button" data-nav-tab="escrow" onclick="closeHeaderNavBox();switchTab('escrow')">🛡️ অর্ডার ও এসক্রো</button>
-                  <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
-                  <button class="nav-link" type="button" data-nav-tab="finder" onclick="closeHeaderNavBox();switchTab('finder')">🎯 সেলার/বায়ার ফাইন্ডার</button>
-                  <button class="nav-link" type="button" data-nav-tab="payment-account" onclick="closeHeaderNavBox();switchTab('payment-account')">💳 পেমেন্ট ও অ্যাকাউন্ট</button>
-                  <button class="nav-link" type="button" data-nav-tab="emu-sim-perm" onclick="closeHeaderNavBox();switchTab('emu-sim-perm')">📱 ইমুলেটর ও পারমিশন</button>
-                  <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
-                </div>
-              </div>
             </nav>
           </div>
 
@@ -5748,6 +5729,32 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <button class="btn btn-ghost btn-sm" type="button" onclick="OmniAppMarketplace.closeAppDetail()">✕</button>
       </div>
       <div id="wsAppDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ইউনিফাইড হেডার মেনু বক্স পোর্টাল পপআপ (v37.1 — Zero Clipping) ==================== -->
+  <div id="headerNavBoxMenu" class="nav-box-menu hidden" role="menu" aria-label="দ্রুত নেভিগেশন মেনু বক্স">
+    <div class="nav-box-head">
+      <strong>🧭 দ্রুত নেভিগেশন মেনু বক্স (১২)</strong>
+      <button class="btn btn-ghost btn-sm" type="button" style="padding:2px 8px;" onclick="closeHeaderNavBox()" title="বন্ধ করুন">✕</button>
+    </div>
+    <div class="nav-box-grid">
+      <button class="nav-link active" type="button" data-nav-tab="explore" onclick="closeHeaderNavBox();switchTab('explore')">🏠 মার্কেটপ্লেস</button>
+      <button class="nav-link" type="button" data-nav-tab="shopify-store" onclick="closeHeaderNavBox();switchTab('shopify-store')">🛒 স্টোর</button>
+      <button id="navShopCartBtn" class="nav-link" type="button" onclick="closeHeaderNavBox();OmniShopifyPro.openCartDrawer()" title="শপিং কার্ট খুলুন">🛍️ কার্ট <span id="navShopCartCount" class="pill pill-green" style="font-size:10px;padding:1px 6px;margin-left:3px;">0</span></button>
+      <button class="nav-link" type="button" data-nav-tab="jobs" onclick="closeHeaderNavBox();switchTab('jobs')">⚔️ জব বোর্ড</button>
+      <button class="nav-link" type="button" data-nav-tab="messages" onclick="closeHeaderNavBox();switchTab('messages')">💬 মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
+      <button class="nav-link" type="button" data-nav-tab="escrow" onclick="closeHeaderNavBox();switchTab('escrow')">🛡️ অর্ডার ও এসক্রো</button>
+      <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
+      <button class="nav-link" type="button" data-nav-tab="finder" onclick="closeHeaderNavBox();switchTab('finder')">🎯 সেলার/বায়ার ফাইন্ডার</button>
+      <button class="nav-link" type="button" data-nav-tab="payment-account" onclick="closeHeaderNavBox();switchTab('payment-account')">💳 পেমেন্ট ও অ্যাকাউন্ট</button>
+      <button class="nav-link" type="button" data-nav-tab="emu-sim-perm" onclick="closeHeaderNavBox();switchTab('emu-sim-perm')">📱 ইমুলেটর ও পারমিশন</button>
+      <button class="nav-link" type="button" data-nav-tab="jarvis-powerbook" onclick="closeHeaderNavBox();switchTab('jarvis-powerbook')">🤖 JARVIS AI বক্স</button>
+      <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border,rgba(148,163,184,0.18));">
+      <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('about-legal')">ℹ️ অ্যাবাউট ও ম্যানুয়াল</button>
+      <button class="btn btn-brand btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('app-marketplace')">🧩 ওয়ার্কস্পেস অ্যাপস</button>
     </div>
   </div>
 

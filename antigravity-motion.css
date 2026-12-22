@@ -308,10 +308,19 @@ body:not(.ag-motion-off) .tab-panel.active {
   background: rgba(16, 185, 129, 0.14);
 }
 
-/* 10. 0px -> INFINITY (∞) Fluid Auto-Match Responsive Display System (v37.0) */
+/* 10. 0px -> INFINITY (∞) DPI-Aware Auto-Zoom & Zero-Hidden-Button System (v38.1) */
+:root {
+  --omni-auto-zoom: 1;
+  --omni-dpi-scale: 1;
+  --omni-dpi: 96;
+  --omni-dpr: 1;
+}
+
 html {
-  font-size: clamp(12px, calc(13.5px + 0.18vw), 22px);
+  font-size: calc(clamp(12px, calc(13.5px + 0.16vw), 20px) * var(--omni-dpi-scale, 1));
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -319,21 +328,20 @@ body {
   overflow-x: clip;
 }
 
+/* Native browser auto zoom-in / zoom-out driven by live resolution + DPI */
+.app-shell {
+  zoom: var(--omni-auto-zoom, 1);
+  min-height: 100vh;
+}
+
 img, video, iframe, canvas, svg {
   max-width: 100%;
 }
 
-/* 0px – 359px: Ultra-small screens / Smartwatches / Micro windows */
+/* 0px – 359px: Ultra-small screens — compact padding, ZERO hidden buttons! */
 body.omni-tier-xs .header-inner {
-  padding: 6px 8px !important;
-  gap: 4px !important;
-}
-
-body.omni-tier-xs .site-logo-text,
-body.omni-tier-xs .header-search,
-body.omni-tier-xs #globalFontSelect,
-body.omni-tier-xs #globalCountrySelect {
-  display: none !important;
+  padding: 5px 6px !important;
+  gap: 5px !important;
 }
 
 body.omni-tier-xs .panel,
@@ -341,7 +349,7 @@ body.omni-tier-xs .stat-card {
   padding: 10px !important;
 }
 
-/* 0px – 640px: Automatic Smartphone Ergonomics */
+/* 0px – 640px: Automatic Smartphone Ergonomics — ALL buttons visible & tappable */
 body.omni-view-mobile .sidebar {
   position: fixed;
   transform: translateX(-110%);
@@ -357,12 +365,8 @@ body.omni-view-mobile .stats-grid {
   grid-template-columns: 1fr !important;
 }
 
-body.omni-view-mobile .header-search {
-  display: none;
-}
-
 body.omni-view-mobile .main-area {
-  padding-bottom: 74px;
+  padding-bottom: 78px;
 }
 
 /* 641px – 1080px: Automatic Tablet & Foldable Ergonomics */
@@ -533,16 +537,60 @@ body.omni-view-tablet .two-col {
   border-radius: 16px;
 }
 
-@media (max-width: 720px) {
+/* Zero Hidden Buttons on Phones & Tablets: clean adaptive multi-row wrap */
+@media (max-width: 1080px) {
+  .site-header.topbar {
+    height: auto !important;
+    min-height: 54px !important;
+    padding: 7px 10px !important;
+  }
+  .header-inner {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .header-left {
+    flex: 1 1 auto !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .header-right {
+    flex: 1 1 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+  }
+  .header-search.search-shell {
+    display: flex !important;
+    flex: 1 1 140px !important;
+    width: auto !important;
+    min-width: 120px !important;
+    max-width: 100% !important;
+    height: 32px !important;
+  }
   .header-right .btn-primary,
-  .header-right .btn-bkash {
-    display: none;
+  .header-right .btn-bkash,
+  .header-right .btn-brand,
+  .header-right .hdr-icon-btn,
+  .lang-pill-select {
+    display: inline-flex !important;
+    visibility: visible !important;
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+    min-height: 31px;
   }
   .lang-pill-select {
-    max-width: 96px;
-    padding: 5px 6px !important;
-    font-size: 11px !important;
+    max-width: 108px;
   }
+}
+
+/* Ensure Web Browser controls & action bars are 100% visible on mobile */
+.browser-navbar,
+.browser-tabbar,
+.browser-bookmarks,
+.row-actions,
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 /* 12. Respect OS Reduced Motion Preference */

@@ -44,8 +44,9 @@
       btnH = 42; btnHSm = 36; btnFs = 14.5; btnFsSm = 13.2; btnPx = 18; btnPxSm = 13; uiGap = 10;
     }
 
-    doc.dataset.resTier = tier;
+    doc.dataset.ctrlTier = tier;
     doc.style.setProperty("--app-dpr", String(dpr));
+    doc.style.setProperty("--app-dpi", String(Math.round(96 * dpr)));
     doc.style.setProperty("--btn-h", `${btnH}px`);
     doc.style.setProperty("--btn-h-sm", `${btnHSm}px`);
     doc.style.setProperty("--btn-fs", `${btnFs}px`);
@@ -53,6 +54,9 @@
     doc.style.setProperty("--btn-px", `${btnPx}px`);
     doc.style.setProperty("--btn-px-sm", `${btnPxSm}px`);
     doc.style.setProperty("--ctrl-gap", `${uiGap}px`);
+    if (root.OmniAutoResolution && typeof root.OmniAutoResolution.sync === "function") {
+      root.OmniAutoResolution.sync();
+    }
 
     // Ensure crisp SVG vector precision everywhere
     document.querySelectorAll("svg").forEach((svg) => {

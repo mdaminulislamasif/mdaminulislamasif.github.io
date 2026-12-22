@@ -936,8 +936,7 @@ html, body {
   }
   .sidebar.open { left: 0; }
   .mobile-menu-btn { display: inline-flex !important; flex-shrink: 0; }
-  .topbar .search-shell, #openCmdBtn, #handshakeBadge { display: none !important; }
-  .topbar > div:first-child { flex: 0 0 auto !important; }
+  .topbar > div:first-child { flex: 1 1 auto !important; }
   .topbar { justify-content: space-between; }
   .kpi-grid, .quick-start-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .editorial-hero, .two-col, .three-col, .field-grid, .field-grid-2 { grid-template-columns: minmax(0, 1fr); }
@@ -986,19 +985,17 @@ html, body {
   .browser-chrome { padding: 4px 8px; }
   .browser-tabbar { padding-bottom: 4px; }
   .btab { padding: 4px 8px; font-size: 0.72rem; max-width: 145px; }
-  .browser-navbar { gap: 5px; flex-wrap: nowrap; }
-  .browser-omnibox { min-width: 0; padding: 2px 4px 2px 7px; gap: 4px; }
+  .browser-navbar { gap: 5px; flex-wrap: wrap; }
+  .browser-omnibox { min-width: 160px; flex: 1 1 180px; padding: 2px 4px 2px 7px; gap: 4px; }
   .browser-omnibox input { font-size: 13px; min-width: 0; }
   #browserGoBtn { padding: 4px 8px !important; font-size: 12px; }
-  #browserHomeBtn, #browserZoomOutBtn, #browserZoomVal, #browserZoomInBtn, #browserFullscreenBtn, #browserHistoryBtn { display: none !important; }
-  .bnav-btn { width: 28px; height: 28px; font-size: 0.78rem; }
+  #browserHomeBtn, #browserZoomOutBtn, #browserZoomVal, #browserZoomInBtn, #browserFullscreenBtn, #browserHistoryBtn { display: inline-flex !important; }
+  .bnav-btn { width: 30px; height: 30px; font-size: 0.8rem; flex-shrink: 0; }
   .browser-bookmarks { margin-top: 4px; padding-top: 4px; gap: 5px; }
   .bm-chip { padding: 2px 8px; font-size: 0.7rem; }
 
-  .topbar { min-height: 42px; padding: 4px 8px; gap: 4px; justify-content: space-between; }
-  .topbar .search-shell, #openCmdBtn, #handshakeBadge, #currencyBtn, .mobile-menu-btn { display: none !important; }
-  .topbar > div:first-child { display: none !important; }
-  .topbar-right { width: 100%; justify-content: space-between; gap: 4px; }
+  .topbar { min-height: 48px; padding: 6px 8px; gap: 6px; justify-content: space-between; }
+  .topbar-right { width: 100%; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
   #themeSelect { max-width: 96px; font-size: 11px; padding: 4px 5px; }
   #aiShieldTopBadge { padding: 3px 6px; font-size: 10.5px; }
   #openEasyHelpBtn, #openAuthBtn, #logoutBtn { padding: 5px 7px; font-size: 11px; }
@@ -1785,9 +1782,8 @@ html, body {
   border-radius: 9px !important;
 }
 
-/* Responsive Breakpoints for Clean Website */
+/* Responsive Breakpoints for Clean Website (Zero Hidden Buttons!) */
 @media (max-width: 1024px) {
-  .site-nav, .header-search { display: none !important; }
   .category-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1801,14 +1797,14 @@ html, body {
   }
 }
 @media (max-width: 640px) {
-  .site-header.topbar { height: 56px !important; min-height: 56px !important; padding: 0 12px !important; }
-  .site-header.topbar > div:first-child { display: flex !important; width: 100% !important; justify-content: space-between !important; }
+  .site-header.topbar { height: auto !important; min-height: 52px !important; padding: 6px 10px !important; }
+  .site-header.topbar > div:first-child { display: flex !important; flex-wrap: wrap !important; width: 100% !important; justify-content: space-between !important; gap: 6px !important; }
   .site-header.topbar .icon-menu-btn { display: inline-flex !important; }
-  .content-wrap { padding: 16px 12px 32px !important; }
-  .store-hero { padding: 24px 18px; min-height: auto; border-radius: 14px; margin-bottom: 32px; }
-  .hero-search-bar { flex-wrap: nowrap; }
+  .content-wrap { padding: 14px 10px 32px !important; }
+  .store-hero { padding: 20px 14px; min-height: auto; border-radius: 14px; margin-bottom: 24px; }
+  .hero-search-bar { flex-wrap: wrap; }
   .footer-grid { grid-template-columns: 1fr; }
-  .site-logo-text { font-size: 15.5px; }
+  .site-logo-text { font-size: 14.5px; }
 }
 
 /* ==================== ফ্রি ১০০% অফলাইন Hermes AI ফ্লোটিং উইজেট ==================== */
@@ -2507,7 +2503,7 @@ body.has-omni-taskbar .toast         { bottom: 76px !important; }
 .header-left {
   gap: 8px !important;
   flex: 1 1 auto;
-  overflow: hidden;
+  overflow: visible;
 }
 .header-right {
   gap: 7px !important;
@@ -2516,7 +2512,7 @@ body.has-omni-taskbar .toast         { bottom: 76px !important; }
 .site-nav {
   gap: 2px !important;
   margin-left: 4px !important;
-  overflow-x: auto;
+  overflow: visible;
   scrollbar-width: none;
   flex-wrap: nowrap;
 }
@@ -2527,19 +2523,12 @@ body.has-omni-taskbar .toast         { bottom: 76px !important; }
 }
 .header-search.search-shell {
   width: 165px !important;
-  max-width: 165px !important;
+  max-width: 100% !important;
   padding: 0 10px !important;
 }
-@media (max-width: 1280px) {
-  .header-search.search-shell { display: none !important; }
-}
-@media (max-width: 1040px) {
-  .site-nav { display: none !important; }
-}
 @media (max-width: 640px) {
-  .site-logo-text { font-size: 15px !important; }
-  .hdr-icon-btn { width: 32px !important; height: 32px !important; font-size: 13.5px !important; }
-  .header-right .btn-bkash { display: none !important; }
+  .site-logo-text { font-size: 14px !important; }
+  .hdr-icon-btn { width: 32px !important; height: 32px !important; font-size: 13px !important; }
 }
 
 /* 3. Prevent Grid Blowouts & Horizontal Scrollbars Everywhere */

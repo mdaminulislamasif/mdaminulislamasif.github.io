@@ -163,6 +163,8 @@
     "🪽 হারমাস AI স্টুডিও": { en: "🪽 Hermes AI Studio", ar: "🪽 استوديو هيرميس AI", hi: "🪽 हर्मेस AI स्टूडियो", es: "🪽 Estudio Hermes AI", fr: "🪽 Studio Hermes AI" },
     "🤖 JARVIS পাওয়ার বুক": { en: "🤖 JARVIS Power Book", ar: "🤖 كتاب جارفيس للأتمتة", hi: "🤖 JARVIS पावर बुक", es: "🤖 Libro JARVIS AI", fr: "🤖 Livre JARVIS AI" },
     "🏛️ সব হাব (২৮টি মাস্টার হাব)": { en: "🏛️ All Hubs (28 Master Hubs)", ar: "🏛️ كل المراكز (٢٨ مركزاً)", hi: "🏛️ सभी हब्स (28 मास्टर हब)", es: "🏛️ Todos los Hubs (28)", fr: "🏛️ Tous les Hubs (28)" },
+    "⚙️ মাস্টার ইঞ্জিনিয়ারিং (৭ পিলার)": { en: "⚙️ Master Engineering (7 Pillars)", ar: "⚙️ الهندسة الشاملة (٧ ركائز)", hi: "⚙️ मास्टर इंजीनियरिंग (7 पिलर)", es: "⚙️ Ingeniería Maestra (7 Pilares)", fr: "⚙️ Ingénierie Maître (7 Piliers)" },
+    "⚙️ ইঞ্জিনিয়ারিং": { en: "⚙️ Engineering", ar: "⚙️ الهندسة", hi: "⚙️ इंजीनियरिंग", es: "⚙️ Ingeniería", fr: "⚙️ Ingénierie" },
     "📚 লাইব্রেরি ফ্যাক্টরি (SDK)": { en: "📚 Library Factory (SDK)", ar: "📚 مصنع المكتبات (SDK)", hi: "📚 लाइब्रेरी फैक्टरी (SDK)", es: "📚 Fábrica de Librerías", fr: "📚 Usine de Bibliothèques" },
     "🌐 লাইভ DNS ও ডোমেইন": { en: "🌐 Live DNS & Domains", ar: "🌐 DNS المباشر والنطاقات", hi: "🌐 लाइव DNS व डोमेन", es: "🌐 DNS en Vivo y Dominios", fr: "🌐 DNS Live & Domaines" },
     "📄 ডকুমেন্ট ও ফাইল সেন্টার": { en: "📄 Documents & File Center", ar: "📄 مركز المستندات والملفات", hi: "📄 डॉक्यूमेंट व फाइल सेंटर", es: "📄 Centro de Documentos", fr: "📄 Centre de Documents" },

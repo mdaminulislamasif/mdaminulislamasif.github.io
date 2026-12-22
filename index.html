@@ -245,6 +245,14 @@
 
         <div class="nav-group">
           <div class="nav-group-label">🧰 ডেভেলপার, ডাটা ও নেটওয়ার্ক</div>
+          <button class="side-btn" data-tab="engineering-suite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z" />
+            </svg>
+            <span>⚙️ মাস্টার ইঞ্জিনিয়ারিং (৭ পিলার)</span>
+            <span class="side-pill">v39</span>
+          </button>
           <button class="side-btn" data-tab="libraries">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -4532,6 +4540,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="paymentAccountRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩৪: ⚙️ মাস্টার ইঞ্জিনিয়ারিং সেন্টার — অ্যাকাউন্ট, KYC ভেরিফিকেশন, পেমেন্ট, ফ্রড/AML, এসক্রো ও ব্যাকআপ (v39.0) ==================== -->
+        <section id="tab-engineering-suite" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>⚙️ মাস্টার ইঞ্জিনিয়ারিং কমান্ড সেন্টার (৭ পিলার — ৩৬ D1 টেবিল)</h1>
+              <p>অ্যাকাউন্ট ইঞ্জিনিয়ারিং (Mode Switch + ৩-স্ট্রাইক), KYC ভেরিফিকেশন (Tier 0/1/2 + SHA-256), পেমেন্ট ইঞ্জিনিয়ারিং (হ্যামিল্টন স্প্লিট + Idempotency Key + ITES ইনভয়েস), অ্যান্টি-ফ্রড/AML, এসক্রো ট্রায়াজ ও লাইভ D1 ব্যাকআপ!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">⚙️ 7/7 Engineering LIVE (v39.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniEngineering.setSection('verification')">🪪 KYC ভেরিফিকেশন</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniEngineering.createBackupSnapshot()">💾 লাইভ ব্যাকআপ</button>
+            </div>
+          </div>
+          <div id="engineeringSuiteRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5764,8 +5788,9 @@ const site = "mdaminulislamasif.github.io";</textarea>
       <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
     </div>
     <div style="display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border,rgba(148,163,184,0.18));">
-      <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('about-legal')">ℹ️ অ্যাবাউট ও ম্যানুয়াল</button>
-      <button class="btn btn-brand btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('app-marketplace')">🧩 ওয়ার্কস্পেস অ্যাপস</button>
+      <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('engineering-suite')">⚙️ ইঞ্জিনিয়ারিং</button>
+      <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('about-legal')">ℹ️ অ্যাবাউট</button>
+      <button class="btn btn-brand btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('app-marketplace')">🧩 অ্যাপস</button>
     </div>
   </div>
 
@@ -5839,6 +5864,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./about-manual-privacy.js"></script>
   <script src="./seller-buyer-finder.js"></script>
   <script src="./payment-account-system.js"></script>
+  <script src="./engineering-suite-hub.js"></script>
   <script src="./device-mode-engine.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {

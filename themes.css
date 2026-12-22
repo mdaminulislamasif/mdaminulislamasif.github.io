@@ -1,10 +1,49 @@
 /* ============================================================================
- * OMNIWORK — 2026 ULTRA-PRO SUPER-ADVANCED LUXURY DESIGN SYSTEM (v21.0)
- * Default: "ultra-pro-2026" (Linear/Vercel/Stripe/OLED Luxury Obsidian-Indigo + Emerald)
- * Optional: "pro-gaming-arena" | "rog-crimson" | "cyber-violet" | "esports-arena" | "stealth-gold" | "classic-modern" (Light)
+ * OMNIWORK — HUMAN-CRAFTED EDITORIAL MARKETPLACE DESIGN SYSTEM (v49.0)
+ * Default: "classic-modern" (Clean Daylight Marketplace — Crisp White Cards,
+ *          Warm Slate Canvas, Forest Emerald Brand Accent, Zero Neon/AI Glow)
+ * Optional Dark Mode: "realistic-gaming" (Clean Charcoal) + Studio Themes
  * ============================================================================ */
 
 :root,
+:root[data-theme="classic-modern"] {
+  --bg: #f7f9fb;
+  --theme-bg-photo: none;
+  --bg-grid: transparent;
+  --sidebar-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: #e5e7eb;
+  --border-strong: #cbd5e1;
+  --text: #111827;
+  --text-secondary: #374151;
+  --muted: #6b7280;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-fg: #ffffff;
+  --brand: #059669;
+  --brand-dark: #047857;
+  --brand-soft: #ecfdf5;
+  --brand-soft-text: #065f46;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --accent-soft-text: #115e59;
+  --warn-soft: #fef3c7;
+  --warn-text: #92400e;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --glow-brand: 0 2px 8px rgba(5, 150, 105, 0.16);
+  --glow-primary: 0 2px 8px rgba(29, 78, 216, 0.14);
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.07), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);
+  --hero-bg: linear-gradient(125deg, #064e3b 0%, #0f3d3e 55%, #111827 100%);
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
 :root[data-theme="ultra-pro-2026"] {
   --bg: #06070d;
   --theme-bg-photo:
@@ -91,44 +130,6 @@
     radial-gradient(circle at 88% 18%, rgba(0, 217, 255, 0.2), transparent 46%),
     radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.16), transparent 46%),
     linear-gradient(135deg, #0b1328 0%, #070c1a 100%);
-  --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Consolas", monospace;
-}
-
-:root[data-theme="classic-modern"] {
-  --bg: #f6f8fb;
-  --theme-bg-photo: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-  --bg-grid: transparent;
-  --sidebar-bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-hover: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --text-secondary: #334155;
-  --muted: #64748b;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-fg: #ffffff;
-  --brand: #10b981;
-  --brand-dark: #059669;
-  --brand-soft: #ecfdf5;
-  --brand-soft-text: #047857;
-  --accent: #0284c7;
-  --accent-soft: #e0f2fe;
-  --accent-soft-text: #0369a1;
-  --warn-soft: #fef3c7;
-  --warn-text: #b45309;
-  --danger: #e11d48;
-  --danger-soft: #ffe4e6;
-  --glow-brand: 0 4px 14px rgba(16, 185, 129, 0.22);
-  --glow-primary: 0 4px 14px rgba(37, 99, 235, 0.2);
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
-  --hero-bg: linear-gradient(135deg, #064e3b 0%, #0f293a 58%, #0f172a 100%);
   --font-display: "Hind Siliguri", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Consolas", monospace;

@@ -204,19 +204,18 @@ $("currencyBtn").addEventListener("click", () => {
   if (state.apiOnline) loadEscrowAndAdmin();
 });
 
-// ৯টি আল্ট্রা-প্রো, গেমিং ও ক্লাসিক থিম সুইচার (ডিফল্ট: ultra-pro-2026)
+// পরিষ্কার মার্কেটপ্লেস থিম সুইচার (ডিফল্ট: classic-modern — অরিজিনাল ক্লিন লাইট মার্কেটপ্লেস)
 function initThemeSwitcher() {
-  const valid = ["ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic", "realistic-gaming", "classic-modern"];
-  let saved = localStorage.getItem("omniwork_theme_v21");
-  if (!valid.includes(saved)) saved = "ultra-pro-2026";
+  const valid = ["classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"];
+  let saved = localStorage.getItem("omniwork_theme_v49");
+  if (!valid.includes(saved)) saved = "classic-modern";
   document.documentElement.dataset.theme = saved;
   if ($("themeSelect")) {
     $("themeSelect").value = saved;
     $("themeSelect").addEventListener("change", (e) => {
       document.documentElement.dataset.theme = e.target.value;
-      localStorage.setItem("omniwork_theme_v21", e.target.value);
-      localStorage.setItem("omniwork_gaming_theme", e.target.value);
-      showToast(`🎨 থিম চালু: ${e.target.options[e.target.selectedIndex].text}`);
+      localStorage.setItem("omniwork_theme_v49", e.target.value);
+      showToast(`থিম পরিবর্তন হয়েছে: ${e.target.options[e.target.selectedIndex].text}`);
     });
   }
 }
@@ -1718,10 +1717,9 @@ async function loadMasterSiteConfig() {
 function applyLiveSiteConfig() {
   const c = liveSiteConfig;
   if (!c) return;
-  const brand = c.siteName || "OmniWork";
+  const brand = c.siteName || "অমনিওয়ার্ক";
   if ($("brandTitle")) $("brandTitle").textContent = brand;
-  if ($("brandMark")) $("brandMark").textContent = brand[0].toUpperCase();
-  document.title = `${brand} — Modern Freelance Marketplace, Portfolio & Hosting Control`;
+  document.title = `${brand} — বাংলাদেশের ফ্রিল্যান্স মার্কেটপ্লেস ও প্রজেক্ট প্ল্যাটফর্ম`;
   const isBn = window.OmniEasyUX && window.OmniEasyUX.getLang() === "bn";
   const isDefaultTagline = c.tagline && c.tagline.startsWith("All-in-One Freelance Marketplace");
   if (c.tagline && $("heroSiteTagline") && !(isBn && isDefaultTagline)) {
@@ -1752,11 +1750,11 @@ function applyLiveSiteConfig() {
   $("ctrlTagline").value = c.tagline || "";
   $("ctrlGhUser").value = c.githubUsername || "";
   $("ctrlDomain").value = c.customDomain || "";
-  const validTheme = ["ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic", "realistic-gaming", "classic-modern"].includes(c.defaultTheme) ? c.defaultTheme : "ultra-pro-2026";
+  const validTheme = ["classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"].includes(c.defaultTheme) ? c.defaultTheme : "classic-modern";
   $("ctrlDefaultTheme").value = validTheme;
-  if (!localStorage.getItem("omniwork_theme_v21")) {
-    document.documentElement.dataset.theme = validTheme;
-    if ($("themeSelect")) $("themeSelect").value = validTheme;
+  if (!localStorage.getItem("omniwork_theme_v49")) {
+    document.documentElement.dataset.theme = "classic-modern";
+    if ($("themeSelect")) $("themeSelect").value = "classic-modern";
   }
   $("ctrlMaint").checked = !!c.maintenanceMode;
   $("ctrlRegOpen").checked = c.registrationOpen !== false;
@@ -1964,7 +1962,7 @@ async function boot() {
   // Fire critical boot APIs IN PARALLEL (eliminates 6x sequential network waterfall!)
   await Promise.allSettled([
     apiFetch("/api/v1/health").then(() => {
-      if ($("modeBadge")) $("modeBadge").textContent = "🐙 GitHub.io লাইভ সার্ভার ✓";
+      if ($("modeBadge")) $("modeBadge").textContent = "সার্ভিস সক্রিয় • অনলাইন";
     }),
     performSecurityHandshake(true),
     apiFetch("/api/v1/auth/me").then((me) => {

@@ -13,9 +13,9 @@
 (function (root) {
   "use strict";
 
-  const PREF_KEY = "omniwork_antigravity_motion_v27";
-  const COLORS = ["#4285F4", "#A855F7", "#06B6D4", "#10B981", "#60A5FA"];
-  let enabled = true;
+  const PREF_KEY = "omniwork_ambient_motion_v49";
+  const COLORS = ["#059669", "#0f766e", "#1d4ed8", "#64748b"];
+  let enabled = false;
   let rafId = null;
   let canvas = null;
   let ctx = null;
@@ -32,10 +32,10 @@
   function loadPref() {
     try {
       const v = localStorage.getItem(PREF_KEY);
-      if (v === "0") return false;
+      if (v === "1") return true;
     } catch {}
-    if (root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    return true;
+    // Default OFF so the marketplace looks calm, authentic, and human-crafted (zero floating AI particle clutter!)
+    return false;
   }
 
   function savePref(on) {

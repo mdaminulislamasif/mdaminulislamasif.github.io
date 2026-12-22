@@ -75,39 +75,124 @@ body.ag-motion-off #antigravityCursorAura {
   z-index: 2;
 }
 
-/* 3. Antigravity Aurora Gradient Shimmer on Hero Headlines */
+/* 3. Clean Editorial Typography (No tacky AI rainbow gradient shimmer or bouncing icons!) */
 body:not(.ag-motion-off) .hero-title,
 body:not(.ag-motion-off) .page-head h1 {
-  background: linear-gradient(
-    115deg,
-    var(--text, #f8fafc) 0%,
-    #93c5fd 28%,
-    #c084fc 52%,
-    #34d399 76%,
-    var(--text, #f8fafc) 100%
-  );
-  background-size: 240% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: agAuroraFlow 9s linear infinite;
+  color: var(--text, #111827);
+  letter-spacing: -0.02em;
 }
 
-@keyframes agAuroraFlow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 240% 50%; }
-}
-
-/* 4. Weightless Levitation for Brand Emblem & Featured Badges */
+/* 4. Calm Tactile Hover on Cards (Human-Crafted Subtle Elevation) */
 body:not(.ag-motion-off) .brand-mark,
 body:not(.ag-motion-off) .site-logo-img {
-  animation: agLevitate 5.5s ease-in-out infinite;
-  will-change: transform;
+  transition: transform 0.2s ease;
 }
 
-@keyframes agLevitate {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+/* Editorial Clean Light Polish: Crisp human-crafted cards, buttons & hidden ticker by default */
+#slidingActivityTicker {
+  display: none;
+}
+body.show-live-ticker #slidingActivityTicker {
+  display: flex;
+}
+:root[data-theme="classic-modern"] .site-header,
+:root[data-theme="classic-modern"] .topbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+:root[data-theme="classic-modern"] .store-hero {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="classic-modern"] .store-hero h1,
+:root[data-theme="classic-modern"] .store-hero p,
+:root[data-theme="classic-modern"] .store-hero .hero-kicker,
+:root[data-theme="classic-modern"] .store-hero .hero-live-meta {
+  color: #ffffff;
+}
+:root[data-theme="classic-modern"] .store-hero .hero-search-bar {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+:root[data-theme="classic-modern"] .store-hero .hero-search-bar input {
+  color: #111827;
+}
+:root[data-theme="classic-modern"] .panel,
+:root[data-theme="classic-modern"] .stat-card,
+:root[data-theme="classic-modern"] .gig-card,
+:root[data-theme="classic-modern"] .kpi-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.05);
+}
+:root[data-theme="classic-modern"] .site-footer {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+}
+:root[data-theme="classic-modern"] .lang-pill-select {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+}
+:root[data-theme="classic-modern"] #omniMobileBottomNav {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid #e5e7eb !important;
+  box-shadow: 0 -2px 12px rgba(17, 24, 39, 0.06);
+}
+:root[data-theme="classic-modern"] #omniMobileBottomNav button {
+  color: #374151 !important;
+}
+:root[data-theme="classic-modern"] .qs-tools-dock {
+  background: #f8fafc !important;
+  border-color: #e5e7eb !important;
+}
+:root[data-theme="classic-modern"] .nav-box-menu {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12) !important;
+}
+:root[data-theme="classic-modern"] .nav-box-menu .nav-box-item,
+:root[data-theme="classic-modern"] .nav-box-menu button {
+  color: #111827 !important;
+}
+:root[data-theme="classic-modern"] .nav-box-menu .nav-box-item:hover,
+:root[data-theme="classic-modern"] .nav-box-menu button:hover {
+  background: #f3f4f6 !important;
+}
+:root[data-theme="classic-modern"] .btn,
+:root[data-theme="classic-modern"] .gig-card,
+:root[data-theme="classic-modern"] .avatar,
+:root[data-theme="classic-modern"] .toggle-chip,
+:root[data-theme="classic-modern"] .easy-tip-bar {
+  clip-path: none !important;
+}
+:root[data-theme="classic-modern"] .gig-card {
+  border-radius: 12px !important;
+}
+:root[data-theme="classic-modern"] .avatar {
+  border-radius: 50% !important;
+}
+:root[data-theme="classic-modern"] .gig-title {
+  color: #111827 !important;
+}
+:root[data-theme="classic-modern"] .toggle-chip {
+  color: #111827 !important;
+  background: #f8fafc !important;
+  border-color: #d1d5db !important;
+  border-radius: 8px !important;
+}
+:root[data-theme="classic-modern"] input[type="text"],
+:root[data-theme="classic-modern"] input[type="email"],
+:root[data-theme="classic-modern"] input[type="password"],
+:root[data-theme="classic-modern"] input[type="number"],
+:root[data-theme="classic-modern"] select,
+:root[data-theme="classic-modern"] textarea {
+  background: #ffffff;
+  color: #111827;
+  border-color: #d1d5db;
 }
 
 /* 5. Light-Reactive Glass Card Borders & Smooth Lift */

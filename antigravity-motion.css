@@ -445,7 +445,107 @@ body.omni-view-tablet .two-col {
   background: rgba(16, 185, 129, 0.16);
 }
 
-/* 11. Respect OS Reduced Motion Preference */
+/* 11. v38.0 Clean Organized Layout, Header & Sidebar Visual Polish */
+.header-inner {
+  gap: 10px !important;
+  align-items: center !important;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px !important;
+  flex-wrap: nowrap;
+}
+
+.lang-pill-select {
+  max-width: 122px;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: var(--text, #f8fafc) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lang-pill-select:hover,
+.lang-pill-select:focus {
+  border-color: var(--brand, #10b981) !important;
+  outline: none;
+}
+
+.qs-tools-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.18));
+}
+
+.qs-tools-dock .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.sidebar .nav-group {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.sidebar .nav-group:last-of-type {
+  border-bottom: none;
+}
+
+.sidebar .nav-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+  padding: 4px 8px 6px;
+}
+
+.hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px !important;
+}
+
+.section-head,
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  border-radius: 16px;
+}
+
+@media (max-width: 720px) {
+  .header-right .btn-primary,
+  .header-right .btn-bkash {
+    display: none;
+  }
+  .lang-pill-select {
+    max-width: 96px;
+    padding: 5px 6px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* 12. Respect OS Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   #antigravityBgCanvas,
   #antigravityCursorAura {

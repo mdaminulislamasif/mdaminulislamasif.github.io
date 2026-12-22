@@ -91,7 +91,7 @@
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">মার্কেটপ্লেস ও সার্ভিস</div>
+          <div class="nav-group-label">🛍️ মার্কেটপ্লেস ও বাণিজ্য</div>
           <button class="side-btn active" data-tab="explore">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 12l9-9 9 9" />
@@ -99,7 +99,7 @@
             </svg>
             <span>🏠 হোম ও মার্কেটপ্লেস</span>
           </button>
-          <button class="side-btn" data-tab="finder" style="border-color:rgba(16,185,129,0.6);">
+          <button class="side-btn" data-tab="finder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <path d="M21 21l-4.35-4.35" />
@@ -108,7 +108,49 @@
             <span>🎯 সেলার ও বায়ার ফাইন্ডার</span>
             <span class="side-pill">MATCH</span>
           </button>
-          <button class="side-btn" data-tab="payment-account" style="border-color:rgba(99,102,241,0.6);">
+          <button class="side-btn" data-tab="shopify-store">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>🛒 Shopify প্রো স্টোর</span>
+            <span class="side-pill">SHOP</span>
+          </button>
+          <button class="side-btn" data-tab="jobs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            </svg>
+            <span>⚔️ জব বোর্ড ও প্রজেক্ট</span>
+          </button>
+          <button class="side-btn" data-tab="fiverr-catalog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>📚 ফাইভারের সব কাজ (A-to-Z)</span>
+            <span class="side-pill">১০</span>
+          </button>
+          <button class="side-btn" data-tab="escrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>🛡️ অর্ডার রুম ও এসক্রো</span>
+            <span id="navOrdersPill" class="side-pill">0</span>
+          </button>
+          <button class="side-btn" data-tab="messages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>💬 মেসেজ ও কন্টাক্ট</span>
+            <span id="sideUnreadMsgBadge" class="side-pill">লাইভ</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">💳 পেমেন্ট ও অ্যাকাউন্ট</div>
+          <button class="side-btn" data-tab="payment-account">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="5" width="20" height="14" rx="2" />
               <line x1="2" y1="10" x2="22" y2="10" />
@@ -116,7 +158,36 @@
             <span>💳 পেমেন্ট ও অ্যাকাউন্ট সিস্টেম</span>
             <span class="side-pill">WALLET</span>
           </button>
-          <button class="side-btn" data-tab="google-search" style="border-color:rgba(66,133,244,0.6);">
+          <button class="side-btn" data-tab="accounts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>👤 অ্যাকাউন্ট ও হোল্ড সেন্টার</span>
+          </button>
+          <button class="side-btn" data-tab="revenue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <span>💰 মালিকের আয় ও প্রফিট</span>
+            <span id="navRevenuePill" class="side-pill">৳0</span>
+          </button>
+          <button class="side-btn" data-tab="unified-hub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 1v6m0 10v6m11-11h-6M7 12H1m18.36-6.36l-4.24 4.24M8.88 15.12l-4.24 4.24m14.72 0l-4.24-4.24M8.88 8.88L4.64 4.64" />
+            </svg>
+            <span>🎛️ ইউনিফায়েড হাব</span>
+            <span class="side-pill">সিঙ্ক</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">🤖 AI, সার্চ ও মিডিয়া হাব</div>
+          <button class="side-btn" data-tab="google-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -124,7 +195,7 @@
             <span>🔍 গুগল-পাওয়ার সার্চ ও AI</span>
             <span class="side-pill">FAST</span>
           </button>
-          <button class="side-btn" data-tab="youtube-db" style="border-color:rgba(239,68,68,0.6);">
+          <button class="side-btn" data-tab="youtube-db">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="5" width="20" height="14" rx="4" />
               <polygon points="10 9 16 12 10 15 10 9" />
@@ -132,7 +203,7 @@
             <span>▶️ YouTube-DB ও স্টুডিও</span>
             <span class="side-pill">5 SQL</span>
           </button>
-          <button class="side-btn" data-tab="app-marketplace" style="border-color:rgba(66,133,244,0.55);">
+          <button class="side-btn" data-tab="app-marketplace">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="8" height="8" rx="2" />
               <rect x="13" y="3" width="8" height="8" rx="2" />
@@ -142,16 +213,25 @@
             <span>🧩 অ্যাপ মার্কেটপ্লেস (OGB)</span>
             <span class="side-pill">16+</span>
           </button>
-          <button class="side-btn" data-tab="shopify-store" style="border-color:rgba(16,185,129,0.55);">
+          <button class="side-btn" data-tab="hermes">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
             </svg>
-            <span>🛒 Shopify প্রো স্টোর</span>
-            <span class="side-pill">SHOP</span>
+            <span>🪽 হারমাস AI স্টুডিও</span>
+            <span id="hermesSidePill" class="side-pill">AI</span>
           </button>
-          <button class="side-btn" data-tab="all-hubs" style="border-color:var(--brand);">
+          <button class="side-btn" data-tab="jarvis-powerbook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
+              <circle cx="9" cy="14" r="1" />
+              <circle cx="15" cy="14" r="1" />
+            </svg>
+            <span>🤖 JARVIS পাওয়ার বুক</span>
+            <span class="side-pill">AUTO</span>
+          </button>
+          <button class="side-btn" data-tab="all-hubs">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -160,6 +240,27 @@
             </svg>
             <span>🏛️ সব হাব (২৮টি মাস্টার হাব)</span>
             <span class="side-pill">২৮</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">🧰 ডেভেলপার, ডাটা ও নেটওয়ার্ক</div>
+          <button class="side-btn" data-tab="libraries">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M10 8h6M10 12h6" />
+            </svg>
+            <span>📚 লাইব্রেরি ফ্যাক্টরি (SDK)</span>
+            <span class="side-pill">১২+</span>
+          </button>
+          <button class="side-btn" data-tab="dns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>🌐 লাইভ DNS ও ডোমেইন</span>
+            <span class="side-pill">1.1.1.1</span>
           </button>
           <button class="side-btn" data-tab="documents">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -171,14 +272,6 @@
             <span>📄 ডকুমেন্ট ও ফাইল সেন্টার</span>
             <span class="side-pill">D1</span>
           </button>
-          <button class="side-btn" data-tab="dns">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <span>🌐 লাইভ DNS ও ডোমেইন</span>
-            <span class="side-pill">1.1.1.1</span>
-          </button>
           <button class="side-btn" data-tab="browser">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
@@ -188,44 +281,14 @@
             <span>🌐 ওয়েব ব্রাউজার</span>
             <span id="browserTabCountPill" class="side-pill">১</span>
           </button>
-          <button class="side-btn" data-tab="emu-sim-perm" style="border-color:rgba(168,85,247,0.55);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="5" y="2" width="14" height="20" rx="2" />
-              <line x1="12" y1="18" x2="12.01" y2="18" />
-            </svg>
-            <span>📱 ইমুলেটর, সিমুলেটর ও পারমিশন</span>
-            <span class="side-pill">ALL</span>
-          </button>
-          <button class="side-btn" data-tab="unified-hub">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 1v6m0 10v6m11-11h-6M7 12H1m18.36-6.36l-4.24 4.24M8.88 15.12l-4.24 4.24m14.72 0l-4.24-4.24M8.88 8.88L4.64 4.64" />
-            </svg>
-            <span>🎛️ ইউনিফায়েড হাব (বিকাশ+সেটিংস+বাইন্ডিং)</span>
-            <span class="side-pill">সিঙ্ক</span>
-          </button>
-          <button class="side-btn" data-tab="messages">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-            <span>💬 মেসেজ ও কন্টাক্ট (বায়ার↔সেলার)</span>
-            <span id="sideUnreadMsgBadge" class="side-pill">লাইভ</span>
-          </button>
           <button class="side-btn" data-tab="sql-studio">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <ellipse cx="12" cy="5" rx="9" ry="3" />
               <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
               <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
             </svg>
-            <span>🦈 Wireshark, SQL, Nmap ও ফরেনসিকস</span>
+            <span>🦈 SQL, Wireshark ও ফরেনসিকস</span>
             <span class="side-pill">২৫+</span>
-          </button>
-          <button class="side-btn" data-tab="owner-control" style="border-color:rgba(250,204,21,0.45);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z" />
-            </svg>
-            <span>👑 ওনার ফুল কন্ট্রোল</span>
-            <span class="side-pill">OWNER</span>
           </button>
           <button class="side-btn" data-tab="academy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -234,57 +297,6 @@
             </svg>
             <span>🎓 স্কিল ট্রি একাডেমি</span>
             <span class="side-pill">৫ ট্রি</span>
-          </button>
-          <button class="side-btn" data-tab="hermes">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-            <span>🪽 হারমাস AI স্টুডিও</span>
-            <span id="hermesSidePill" class="side-pill">AI</span>
-          </button>
-          <button class="side-btn" data-tab="jarvis-powerbook" style="border-color:rgba(56,189,248,0.45);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
-              <circle cx="9" cy="14" r="1" />
-              <circle cx="15" cy="14" r="1" />
-            </svg>
-            <span>🤖 JARVIS পাওয়ার বুক</span>
-            <span class="side-pill">AUTO</span>
-          </button>
-          <button class="side-btn" data-tab="libraries" style="border-color:rgba(16,185,129,0.45);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              <path d="M10 8h6M10 12h6" />
-            </svg>
-            <span>📚 লাইব্রেরি ফ্যাক্টরি (SDK)</span>
-            <span class="side-pill">১২+</span>
-          </button>
-          <button class="side-btn" data-tab="fiverr-catalog">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-            </svg>
-            <span>📚 ফাইভারের সব কাজ (A-to-Z)</span>
-            <span class="side-pill">১০</span>
-          </button>
-          <button class="side-btn" data-tab="jobs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="7" width="20" height="14" rx="2" />
-              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-            </svg>
-            <span>⚔️ জব, টুর্নামেন্ট ও লুট</span>
-          </button>
-          <button class="side-btn" data-tab="accounts">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-            <span>👤 অ্যাকাউন্ট ও হোল্ড সেন্টার</span>
           </button>
           <button class="side-btn" data-tab="portfolio">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -296,49 +308,14 @@
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">আমার কোয়েস্ট ও গোল্ড</div>
-          <button class="side-btn" data-tab="escrow">
+          <div class="nav-group-label">🛡️ অ্যাডমিন, নিয়ম ও সিস্টেম</div>
+          <button class="side-btn" data-tab="owner-control">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z" />
             </svg>
-            <span>🛡️ অর্ডার রুম ও টাকা</span>
-            <span id="navOrdersPill" class="side-pill">0</span>
+            <span>👑 ওনার ফুল কন্ট্রোল</span>
+            <span class="side-pill">OWNER</span>
           </button>
-          <button class="side-btn" data-tab="revenue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="12" y1="1" x2="12" y2="23" />
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-            <span>💰 মালিকের আয় ও প্রফিট</span>
-            <span id="navRevenuePill" class="side-pill">৳0</span>
-          </button>
-          <button class="side-btn" data-tab="guidelines">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-            </svg>
-            <span>📘 নিয়ম ও শেখার গাইড</span>
-          </button>
-          <button class="side-btn" data-tab="about-legal" style="border-color:rgba(66,133,244,0.45);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-            <span>📜 অ্যাবাউট, ম্যানুয়াল ও প্রাইভেসি</span>
-            <span class="side-pill">DOCS</span>
-          </button>
-          <button class="side-btn pro-only" data-tab="algorithms">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-            </svg>
-            <span>⚡ অ্যালগরিদম ল্যাব (প্রো)</span>
-            <span class="side-pill">৮</span>
-          </button>
-        </div>
-
-        <div class="nav-group">
-          <div class="nav-group-label">অ্যাডমিন ও অ্যান্টি-চিট</div>
           <button class="side-btn" data-tab="server">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="3" width="20" height="8" rx="2" />
@@ -365,13 +342,6 @@
             </svg>
             <span>🚀 ইউজার হোস্টিং ও বাটন</span>
           </button>
-          <button class="side-btn" data-tab="activity">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-            </svg>
-            <span>📜 অ্যাক্টিভিটি সেন্টার</span>
-            <span id="navActivityPill" class="side-pill">3</span>
-          </button>
           <button class="side-btn" data-tab="hosting">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="3" />
@@ -379,6 +349,36 @@
                 d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z" />
             </svg>
             <span>👑 সুপার হোস্টিং (ওনার)</span>
+          </button>
+          <button class="side-btn" data-tab="activity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>📜 অ্যাক্টিভিটি সেন্টার</span>
+            <span id="navActivityPill" class="side-pill">3</span>
+          </button>
+          <button class="side-btn" data-tab="guidelines">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>📘 নিয়ম ও শেখার গাইড</span>
+          </button>
+          <button class="side-btn" data-tab="about-legal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>📜 অ্যাবাউট, ম্যানুয়াল ও প্রাইভেসি</span>
+            <span class="side-pill">DOCS</span>
+          </button>
+          <button class="side-btn pro-only" data-tab="algorithms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>⚡ অ্যালগরিদম ল্যাব (প্রো)</span>
+            <span class="side-pill">৮</span>
           </button>
           <button id="sideProToggleBtn" class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;"
             type="button">⚡ প্রো টুলস দেখাও</button>
@@ -479,6 +479,14 @@
               </svg>
               <input id="globalSearch" type="text" placeholder="সার্ভিস বা জব খুঁজুন..." />
             </div>
+            <select id="globalLangSelect" class="theme-select lang-pill-select" title="ওয়েবসাইটের ভাষা পরিবর্তন করুন (Language Switcher)" aria-label="ভাষা পরিবর্তন">
+              <option value="bn">🇧🇩 বাংলা</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+            </select>
             <span id="connectsPill" class="pill pill-blue hidden">০ এনার্জি</span>
             <span id="userPill" class="pill pill-green hidden"></span>
             <button id="googleAppLauncherBtn" class="hdr-icon-btn" type="button" onclick="OmniGooglePower.toggleAppsMenu()" title="Google-Style 9-Dot Super App Switcher (সব অ্যাপ ১ ক্লিকে)">
@@ -488,29 +496,13 @@
                 <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
               </svg>
             </button>
-            <button id="hdrSoundBtn" class="hdr-icon-btn" type="button" title="সাউন্ড FX অন/অফ"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
-            <button id="hdrMailQuickBtn" class="hdr-icon-btn" type="button" title="সরাসরি কোম্পানি/বায়ার মেইল সেন্ডার"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button>
             <button id="hdrNotifBtn" class="hdr-icon-btn" type="button" title="নোটিফিকেশন পপআপ"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span
                 id="hdrNotifBadge" class="hdr-badge-dot">2</span></button>
-            <button id="hdrActivityDrawerBtn" class="hdr-icon-btn" type="button" title="স্লাইডিং লাইভ অ্যাক্টিভিটি ড্রয়ার (Alt+A)"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span
-                id="hdrActivityBadge" class="hdr-badge-dot">12</span></button>
-            <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
-              title="কুইক সেটিংস ও পারমিশন"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button>
-            <select id="globalFontSelect" class="theme-select" title="ওয়েবসাইটের ফন্ট স্টাইল বাছুন" style="max-width:128px;padding:6px 8px;font-size:12px;">
-              <option value="auto">🔤 অটো ফন্ট</option>
-              <option value="space_modern">⚡ Space Grotesk</option>
-              <option value="poppins_clean">✨ Poppins</option>
-              <option value="outfit_pro">🎯 Outfit</option>
-              <option value="cairo_bold">🌙 Cairo</option>
-              <option value="editorial_serif">📖 Playfair Serif</option>
-              <option value="tech_mono">💻 JetBrains Mono</option>
-            </select>
-            <select id="globalCountrySelect" class="theme-select" title="দেশ ও কারেন্সি নির্বাচন করুন (অটো-ডিটেক্ট)" style="max-width:138px;padding:6px 8px;font-size:12px;"></select>
-            <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
+              title="কুইক সেটিংস, ভাষা, ফন্ট ও টুলস"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button>
             <button id="hdrCardPayBtn" class="btn btn-primary btn-sm" type="button" title="Visa, MasterCard, Debit ও Credit কার্ড পেমেন্ট">💳 কার্ড পে</button>
             <button class="btn btn-bkash btn-sm" type="button"
-              onclick="openBkashModal('হোস্টিং / সার্ভিস বিকাশ পেমেন্ট', 499)">💗 বিকাশ পে</button>
+              onclick="openBkashModal('হোস্টিং / সার্ভিস বিকাশ পেমেন্ট', 499)">💗 বিকাশ</button>
             <button id="openAuthBtn" class="btn btn-brand btn-sm" type="button">লগইন / জয়েন</button>
             <button id="logoutBtn" class="btn btn-danger btn-sm hidden" type="button">লগআউট</button>
           </div>
@@ -4540,22 +4532,6 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="paymentAccountRoot"></div>
         </section>
-
-        <!-- ==================== ট্যাব ৩৪: 📱 ইমুলেটর, সিমুলেটর, ওয়েব ব্রাউজার ও অল-পারমিশন সিস্টেম (v35.0) ==================== -->
-        <section id="tab-emu-sim-perm" class="tab-panel">
-          <div class="page-head">
-            <div>
-              <h1>📱 ইমুলেটর, সিমুলেটর, ওয়েব ব্রাউজার ও অল-পারমিশন সিস্টেম</h1>
-              <p>৫টি লাইভ ডিভাইস ইমুলেটর (iPhone/Galaxy/iPad/MacBook), এসক্রো/নেটওয়ার্ক/প্রফিট সিমুলেটর, প্রো ওয়েব ব্রাউজার ডক এবং ১০+ আসল W3C ব্রাউজার পারমিশন কন্ট্রোল (Mic, Camera, GPS, Notification, WakeLock, Storage)!</p>
-            </div>
-            <div class="row-actions">
-              <span class="pill pill-blue">📱 Emu + Sim + All-Perm (v35.0)</span>
-              <button class="btn btn-outline btn-sm" type="button" onclick="OmniEmuSimPerm.setView('permissions')">🔐 অল-পারমিশন</button>
-              <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('browser')">🌐 ফুল ব্রাউজার</button>
-            </div>
-          </div>
-          <div id="emuSimPermRoot"></div>
-        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -4692,7 +4668,29 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <h3 class="panel-title" style="font-size:18px;margin:0;">⚙️ কুইক সেটিংস (তাৎক্ষণিক কন্ট্রোল)</h3>
         <button class="btn btn-ghost btn-sm close-modal-btn" type="button">✕</button>
       </div>
-      <p class="panel-sub" style="margin:0;">যেকোনো জায়গা থেকে টাস্ক বার, পপআপ বার, ফন্ট ও পারফরম্যান্স অন/অফ করো।</p>
+      <p class="panel-sub" style="margin:0;">যেকোনো জায়গা থেকে ভাষা, দেশ, ফন্ট, সাউন্ড, মেইল, অ্যাক্টিভিটি ও পারফরম্যান্স কন্ট্রোল করুন।</p>
+      <div class="qs-tools-dock">
+        <button id="hdrSoundBtn" class="btn btn-outline btn-sm" type="button" title="সাউন্ড FX অন/অফ">🔊 সাউন্ড</button>
+        <button id="hdrMailQuickBtn" class="btn btn-outline btn-sm" type="button" title="সরাসরি কোম্পানি/বায়ার মেইল সেন্ডার">✉️ কুইক মেইল</button>
+        <button id="hdrActivityDrawerBtn" class="btn btn-outline btn-sm" type="button" title="স্লাইডিং লাইভ অ্যাক্টিভিটি ড্রয়ার (Alt+A)">⚡ অ্যাক্টিভিটি <span id="hdrActivityBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">12</span></button>
+        <button id="hdrDialogBtn" class="btn btn-outline btn-sm" type="button" title="কুইক ডায়ালগ বার">💬 ডায়ালগ</button>
+        <button id="openCartBtn" class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্ট ও একসাথে চেকআউট">🛒 কার্ট <span id="cartCountPill" class="pill pill-green hidden" style="margin-left:3px;padding:1px 6px;font-size:11px;">0</span></button>
+      </div>
+      <div class="field-grid-2">
+        <label class="field">🌐 ভাষা নির্বাচন (Language)
+          <select id="qsLangSelect">
+            <option value="bn">🇧🇩 বাংলা (Bengali)</option>
+            <option value="en">🇬🇧 English (Global)</option>
+            <option value="ar">🇸🇦 العربية (Arabic RTL)</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="es">🇪🇸 Español (Spanish)</option>
+            <option value="fr">🇫🇷 Français (French)</option>
+          </select>
+        </label>
+        <label class="field">🌍 দেশ ও কারেন্সি (Country)
+          <select id="globalCountrySelect" title="দেশ ও কারেন্সি নির্বাচন করুন"></select>
+        </label>
+      </div>
       <div class="row-actions">
         <label class="toggle-chip"><input id="qsTaskbar" type="checkbox" checked /> 📌 টাস্ক বার দেখাও</label>
         <label class="toggle-chip"><input id="qsPopupBar" type="checkbox" checked /> 📢 পপআপ বার চালু</label>
@@ -4705,17 +4703,30 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <button class="btn btn-outline btn-sm" type="button" onclick="requestAllSafePermissions()">🔐 সব ব্রাউজার
           পারমিশন চালু করো</button>
       </div>
-      <label class="field">ফন্ট স্টাইল (Font Family)
-        <select id="qsFontFamilySelect">
-          <option value="auto">🔤 অটো ফন্ট</option>
-          <option value="space_modern">⚡ Space Grotesk + Jakarta</option>
-          <option value="poppins_clean">✨ Poppins Modern</option>
-          <option value="outfit_pro">🎯 Outfit Geometric</option>
-          <option value="cairo_bold">🌙 Cairo Bold</option>
-          <option value="editorial_serif">📖 Playfair Editorial</option>
-          <option value="tech_mono">💻 JetBrains Mono</option>
-        </select>
-      </label>
+      <div class="field-grid-2">
+        <label class="field">🔤 ফন্ট স্টাইল (Header/Global)
+          <select id="globalFontSelect" title="ওয়েবসাইটের ফন্ট স্টাইল বাছুন">
+            <option value="auto">🔤 অটো ফন্ট</option>
+            <option value="space_modern">⚡ Space Grotesk</option>
+            <option value="poppins_clean">✨ Poppins</option>
+            <option value="outfit_pro">🎯 Outfit</option>
+            <option value="cairo_bold">🌙 Cairo</option>
+            <option value="editorial_serif">📖 Playfair Serif</option>
+            <option value="tech_mono">💻 JetBrains Mono</option>
+          </select>
+        </label>
+        <label class="field">ফন্ট প্রিসেট (Font Family)
+          <select id="qsFontFamilySelect">
+            <option value="auto">🔤 অটো ফন্ট</option>
+            <option value="space_modern">⚡ Space Grotesk + Jakarta</option>
+            <option value="poppins_clean">✨ Poppins Modern</option>
+            <option value="outfit_pro">🎯 Outfit Geometric</option>
+            <option value="cairo_bold">🌙 Cairo Bold</option>
+            <option value="editorial_serif">📖 Playfair Editorial</option>
+            <option value="tech_mono">💻 JetBrains Mono</option>
+          </select>
+        </label>
+      </div>
       <label class="field">লেখার সাইজ (Font Size)
         <select id="qsFontScale">
           <option value="small">ছোট</option>
@@ -5748,7 +5759,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
       <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
       <button class="nav-link" type="button" data-nav-tab="finder" onclick="closeHeaderNavBox();switchTab('finder')">🎯 সেলার/বায়ার ফাইন্ডার</button>
       <button class="nav-link" type="button" data-nav-tab="payment-account" onclick="closeHeaderNavBox();switchTab('payment-account')">💳 পেমেন্ট ও অ্যাকাউন্ট</button>
-      <button class="nav-link" type="button" data-nav-tab="emu-sim-perm" onclick="closeHeaderNavBox();switchTab('emu-sim-perm')">📱 ইমুলেটর ও পারমিশন</button>
+      <button class="nav-link" type="button" data-nav-tab="google-search" onclick="closeHeaderNavBox();switchTab('google-search')">🔍 গুগল সার্চ ও AI</button>
       <button class="nav-link" type="button" data-nav-tab="jarvis-powerbook" onclick="closeHeaderNavBox();switchTab('jarvis-powerbook')">🤖 JARVIS AI বক্স</button>
       <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
     </div>
@@ -5828,7 +5839,6 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./about-manual-privacy.js"></script>
   <script src="./seller-buyer-finder.js"></script>
   <script src="./payment-account-system.js"></script>
-  <script src="./emulator-simulator-permissions.js"></script>
   <script src="./device-mode-engine.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {

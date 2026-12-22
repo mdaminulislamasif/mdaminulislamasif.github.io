@@ -173,15 +173,6 @@ window.switchTab = function (tabName) {
 document.querySelectorAll(".side-btn").forEach((btn) => {
   btn.addEventListener("click", () => window.switchTab(btn.dataset.tab));
 });
-if ($("mobileMenuBtn")) {
-  $("mobileMenuBtn").addEventListener("click", (ev) => window.toggleSidebarDrawer(undefined, ev));
-}
-if ($("sidebarCloseBtn")) {
-  $("sidebarCloseBtn").addEventListener("click", (ev) => window.toggleSidebarDrawer(false, ev));
-}
-if ($("sidebarBackdrop")) {
-  $("sidebarBackdrop").addEventListener("click", () => window.toggleSidebarDrawer(false));
-}
 
 document.querySelectorAll(".close-modal-btn").forEach((b) => b.addEventListener("click", closeAllModals));
 document.querySelectorAll(".modal").forEach((m) => { m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); }); });

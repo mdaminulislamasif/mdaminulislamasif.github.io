@@ -76,10 +76,23 @@
     <span>⚠ মেইনটেন্যান্স মোড চালু আছে — অ্যাডমিন আপডেট শেষ না হওয়া পর্যন্ত নতুন অর্ডার বন্ধ।</span>
   </div>
 
-  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
-  <div class="app-shell">
-    <!-- ==================== বাম সাইডবার (গেমিং কমান্ড রেইল) ==================== -->
-    <aside id="sidebarNav" class="sidebar">
+  <script>
+    window.toggleSidebarDrawer = function (forceOpen, ev) {
+      if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+      var sidebar = document.getElementById("sidebarNav");
+      var backdrop = document.getElementById("sidebarBackdrop");
+      var btn = document.getElementById("mobileMenuBtn");
+      if (!sidebar) return;
+      var willOpen = typeof forceOpen === "boolean" ? forceOpen : !sidebar.classList.contains("open");
+      sidebar.classList.toggle("open", willOpen);
+      if (backdrop) backdrop.classList.toggle("hidden", !willOpen);
+      if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen && typeof window.closeHeaderNavBox === "function") window.closeHeaderNavBox();
+    };
+  </script>
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true" onclick="window.toggleSidebarDrawer(false, event)"></div>
+  <!-- ==================== বাম সাইডবার পোর্টাল (Top-Level Body Portal — Zero Stacking Trap!) ==================== -->
+  <aside id="sidebarNav" class="sidebar">
       <div>
         <div class="brand-wrap" style="justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -90,7 +103,7 @@
               <span class="brand-sub">🇧🇩 প্রফেশনাল ফ্রিল্যান্স মার্কেটপ্লেস</span>
             </div>
           </div>
-          <button id="sidebarCloseBtn" class="btn btn-ghost btn-sm" type="button" aria-label="মেনু বন্ধ করুন" title="মেনু বন্ধ করুন" style="padding:4px 9px;font-size:15px;flex-shrink:0;">✕</button>
+          <button id="sidebarCloseBtn" class="btn btn-ghost btn-sm" type="button" aria-label="মেনু বন্ধ করুন" title="মেনু বন্ধ করুন" onclick="window.toggleSidebarDrawer(false, event)" style="padding:4px 9px;font-size:15px;flex-shrink:0;">✕</button>
         </div>
 
         <div class="nav-group">
@@ -470,13 +483,14 @@
       </div>
     </aside>
 
-    <!-- ==================== মূল ওয়েবসাইট (একটিই পরিষ্কার ৬৪px নেভবার + স্পেসিয়াস কন্টেন্ট + ফুটার) ==================== -->
+  <div class="app-shell">
+    <!-- ==================== মূল ওয়েবসাইট (একটিই পরিষ্কার নেভবার + স্পেসিয়াস কন্টেন্ট + ফুটার) ==================== -->
     <div class="main-area">
       <header class="site-header topbar">
         <div class="header-inner">
           <div class="header-left">
-            <button id="mobileMenuBtn" class="icon-menu-btn" type="button" aria-label="সব মেনু খুলুন"
-              title="সব মেনু ও টুলস">☰</button>
+            <button id="mobileMenuBtn" class="icon-menu-btn" type="button" aria-label="সব মেনু খুলুন" aria-expanded="false" aria-controls="sidebarNav"
+              title="সব মেনু ও টুলস" onclick="window.toggleSidebarDrawer(undefined, event)">☰</button>
             <a href="#home" class="site-logo" onclick="event.preventDefault();switchTab('explore');">
               <img src="./assets/images/brand-emblem-pro.jpg" alt="অমনিওয়ার্ক" class="site-logo-img" />
               <span class="site-logo-text">অমনিওয়ার্ক <em>এরিনা</em></span>
@@ -5660,7 +5674,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <button type="button" onclick="switchTab('shopify-store')"><span style="font-size:17px;">🛒</span><span>স্টোর</span></button>
     <button type="button" onclick="switchTab('google-search')"><span style="font-size:17px;">🔍</span><span>সার্চ</span></button>
     <button type="button" onclick="switchTab('messages')"><span style="font-size:17px;">💬</span><span>চ্যাট</span></button>
-    <button type="button" onclick="document.getElementById('mobileMenuBtn')?.click()"><span style="font-size:17px;">☰</span><span>মেনু</span></button>
+    <button type="button" onclick="window.toggleSidebarDrawer(undefined, event)"><span style="font-size:17px;">☰</span><span>মেনু</span></button>
   </nav>
 
   <!-- ==================== স্মার্ট সেলার ইনভাইট / বায়ার পিচ মোডাল (v33.0) ==================== -->

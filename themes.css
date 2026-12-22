@@ -7,40 +7,46 @@
 
 :root,
 :root[data-theme="classic-modern"] {
-  --bg: #f7f9fb;
-  --theme-bg-photo: none;
+  --bg: #f6f5f1;
+  --theme-bg-photo:
+    radial-gradient(ellipse 90% 42% at 12% -6%, rgba(29, 191, 115, 0.10), transparent 62%),
+    radial-gradient(ellipse 70% 38% at 88% 0%, rgba(245, 158, 11, 0.08), transparent 58%),
+    linear-gradient(180deg, #faf9f6 0%, #f4f3ee 100%);
   --bg-grid: transparent;
   --sidebar-bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-hover: #f1f5f9;
-  --border: #e5e7eb;
-  --border-strong: #cbd5e1;
+  --surface-2: #f7f8fa;
+  --surface-hover: #eef2f6;
+  --border: #e4e7ec;
+  --border-strong: #cfd6e0;
   --text: #111827;
-  --text-secondary: #374151;
-  --muted: #6b7280;
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
+  --text-secondary: #344054;
+  --muted: #667085;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
   --primary-fg: #ffffff;
-  --brand: #059669;
-  --brand-dark: #047857;
-  --brand-soft: #ecfdf5;
-  --brand-soft-text: #065f46;
-  --accent: #0f766e;
-  --accent-soft: #f0fdfa;
-  --accent-soft-text: #115e59;
-  --warn-soft: #fef3c7;
-  --warn-text: #92400e;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --glow-brand: 0 2px 8px rgba(5, 150, 105, 0.16);
-  --glow-primary: 0 2px 8px rgba(29, 78, 216, 0.14);
-  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.07), 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);
-  --hero-bg: linear-gradient(125deg, #064e3b 0%, #0f3d3e 55%, #111827 100%);
-  --font-display: "Hind Siliguri", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --brand: #1dbf73;
+  --brand-dark: #159a5b;
+  --brand-soft: #e8fbf2;
+  --brand-soft-text: #06603a;
+  --accent: #0ea5e9;
+  --accent-soft: #eff6ff;
+  --accent-soft-text: #1d4ed8;
+  --warn-soft: #fff7ed;
+  --warn-text: #c2410c;
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+  --glow-brand: 0 8px 24px rgba(29, 191, 115, 0.24);
+  --glow-primary: 0 8px 24px rgba(37, 99, 235, 0.20);
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 2px 6px rgba(16, 24, 40, 0.06), 0 6px 18px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 12px 32px rgba(16, 24, 40, 0.10), 0 3px 8px rgba(16, 24, 40, 0.05);
+  --hero-bg:
+    radial-gradient(circle at 86% 18%, rgba(52, 211, 153, 0.30), transparent 44%),
+    radial-gradient(circle at 12% 90%, rgba(251, 191, 36, 0.18), transparent 42%),
+    linear-gradient(128deg, #023020 0%, #065f46 48%, #0f766e 100%);
+  --font-display: "Plus Jakarta Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Hind Siliguri", "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Consolas", monospace;
 }
 

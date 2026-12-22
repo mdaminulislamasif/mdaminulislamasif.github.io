@@ -457,19 +457,19 @@
     const users = [
       {
         id: "usr_admin", username: "asif_owner", fullName: "আসিফ (প্ল্যাটফর্ম মালিক)",
-        email: "admin@omniwork.local", password: "Admin@1234", role: "SUPER_ADMIN",
+        email: "admin@omniwork.local", password: "", role: "SUPER_ADMIN",
         kycStatus: "VERIFIED", sellerLevel: "PRO", isProVip: true, connects: 250,
         accountStatus: "ACTIVE", isBotFlagged: false, createdAt: t0
       },
       {
         id: "usr_seller", username: "asif_dev", fullName: "আসিফ স্টুডিও (টপ ফ্রিল্যান্সার)",
-        email: "seller@omniwork.local", password: "Seller@1234", role: "SELLER",
+        email: "seller@omniwork.local", password: "", role: "SELLER",
         kycStatus: "VERIFIED", sellerLevel: "TOP_RATED", isProVip: true, connects: 60,
         accountStatus: "ACTIVE", isBotFlagged: false, createdAt: t0
       },
       {
         id: "usr_buyer", username: "alex_buyer", fullName: "আলেক্স কার্টার (ভেরিফায়েড বায়ার)",
-        email: "buyer@omniwork.local", password: "Buyer@1234", role: "BUYER",
+        email: "buyer@omniwork.local", password: "", role: "BUYER",
         kycStatus: "VERIFIED", sellerLevel: "NEW", isProVip: false, connects: 30,
         accountStatus: "ACTIVE", isBotFlagged: false, createdAt: t0
       }

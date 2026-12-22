@@ -581,10 +581,73 @@
     } catch {}
   }
 
+  // ==========================================================================
+  // 5. LIVE PASSWORD STRENGTH METER & CSPRNG STRONG PASSWORD GENERATOR (v51.0)
+  // ==========================================================================
+  function evaluatePasswordStrength(pw) {
+    const s = String(pw || "");
+    if (!s) return { score: 0, label: "", color: "var(--muted)" };
+    let score = 0;
+    if (s.length >= 8) score++;
+    if (s.length >= 12) score++;
+    if (/[A-Z]/.test(s) && /[a-z]/.test(s)) score++;
+    if (/[0-9]/.test(s)) score++;
+    if (/[^A-Za-z0-9]/.test(s)) score++;
+    if (score <= 2) return { score, label: "দুর্বল পাসওয়ার্ড — বড়/ছোট হাতের অক্ষর, সংখ্যা ও চিহ্ন (@#!) যোগ করুন", color: "#dc2626" };
+    if (score === 3) return { score, label: "মাঝারি — আরও একটু লম্বা ও চিহ্নযুক্ত করুন", color: "#d97706" };
+    if (score === 4) return { score, label: "ভালো ও নিরাপদ পাসওয়ার্ড ✓", color: "#059669" };
+    return { score, label: "অত্যন্ত শক্তিশালী (হ্যাক-প্রতিরোধী) পাসওয়ার্ড ✓", color: "#047857" };
+  }
+
+  function updateStrengthUi(inputId, barId) {
+    const inp = $(inputId);
+    const bar = $(barId);
+    if (!inp || !bar) return;
+    const res = evaluatePasswordStrength(inp.value);
+    if (!res.label) { bar.innerHTML = ""; return; }
+    const pct = Math.min(100, Math.round((res.score / 5) * 100));
+    bar.innerHTML =
+      `<div style="height:5px;border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:4px;">` +
+      `<div style="height:100%;width:${pct}%;background:${res.color};transition:width 0.2s;"></div></div>` +
+      `<span style="color:${res.color};font-weight:600;">${esc(res.label)}</span>`;
+  }
+
+  function generateStrongPassword(inputId, barId) {
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower = "abcdefghijkmnopqrstuvwxyz";
+    const digits = "23456789";
+    const syms = "@#$!%&*?+";
+    const all = upper + lower + digits + syms;
+    const pick = (pool) => {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return pool[a[0] % pool.length];
+    };
+    const chars = [pick(upper), pick(upper), pick(lower), pick(lower), pick(digits), pick(digits), pick(syms), pick(syms)];
+    for (let i = 0; i < 8; i++) chars.push(pick(all));
+    for (let i = chars.length - 1; i > 0; i--) {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      const j = a[0] % (i + 1);
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    const pw = chars.join("");
+    const inp = $(inputId);
+    if (inp) {
+      inp.value = pw;
+      inp.type = "text";
+      updateStrengthUi(inputId, barId);
+    }
+    copyText(pw, "১৬-অক্ষরের শক্তিশালী পাসওয়ার্ড তৈরি ও কপি হয়েছে! নিরাপদ জায়গায় সংরক্ষণ করুন।");
+  }
+
   function init() {
     ensureEscrowProPanel();
     ensureReferralPanel();
     handleDeepLinks();
+
+    $("regPass")?.addEventListener("input", () => updateStrengthUi("regPass", "regPassStrengthBar"));
+    $("otpNewPassInput")?.addEventListener("input", () => updateStrengthUi("otpNewPassInput", "otpPassStrengthBar"));
 
     document.querySelectorAll('[data-tab="escrow"], [data-nav-tab="escrow"]').forEach((b) => {
       b.addEventListener("click", () => setTimeout(refreshEscrowPro, 160));
@@ -618,7 +681,9 @@
     },
     copyShareUrl: (u) => copyText(u, "শেয়ারযোগ্য লিংক কপি হয়েছে!"),
     copyGigLink: (id) => copyText(`${location.origin}${location.pathname}?gig=${encodeURIComponent(id)}`, "গিগ লিংক কপি হয়েছে!"),
-    applyReferralCode
+    applyReferralCode,
+    generateStrongPassword,
+    updateStrengthUi
   };
 
   if (document.readyState === "loading") {

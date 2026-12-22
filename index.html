@@ -427,18 +427,28 @@
               <img src="./assets/images/brand-emblem-pro.jpg" alt="অমনিওয়ার্ক" class="site-logo-img" />
               <span class="site-logo-text">অমনিওয়ার্ক <em>এরিনা</em></span>
             </a>
-            <nav class="site-nav" aria-label="মূল নেভিগেশন">
-              <button class="nav-link active" type="button" data-nav-tab="explore"
-                onclick="switchTab('explore')">মার্কেটপ্লেস</button>
-              <button class="nav-link" type="button" data-nav-tab="shopify-store"
-                onclick="switchTab('shopify-store')">🛒 স্টোর</button>
-              <button id="navShopCartBtn" class="nav-link" type="button"
-                onclick="OmniShopifyPro.openCartDrawer()" title="শপিং কার্ট খুলুন">🛍️ কার্ট <span id="navShopCartCount" class="pill pill-green" style="font-size:10px;padding:1px 6px;margin-left:3px;">0</span></button>
-              <button class="nav-link" type="button" data-nav-tab="jobs" onclick="switchTab('jobs')">জব বোর্ড</button>
-              <button class="nav-link" type="button" data-nav-tab="messages" onclick="switchTab('messages')">মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
-              <button class="nav-link" type="button" data-nav-tab="escrow" onclick="switchTab('escrow')">অর্ডার ও এসক্রো</button>
-              <button class="nav-link" type="button" data-nav-tab="documents" onclick="switchTab('documents')">📄 ডকুমেন্ট</button>
-              <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="switchTab('all-hubs')">🏛️ সব হাব</button>
+            <nav class="site-nav nav-box-wrap" id="headerNavBoxWrap" aria-label="মূল নেভিগেশন">
+              <button id="headerNavBoxBtn" class="btn btn-outline btn-sm nav-box-trigger" type="button" aria-expanded="false" aria-controls="headerNavBoxMenu" onclick="toggleHeaderNavBox()">
+                <span>📦 মেনু বক্স</span>
+                <span class="pill pill-green" style="font-size:10px;padding:1px 6px;">৮</span>
+                <span style="font-size:11px;opacity:0.75;">▾</span>
+              </button>
+              <div id="headerNavBoxMenu" class="nav-box-menu hidden" role="menu">
+                <div class="nav-box-head">
+                  <strong>🧭 দ্রুত নেভিগেশন বক্স</strong>
+                  <button class="btn btn-ghost btn-sm" type="button" style="padding:2px 7px;" onclick="closeHeaderNavBox()">✕</button>
+                </div>
+                <div class="nav-box-grid">
+                  <button class="nav-link active" type="button" data-nav-tab="explore" onclick="closeHeaderNavBox();switchTab('explore')">🏠 মার্কেটপ্লেস</button>
+                  <button class="nav-link" type="button" data-nav-tab="shopify-store" onclick="closeHeaderNavBox();switchTab('shopify-store')">🛒 স্টোর</button>
+                  <button id="navShopCartBtn" class="nav-link" type="button" onclick="closeHeaderNavBox();OmniShopifyPro.openCartDrawer()" title="শপিং কার্ট খুলুন">🛍️ কার্ট <span id="navShopCartCount" class="pill pill-green" style="font-size:10px;padding:1px 6px;margin-left:3px;">0</span></button>
+                  <button class="nav-link" type="button" data-nav-tab="jobs" onclick="closeHeaderNavBox();switchTab('jobs')">⚔️ জব বোর্ড</button>
+                  <button class="nav-link" type="button" data-nav-tab="messages" onclick="closeHeaderNavBox();switchTab('messages')">💬 মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
+                  <button class="nav-link" type="button" data-nav-tab="escrow" onclick="closeHeaderNavBox();switchTab('escrow')">🛡️ অর্ডার ও এসক্রো</button>
+                  <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
+                  <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
+                </div>
+              </div>
             </nav>
           </div>
 
@@ -469,14 +479,6 @@
             <button id="hdrDialogBtn" class="hdr-icon-btn" type="button" title="কুইক ডায়ালগ বার"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
             <button id="hdrQuickSettingsBtn" class="hdr-icon-btn" type="button"
               title="কুইক সেটিংস ও পারমিশন"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></button>
-            <select id="globalLangSelect" class="theme-select" title="ভাষা ও ফন্ট পরিবর্তন করুন (Language & Fonts)" style="max-width:112px;padding:6px 8px;font-size:12px;">
-              <option value="bn">🇧🇩 বাংলা</option>
-              <option value="en">🇬🇧 English</option>
-              <option value="ar">🇸🇦 العربية</option>
-              <option value="hi">🇮🇳 हिन्दी</option>
-              <option value="es">🇪🇸 Español</option>
-              <option value="fr">🇫🇷 Français</option>
-            </select>
             <select id="globalFontSelect" class="theme-select" title="ওয়েবসাইটের ফন্ট স্টাইল বাছুন" style="max-width:128px;padding:6px 8px;font-size:12px;">
               <option value="auto">🔤 অটো ফন্ট</option>
               <option value="space_modern">⚡ Space Grotesk</option>
@@ -4622,29 +4624,17 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <button class="btn btn-outline btn-sm" type="button" onclick="requestAllSafePermissions()">🔐 সব ব্রাউজার
           পারমিশন চালু করো</button>
       </div>
-      <div class="field-grid-2">
-        <label class="field">ভাষা (Language)
-          <select id="qsLangSelect">
-            <option value="bn">🇧🇩 বাংলা</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="ar">🇸🇦 العربية (RTL)</option>
-            <option value="hi">🇮🇳 हिन्दी</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="fr">🇫🇷 Français</option>
-          </select>
-        </label>
-        <label class="field">ফন্ট স্টাইল (Font Family)
-          <select id="qsFontFamilySelect">
-            <option value="auto">🔤 অটো (ল্যাঙ্গুয়েজ অনুযায়ী)</option>
-            <option value="space_modern">⚡ Space Grotesk + Jakarta</option>
-            <option value="poppins_clean">✨ Poppins Modern</option>
-            <option value="outfit_pro">🎯 Outfit Geometric</option>
-            <option value="cairo_bold">🌙 Cairo Bold</option>
-            <option value="editorial_serif">📖 Playfair Editorial</option>
-            <option value="tech_mono">💻 JetBrains Mono</option>
-          </select>
-        </label>
-      </div>
+      <label class="field">ফন্ট স্টাইল (Font Family)
+        <select id="qsFontFamilySelect">
+          <option value="auto">🔤 অটো ফন্ট</option>
+          <option value="space_modern">⚡ Space Grotesk + Jakarta</option>
+          <option value="poppins_clean">✨ Poppins Modern</option>
+          <option value="outfit_pro">🎯 Outfit Geometric</option>
+          <option value="cairo_bold">🌙 Cairo Bold</option>
+          <option value="editorial_serif">📖 Playfair Editorial</option>
+          <option value="tech_mono">💻 JetBrains Mono</option>
+        </select>
+      </label>
       <label class="field">লেখার সাইজ (Font Size)
         <select id="qsFontScale">
           <option value="small">ছোট</option>

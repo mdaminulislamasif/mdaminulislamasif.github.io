@@ -238,8 +238,6 @@
     document.documentElement.lang = code;
     document.documentElement.dir = cfg.dir;
     try { localStorage.setItem(LANG_KEY, code); } catch {}
-    if ($("globalLangSelect")) $("globalLangSelect").value = code;
-    if ($("qsLangSelect")) $("qsLangSelect").value = code;
 
     const fontPreset = localStorage.getItem(FONT_KEY) || "auto";
     applyTypography(code, fontPreset);
@@ -263,17 +261,40 @@
     return localStorage.getItem(LANG_KEY) || "bn";
   }
 
+  function toggleHeaderNavBox() {
+    const menu = $("headerNavBoxMenu");
+    const btn = $("headerNavBoxBtn");
+    if (!menu) return;
+    const open = menu.classList.toggle("hidden") === false;
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeHeaderNavBox() {
+    const menu = $("headerNavBoxMenu");
+    const btn = $("headerNavBoxBtn");
+    if (menu) menu.classList.add("hidden");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  root.toggleHeaderNavBox = toggleHeaderNavBox;
+  root.closeHeaderNavBox = closeHeaderNavBox;
+
   function init() {
-    const savedLang = localStorage.getItem(LANG_KEY) || "bn";
     const savedFont = localStorage.getItem(FONT_KEY) || "auto";
 
-    $("globalLangSelect")?.addEventListener("change", (e) => setLanguage(e.target.value));
-    $("qsLangSelect")?.addEventListener("change", (e) => setLanguage(e.target.value));
     $("globalFontSelect")?.addEventListener("change", (e) => setFontPreset(e.target.value));
     $("qsFontFamilySelect")?.addEventListener("change", (e) => setFontPreset(e.target.value));
 
+    document.addEventListener("click", (e) => {
+      const wrap = $("headerNavBoxWrap");
+      const menu = $("headerNavBoxMenu");
+      if (wrap && menu && !menu.classList.contains("hidden") && !wrap.contains(e.target)) {
+        closeHeaderNavBox();
+      }
+    });
+
     setFontPreset(savedFont, true);
-    setLanguage(savedLang, true);
+    setLanguage("bn", true);
   }
 
   root.OmniI18n = {

@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "31.0.0",
-  "releaseTag": "v31.0-google-workspace-marketplace-power-admin-install-oauth-scopes-d1-reviews",
+  "version": "31.1.0",
+  "releaseTag": "v31.1-clean-header-nav-box-and-remove-language-button",
   "releaseDate": "2026-12-22",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

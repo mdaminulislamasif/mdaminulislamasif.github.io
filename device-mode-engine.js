@@ -1,95 +1,89 @@
 /**
  * ============================================================================
- * OMNIWORK ARENA — AUTO / DESKTOP / TABLET / MOBILE MODE ENGINE (v36.0)
- * Real-Time Responsive & Manual Device Mode Switcher:
- *  - AUTO    : Live viewport + pointer + UA detection (auto-adapts on resize/rotate)
- *  - DESKTOP : Full wide multi-column pro workspace layout
- *  - TABLET  : Balanced 820px touch-friendly 2-column workspace + drawer sidebar
- *  - MOBILE  : Crisp 430px single-column mobile app layout + bottom thumb dock
+ * OMNIWORK ARENA — 0px TO INFINITY (∞) AUTO DISPLAY RESOLUTION ENGINE (v37.0)
+ * Pure Silent Automatic Adaptive Engine (Zero Manual Mode Buttons!):
+ * Automatically matches EVERY screen resolution from 0px -> ∞:
+ *   • 0px – 359px    : Ultra-Compact / Mini Watch / Micro Display (tier-xs)
+ *   • 360px – 640px  : Smartphones (tier-mobile + bottom thumb nav)
+ *   • 641px – 1080px : Foldables & Tablets (tier-tablet)
+ *   • 1081px – 1920px: Laptops & Full HD Desktops (tier-desktop)
+ *   • 1921px – 2560px: 2K / QHD Monitors (tier-2k)
+ *   • 2561px – ∞     : 4K / 5K / 8K / Smart TV / Ultrawide (tier-4k-inf)
+ * Dynamically updates root CSS variables (--omni-vw, --omni-vh, --omni-dpr)
+ * on every resize, orientation change, zoom, or multi-monitor move!
  * ============================================================================
  */
 (function (root) {
   "use strict";
 
-  const MODE_KEY = "omniwork_device_mode_v36";
   const $ = (id) => document.getElementById(id);
-  const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
-  let selectedMode = "auto"; // auto | desktop | tablet | mobile
-  let effectiveMode = "desktop";
-
-  function detectAutoDevice() {
-    const w = window.innerWidth || document.documentElement.clientWidth || 1280;
-    const ua = navigator.userAgent || "";
-    const isCoarse = Boolean(root.matchMedia && root.matchMedia("(pointer: coarse)").matches);
-    if (w <= 640 || (/Android.*Mobile|iPhone|iPod/i.test(ua) && w < 768)) return "mobile";
-    if (w <= 1080 || /iPad|Tablet/i.test(ua) || (isCoarse && w < 1180)) return "tablet";
-    return "desktop";
+  function computeResolutionTier(w) {
+    if (w < 360) return { tier: "xs", view: "mobile", scale: Math.max(0.78, w / 360) };
+    if (w <= 640) return { tier: "mobile", view: "mobile", scale: 1 };
+    if (w <= 1080) return { tier: "tablet", view: "tablet", scale: 1 };
+    if (w <= 1920) return { tier: "desktop", view: "desktop", scale: 1 };
+    if (w <= 2560) return { tier: "2k", view: "desktop", scale: 1.06 };
+    // 4K -> 8K -> Infinite ultrawide proportional clarity boost
+    const infScale = Math.min(1.5, 1 + (w - 1920) / 4800);
+    return { tier: "4k-inf", view: "desktop", scale: +infScale.toFixed(3) };
   }
 
-  function applyMode(mode, silent = false) {
-    const m = ["auto", "desktop", "tablet", "mobile"].includes(mode) ? mode : "auto";
-    selectedMode = m;
-    try { localStorage.setItem(MODE_KEY, m); } catch {}
+  function syncViewport() {
+    const w = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1280);
+    const h = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 720);
+    const dpr = Math.max(1, Number(window.devicePixelRatio || 1));
+    const { tier, view, scale } = computeResolutionTier(w);
 
-    effectiveMode = m === "auto" ? detectAutoDevice() : m;
+    const docEl = document.documentElement;
+    docEl.style.setProperty("--omni-vw", `${w}px`);
+    docEl.style.setProperty("--omni-vh", `${h}px`);
+    docEl.style.setProperty("--omni-dpr", String(dpr.toFixed(2)));
+    docEl.style.setProperty("--omni-fluid-scale", String(scale));
+    docEl.dataset.resTier = tier;
+    docEl.dataset.resView = view;
 
     const body = document.body;
-    body.classList.remove("omni-view-desktop", "omni-view-tablet", "omni-view-mobile", "omni-forced-frame");
-    body.classList.add(`omni-view-${effectiveMode}`);
-
-    // If user manually picks Tablet or Mobile on a wide desktop screen, frame it cleanly!
-    const realW = window.innerWidth || 1280;
-    if (m !== "auto" && ((m === "mobile" && realW > 520) || (m === "tablet" && realW > 940))) {
-      body.classList.add("omni-forced-frame");
+    if (body) {
+      body.classList.remove(
+        "omni-view-desktop",
+        "omni-view-tablet",
+        "omni-view-mobile",
+        "omni-forced-frame",
+        "omni-tier-xs",
+        "omni-tier-mobile",
+        "omni-tier-tablet",
+        "omni-tier-desktop",
+        "omni-tier-2k",
+        "omni-tier-4k-inf"
+      );
+      body.classList.add(`omni-view-${view}`, `omni-tier-${tier}`);
     }
 
-    // Show Mobile Bottom Thumb Nav only in mobile view
     const mobBar = $("omniMobileBottomNav");
-    if (mobBar) mobBar.classList.toggle("hidden", effectiveMode !== "mobile");
-
-    // Highlight active buttons
-    document.querySelectorAll("[data-dev-mode]").forEach((btn) => {
-      const isAct = btn.getAttribute("data-dev-mode") === selectedMode;
-      btn.classList.toggle("active", isAct);
-    });
-
-    const badge = $("deviceModeLiveBadge");
-    if (badge) {
-      const labels = { desktop: "💻 ডেস্কটপ", tablet: "📲 ট্যাবলেট", mobile: "📱 মোবাইল" };
-      badge.textContent = selectedMode === "auto" ? `🤖 অটো (${labels[effectiveMode]})` : labels[effectiveMode];
-    }
-
-    if (!silent) {
-      const names = {
-        auto: `🤖 অটো মোড চালু (বর্তমানে ${effectiveMode.toUpperCase()})`,
-        desktop: "💻 ডেস্কটপ মোড চালু হয়েছে!",
-        tablet: "📲 ট্যাবলেট মোড চালু হয়েছে!",
-        mobile: "📱 মোবাইল মোড চালু হয়েছে!"
-      };
-      toast(names[selectedMode]);
-    }
+    if (mobBar) mobBar.classList.toggle("hidden", view !== "mobile");
   }
 
   function init() {
-    let saved = "auto";
-    try { saved = localStorage.getItem(MODE_KEY) || "auto"; } catch {}
-    applyMode(saved, true);
-
-    let resizeT = null;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeT);
-      resizeT = setTimeout(() => {
-        applyMode(selectedMode, true);
-      }, 120);
-    }, { passive: true });
+    syncViewport();
+    let raf = null;
+    const onResize = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(syncViewport);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("orientationchange", onResize, { passive: true });
   }
 
-  root.OmniDeviceMode = {
+  root.OmniAutoResolution = {
     init,
-    setMode(m) { applyMode(m, false); },
-    getMode: () => selectedMode,
-    getEffectiveMode: () => effectiveMode
+    sync: syncViewport,
+    getResolution: () => ({
+      width: window.innerWidth,
+      height: window.innerHeight,
+      dpr: window.devicePixelRatio || 1,
+      tier: document.documentElement.dataset.resTier || "desktop"
+    })
   };
 
   if (document.readyState === "loading") {

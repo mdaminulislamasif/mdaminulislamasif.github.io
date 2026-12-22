@@ -273,7 +273,139 @@ body:not(.ag-motion-off) .tab-panel.active {
   background: rgba(16, 185, 129, 0.14);
 }
 
-/* 10. Respect OS Reduced Motion Preference */
+/* 10. Auto / Desktop / Tablet / Mobile Mode Switcher & Responsive Framing (v36.0) */
+.device-mode-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(10px);
+}
+
+.dev-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #94a3b8);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.dev-mode-btn:hover {
+  color: var(--text, #f8fafc);
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.dev-mode-btn.active {
+  background: var(--brand, #10b981);
+  color: #031510;
+}
+
+/* Forced Tablet Frame on wide screens */
+body.omni-view-tablet.omni-forced-frame .app-shell {
+  max-width: 840px;
+  margin: 12px auto;
+  border-radius: 22px;
+  border: 3px solid rgba(99, 102, 241, 0.45);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+body.omni-view-tablet .sidebar {
+  position: fixed;
+  transform: translateX(-110%);
+}
+
+body.omni-view-tablet .sidebar.open {
+  transform: translateX(0);
+}
+
+body.omni-view-tablet .two-col {
+  grid-template-columns: 1fr;
+}
+
+/* Forced Mobile Frame on wide screens + Mobile Single-Column Ergonomics */
+body.omni-view-mobile.omni-forced-frame .app-shell {
+  max-width: 430px;
+  margin: 12px auto 76px;
+  border-radius: 28px;
+  border: 4px solid rgba(16, 185, 129, 0.5);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+body.omni-view-mobile .sidebar {
+  position: fixed;
+  transform: translateX(-110%);
+}
+
+body.omni-view-mobile .sidebar.open {
+  transform: translateX(0);
+}
+
+body.omni-view-mobile .two-col,
+body.omni-view-mobile .field-grid-2,
+body.omni-view-mobile .stats-grid {
+  grid-template-columns: 1fr !important;
+}
+
+body.omni-view-mobile .header-search {
+  display: none;
+}
+
+body.omni-view-mobile .main-area {
+  padding-bottom: 72px;
+}
+
+/* Mobile Thumb-Friendly Bottom Navigation Dock */
+#omniMobileBottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  z-index: 2550;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(11, 16, 32, 0.94);
+  border-top: 1px solid rgba(99, 102, 241, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+#omniMobileBottomNav.hidden {
+  display: none !important;
+}
+
+#omniMobileBottomNav button {
+  border: none;
+  background: transparent;
+  color: var(--text, #f8fafc);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+#omniMobileBottomNav button:hover {
+  background: rgba(16, 185, 129, 0.16);
+}
+
+/* 11. Respect OS Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   #antigravityBgCanvas,
   #antigravityCursorAura {

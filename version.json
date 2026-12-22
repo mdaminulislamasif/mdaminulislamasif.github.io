@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "41.0.0",
-  "releaseTag": "v41.0-complete-pro-user-profile-studio-41-d1-tables-145-routes",
+  "version": "42.0.0",
+  "releaseTag": "v42.0-zero-bots-real-photo-upload-full-profile-settings-creator-crud",
   "releaseDate": "2026-12-22",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

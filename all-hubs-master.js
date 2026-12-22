@@ -49,7 +49,7 @@
     // --- এআই, একাডেমি ও অটোমেশন ---
     { id: "hub_hermes", icon: "🪽", name: "হারমাস Omni-AI ও ক্রিয়েটর হাব", cat: "ai", badge: "১৬+ AI", desc: "মাল্টি-AI স্টুডিও, ২৩ ইমেজ স্টাইল কমান্ড, ২৫ ভাইরাল হুক, ফেসলেস ইউটিউব ও ১২ গুগল AI টুল।", kw: "hermes ai chatgpt gemini youtube hooks হারমাস এআই ক্রিয়েটর", open: () => root.switchTab?.("hermes") },
     { id: "hub_academy", icon: "🎓", name: "স্কিল ট্রি একাডেমি ও লার্নিং হাব", cat: "ai", badge: "৫ ট্রি", desc: "ওয়েব ডিজাইন, ওয়েব ডেভ, ৩০ AI অ্যালগরিদম, সাইবার সিকিউরিটি ১০-লেভেল ও মার্কেটপ্লেস ব্লুপ্রিন্ট।", kw: "academy skill tree learning course একাডেমি শেখা স্কিল", open: () => root.switchTab?.("academy") },
-    { id: "hub_pybot", icon: "🐍", name: "পাইথন বট, Playwright ও Pyodide হাব", cat: "ai", badge: "অটোমেশন", desc: "ইন-ব্রাউজার Python (WebAssembly), ব্রাউজার অটোমেশন ও Discord/Telegram ক্লাউড বট।", kw: "python bot pyodide automation telegram discord পাইথন বট", open: () => root.switchTab?.("pybot") },
+    { id: "hub_profile", icon: "👤", name: "প্রো ইউজার প্রোফাইল, সেটিংস ও কনটেন্ট স্টুডিও", cat: "ai", badge: "v42", desc: "প্রোফাইল পিকচার/কভার আপলোড, প্রাইভেসি/পাসওয়ার্ড/পেআউট সেটিংস ও FB/IG/YT/Fiverr/Upwork এডিটর।", kw: "profile settings avatar photo creator studio প্রোফাইল সেটিংস", open: () => root.switchTab?.("user-profile") },
     { id: "hub_algo", icon: "⚡", name: "র‍্যাংকিং অ্যালগরিদম ও সিমুলেশন ল্যাব হাব", cat: "ai", badge: "৮ অ্যালগো", desc: "BM25 সার্চ র‍্যাংকিং, GSP অ্যাড অকশন, ফ্রড স্কোরিং ও স্মার্ট প্রাইসিং অ্যালগরিদম।", kw: "algorithm ranking lab simulation অ্যালগরিদম ল্যাব", open: () => root.switchTab?.("algorithms") },
 
     // --- ডেভেলপার, ক্লাউড ও হোস্টিং ---

@@ -31,16 +31,16 @@
     escrow:           { icon: "🛡️", title: "অর্ডার ও এসক্রো",       url: "omni://অমনিওয়ার্ক/অর্ডার" },
     guidelines:       { icon: "📘", title: "নিয়ম ও গাইড",           url: "omni://অমনিওয়ার্ক/নিয়ম" },
     algorithms:       { icon: "⚡", title: "অ্যালগরিদম ল্যাব",       url: "omni://অমনিওয়ার্ক/অ্যালগরিদম" },
-    server:           { icon: "🤖", title: "অ্যাডমিন ও এআই শিল্ড",   url: "omni://অমনিওয়ার্ক/অ্যাডমিন" },
-    pybot:            { icon: "🐍", title: "পাইথন বট হাব",          url: "omni://অমনিওয়ার্ক/পাইথন-বট" },
+    server:           { icon: "🛡️", title: "অ্যাডমিন ও এআই শিল্ড",   url: "omni://অমনিওয়ার্ক/অ্যাডমিন" },
+    "user-profile":   { icon: "👤", title: "প্রো প্রোফাইল ও সেটিংস", url: "omni://অমনিওয়ার্ক/প্রোফাইল" },
     hosting:          { icon: "👑", title: "সুপার হোস্টিং (ওনার)",   url: "omni://অমনিওয়ার্ক/সেটিংস" }
   };
 
   const DEFAULT_BOOKMARKS = [
     { icon: "🎮", title: "লবি",             url: "omni://explore" },
     { icon: "🌐", title: "নতুন ব্রাউজার",    url: "omni://browser" },
-    { icon: "🤖", title: "এআই শিল্ড",       url: "omni://server" },
-    { icon: "🐍", title: "পাইথন বট",        url: "omni://pybot" },
+    { icon: "👤", title: "আমার প্রোফাইল",   url: "omni://user-profile" },
+    { icon: "🛡️", title: "এআই শিল্ড",       url: "omni://server" },
     { icon: "📖", title: "বাংলা উইকিপিডিয়া", url: "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6" },
     { icon: "💻", title: "GitHub প্রোফাইল",  url: "https://github.com/mdaminulislamasif" },
     { icon: "🌐", title: "Example.com",      url: "https://example.com" }
@@ -116,7 +116,7 @@
       "guidelines": "guidelines", "নিয়ম": "guidelines", "rules": "guidelines",
       "algorithms": "algorithms", "অ্যালগরিদম": "algorithms",
       "server": "server", "অ্যাডমিন": "server", "admin": "server", "shield": "server",
-      "pybot": "pybot", "পাইথন-বট": "pybot", "python": "pybot",
+      "user-profile": "user-profile", "profile": "user-profile",
       "hosting": "hosting", "সেটিংস": "hosting", "settings": "hosting"
     };
     return map[slug] || null;
@@ -560,7 +560,6 @@
         else {
           if (typeof root.refreshMarketplaceData === "function") root.refreshMarketplaceData();
           if (root.OmniAiShield) root.OmniAiShield.refresh(true);
-          if (root.OmniPyBotHub) root.OmniPyBotHub.refresh(true);
         }
         toast("↻ বর্তমান ব্রাউজার ট্যাব রিলোড হয়েছে!");
       });

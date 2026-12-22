@@ -259,9 +259,12 @@
             <option value="REEL">🎬 রিল / ভিডিও আপডেট</option>
             <option value="MILESTONE">🏆 মাইলস্টোন সাফল্য</option>
           </select>
-          <input id="socPostMedia" type="text" placeholder="ইমেজ URL (ঐচ্ছিক, যেমন: ./assets/images/gig-saas.jpg)" />
+          <input id="socPostMedia" type="text" placeholder="ইমেজ URL অথবা ছবি আপলোড করুন" />
           <input id="socPostTags" type="text" value="#OmniWork #FreelanceBD #Verified" placeholder="হ্যাশট্যাগ" />
-          <button class="btn btn-brand btn-sm" type="button" onclick="OmniSocialPower.publishPost()">🚀 লাইভ ফিডে পাবলিশ করুন</button>
+          <div class="row-actions" style="gap:6px;">
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">📸 ছবি আপলোড<input type="file" accept="image/*" style="display:none;" onchange="OmniProfileHub?.handlePostPhotoUpload(this,'socPostMedia')" /></label>
+            <button class="btn btn-brand btn-sm" type="button" onclick="OmniSocialPower.publishPost()">🚀 লাইভ ফিডে পাবলিশ করুন</button>
+          </div>
         </div>
       </div>
 
@@ -290,6 +293,8 @@
               <button class="btn btn-outline btn-sm" type="button" onclick="OmniSocialPower.reactPost('${esc(p.id)}','repost')">🔁 রিপোস্ট (${p.reposts_count || 0})</button>
               <button class="btn btn-outline btn-sm" type="button" onclick="OmniSocialPower.reactPost('${esc(p.id)}','share')">📤 শেয়ার (${p.shares_count || 0})</button>
               <button class="btn btn-brand btn-sm" type="button" onclick="OmniSocialPower.tipCreator('${esc(p.id)}','${esc(p.author_username)}',5)">💸 $5 টিপ দিন</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniProfileHub?.openUserProfile('${esc(p.author_username)}')">👤 প্রোফাইল</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('user-profile');setTimeout(()=>{OmniProfileHub?.setView('studio');OmniProfileHub?.startEdit('post','${esc(p.id)}');},220)">✏️ এডিট</button>
               <button class="btn btn-outline btn-sm" type="button" onclick="switchTab('messages')">💬 মেসেজ</button>
             </div>
             <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">

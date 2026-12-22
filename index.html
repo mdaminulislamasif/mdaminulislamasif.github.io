@@ -350,18 +350,8 @@
               <line x1="6" y1="7" x2="6.01" y2="7" />
               <line x1="6" y1="17" x2="6.01" y2="17" />
             </svg>
-            <span>🤖 অ্যাডমিন, শিল্ড ও বট</span>
+            <span>🛡️ অ্যাডমিন ও সিকিউরিটি শিল্ড</span>
             <span id="navDisputesPill" class="side-pill">0</span>
-          </button>
-          <button class="side-btn" data-tab="pybot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="4" width="16" height="16" rx="2" />
-              <circle cx="9" cy="10" r="1.5" />
-              <circle cx="15" cy="10" r="1.5" />
-              <path d="M9 15h6" />
-            </svg>
-            <span>🐍 পাইথন বট হাব</span>
-            <span id="pyBotNavPill" class="side-pill">ওয়েব</span>
           </button>
           <button class="side-btn" data-tab="user-hosting">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -3624,120 +3614,6 @@ const site = "mdaminulislamasif.github.io";</textarea>
           <div id="docsListGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;"></div>
         </section>
 
-        <!-- ==================== ট্যাব ৯: 🐍 পাইথন বট হাব (লোকাল + ব্রাউজার + অনলাইন Pyodide + ক্লাউড) ==================== -->
-        <section id="tab-pybot" class="tab-panel">
-          <div class="easy-tip-bar">🐍 পাইথন বট হাব: ১) লোকাল Python 3.12 বট দিয়ে সার্ভার মনিটরিং ও হ্যান্ডশেক → ২)
-            Playwright দিয়ে অটো Edge ব্রাউজার কন্ট্রোল ও স্ক্রিনশট → ৩) Pyodide দিয়ে যেকোনো অনলাইন ব্রাউজারেই Python কোড
-            রান → ৪) Discord/Telegram/GitHub ক্লাউড বট কানেক্ট!</div>
-          <div class="page-head">
-            <div>
-              <h1>🐍 পাইথন বট হাব ও অনলাইন ব্রাউজার কানেক্টর</h1>
-              <p>লোকাল পাইথন বট, ব্রাউজার অটোমেশন (Playwright), ইন-ব্রাউজার অনলাইন Python (Pyodide) ও Discord/Telegram
-                ক্লাউড বট—সব এক জায়গায়!</p>
-            </div>
-            <div class="row-actions">
-              <button id="pyBotHandshakeBtn" class="btn btn-primary" type="button">🔒 পাইথন হ্যান্ডশেক</button>
-              <button id="pyBotAuditBtn" class="btn btn-brand" type="button">⚡ ফুল অটো-অডিট চালাও</button>
-              <button id="pyBotWatchdogBtn" class="btn btn-outline" type="button">👁️ ওয়াচডগ অন/অফ</button>
-              <button id="pyBotRefreshBtn" class="btn btn-outline" type="button">🔄 রিফ্রেশ</button>
-            </div>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">লোকাল পাইথন বট</div>
-              <div id="pyBotStatusVal" class="kpi-value">চেক হচ্ছে...</div>
-              <div id="pyBotVerFoot" class="kpi-foot">পোর্ট 8081</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">২৪/৭ অটো ওয়াচডগ</div>
-              <div id="pyBotWatchVal" class="kpi-value">চালু</div>
-              <div id="pyBotWatchFoot" class="kpi-foot">লাইভ মনিটরিং</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">ব্রাউজার বট (Edge)</div>
-              <div id="pyBotBrowserVal" class="kpi-value">প্রস্তুত</div>
-              <div class="kpi-foot">Playwright অটোমেশন</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">ক্লাউড বট অ্যালার্ট</div>
-              <div id="pyBotCloudVal" class="kpi-value">0</div>
-              <div class="kpi-foot">Discord / Telegram</div>
-            </div>
-          </div>
-
-          <!-- প্যানেল ১ ও ২: ব্রাউজার অটোমেশন বট + অনলাইন ইন-ব্রাউজার পাইথন (Pyodide) -->
-          <div class="two-col" style="margin-bottom:18px;">
-            <div class="panel">
-              <h3 class="panel-title">১. ব্রাউজার অটোমেশন বট (Python Playwright + Edge)</h3>
-              <p class="panel-sub">যেকোনো লিংক দাও — পাইথন বট নিজে Microsoft Edge ওপেন করে পেজ চেক করে লাইভ স্ক্রিনশট
-                নিয়ে আসবে!</p>
-              <div class="row-actions" style="margin-bottom:10px;">
-                <input id="browserBotUrl" type="text" value="https://mdaminulislamasif.github.io/"
-                  placeholder="https://mdaminulislamasif.github.io/" style="flex:1;" />
-                <button id="runBrowserBotBtn" class="btn btn-brand btn-sm" type="button">🌐 ব্রাউজার বট চালাও</button>
-              </div>
-              <img id="browserBotImg" class="hidden" alt="পাইথন ব্রাউজার বট স্ক্রিনশট"
-                style="width:100%;border-radius:8px;border:1.5px solid var(--brand);margin-bottom:10px;"  loading="lazy" decoding="async" />
-              <pre id="browserBotOut"
-                class="code-box">বাটনে ক্লিক করলে পাইথন বট নিজে ব্রাউজার চালিয়ে রিপোর্ট ও স্ক্রিনশট দেখাবে।</pre>
-            </div>
-
-            <div class="panel">
-              <h3 class="panel-title">২. অনলাইন ব্রাউজার পাইথন কনসোল (Pyodide WebAssembly)</h3>
-              <p class="panel-sub">পিসিতে Python না থাকলেও (এমনকি GitHub.io-তেও) সরাসরি অনলাইন ব্রাউজারের ভেতরেই আসল
-                Python বট চলবে!</p>
-              <div class="row-actions" style="margin-bottom:8px;">
-                <button class="btn btn-outline btn-sm" type="button" data-py-preset="health">🤖 হেলথ বট</button>
-                <button class="btn btn-outline btn-sm" type="button" data-py-preset="scam">🛡️ স্ক্যাম
-                  স্ক্যানার</button>
-                <button class="btn btn-outline btn-sm" type="button" data-py-preset="guild">💰 গিল্ড
-                  ক্যালকুলেটর</button>
-                <button id="runPyodideBtn" class="btn btn-brand btn-sm" type="button" style="margin-left:auto;">▶
-                  ব্রাউজারে পাইথন চালাও</button>
-              </div>
-              <textarea id="pyodideCodeInput" rows="8" class="mono" style="width:100%;font-size:12px;"></textarea>
-              <pre id="pyodideOut" class="code-box">যেকোনো প্রিসেট বেছে '▶ ব্রাউজারে পাইথন চালাও' বাটনে চাপো!</pre>
-            </div>
-          </div>
-
-          <!-- প্যানেল ৩ ও ৪: ক্লাউড বট কানেক্টর + লোকাল বট অডিট ও লগ -->
-          <div class="two-col">
-            <div class="panel">
-              <h3 class="panel-title">৩. অনলাইন ক্লাউড বট কানেক্টর (Discord / Telegram / GitHub)</h3>
-              <p class="panel-sub">Discord Webhook বা Telegram Bot Token বসিয়ে লাইভ অ্যালার্ট পাঠাও (ফাঁকা রাখলে নিরাপদ
-                টেস্ট রান হবে)।</p>
-              <div class="field-grid-2">
-                <label class="field">ক্লাউড প্ল্যাটফর্ম
-                  <select id="cloudBotChannel">
-                    <option value="discord">Discord Webhook (গেমারদের জন্য)</option>
-                    <option value="telegram">Telegram Bot API</option>
-                  </select>
-                </label>
-                <label class="field">Telegram Chat ID (শুধু টেলিগ্রামে)<input id="cloudBotChatId" type="text"
-                    placeholder="যেমন 123456789" /></label>
-              </div>
-              <label class="field" style="margin-top:8px;">Discord Webhook URL বা Telegram Bot Token<input
-                  id="cloudBotTarget" type="text"
-                  placeholder="https://discord.com/api/webhooks/... (টেস্টের জন্য ফাঁকা রাখতে পারো)" /></label>
-              <label class="field" style="margin-top:8px;">বট অ্যালার্ট মেসেজ<input id="cloudBotMsg" type="text"
-                  value="🎮 অমনিওয়ার্ক এরিনা পাইথন বট অনলাইন ও ১০০% সুরক্ষিত আছে!" /></label>
-              <button id="sendCloudBotBtn" class="btn btn-primary btn-sm" style="margin-top:10px;" type="button">🚀
-                ক্লাউড বটে মেসেজ পাঠাও</button>
-              <pre id="cloudBotOut"
-                class="code-box">GitHub Actions ক্লাউড বট ফাইল রেডি আছে: deploy/github-bot-workflow.yml</pre>
-            </div>
-
-            <div class="panel">
-              <h3 class="panel-title">৪. লোকাল পাইথন বট অডিট রিপোর্ট ও লাইভ লগ</h3>
-              <p class="panel-sub">পাইথন বটের হ্যান্ডশেক, ওয়াচডগ ও ব্রাউজার অটোমেশনের প্রতিটি ধাপ।</p>
-              <pre id="pyBotAuditOut" class="code-box"
-                style="margin-bottom:12px;">'⚡ ফুল অটো-অডিট চালাও' বাটনে ক্লিক করে রিপোর্ট দেখো।</pre>
-              <div id="pyBotLogsBox"></div>
-            </div>
-          </div>
-        </section>
-
         <!-- ==================== ট্যাব ৯.৫: 🪽 হারমাস OMNI-AI সুপার স্টুডিও (১৬+ AI ব্যাকএন্ড + পাওয়ার ইনসপেক্টর + সব এবিলিটি) ==================== -->
         <section id="tab-hermes" class="tab-panel">
           <!-- ==================== অ্যাডভান্সড মাল্টি-এজেন্ট হারমাস AI প্রো স্টুডিও (v23.0 — লাইভ D1 + ভয়েস + কোড + অ্যাকশন ব্রিজ) ==================== -->
@@ -4339,9 +4215,9 @@ const site = "mdaminulislamasif.github.io";</textarea>
               <button class="dial-tile" type="button" data-browse-url="omni://server"><span
                   class="dial-ic">🤖</span><strong>অ্যাডমিন ও এআই শিল্ড</strong><span
                   class="muted small">omni://অ্যাডমিন</span></button>
-              <button class="dial-tile" type="button" data-browse-url="omni://pybot"><span
-                  class="dial-ic">🐍</span><strong>পাইথন বট হাব</strong><span
-                  class="muted small">omni://পাইথন-বট</span></button>
+              <button class="dial-tile" type="button" data-browse-url="omni://user-profile"><span
+                  class="dial-ic">👤</span><strong>প্রো প্রোফাইল ও সেটিংস</strong><span
+                  class="muted small">omni://প্রোফাইল</span></button>
               <button class="dial-tile" type="button"
                 data-browse-url="https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6"><span
                   class="dial-ic">📖</span><strong>বাংলা উইকিপিডিয়া</strong><span
@@ -4635,7 +4511,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
           <div class="footer-col">
             <h4>টুলস ও ব্রাউজার</h4>
             <button type="button" onclick="switchTab('browser')">ওয়েব ব্রাউজার</button>
-            <button type="button" onclick="switchTab('pybot')">পাইথন বট হাব</button>
+            <button type="button" onclick="switchTab('user-profile')">👤 প্রো প্রোফাইল ও সেটিংস</button>
             <button type="button" onclick="switchTab('server')">অ্যাডমিন ও এআই শিল্ড</button>
             <button type="button" onclick="switchTab('hosting')">অ্যাডভান্সড সেটিংস</button>
           </div>
@@ -5887,7 +5763,6 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./github-ecosystem-booster.js"></script>
   <script src="./fiverr-catalog.js"></script>
   <script src="./easy-ux.js"></script>
-  <script src="./pybot-hub.js"></script>
   <script src="./ai-shield.js"></script>
   <script src="./web-browser.js"></script>
   <script src="./auto-res.js"></script>

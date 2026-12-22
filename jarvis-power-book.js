@@ -96,7 +96,7 @@
     { cat: "Voice & TTS", icon: "🎭", title: "Switch JARVIS Mood", desc: "Happy / Focused / Turbo মোড পরিবর্তন করুন", cmd: () => cycleMood() },
     // 14. All Hubs & DevOps
     { cat: "DevOps & Hubs", icon: "🧩", title: "28 Master Hubs Center", desc: "API টেস্টার, ইনভয়েস, GitHub DevOps সব হাব", cmd: () => goTab("all-hubs") },
-    { cat: "DevOps & Hubs", icon: "🐍", title: "Python Bot Hub", desc: "ওয়েব অটোমেশন ও বট রেসিপি সেন্টার", cmd: () => goTab("pybot") },
+    { cat: "DevOps & Hubs", icon: "👤", title: "Pro Profile & Content Studio", desc: "প্রোফাইল পিকচার, সেটিংস ও সব কনটেন্ট এডিটর", cmd: () => goTab("user-profile") },
     { cat: "DevOps & Hubs", icon: "🌐", title: "Built-in Web Browser", desc: "অ্যান্টি-ট্র্যাকার ও সেফ রিডার ওয়েব ব্রাউজার", cmd: () => goTab("browser") },
     // 15. Creator & YouTube Automation
     { cat: "Creator Automation", icon: "🎬", title: "Faceless YouTube Blueprint", desc: "৬ ধাপে ফেসলেস ইউটিউব চ্যানেল অটোমেশন", cmd: () => { setSubView("roadmaps"); } },

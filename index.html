@@ -188,6 +188,14 @@
             <span>🌐 ওয়েব ব্রাউজার</span>
             <span id="browserTabCountPill" class="side-pill">১</span>
           </button>
+          <button class="side-btn" data-tab="emu-sim-perm" style="border-color:rgba(168,85,247,0.55);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+            <span>📱 ইমুলেটর, সিমুলেটর ও পারমিশন</span>
+            <span class="side-pill">ALL</span>
+          </button>
           <button class="side-btn" data-tab="unified-hub">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="3" />
@@ -474,6 +482,7 @@
                   <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
                   <button class="nav-link" type="button" data-nav-tab="finder" onclick="closeHeaderNavBox();switchTab('finder')">🎯 সেলার/বায়ার ফাইন্ডার</button>
                   <button class="nav-link" type="button" data-nav-tab="payment-account" onclick="closeHeaderNavBox();switchTab('payment-account')">💳 পেমেন্ট ও অ্যাকাউন্ট</button>
+                  <button class="nav-link" type="button" data-nav-tab="emu-sim-perm" onclick="closeHeaderNavBox();switchTab('emu-sim-perm')">📱 ইমুলেটর ও পারমিশন</button>
                   <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
                 </div>
               </div>
@@ -4550,6 +4559,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="paymentAccountRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩৪: 📱 ইমুলেটর, সিমুলেটর, ওয়েব ব্রাউজার ও অল-পারমিশন সিস্টেম (v35.0) ==================== -->
+        <section id="tab-emu-sim-perm" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>📱 ইমুলেটর, সিমুলেটর, ওয়েব ব্রাউজার ও অল-পারমিশন সিস্টেম</h1>
+              <p>৫টি লাইভ ডিভাইস ইমুলেটর (iPhone/Galaxy/iPad/MacBook), এসক্রো/নেটওয়ার্ক/প্রফিট সিমুলেটর, প্রো ওয়েব ব্রাউজার ডক এবং ১০+ আসল W3C ব্রাউজার পারমিশন কন্ট্রোল (Mic, Camera, GPS, Notification, WakeLock, Storage)!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-blue">📱 Emu + Sim + All-Perm (v35.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniEmuSimPerm.setView('permissions')">🔐 অল-পারমিশন</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="switchTab('browser')">🌐 ফুল ব্রাউজার</button>
+            </div>
+          </div>
+          <div id="emuSimPermRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5787,6 +5812,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./about-manual-privacy.js"></script>
   <script src="./seller-buyer-finder.js"></script>
   <script src="./payment-account-system.js"></script>
+  <script src="./emulator-simulator-permissions.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

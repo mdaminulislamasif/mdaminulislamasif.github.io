@@ -108,6 +108,14 @@
             <span>🎯 সেলার ও বায়ার ফাইন্ডার</span>
             <span class="side-pill">MATCH</span>
           </button>
+          <button class="side-btn" data-tab="payment-account" style="border-color:rgba(99,102,241,0.6);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span>💳 পেমেন্ট ও অ্যাকাউন্ট সিস্টেম</span>
+            <span class="side-pill">WALLET</span>
+          </button>
           <button class="side-btn" data-tab="google-search" style="border-color:rgba(66,133,244,0.6);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
@@ -465,6 +473,7 @@
                   <button class="nav-link" type="button" data-nav-tab="escrow" onclick="closeHeaderNavBox();switchTab('escrow')">🛡️ অর্ডার ও এসক্রো</button>
                   <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
                   <button class="nav-link" type="button" data-nav-tab="finder" onclick="closeHeaderNavBox();switchTab('finder')">🎯 সেলার/বায়ার ফাইন্ডার</button>
+                  <button class="nav-link" type="button" data-nav-tab="payment-account" onclick="closeHeaderNavBox();switchTab('payment-account')">💳 পেমেন্ট ও অ্যাকাউন্ট</button>
                   <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
                 </div>
               </div>
@@ -4525,6 +4534,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="sellerBuyerFinderRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩৩: 💳 ইউনিফায়েড পেমেন্ট সিস্টেম ও অ্যাকাউন্ট সিস্টেম (v34.0) ==================== -->
+        <section id="tab-payment-account" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>💳 ইউনিফায়েড পেমেন্ট সিস্টেম ও অ্যাকাউন্ট সিস্টেম</h1>
+              <p>ওয়ালেট ডিপোজিট, তাৎক্ষণিক উত্তোলন (bKash/Nagad/Card/Bank), ডাবল-এন্ট্রি লেজার স্টেটমেন্ট, প্রোফাইল ম্যানেজার, Google/MS/Apple/GitHub বাইন্ডিং ও সিকিউরিটি—সব এক কমান্ড সেন্টারে!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">⚖️ Balanced D1 Ledger (v34.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniPayAccount.setSection('accounts')">👤 অ্যাকাউন্ট</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.setSection('payments')">💳 পেমেন্ট ও ওয়ালেট</button>
+            </div>
+          </div>
+          <div id="paymentAccountRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5761,6 +5786,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./app-marketplace-ogb.js"></script>
   <script src="./about-manual-privacy.js"></script>
   <script src="./seller-buyer-finder.js"></script>
+  <script src="./payment-account-system.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

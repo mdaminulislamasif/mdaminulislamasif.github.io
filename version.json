@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "33.0.0",
-  "releaseTag": "v33.0-smart-seller-finding-and-buyer-finding-matchmaker-system",
+  "version": "34.0.0",
+  "releaseTag": "v34.0-unified-payment-system-and-account-system-command-center",
   "releaseDate": "2026-12-22",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

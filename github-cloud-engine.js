@@ -133,6 +133,8 @@
     "GET:/api/v1/workspace/reviews",
     "POST:/api/v1/workspace/reviews",
     "POST:/api/v1/workspace/publish",
+    "GET:/api/v1/finder/match",
+    "POST:/api/v1/finder/invite",
     "GET:/api/v1/monetize/summary",
     "POST:/api/v1/monetize/promote-gig",
     "POST:/api/v1/monetize/buy-connects",

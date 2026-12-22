@@ -99,6 +99,15 @@
             </svg>
             <span>🏠 হোম ও মার্কেটপ্লেস</span>
           </button>
+          <button class="side-btn" data-tab="finder" style="border-color:rgba(16,185,129,0.6);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+              <circle cx="11" cy="11" r="3" />
+            </svg>
+            <span>🎯 সেলার ও বায়ার ফাইন্ডার</span>
+            <span class="side-pill">MATCH</span>
+          </button>
           <button class="side-btn" data-tab="google-search" style="border-color:rgba(66,133,244,0.6);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
@@ -455,6 +464,7 @@
                   <button class="nav-link" type="button" data-nav-tab="messages" onclick="closeHeaderNavBox();switchTab('messages')">💬 মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
                   <button class="nav-link" type="button" data-nav-tab="escrow" onclick="closeHeaderNavBox();switchTab('escrow')">🛡️ অর্ডার ও এসক্রো</button>
                   <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">📄 ডকুমেন্ট</button>
+                  <button class="nav-link" type="button" data-nav-tab="finder" onclick="closeHeaderNavBox();switchTab('finder')">🎯 সেলার/বায়ার ফাইন্ডার</button>
                   <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
                 </div>
               </div>
@@ -4499,6 +4509,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="aboutLegalRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩২: 🎯 স্মার্ট সেলার ও বায়ার ফাইন্ডার সিস্টেম (v33.0) ==================== -->
+        <section id="tab-finder" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>🎯 স্মার্ট সেলার ও বায়ার ফাইন্ডার সিস্টেম (AI Matchmaker)</h1>
+              <p>বায়াররা সেরা ভেরিফায়েড সেলার খুঁজুন এবং সেলাররা হাই-বাজেট, লো-কম্পিটিশন বায়ার লিড খুঁজে ১ ক্লিকে প্রপোজাল, ইনভাইট ও লাইভ চ্যাট শুরু করুন!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">🎯 Smart D1 Matcher (v33.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniFinder.setMode('SELLERS')">🔍 সেলার খুঁজুন</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniFinder.setMode('BUYERS')">🧲 বায়ার খুঁজুন</button>
+            </div>
+          </div>
+          <div id="sellerBuyerFinderRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5632,6 +5658,29 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div id="slidingActivityList" class="sa-drawer-body"></div>
   </aside>
 
+  <!-- ==================== স্মার্ট সেলার ইনভাইট / বায়ার পিচ মোডাল (v33.0) ==================== -->
+  <div id="finderInviteModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Seller Invite or Buyer Pitch">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="fndInvTitle" style="margin:0;font-size:16px;">📩 ইনভাইট / পিচ পাঠান</h3>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="OmniFinder.closeInviteModal()">✕</button>
+      </div>
+      <div class="stack-list" style="gap:10px;">
+        <label class="field">আপনার নাম / ইউজারনেম<input id="fndInvSender" type="text" value="Asif Pro" /></label>
+        <div class="field-grid-2">
+          <label class="field">বিষয় (Subject)<input id="fndInvSubject" type="text" /></label>
+          <label class="field">প্রস্তাবিত বাজেট ($ USD)<input id="fndInvBudget" type="number" value="50" min="5" /></label>
+        </div>
+        <label class="field">বার্তা (Message)<textarea id="fndInvMessage" rows="4"></textarea></label>
+        <div id="fndInvStatus" class="small" style="color:var(--brand);font-weight:700;"></div>
+        <div class="row-actions" style="justify-content:flex-end;gap:8px;">
+          <button class="btn btn-ghost btn-sm" type="button" onclick="OmniFinder.closeInviteModal()">বাতিল</button>
+          <button class="btn btn-brand btn-sm" type="button" onclick="OmniFinder.sendInviteNow()">🚀 D1 + Gmail-এ পাঠান</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== Google Workspace Marketplace App Detail Modal (v31.0) ==================== -->
   <div id="wsAppDetailModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Workspace App Details">
     <div class="modal-card modal-lg">
@@ -5711,6 +5760,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./youtube-database-hub.js"></script>
   <script src="./app-marketplace-ogb.js"></script>
   <script src="./about-manual-privacy.js"></script>
+  <script src="./seller-buyer-finder.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

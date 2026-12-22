@@ -44,8 +44,8 @@
     { icon: "📄", name: "Docs Vault", color: "#F59E0B", tab: "documents" },
     { icon: "💬", name: "Live Chat", color: "#EC4899", tab: "messages" },
     { icon: "🌐", name: "1.1.1.1 DNS", color: "#06B6D4", tab: "dns" },
-    { icon: "🗄️", name: "SQL & Cyber", color: "#EF4444", tab: "sql-studio" },
-    { icon: "🏛️", name: "28 Hubs", color: "#8B5CF6", tab: "all-hubs" },
+    { icon: "▶️", name: "YouTube-DB", color: "#EF4444", tab: "youtube-db" },
+    { icon: "🧩", name: "Marketplace", color: "#8B5CF6", tab: "app-marketplace" },
     { icon: "👑", name: "Owner Hub", color: "#EAB308", tab: "owner-control" }
   ];
 

@@ -115,6 +115,16 @@
             <span>▶️ YouTube-DB ও স্টুডিও</span>
             <span class="side-pill">5 SQL</span>
           </button>
+          <button class="side-btn" data-tab="app-marketplace" style="border-color:rgba(66,133,244,0.55);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="2" />
+              <rect x="13" y="3" width="8" height="8" rx="2" />
+              <rect x="3" y="13" width="8" height="8" rx="2" />
+              <rect x="13" y="13" width="8" height="8" rx="2" />
+            </svg>
+            <span>🧩 অ্যাপ মার্কেটপ্লেস (OGB)</span>
+            <span class="side-pill">16+</span>
+          </button>
           <button class="side-btn" data-tab="shopify-store" style="border-color:rgba(16,185,129,0.55);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -4448,6 +4458,21 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="youtubeDbRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩০: 🧩 Google Workspace-Style App & Plugin Marketplace (?pann=ogb) (v30.0) ==================== -->
+        <section id="tab-app-marketplace" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>🧩 OmniWork Workspace Marketplace (<code>marketplace?pann=ogb</code>)</h1>
+              <p>১৬টি ভেরিফায়েড সুপার-অ্যাপ ও এক্সটেনশন ১ ক্লিকে ইনস্টল, লঞ্চ ও ম্যানেজ করুন অথবা নিজের প্লাগইন Cloudflare D1-এ পাবলিশ করুন।</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-blue">::: OGB App Store (v30.0)</span>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniAppMarketplace.openOgbMarketplace()">🔗 ?pann=ogb লিংক</button>
+            </div>
+          </div>
+          <div id="appMarketplaceRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5600,6 +5625,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
       <button class="btn btn-ghost btn-sm" type="button" onclick="OmniGooglePower.closeAppsMenu()">✕</button>
     </div>
     <div id="googleAppLauncherGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+    <button class="btn btn-outline btn-sm" type="button" style="width:100%;margin-top:10px;" onclick="OmniGooglePower.closeAppsMenu();OmniAppMarketplace.openOgbMarketplace();">🧩 More from Marketplace (?pann=ogb) →</button>
   </div>
 
   <!-- ==================== Shopify-Pro স্লাইড-ওভার কার্ট ও এক্সপ্রেস চেকআউট ড্রয়ার (v26.0) ==================== -->
@@ -5658,6 +5684,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./antigravity-motion.js"></script>
   <script src="./google-power-engine.js"></script>
   <script src="./youtube-database-hub.js"></script>
+  <script src="./app-marketplace-ogb.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

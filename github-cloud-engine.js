@@ -214,7 +214,24 @@
     "POST:/api/v1/pm/tasks/create",
     "POST:/api/v1/pm/tasks/move",
     "POST:/api/v1/pm/milestones/create",
-    "POST:/api/v1/pm/milestones/toggle"
+    "POST:/api/v1/pm/milestones/toggle",
+    "POST:/api/v1/messages/typing",
+    "POST:/api/v1/messages/accept-offer",
+    "POST:/api/v1/calls/start",
+    "GET:/api/v1/calls/poll",
+    "POST:/api/v1/calls/answer",
+    "POST:/api/v1/calls/ice",
+    "POST:/api/v1/calls/end",
+    "GET:/api/v1/orders/pro-details",
+    "POST:/api/v1/orders/milestones/create",
+    "POST:/api/v1/orders/milestones/action",
+    "POST:/api/v1/orders/contract/sign",
+    "GET:/api/v1/public/profile",
+    "GET:/api/v1/reviews/detailed",
+    "POST:/api/v1/reviews/detailed",
+    "POST:/api/v1/reviews/reply",
+    "GET:/api/v1/referrals/me",
+    "POST:/api/v1/referrals/register"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

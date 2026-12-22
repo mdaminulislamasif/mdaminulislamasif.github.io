@@ -59,9 +59,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./themes.css?v=49.0.0" />
-  <link rel="stylesheet" href="./styles.css?v=49.0.0" />
-  <link rel="stylesheet" href="./antigravity-motion.css?v=49.0.0" />
+  <link rel="stylesheet" href="./themes.css?v=50.0.0" />
+  <link rel="stylesheet" href="./styles.css?v=50.0.0" />
+  <link rel="stylesheet" href="./antigravity-motion.css?v=50.0.0" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -1168,98 +1168,94 @@
 
         <!-- ==================== ট্যাব ২-খ: 💬 রিয়েল-টাইম মেসেজিং ও কন্টাক্ট সিস্টেম (বায়ার↔সেলার, অ্যাকাউন্ট↔অ্যাকাউন্ট) ==================== -->
         <section id="tab-messages" class="tab-panel">
-          <div class="easy-tip-bar">💬 <strong>রিয়েল-টাইম মেসেজিং ও কন্টাক্ট সিস্টেম (Cloudflare D1 SQL):</strong> যেকোনো অ্যাকাউন্টের সাথে সরাসরি কথা বলুন — বায়ার ↔ সেলার চ্যাট, রিয়েল-টাইম পড়া রিসিপ্ট (<code>✓✓</code>) এবং চ্যাটের ভেতরেই <strong>💼 কাস্টম প্রজেক্ট অফার ($ / ৳)</strong> পাঠান!</div>
-
           <div class="page-head">
             <div>
-              <h1>💬 মেসেজ ও কন্টাক্ট ইনবক্স (বায়ার ↔ সেলার লাইভ চ্যাট)</h1>
-              <p>যেকোনো রেজিস্টার্ড অ্যাকাউন্ট খুঁজে ফলো ও সরাসরি মেসেজ পাঠান — সব মেসেজ Cloudflare Dhaka Edge ও D1 ডাটাবেজে সিঙ্ক হয়।</p>
+              <h1>মেসেজ, লাইভ কল ও কন্টাক্ট ইনবক্স</h1>
+              <p>যেকোনো বায়ার বা ফ্রিল্যান্সারের সাথে সরাসরি চ্যাট, ফাইল শেয়ারিং, অডিও/ভিডিও কল, স্ক্রিন শেয়ারিং এবং কাস্টম অফার আদান-প্রদান করুন।</p>
             </div>
             <div class="row-actions">
-              <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.refresh()">🔄 ইনবক্স রিফ্রেশ</button>
-              <button class="btn btn-brand btn-sm" type="button" onclick="OmniMessaging.switchLeftPane('contacts')">➕ নতুন চ্যাট শুরু করো</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.refresh()">ইনবক্স রিফ্রেশ</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniMessaging.switchLeftPane('contacts')">+ নতুন চ্যাট শুরু করুন</button>
             </div>
           </div>
 
           <div id="msgLiveNetBar" style="margin-bottom:12px;"></div>
 
-          <!-- ==================== লাইভ অনলাইন স্ট্যাটাস (Presence) ও অটোমেটিক জিমেইল/কোম্পানি মেইল স্টুডিও (v21.0) ==================== -->
-          <div id="presenceStatusBar" class="panel" style="margin-bottom:14px;border-color:var(--border-strong);">
+          <div id="presenceStatusBar" class="panel" style="margin-bottom:14px;">
             <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <div>
-                <strong>🟢 আপনার লাইভ অ্যাক্টিভিটি ও প্রেজেন্স স্ট্যাটাস:</strong>
-                <span id="presenceLiveBadge" class="pill pill-green" style="margin-left:6px;"><span class="presence-dot presence-online"></span>🟢 অনলাইন (কাজের জন্য প্রস্তুত)</span>
+                <strong>আপনার অনলাইন স্ট্যাটাস:</strong>
+                <span id="presenceLiveBadge" class="pill pill-green" style="margin-left:6px;"><span class="presence-dot presence-online"></span>অনলাইন (কাজের জন্য প্রস্তুত)</span>
               </div>
               <div class="row-actions" style="gap:8px;flex-wrap:wrap;">
                 <select id="presenceSelect" style="min-width:190px;">
-                  <option value="online">🟢 অনলাইন (কাজের জন্য প্রস্তুত)</option>
-                  <option value="busy">🟡 ব্যস্ত (প্রজেক্টে আছি)</option>
-                  <option value="away">🌙 অ্যাওয়ে</option>
-                  <option value="dnd">🔴 ডু-নট-ডিস্টার্ব</option>
+                  <option value="online">অনলাইন (কাজের জন্য প্রস্তুত)</option>
+                  <option value="busy">ব্যস্ত (প্রজেক্টে আছি)</option>
+                  <option value="away">অ্যাওয়ে</option>
+                  <option value="dnd">ডু-নট-ডিস্টার্ব</option>
                 </select>
-                <span class="pill pill-blue">📧 অটো-জিমেইল নোটিফিকেশন: ২৪/৭ চালু ✓</span>
+                <span class="pill pill-blue">ইমেইল নোটিফিকেশন চালু</span>
               </div>
             </div>
           </div>
 
-          <div id="emailAutomationHubPanel" class="panel" style="margin-bottom:16px;border-color:var(--brand);">
-            <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <div>
-                <h3 class="panel-title" style="margin:0;">📧 অটোমেটিক ওয়েবসাইট, কোম্পানি ও বায়ার↔সেলার মেইল সেন্ডার (Gmail Bridge)</h3>
-                <p class="panel-sub" style="margin:2px 0 0;">এখান থেকেই সরাসরি বায়ার, সেলার বা যেকোনো জিমেইলে আসল ইমেইল পাঠান! অর্ডার, ডেলিভারি, মেসেজ ও বিকাশে ওয়েবসাইট নিজেই অটো জিমেইল নোটিফিকেশন পাঠায়।</p>
+          <details id="emailAutomationHubPanel" class="panel" style="margin-bottom:16px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:14px;">সরাসরি ইমেইল পাঠান ও নোটিফিকেশন হিস্ট্রি দেখুন</summary>
+            <div style="margin-top:12px;">
+              <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <p class="panel-sub" style="margin:0;">সরাসরি বায়ার, ফ্রিল্যান্সার বা যেকোনো ইমেইলে অফিশিয়াল বার্তা পাঠান।</p>
+                <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('buyer_offer')">বায়ার অফার</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('order_update')">অর্ডার আপডেট</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('company_notice')">অফিশিয়াল নোটিশ</button>
+                </div>
               </div>
-              <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('buyer_offer')">💼 বায়ার অফার টেমপ্লেট</button>
-                <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('order_update')">🛡️ অর্ডার আপডেট</button>
-                <button class="btn btn-outline btn-sm" type="button" onclick="OmniProSuite.applyMailTemplate('company_notice')">🏢 কোম্পানি নোটিশ</button>
+              <div class="two-col" style="align-items:start;">
+                <div class="stack-list">
+                  <div class="field-grid-2">
+                    <label class="field">মেইলের ধরন
+                      <select id="mailSendMode">
+                        <option value="BUYER_SELLER">বায়ার ↔ ফ্রিল্যান্সার মেইল</option>
+                        <option value="COMPANY">কোম্পানি অফিশিয়াল মেইল</option>
+                        <option value="NOTIFICATION">অর্ডার / পেমেন্ট নোটিফিকেশন</option>
+                        <option value="OWNER">অ্যাডমিন প্রাইওরিটি মেইল</option>
+                      </select>
+                    </label>
+                    <label class="field">প্রাপকের ইমেইল
+                      <input id="mailSendTo" type="email" placeholder="client@gmail.com" />
+                    </label>
+                  </div>
+                  <label class="field">ইমেইলের বিষয়
+                    <input id="mailSendSubject" type="text" placeholder="যেমন: আপনার প্রজেক্টের আপডেট ও ডেলিভারি" />
+                  </label>
+                  <label class="field">ইমেইলের বার্তা
+                    <textarea id="mailSendBody" rows="3" placeholder="বিস্তারিত বার্তা লিখুন..."></textarea>
+                  </label>
+                  <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                    <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                      <input id="mailCopyOwnerChk" type="checkbox" checked /> কপি সংরক্ষণ করুন
+                    </label>
+                    <button id="mailSendSubmitBtn" class="btn btn-brand btn-sm" type="button">ইমেইল পাঠান →</button>
+                  </div>
+                  <div id="mailSendStatusOut" class="small muted"></div>
+                </div>
+                <div>
+                  <div class="row-actions" style="justify-content:space-between;margin-bottom:8px;">
+                    <strong>পাঠানো ইমেইল হিস্ট্রি</strong>
+                    <button id="mailRefreshLogsBtn" class="btn btn-outline btn-sm" type="button">রিফ্রেশ</button>
+                  </div>
+                  <div id="mailSentLogsBox" class="stack-list" style="max-height:245px;overflow-y:auto;"></div>
+                </div>
               </div>
             </div>
-            <div class="two-col" style="align-items:start;">
-              <div class="stack-list">
-                <div class="field-grid-2">
-                  <label class="field">মেইলের ধরন
-                    <select id="mailSendMode">
-                      <option value="BUYER_SELLER">💬 বায়ার ↔ সেলার সরাসরি মেইল</option>
-                      <option value="COMPANY">🏢 কোম্পানি অফিসিয়াল মেইল</option>
-                      <option value="NOTIFICATION">🔔 অর্ডার / পেমেন্ট নোটিফিকেশন</option>
-                      <option value="OWNER">👑 ওনার প্রাইওরিটি মেইল</option>
-                    </select>
-                  </label>
-                  <label class="field">প্রাপকের ইমেইল (Gmail / Outlook / যেকোনো মেইল)
-                    <input id="mailSendTo" type="email" placeholder="client@gmail.com" />
-                  </label>
-                </div>
-                <label class="field">ইমেইলের বিষয় (Subject)
-                  <input id="mailSendSubject" type="text" placeholder="যেমন: আপনার প্রজেক্টের আপডেট ও ডেলিভারি" />
-                </label>
-                <label class="field">ইমেইলের বার্তা
-                  <textarea id="mailSendBody" rows="3" placeholder="বিস্তারিত বার্তা লিখুন..."></textarea>
-                </label>
-                <div class="row-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                  <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                    <input id="mailCopyOwnerChk" type="checkbox" checked /> 👑 ওনার জিমেইলে কপি পাঠাও
-                  </label>
-                  <button id="mailSendSubmitBtn" class="btn btn-brand btn-sm" type="button">📨 আসল ইমেইল পাঠাও →</button>
-                </div>
-                <div id="mailSendStatusOut" class="small muted"></div>
-              </div>
-              <div>
-                <div class="row-actions" style="justify-content:space-between;margin-bottom:8px;">
-                  <strong>📬 পাঠানো ইমেইল ও অটো-নোটিফিকেশন হিস্ট্রি (D1)</strong>
-                  <button id="mailRefreshLogsBtn" class="btn btn-outline btn-sm" type="button">🔄 রিফ্রেশ</button>
-                </div>
-                <div id="mailSentLogsBox" class="stack-list" style="max-height:245px;overflow-y:auto;"></div>
-              </div>
-            </div>
-          </div>
+          </details>
 
           <div id="msgLoginGate" class="owner-lock-box">
-            <div style="font-size:2.4rem;margin-bottom:8px;">💬🔒</div>
-            <h2 style="margin:0 0 8px;">সরাসরি মেসেজ করতে লগইন করুন</h2>
-            <p class="muted small" style="max-width:500px;margin:0 auto 14px;">আপনার অ্যাকাউন্টে লগইন করলে অন্য যেকোনো বায়ার, সেলার বা এজেন্সির সাথে রিয়েল-টাইম চ্যাট ও কাস্টম অফার আদান-প্রদান করতে পারবেন।</p>
+            <h2 style="margin:0 0 8px;">সরাসরি মেসেজ ও কল করতে লগইন করুন</h2>
+            <p class="muted small" style="max-width:500px;margin:0 auto 14px;">আপনার অ্যাকাউন্টে লগইন করলে অন্য যেকোনো বায়ার বা ফ্রিল্যান্সারের সাথে চ্যাট, ফাইল শেয়ার, অডিও/ভিডিও কল এবং স্ক্রিন শেয়ারিং করতে পারবেন।</p>
             <div class="row-actions" style="justify-content:center;">
-              <button class="btn btn-brand" type="button" onclick="openAuthModal('login')">🔐 লগইন করো</button>
-              <button class="btn btn-outline" type="button" onclick="openAuthModal('otp')">📧 ইমেইল OTP দিয়ে ঢুকো</button>
+              <button class="btn btn-brand" type="button" onclick="openAuthModal('login')">লগইন করুন</button>
+              <button class="btn btn-outline" type="button" onclick="openAuthModal('otp')">ইমেইল OTP দিয়ে প্রবেশ করুন</button>
             </div>
           </div>
 
@@ -1268,8 +1264,8 @@
               <!-- বাম প্যানেল: ইনবক্স ও কন্টাক্টস -->
               <div class="panel" style="padding:14px;">
                 <div class="row-actions" style="gap:6px;margin-bottom:10px;">
-                  <button id="msgTabInboxBtn" class="btn btn-brand btn-sm" type="button" style="flex:1;">📥 ইনবক্স</button>
-                  <button id="msgTabContactsBtn" class="btn btn-outline btn-sm" type="button" style="flex:1;">👥 কন্টাক্টস</button>
+                  <button id="msgTabInboxBtn" class="btn btn-brand btn-sm" type="button" style="flex:1;">ইনবক্স</button>
+                  <button id="msgTabContactsBtn" class="btn btn-outline btn-sm" type="button" style="flex:1;">কন্টাক্টস</button>
                 </div>
                 <input id="msgSearchInput" type="search" placeholder="ইউজারনেম, নাম বা মেসেজ খুঁজুন..." style="width:100%;margin-bottom:10px;" />
 
@@ -1278,38 +1274,43 @@
                 <div id="msgContactsPane" class="hidden">
                   <div class="row-actions" style="gap:4px;margin-bottom:8px;">
                     <button class="btn btn-brand btn-sm" type="button" data-msg-role="ALL">সবাই</button>
-                    <button class="btn btn-outline btn-sm" type="button" data-msg-role="SELLER">💼 সেলার</button>
-                    <button class="btn btn-outline btn-sm" type="button" data-msg-role="BUYER">🛒 বায়ার</button>
+                    <button class="btn btn-outline btn-sm" type="button" data-msg-role="SELLER">ফ্রিল্যান্সার</button>
+                    <button class="btn btn-outline btn-sm" type="button" data-msg-role="BUYER">বায়ার</button>
                   </div>
                   <div id="msgContactsList" class="stack-list" style="max-height:415px;overflow:auto;"></div>
                 </div>
               </div>
 
-              <!-- ডান প্যানেল: লাইভ চ্যাট থ্রেড -->
-              <div class="panel" style="padding:14px;border-color:var(--brand);display:flex;flex-direction:column;gap:10px;">
-                <div id="msgThreadHeader" class="row-actions" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;">
+              <!-- ডান প্যানেল: লাইভ চ্যাট ও কল থ্রেড -->
+              <div class="panel" style="padding:14px;border-color:var(--border-strong);display:flex;flex-direction:column;gap:10px;">
+                <div id="msgThreadHeader" class="row-actions" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap;gap:8px;">
                   <div>
-                    <strong>💬 চ্যাট শুরু করতে বাম পাশ থেকে একজন ইউজার বাছাই করুন</strong>
-                    <div class="small muted">বায়ার ↔ সেলার এবং অ্যাকাউন্ট ↔ অ্যাকাউন্ট রিয়েল-টাইম মেসেজিং</div>
+                    <strong>চ্যাট বা কল শুরু করতে বাম পাশ থেকে একজন ইউজার বাছাই করুন</strong>
+                    <div class="small muted">বায়ার ↔ ফ্রিল্যান্সার সরাসরি মেসেজ, ফাইল শেয়ার ও স্ক্রিন শেয়ারিং কল</div>
                   </div>
                 </div>
 
-                <div id="msgThreadStream" style="min-height:300px;max-height:380px;overflow-y:auto;padding:8px;border-radius:10px;background:rgba(0,0,0,0.18);border:1px solid var(--border);">
-                  <div class="small muted" style="text-align:center;padding:40px 12px;">বাম পাশের <strong>👥 কন্টাক্টস</strong> অথবা <strong>📥 ইনবক্স</strong> থেকে যেকোনো অ্যাকাউন্ট সিলেক্ট করে কথা বলা শুরু করুন!</div>
+                <div id="msgThreadStream" style="min-height:310px;max-height:400px;overflow-y:auto;padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+                  <div class="small muted" style="text-align:center;padding:40px 12px;">বাম পাশের <strong>কন্টাক্টস</strong> অথবা <strong>ইনবক্স</strong> থেকে যেকোনো অ্যাকাউন্ট সিলেক্ট করে কথা বলা শুরু করুন।</div>
                 </div>
 
+                <div id="msgTypingIndicator" class="small hidden" style="color:var(--brand);font-weight:600;padding:0 4px;"></div>
+                <div id="msgAttachPreview" class="hidden"></div>
+
                 <div class="row-actions" style="gap:6px;flex-wrap:wrap;">
-                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.quickFillMessage('হ্যালো! আমি আপনার সার্ভিস নিয়ে কথা বলতে চাই।')">👋 হ্যালো, কথা বলতে চাই</button>
-                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.quickFillMessage('এই কাজটি কত দিনে ডেলিভারি দিতে পারবেন এবং বাজেট কত?')">⏱️ ডেলিভারি ও বাজেট?</button>
-                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.quickFillMessage('আমি কাজটি শুরু করতে প্রস্তুত — কাস্টম অফার পাঠাচ্ছি!')">✅ কাজ শুরু করতে প্রস্তুত</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.quickFillMessage('হ্যালো! আমি আপনার সার্ভিস নিয়ে কথা বলতে চাই।')">হ্যালো, কথা বলতে চাই</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.quickFillMessage('এই কাজটি কত দিনে ডেলিভারি দিতে পারবেন এবং বাজেট কত?')">ডেলিভারি ও বাজেট?</button>
+                  <button class="btn btn-outline btn-sm" type="button" onclick="OmniMessaging.quickFillMessage('আমি কাজটি শুরু করতে প্রস্তুত — কাস্টম অফার পাঠাচ্ছি।')">কাস্টম অফার পাঠাচ্ছি</button>
                 </div>
 
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
-                  <textarea id="msgComposeInput" rows="2" placeholder="মেসেজ লিখুন... (Enter চাপলেই সেন্ড হবে)" style="flex:1;min-width:200px;resize:vertical;"></textarea>
-                  <label class="field" style="width:125px;margin:0;">💼 অফার ($)
+                  <input id="msgAttachInput" type="file" class="hidden" accept="image/*,.pdf,.zip,.txt,.doc,.docx,.csv,.xlsx" />
+                  <button id="msgAttachBtn" class="btn btn-outline btn-sm" type="button" title="ছবি বা ফাইল যুক্ত করুন (সর্বোচ্চ 450 KB)">ফাইল / ছবি</button>
+                  <textarea id="msgComposeInput" rows="2" placeholder="মেসেজ লিখুন... (Enter চাপলেই সেন্ড হবে)" style="flex:1;min-width:190px;resize:vertical;"></textarea>
+                  <label class="field" style="width:120px;margin:0;">কাস্টম অফার ($)
                     <input id="msgOfferUsdInput" type="number" min="0" max="50000" placeholder="ঐচ্ছিক" />
                   </label>
-                  <button id="msgSendBtn" class="btn btn-brand" type="button">পাঠাও ➤</button>
+                  <button id="msgSendBtn" class="btn btn-brand" type="button">পাঠান</button>
                 </div>
               </div>
             </div>
@@ -1428,6 +1429,7 @@
               </div>
             </div>
           </div>
+          <div id="escrowProV50Panel"></div>
         </section>
 
         <!-- ==================== ট্যাব ৪-বি: 💰 মালিকের আয়, ফাইভার/আপওয়ার্ক বিজনেস মডেল ও প্রফিট হাব ==================== -->
@@ -4481,6 +4483,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
             </div>
           </div>
           <div id="userProfileRoot"></div>
+          <div id="v50ReferralPanel" class="panel" style="margin-top:18px;"></div>
         </section>
 
         <!-- ==================== ট্যাব ৩৭: 📋 প্রজেক্ট ম্যানেজমেন্ট সিস্টেম ও ডেভেলপার API Key স্টুডিও (v48.0) ==================== -->
@@ -4634,6 +4637,11 @@ const site = "mdaminulislamasif.github.io";</textarea>
       </div>
     </div>
   </div>
+
+  <!-- ==================== পাবলিক প্রোফাইল ও লাইভ WebRTC কল ওভারলে (v50.0) ==================== -->
+  <div id="omniPublicProfileModal" class="hidden" style="position:fixed;inset:0;z-index:9950;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;"></div>
+  <div id="omniIncomingCallBanner" class="hidden" style="position:fixed;top:16px;right:16px;z-index:9990;width:min(360px, calc(100vw - 32px));background:var(--surface, #fff);color:var(--text, #111827);border:2px solid var(--brand, #059669);border-radius:14px;padding:14px 16px;box-shadow:0 18px 48px rgba(0,0,0,0.22);"></div>
+  <div id="omniActiveCallDock" class="hidden" style="position:fixed;inset:0;z-index:9980;background:rgba(15,23,42,0.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;"></div>
 
   <!-- ==================== কুইক সেটিংস পপআপ মোডাল ==================== -->
   <div id="quickSettingsModal" class="modal hidden">
@@ -5759,57 +5767,58 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div id="shopifyCartItemsBox" class="sa-drawer-body" style="padding:14px;"></div>
   </aside>
 
-  <script defer src="./algorithms.js?v=49.0.0"></script>
-  <script defer src="./rules-guidelines.js?v=49.0.0"></script>
-  <script defer src="./github-cloud-engine.js?v=49.0.0"></script>
-  <script defer src="./app.js?v=49.0.0"></script>
-  <script defer src="./owner-profit-hub.js?v=49.0.0"></script>
-  <script defer src="./account-system.js?v=49.0.0"></script>
-  <script defer src="./ui-bars-and-settings.js?v=49.0.0"></script>
-  <script defer src="./fx-audio-and-permissions.js?v=49.0.0"></script>
-  <script defer src="./bkash-and-activity.js?v=49.0.0"></script>
-  <script defer src="./unified-hub.js?v=49.0.0"></script>
-  <script defer src="./sql-mysql-engine.js?v=49.0.0"></script>
-  <script defer src="./devsecops-tools.js?v=49.0.0"></script>
-  <script defer src="./wireshark-pro-tools.js?v=49.0.0"></script>
-  <script defer src="./forensics-hardening-tools.js?v=49.0.0"></script>
-  <script defer src="./master-auth-and-functions.js?v=49.0.0"></script>
-  <script defer src="./messaging-hub.js?v=49.0.0"></script>
-  <script defer src="./github-ecosystem-booster.js?v=49.0.0"></script>
-  <script defer src="./fiverr-catalog.js?v=49.0.0"></script>
-  <script defer src="./easy-ux.js?v=49.0.0"></script>
-  <script defer src="./ai-shield.js?v=49.0.0"></script>
-  <script defer src="./web-browser.js?v=49.0.0"></script>
-  <script defer src="./auto-res.js?v=49.0.0"></script>
-  <script defer src="./hermes-ai.js?v=49.0.0"></script>
-  <script defer src="./creator-academy-hub.js?v=49.0.0"></script>
-  <script defer src="./global-country-engine.js?v=49.0.0"></script>
-  <script defer src="./owner-full-control.js?v=49.0.0"></script>
-  <script defer src="./dns-center.js?v=49.0.0"></script>
-  <script defer src="./all-hubs-master.js?v=49.0.0"></script>
-  <script defer src="./gaming-arena-hud.js?v=49.0.0"></script>
-  <script defer src="./sliding-activity-engine.js?v=49.0.0"></script>
-  <script defer src="./pro-apps-suite.js?v=49.0.0"></script>
-  <script defer src="./oauth-providers-engine.js?v=49.0.0"></script>
-  <script defer src="./card-payment-gateway.js?v=49.0.0"></script>
-  <script defer src="./documents-and-ux.js?v=49.0.0"></script>
-  <script defer src="./i18n-language-fonts.js?v=49.0.0"></script>
-  <script defer src="./hermes-ai-advanced.js?v=49.0.0"></script>
-  <script defer src="./jarvis-power-book.js?v=49.0.0"></script>
-  <script defer src="./master-libraries-hub.js?v=49.0.0"></script>
-  <script defer src="./shopify-pro-engine.js?v=49.0.0"></script>
-  <script defer src="./antigravity-motion.js?v=49.0.0"></script>
-  <script defer src="./google-power-engine.js?v=49.0.0"></script>
-  <script defer src="./youtube-database-hub.js?v=49.0.0"></script>
-  <script defer src="./app-marketplace-ogb.js?v=49.0.0"></script>
-  <script defer src="./about-manual-privacy.js?v=49.0.0"></script>
-  <script defer src="./seller-buyer-finder.js?v=49.0.0"></script>
-  <script defer src="./payment-account-system.js?v=49.0.0"></script>
-  <script defer src="./engineering-suite-hub.js?v=49.0.0"></script>
-  <script defer src="./social-media-power.js?v=49.0.0"></script>
-  <script defer src="./user-profile-hub.js?v=49.0.0"></script>
-  <script defer src="./project-management-api.js?v=49.0.0"></script>
-  <script defer src="./device-mode-engine.js?v=49.0.0"></script>
+  <script defer src="./algorithms.js?v=50.0.0"></script>
+  <script defer src="./rules-guidelines.js?v=50.0.0"></script>
+  <script defer src="./github-cloud-engine.js?v=50.0.0"></script>
+  <script defer src="./app.js?v=50.0.0"></script>
+  <script defer src="./owner-profit-hub.js?v=50.0.0"></script>
+  <script defer src="./account-system.js?v=50.0.0"></script>
+  <script defer src="./ui-bars-and-settings.js?v=50.0.0"></script>
+  <script defer src="./fx-audio-and-permissions.js?v=50.0.0"></script>
+  <script defer src="./bkash-and-activity.js?v=50.0.0"></script>
+  <script defer src="./unified-hub.js?v=50.0.0"></script>
+  <script defer src="./sql-mysql-engine.js?v=50.0.0"></script>
+  <script defer src="./devsecops-tools.js?v=50.0.0"></script>
+  <script defer src="./wireshark-pro-tools.js?v=50.0.0"></script>
+  <script defer src="./forensics-hardening-tools.js?v=50.0.0"></script>
+  <script defer src="./master-auth-and-functions.js?v=50.0.0"></script>
+  <script defer src="./messaging-hub.js?v=50.0.0"></script>
+  <script defer src="./github-ecosystem-booster.js?v=50.0.0"></script>
+  <script defer src="./fiverr-catalog.js?v=50.0.0"></script>
+  <script defer src="./easy-ux.js?v=50.0.0"></script>
+  <script defer src="./ai-shield.js?v=50.0.0"></script>
+  <script defer src="./web-browser.js?v=50.0.0"></script>
+  <script defer src="./auto-res.js?v=50.0.0"></script>
+  <script defer src="./hermes-ai.js?v=50.0.0"></script>
+  <script defer src="./creator-academy-hub.js?v=50.0.0"></script>
+  <script defer src="./global-country-engine.js?v=50.0.0"></script>
+  <script defer src="./owner-full-control.js?v=50.0.0"></script>
+  <script defer src="./dns-center.js?v=50.0.0"></script>
+  <script defer src="./all-hubs-master.js?v=50.0.0"></script>
+  <script defer src="./gaming-arena-hud.js?v=50.0.0"></script>
+  <script defer src="./sliding-activity-engine.js?v=50.0.0"></script>
+  <script defer src="./pro-apps-suite.js?v=50.0.0"></script>
+  <script defer src="./oauth-providers-engine.js?v=50.0.0"></script>
+  <script defer src="./card-payment-gateway.js?v=50.0.0"></script>
+  <script defer src="./documents-and-ux.js?v=50.0.0"></script>
+  <script defer src="./i18n-language-fonts.js?v=50.0.0"></script>
+  <script defer src="./hermes-ai-advanced.js?v=50.0.0"></script>
+  <script defer src="./jarvis-power-book.js?v=50.0.0"></script>
+  <script defer src="./master-libraries-hub.js?v=50.0.0"></script>
+  <script defer src="./shopify-pro-engine.js?v=50.0.0"></script>
+  <script defer src="./antigravity-motion.js?v=50.0.0"></script>
+  <script defer src="./google-power-engine.js?v=50.0.0"></script>
+  <script defer src="./youtube-database-hub.js?v=50.0.0"></script>
+  <script defer src="./app-marketplace-ogb.js?v=50.0.0"></script>
+  <script defer src="./about-manual-privacy.js?v=50.0.0"></script>
+  <script defer src="./seller-buyer-finder.js?v=50.0.0"></script>
+  <script defer src="./payment-account-system.js?v=50.0.0"></script>
+  <script defer src="./engineering-suite-hub.js?v=50.0.0"></script>
+  <script defer src="./social-media-power.js?v=50.0.0"></script>
+  <script defer src="./user-profile-hub.js?v=50.0.0"></script>
+  <script defer src="./project-management-api.js?v=50.0.0"></script>
+  <script defer src="./marketplace-pro-v50.js?v=50.0.0"></script>
+  <script defer src="./device-mode-engine.js?v=50.0.0"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

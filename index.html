@@ -150,6 +150,14 @@
 
         <div class="nav-group">
           <div class="nav-group-label">💳 পেমেন্ট ও অ্যাকাউন্ট</div>
+          <button class="side-btn" data-tab="user-profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>👤 আমার প্রোফাইল (Pro)</span>
+            <span class="side-pill">LIVE</span>
+          </button>
           <button class="side-btn" data-tab="payment-account">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="5" width="20" height="14" rx="2" />
@@ -4583,6 +4591,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="socialPowerRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩৬: 👤 প্রো ইউজার প্রোফাইল স্টুডিও (v41.0) ==================== -->
+        <section id="tab-user-profile" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>👤 প্রো ইউজার প্রোফাইল ও পোর্টফোলিও স্টুডিও</h1>
+              <p>৩৬০° ভেরিফায়েড প্রোফাইল কার্ড, কভার ব্যানার, অ্যাভাটার, দক্ষতা, পোর্টফোলিও কেস স্টাডি, শেয়ারযোগ্য প্রোফাইল লিংক (?profile=username), CV ডাউনলোড এবং লাইভ Cloudflare D1 এডিটর!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">👤 41 D1 Tables • Pro Profile (v41.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniProfileHub.setView('edit')">✏️ এডিট প্রোফাইল</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniProfileHub.setView('directory')">🌐 সব প্রোফাইল</button>
+            </div>
+          </div>
+          <div id="userProfileRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5815,9 +5839,9 @@ const site = "mdaminulislamasif.github.io";</textarea>
       <button class="nav-link" type="button" data-nav-tab="all-hubs" onclick="closeHeaderNavBox();switchTab('all-hubs')">🏛️ সব হাব</button>
     </div>
     <div style="display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border,rgba(148,163,184,0.18));">
+      <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('user-profile')">👤 প্রোফাইল</button>
       <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('social-power')">📱 সোশ্যাল</button>
-      <button class="btn btn-outline btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('engineering-suite')">⚙️ ইঞ্জিনিয়ারিং</button>
-      <button class="btn btn-brand btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('about-legal')">ℹ️ অ্যাবাউট</button>
+      <button class="btn btn-brand btn-sm" type="button" style="flex:1;font-size:11.5px;" onclick="closeHeaderNavBox();switchTab('engineering-suite')">⚙️ ইঞ্জিনিয়ারিং</button>
     </div>
   </div>
 
@@ -5893,6 +5917,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./payment-account-system.js"></script>
   <script src="./engineering-suite-hub.js"></script>
   <script src="./social-media-power.js"></script>
+  <script src="./user-profile-hub.js"></script>
   <script src="./device-mode-engine.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {

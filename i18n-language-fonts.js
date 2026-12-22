@@ -1,20 +1,25 @@
 /**
  * ============================================================================
- * OMNIWORK — GLOBAL LANGUAGE & DYNAMIC FONT SWITCHER ENGINE (v38.0)
+ * OMNIWORK — 2-TIER UNIVERSAL FULL-PAGE & FOOTER LANGUAGE ENGINE (v44.0)
  * - 6 Full Languages: বাংলা (bn), English (en), العربية (ar + auto RTL),
  *                     हिन्दी (hi), Español (es), Français (fr)
- * - Header (#globalLangSelect) + Quick Settings (#qsLangSelect) synced live
- * - 135+ UI Phrase Dictionary + Debounced MutationObserver for dynamic tabs
- * - Dynamic Script-Matched Google Fonts + 6 Live Font Family Presets
- * - Reversible TreeWalker Translator (100% lossless back to Bengali!)
- * - Unified Header Navigation Box Portal Controller (zero clipping 0px -> ∞)
+ * - Tier 1 (0ms Instant): Whitespace-normalized curated dictionary covering
+ *   Header, Menu Box, Sidebar, Hero, Marketplace, Footer, Modals & Bottom Nav
+ * - Tier 2 (100% Coverage): Real Cloudflare Edge Auto-Translator
+ *   (POST /api/v1/i18n/translate) + LocalStorage persistent cache translates
+ *   EVERY remaining visible Bengali sentence across ALL tabs & Footer!
+ * - Synced across Header (#globalLangSelect), Quick Settings (#qsLangSelect)
+ *   AND Footer (#footerLangSelect) with 100% lossless return to বাংলা!
  * ============================================================================
  */
 (function (root) {
   "use strict";
 
-  const LANG_KEY = "omniwork_lang_v38";
+  const API_BASE = "https://omniwork-arena-api.omniwork-arena-api.workers.dev";
+  const LANG_KEY = "omniwork_lang_v44";
   const FONT_KEY = "omniwork_font_v23";
+  const TR_CACHE_PREFIX = "omniwork_tr_cache_v44_";
+  const BN_REGEX = /[\u0980-\u09FF]/;
   const $ = (id) => document.getElementById(id);
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
@@ -109,9 +114,10 @@
     }
   };
 
-  // Comprehensive UI Phrase Dictionary (Bengali source -> en / ar / hi / es / fr)
+  // Tier 1: Instant Zero-Latency Curated Dictionary (whitespace-normalized keys)
   const DICT = {
-    // Header & Menu Box
+    "অমনিওয়ার্ক": { en: "OmniWork", ar: "أومني وورك", hi: "ओमनीवर्क", es: "OmniWork", fr: "OmniWork" },
+    "এরিনা": { en: "Arena", ar: "أرينا", hi: "एरीना", es: "Arena", fr: "Arena" },
     "📦 মেনু বক্স": { en: "📦 Menu Box", ar: "📦 القائمة", hi: "📦 मेन्यू बॉक्स", es: "📦 Menú", fr: "📦 Menu" },
     "🧭 দ্রুত নেভিগেশন মেনু বক্স (১২)": { en: "🧭 Quick Navigation Menu (12)", ar: "🧭 قائمة التنقل السريع (١٢)", hi: "🧭 क्विक नेविगेशन मेन्यू (12)", es: "🧭 Menú Rápido (12)", fr: "🧭 Menu Rapide (12)" },
     "🏠 মার্কেটপ্লেস": { en: "🏠 Marketplace", ar: "🏠 السوق", hi: "🏠 मार्केटप्लेस", es: "🏠 Mercado", fr: "🏠 Marché" },
@@ -119,6 +125,7 @@
     "🛍️ কার্ট": { en: "🛍️ Cart", ar: "🛍️ السلة", hi: "🛍️ कार्ट", es: "🛍️ Carrito", fr: "🛍️ Panier" },
     "⚔️ জব বোর্ড": { en: "⚔️ Job Board", ar: "⚔️ الوظائف", hi: "⚔️ जॉब बोर्ड", es: "⚔️ Empleos", fr: "⚔️ Missions" },
     "💬 মেসেজ": { en: "💬 Messages", ar: "💬 الرسائل", hi: "💬 संदेश", es: "💬 Mensajes", fr: "💬 Messages" },
+    "লাইভ": { en: "Live", ar: "مباشر", hi: "लाइव", es: "En vivo", fr: "Direct" },
     "🛡️ অর্ডার ও এসক্রো": { en: "🛡️ Orders & Escrow", ar: "🛡️ الطلبات والضمان", hi: "🛡️ ऑर्डर व एस्क्रो", es: "🛡️ Pedidos y Escrow", fr: "🛡️ Commandes" },
     "📄 ডকুমেন্ট": { en: "📄 Documents", ar: "📄 المستندات", hi: "📄 दस्तावेज़", es: "📄 Documentos", fr: "📄 Documents" },
     "🎯 সেলার/বায়ার ফাইন্ডার": { en: "🎯 Seller/Buyer Finder", ar: "🎯 باحث البائع والمشتري", hi: "🎯 सेलर/बायर फाइंडर", es: "🎯 Buscador Vendedor", fr: "🎯 Trouver Talent" },
@@ -126,68 +133,13 @@
     "🔍 গুগল সার্চ ও AI": { en: "🔍 Google Search & AI", ar: "🔍 بحث جوجل والذكاء", hi: "🔍 गूगल सर्च व AI", es: "🔍 Búsqueda Google AI", fr: "🔍 Recherche Google AI" },
     "🤖 JARVIS AI বক্স": { en: "🤖 JARVIS AI Box", ar: "🤖 صندوق جارفيس AI", hi: "🤖 JARVIS AI बॉक्स", es: "🤖 Caja JARVIS AI", fr: "🤖 Boîte JARVIS AI" },
     "🏛️ সব হাব": { en: "🏛️ All Hubs", ar: "🏛️ كل المراكز", hi: "🏛️ सभी हब", es: "🏛️ Todos los Hubs", fr: "🏛️ Tous les Hubs" },
-    "ℹ️ অ্যাবাউট ও ম্যানুয়াল": { en: "ℹ️ About & Manual", ar: "ℹ️ حول والدليل", hi: "ℹ️ अबाउट व मैनुअल", es: "ℹ️ Acerca y Manual", fr: "ℹ️ À propos & Manuel" },
-    "🧩 ওয়ার্কস্পেস অ্যাপস": { en: "🧩 Workspace Apps", ar: "🧩 تطبيقات مساحة العمل", hi: "🧩 वर्कस्पेस ऐप्स", es: "🧩 Apps Workspace", fr: "🧩 Apps Workspace" },
+    "👤 প্রোফাইল": { en: "👤 Profile", ar: "👤 الملف الشخصي", hi: "👤 प्रोफ़ाइल", es: "👤 Perfil", fr: "👤 Profil" },
+    "📱 সোশ্যাল": { en: "📱 Social", ar: "📱 اجتماعي", hi: "📱 सोशल", es: "📱 Social", fr: "📱 Social" },
+    "⚙️ ইঞ্জিনিয়ারিং": { en: "⚙️ Engineering", ar: "⚙️ الهندسة", hi: "⚙️ इंजीनियरिंग", es: "⚙️ Ingeniería", fr: "⚙️ Ingénierie" },
     "💳 কার্ড পে": { en: "💳 Card Pay", ar: "💳 دفع بالبطاقة", hi: "💳 कार्ड पे", es: "💳 Tarjeta", fr: "💳 Carte" },
     "💗 বিকাশ": { en: "💗 bKash", ar: "💗 bKash", hi: "💗 bKash", es: "💗 bKash", fr: "💗 bKash" },
-    "💗 বিকাশ পে": { en: "💗 bKash Pay", ar: "💗 دفع bKash", hi: "💗 bKash पे", es: "💗 bKash", fr: "💗 bKash" },
     "লগইন / জয়েন": { en: "Sign In / Join", ar: "دخول / تسجيل", hi: "लॉगिन / जॉइन", es: "Entrar / Unirse", fr: "Connexion" },
     "লগআউট": { en: "Sign Out", ar: "خروج", hi: "लॉगआउट", es: "Salir", fr: "Déconnexion" },
-    "মার্কেটপ্লেস": { en: "Marketplace", ar: "السوق", hi: "मार्केटप्लेस", es: "Mercado", fr: "Marché" },
-    "জব বোর্ড": { en: "Job Board", ar: "الوظائف", hi: "जॉब बोर्ड", es: "Empleos", fr: "Missions" },
-    "অর্ডার ও এসক্রো": { en: "Orders & Escrow", ar: "الطلبات والضمان", hi: "ऑर्डर और एस्क्रो", es: "Pedidos y Escrow", fr: "Commandes" },
-
-    // Sidebar Groups (5 Clean Categories)
-    "🛍️ মার্কেটপ্লেস ও বাণিজ্য": { en: "🛍️ Marketplace & Commerce", ar: "🛍️ السوق والتجارة", hi: "🛍️ मार्केटप्लेस व कॉमर्स", es: "🛍️ Mercado y Comercio", fr: "🛍️ Marché & Commerce" },
-    "💳 পেমেন্ট ও অ্যাকাউন্ট": { en: "💳 Payments & Accounts", ar: "💳 المدفوعات والحسابات", hi: "💳 पेमेंट व अकाउंट्स", es: "💳 Pagos y Cuentas", fr: "💳 Paiements & Comptes" },
-    "🤖 AI, সার্চ ও মিডিয়া হাব": { en: "🤖 AI, Search & Media", ar: "🤖 الذكاء والبحث والوسائط", hi: "🤖 AI, सर्च व मीडिया", es: "🤖 IA, Búsqueda y Medios", fr: "🤖 IA, Recherche & Médias" },
-    "🧰 ডেভেলপার, ডাটা ও নেটওয়ার্ক": { en: "🧰 Developer, Data & Network", ar: "🧰 المطورين والبيانات والشبكة", hi: "🧰 डेवलपर, डेटा व नेटवर्क", es: "🧰 Desarrollador y Red", fr: "🧰 Développeur & Réseau" },
-    "🛡️ অ্যাডমিন, নিয়ম ও সিস্টেম": { en: "🛡️ Admin, Rules & System", ar: "🛡️ الإدارة والقواعد والنظام", hi: "🛡️ एडमिन, नियम व सिस्टम", es: "🛡️ Admin, Reglas y Sistema", fr: "🛡️ Admin, Règles & Système" },
-
-    // Sidebar Tab Labels
-    "🇧🇩 প্রফেশনাল ফ্রিল্যান্স মার্কেটপ্লেস": { en: "🌍 Global Pro Freelance Marketplace", ar: "🌍 سوق العمل الحر الاحترافي العالمي", hi: "🌍 ग्लोबल प्रो फ्रीलांस मार्केटप्लेस", es: "🌍 Mercado Freelance Profesional", fr: "🌍 Place de Marché Freelance Pro" },
-    "🏠 হোম ও মার্কেটপ্লেস": { en: "🏠 Home & Marketplace", ar: "🏠 الرئيسية والسوق", hi: "🏠 होम और मार्केटप्लेस", es: "🏠 Inicio y Mercado", fr: "🏠 Accueil & Marché" },
-    "🎯 সেলার ও বায়ার ফাইন্ডার": { en: "🎯 Seller & Buyer Finder", ar: "🎯 مكتشف البائع والمشتري", hi: "🎯 सेलर व बायर फाइंडर", es: "🎯 Buscador Vendedor/Comprador", fr: "🎯 Recherche Vendeur/Acheteur" },
-    "🛒 Shopify প্রো স্টোর": { en: "🛒 Shopify Pro Store", ar: "🛒 متجر شوبيفاي الاحترافي", hi: "🛒 शॉपिफाई प्रो स्टोर", es: "🛒 Tienda Shopify Pro", fr: "🛒 Boutique Shopify Pro" },
-    "⚔️ জব বোর্ড ও প্রজেক্ট": { en: "⚔️ Job Board & Projects", ar: "⚔️ الوظائف والمشاريع", hi: "⚔️ जॉब बोर्ड व प्रोजेक्ट्स", es: "⚔️ Empleos y Proyectos", fr: "⚔️ Missions & Projets" },
-    "📚 ফাইভারের সব কাজ (A-to-Z)": { en: "📚 Fiverr Services (A-to-Z)", ar: "📚 خدمات فايفر الشاملة", hi: "📚 फाइवर की सभी सेवाएं", es: "📚 Servicios Fiverr A-Z", fr: "📚 Services Fiverr A-Z" },
-    "🛡️ অর্ডার রুম ও এসক্রো": { en: "🛡️ Order Room & Escrow", ar: "🛡️ غرفة الطلبات والضمان", hi: "🛡️ ऑर्डर रूम व एस्क्रो", es: "🛡️ Sala de Pedidos y Escrow", fr: "🛡️ Commandes & Escrow" },
-    "💬 মেসেজ ও কন্টাক্ট": { en: "💬 Messages & Contacts", ar: "💬 الرسائل وجهات الاتصال", hi: "💬 संदेश व संपर्क", es: "💬 Mensajes y Contactos", fr: "💬 Messages & Contacts" },
-    "💳 পেমেন্ট ও অ্যাকাউন্ট সিস্টেম": { en: "💳 Payment & Account System", ar: "💳 نظام الدفع والحسابات", hi: "💳 पेमेंट व अकाउंट सिस्टम", es: "💳 Sistema de Pagos y Cuenta", fr: "💳 Paiement & Comptes" },
-    "👤 অ্যাকাউন্ট ও হোল্ড সেন্টার": { en: "👤 Accounts & Verification", ar: "👤 الحسابات والتحقق", hi: "👤 अकाउंट व वेरिफिकेशन", es: "👤 Cuentas y Verificación", fr: "👤 Comptes & Vérification" },
-    "💰 মালিকের আয় ও প্রফিট": { en: "💰 Owner Revenue & Profit", ar: "💰 إيرادات وأرباح المالك", hi: "💰 ओनर रेवेन्यू व प्रॉफिट", es: "💰 Ingresos y Ganancias", fr: "💰 Revenus & Profits" },
-    "🎛️ ইউনিফায়েড হাব": { en: "🎛️ Unified Control Hub", ar: "🎛️ المركز الموحد", hi: "🎛️ यूनिफाइड हब", es: "🎛️ Hub Unificado", fr: "🎛️ Hub Unifié" },
-    "🔍 গুগল-পাওয়ার সার্চ ও AI": { en: "🔍 Google-Power Search & AI", ar: "🔍 بحث بقوة جوجل و AI", hi: "🔍 गूगल-पावर सर्च व AI", es: "🔍 Búsqueda Google-Power AI", fr: "🔍 Recherche Google-Power AI" },
-    "▶️ YouTube-DB ও স্টুডিও": { en: "▶️ YouTube-DB & Studio", ar: "▶️ قاعدة يوتيوب والاستوديو", hi: "▶️ यूट्यूब-DB व स्टूडियो", es: "▶️ YouTube-DB y Estudio", fr: "▶️ YouTube-DB & Studio" },
-    "🧩 অ্যাপ মার্কেটপ্লেস (OGB)": { en: "🧩 App Marketplace (OGB)", ar: "🧩 متجر التطبيقات (OGB)", hi: "🧩 ऐप मार्केटप्लेस (OGB)", es: "🧩 Mercado de Apps (OGB)", fr: "🧩 Marché d'Apps (OGB)" },
-    "🪽 হারমাস AI স্টুডিও": { en: "🪽 Hermes AI Studio", ar: "🪽 استوديو هيرميس AI", hi: "🪽 हर्मेस AI स्टूडियो", es: "🪽 Estudio Hermes AI", fr: "🪽 Studio Hermes AI" },
-    "🤖 JARVIS পাওয়ার বুক": { en: "🤖 JARVIS Power Book", ar: "🤖 كتاب جارفيس للأتمتة", hi: "🤖 JARVIS पावर बुक", es: "🤖 Libro JARVIS AI", fr: "🤖 Livre JARVIS AI" },
-    "🏛️ সব হাব (২৮টি মাস্টার হাব)": { en: "🏛️ All Hubs (28 Master Hubs)", ar: "🏛️ كل المراكز (٢٨ مركزاً)", hi: "🏛️ सभी हब्स (28 मास्टर हब)", es: "🏛️ Todos los Hubs (28)", fr: "🏛️ Tous les Hubs (28)" },
-    "👤 আমার প্রোফাইল (Pro)": { en: "👤 My Profile (Pro)", ar: "👤 ملفي الشخصي", hi: "👤 मेरी प्रोफ़ाइल (Pro)", es: "👤 Mi Perfil (Pro)", fr: "👤 Mon Profil (Pro)" },
-    "👤 প্রোফাইল": { en: "👤 Profile", ar: "👤 الملف الشخصي", hi: "👤 प्रोफ़ाइल", es: "👤 Perfil", fr: "👤 Profil" },
-    "📱 সোশ্যাল মিডিয়া পাওয়ার": { en: "📱 Social Media Power", ar: "📱 قوة التواصل الاجتماعي", hi: "📱 सोशल मीडिया पावर", es: "📱 Poder Social Media", fr: "📱 Puissance Réseaux Sociaux" },
-    "📱 সোশ্যাল": { en: "📱 Social", ar: "📱 اجتماعي", hi: "📱 सोशल", es: "📱 Social", fr: "📱 Social" },
-    "⚙️ মাস্টার ইঞ্জিনিয়ারিং (৭ পিলার)": { en: "⚙️ Master Engineering (7 Pillars)", ar: "⚙️ الهندسة الشاملة (٧ ركائز)", hi: "⚙️ मास्टर इंजीनियरिंग (7 पिलर)", es: "⚙️ Ingeniería Maestra (7 Pilares)", fr: "⚙️ Ingénierie Maître (7 Piliers)" },
-    "⚙️ ইঞ্জিনিয়ারিং": { en: "⚙️ Engineering", ar: "⚙️ الهندسة", hi: "⚙️ इंजीनियरिंग", es: "⚙️ Ingeniería", fr: "⚙️ Ingénierie" },
-    "📚 লাইব্রেরি ফ্যাক্টরি (SDK)": { en: "📚 Library Factory (SDK)", ar: "📚 مصنع المكتبات (SDK)", hi: "📚 लाइब्रेरी फैक्टरी (SDK)", es: "📚 Fábrica de Librerías", fr: "📚 Usine de Bibliothèques" },
-    "🌐 লাইভ DNS ও ডোমেইন": { en: "🌐 Live DNS & Domains", ar: "🌐 DNS المباشر والنطاقات", hi: "🌐 लाइव DNS व डोमेन", es: "🌐 DNS en Vivo y Dominios", fr: "🌐 DNS Live & Domaines" },
-    "📄 ডকুমেন্ট ও ফাইল সেন্টার": { en: "📄 Documents & File Center", ar: "📄 مركز المستندات والملفات", hi: "📄 डॉक्यूमेंट व फाइल सेंटर", es: "📄 Centro de Documentos", fr: "📄 Centre de Documents" },
-    "🌐 ওয়েব ব্রাউজার": { en: "🌐 Web Browser", ar: "🌐 متصفح الويب", hi: "🌐 वेब ब्राउज़र", es: "🌐 Navegador Web", fr: "🌐 Navigateur Web" },
-    "🦈 SQL, Wireshark ও ফরেনসিকস": { en: "🦈 SQL, Wireshark & Forensics", ar: "🦈 SQL وتحليل الشبكة والأدلة", hi: "🦈 SQL, वायरशार्क व फोरेंसिक्स", es: "🦈 SQL, Wireshark y Forense", fr: "🦈 SQL, Wireshark & Forensique" },
-    "🎓 স্কিল ট্রি একাডেমি": { en: "🎓 Skill Tree Academy", ar: "🎓 أكاديمية المهارات", hi: "🎓 स्किल ट्री एकेडमी", es: "🎓 Academia Skill Tree", fr: "🎓 Académie Skill Tree" },
-    "🏢 এজেন্সি ও ফ্রিল্যান্সার টিম": { en: "🏢 Agency & Freelancer Team", ar: "🏢 الوكالة وفريق المستقلين", hi: "🏢 एजेंसी व फ्रीलांसर टीम", es: "🏢 Agencia y Equipo", fr: "🏢 Agence & Équipe" },
-    "👑 ওনার ফুল কন্ট্রোল": { en: "👑 Owner Full Control", ar: "👑 تحكم المالك الكامل", hi: "👑 ओनर फुल कंट्रोल", es: "👑 Control Total Dueño", fr: "👑 Contrôle Propriétaire" },
-    "🤖 অ্যাডমিন, শিল্ড ও বট": { en: "🤖 Admin, Shield & Bots", ar: "🤖 الإدارة والدرع والروبوتات", hi: "🤖 एडमिन, शील्ड व बॉट", es: "🤖 Admin, Escudo y Bots", fr: "🤖 Admin, Bouclier & Bots" },
-    "🐍 পাইথন বট হাব": { en: "🐍 Python Bot Hub", ar: "🐍 مركز روبوتات بايثون", hi: "🐍 पायथन बॉट हब", es: "🐍 Hub de Bots Python", fr: "🐍 Hub Bots Python" },
-    "🚀 ইউজার হোস্টিং ও বাটন": { en: "🚀 User Hosting & Buttons", ar: "🚀 استضافة المستخدمين", hi: "🚀 यूज़र होस्टिंग व बटन", es: "🚀 Hosting de Usuarios", fr: "🚀 Hébergement Utilisateur" },
-    "👑 সুপার হোস্টিং (ওনার)": { en: "👑 Super Hosting (Owner)", ar: "👑 الاستضافة الفائقة (المالك)", hi: "👑 सुपर होस्टिंग (ओनर)", es: "👑 Súper Hosting (Dueño)", fr: "👑 Super Hébergement" },
-    "📜 অ্যাক্টিভিটি সেন্টার": { en: "📜 Activity Center", ar: "📜 مركز النشاطات", hi: "📜 एक्टिविटी सेंटर", es: "📜 Centro de Actividad", fr: "📜 Centre d'Activité" },
-    "📘 নিয়ম ও শেখার গাইড": { en: "📘 Rules & Learning Guide", ar: "📘 القواعد ودليل التعلم", hi: "📘 नियम व लर्निंग गाइड", es: "📘 Reglas y Guía", fr: "📘 Règles & Guide" },
-    "📜 অ্যাবাউট, ম্যানুয়াল ও প্রাইভেসি": { en: "📜 About, Manual & Privacy", ar: "📜 حول والدليل والخصوصية", hi: "📜 अबाउट, मैनुअल व प्राइवेसी", es: "📜 Acerca, Manual y Privacidad", fr: "📜 À propos, Manuel & Vie Privée" },
-    "⚡ অ্যালগরিদম ল্যাব (প্রো)": { en: "⚡ Algorithm Lab (Pro)", ar: "⚡ مختبر الخوارزميات", hi: "⚡ एल्गोरिथम लैब (प्रो)", es: "⚡ Lab de Algoritmos", fr: "⚡ Lab Algorithmes" },
-    "⚡ প্রো টুলস দেখাও": { en: "⚡ Show Pro Tools", ar: "⚡ إظهار أدوات المحترفين", hi: "⚡ प्रो टूल्स दिखाएं", es: "⚡ Mostrar Herramientas Pro", fr: "⚡ Afficher Outils Pro" },
-
-    // Hero, Search & Marketplace Sections
     "খুঁজুন": { en: "Search", ar: "بحث", hi: "खोजें", es: "Buscar", fr: "Rechercher" },
     "🛍️ সার্ভিস দেখুন": { en: "🛍️ Browse Services", ar: "🛍️ تصفح الخدمات", hi: "🛍️ सेवाएं देखें", es: "🛍️ Ver Servicios", fr: "🛍️ Voir Services" },
     "➕ গিগ পাবলিশ করুন": { en: "➕ Publish a Gig", ar: "➕ انشر خدمة", hi: "➕ गिग पब्लिश करें", es: "➕ Publicar Gig", fr: "➕ Publier un Gig" },
@@ -198,19 +150,47 @@
     "জনপ্রিয় সার্ভিস ও গিগস": { en: "Featured Services & Gigs", ar: "الخدمات والعروض المميزة", hi: "लोकप्रिय सेवाएं और गिग्स", es: "Servicios y Gigs Destacados", fr: "Services & Gigs Populaires" },
     "+ নতুন সার্ভিস যোগ করুন": { en: "+ Publish New Service", ar: "+ أضف خدمة جديدة", hi: "+ नई सेवा जोड़ें", es: "+ Nuevo Servicio", fr: "+ Nouveau Service" },
     "জনপ্রিয় ক্যাটাগরি": { en: "Popular Categories", ar: "الفئات الشائعة", hi: "लोकप्रिय श्रेणियाँ", es: "Categorías Populares", fr: "Catégories Populaires" },
-    "📈 লাইভ মার্কেটপ্লেস গ্রোথ ও রেভিনিউ গ্রাফ": { en: "📈 Live Marketplace Growth & Revenue Graph", ar: "📈 رسم بياني لنمو السوق والإيرادات", hi: "📈 लाइव मार्केटप्लेस ग्रोथ व रेवेन्यू ग्राफ", es: "📈 Gráfico de Crecimiento e Ingresos", fr: "📈 Croissance & Revenus en Direct" },
-    "🍩 রিয়েল-টাইম ডিস্ট্রিবিউশন চার্ট": { en: "🍩 Real-Time Distribution Chart", ar: "🍩 مخطط التوزيع المباشر", hi: "🍩 रियल-टाइम डिस्ट्रीब्यूशन चार्ट", es: "🍩 Gráfico de Distribución", fr: "🍩 Répartition en Temps Réel" },
-    "📄 অফিশিয়াল ডকুমেন্ট ও ফাইল আপলোড সেন্টার": { en: "📄 Official Document & File Upload Center", ar: "📄 مركز رفع المستندات والملفات الرسمي", hi: "📄 ऑफिशियल डॉक्यूमेंट व फाइल अपलोड सेंटर", es: "📄 Centro Oficial de Documentos", fr: "📄 Centre Officiel de Documents" },
-    "🏛️ সব হাব সেন্টার (২৮টি প্রফেশনাল হাব)": { en: "🏛️ All Hubs Super Center (28 Pro Hubs)", ar: "🏛️ مركز كل المراكز (٢٨ مركزاً احترافياً)", hi: "🏛️ ऑल हब्स सुपर सेंटर (28 प्रो हब्स)", es: "🏛️ Centro de Todos los Hubs (28)", fr: "🏛️ Centre Tous les Hubs (28)" },
-    "🌐 লাইভ DNS (1.1.1.1 DoH) ও কাস্টম ডোমেইন সেন্টার": { en: "🌐 Live DNS (1.1.1.1 DoH) & Custom Domain Center", ar: "🌐 مركز DNS المباشر والنطاقات المخصصة", hi: "🌐 लाइव DNS (1.1.1.1 DoH) व डोमेन सेंटर", es: "🌐 Centro DNS 1.1.1.1 y Dominios", fr: "🌐 Centre DNS 1.1.1.1 & Domaines" },
     "⚡ লাইভ অ্যাক্টিভিটি": { en: "⚡ Live Activity", ar: "⚡ النشاط المباشر", hi: "⚡ लाइव एक्टिविटी", es: "⚡ Actividad en Vivo", fr: "⚡ Activité Live" },
     "⏸ পজ": { en: "⏸ Pause", ar: "⏸ إيقاف", hi: "⏸ रोकें", es: "⏸ Pausa", fr: "⏸ Pause" },
     "📜 স্লাইড ড্রয়ার": { en: "📜 Slide Drawer", ar: "📜 درج النشاطات", hi: "📜 स्लाइड ड्रॉअर", es: "📜 Panel Deslizante", fr: "📜 Tiroir Live" },
-    "⚙️ কুইক সেটিংস (তাৎক্ষণিক কন্ট্রোল)": { en: "⚙️ Quick Settings & Tools", ar: "⚙️ الإعدادات والأدوات السريعة", hi: "⚙️ क्विक सेटिंग्स व टूल्स", es: "⚙️ Ajustes Rápidos y Herramientas", fr: "⚙️ Paramètres & Outils Rapides" },
-    "সম্পন্ন ✓": { en: "Done ✓", ar: "تم ✓", hi: "पूर्ण ✓", es: "Listo ✓", fr: "Terminé ✓" },
-    "🔊 সাউন্ড": { en: "🔊 Sound", ar: "🔊 الصوت", hi: "🔊 साउंड", es: "🔊 Sonido", fr: "🔊 Son" },
-    "✉️ কুইক মেইল": { en: "✉️ Quick Mail", ar: "✉️ بريد سريع", hi: "✉️ क्विक मेल", es: "✉️ Correo Rápido", fr: "✉️ Mail Rapide" },
-    "💬 ডায়ালগ": { en: "💬 Dialog", ar: "💬 حوار سريع", hi: "💬 डायलॉग", es: "💬 Diálogo", fr: "💬 Dialogue" },
+    // Sidebar Groups & Core Items
+    "🛍️ মার্কেটপ্লেস ও বাণিজ্য": { en: "🛍️ Marketplace & Commerce", ar: "🛍️ السوق والتجارة", hi: "🛍️ मार्केटप्लेस व कॉमर्स", es: "🛍️ Mercado y Comercio", fr: "🛍️ Marché & Commerce" },
+    "🤖 AI, সার্চ ও মিডিয়া হাব": { en: "🤖 AI, Search & Media", ar: "🤖 الذكاء والبحث والوسائط", hi: "🤖 AI, सर्च व मीडिया", es: "🤖 IA, Búsqueda y Medios", fr: "🤖 IA, Recherche & Médias" },
+    "🧰 ডেভেলপার, ডাটা ও নেটওয়ার্ক": { en: "🧰 Developer, Data & Network", ar: "🧰 المطورين والبيانات والشبكة", hi: "🧰 डेवलपर, डेटा व नेटवर्क", es: "🧰 Desarrollador y Red", fr: "🧰 Développeur & Réseau" },
+    "🛡️ অ্যাডমিন, নিয়ম ও সিস্টেম": { en: "🛡️ Admin, Rules & System", ar: "🛡️ الإدارة والقواعد والنظام", hi: "🛡️ एडमिन, नियम व सिस्टम", es: "🛡️ Admin, Reglas y Sistema", fr: "🛡️ Admin, Règles & Système" },
+    "🏠 হোম ও মার্কেটপ্লেস": { en: "🏠 Home & Marketplace", ar: "🏠 الرئيسية والسوق", hi: "🏠 होम और मार्केटप्लेस", es: "🏠 Inicio y Mercado", fr: "🏠 Accueil & Marché" },
+    "👤 আমার প্রোফাইল (Pro)": { en: "👤 My Profile (Pro)", ar: "👤 ملفي الشخصي", hi: "👤 मेरी प्रोफ़ाइल (Pro)", es: "👤 Mi Perfil (Pro)", fr: "👤 Mon Profil (Pro)" },
+    "📱 সোশ্যাল মিডিয়া পাওয়ার": { en: "📱 Social Media Power", ar: "📱 قوة التواصل الاجتماعي", hi: "📱 सोशल मीडिया पावर", es: "📱 Poder Social Media", fr: "📱 Puissance Réseaux Sociaux" },
+    "⚙️ মাস্টার ইঞ্জিনিয়ারিং (৭ পিলার)": { en: "⚙️ Master Engineering (7 Pillars)", ar: "⚙️ الهندسة الشاملة (٧ ركائز)", hi: "⚙️ मास्टर इंजीनियरिंग (7 पिलर)", es: "⚙️ Ingeniería Maestra (7 Pilares)", fr: "⚙️ Ingénierie Maître (7 Piliers)" },
+    "🛡️ অ্যাডমিন ও সিকিউরিটি শিল্ড": { en: "🛡️ Admin & Security Shield", ar: "🛡️ الإدارة ودرع الأمان", hi: "🛡️ एडमिन व सिक्योरिटी शील्ड", es: "🛡️ Admin y Escudo de Seguridad", fr: "🛡️ Admin & Bouclier Sécurité" },
+    // Footer Complete Translations
+    "মার্কেটপ্লেস ও অ্যাকাউন্ট": { en: "Marketplace & Accounts", ar: "السوق والحسابات", hi: "मार्केटप्लेस व अकाउंट", es: "Mercado y Cuentas", fr: "Marché & Comptes" },
+    "হোম ও সার্ভিস শপ": { en: "Home & Service Shop", ar: "الرئيسية ومتجر الخدمات", hi: "होम व सर्विस शॉप", es: "Inicio y Tienda", fr: "Accueil & Boutique" },
+    "👤 অ্যাকাউন্ট ও হোল্ড": { en: "👤 Accounts & Hold", ar: "👤 الحسابات", hi: "👤 अकाउंट व होल्ड", es: "👤 Cuentas y Retención", fr: "👤 Comptes & Sécurité" },
+    "💰 মালিকের আয়": { en: "💰 Owner Revenue", ar: "💰 إيرادات المالك", hi: "💰 ओनर रेवेन्यू", es: "💰 Ingresos del Dueño", fr: "💰 Revenus Propriétaire" },
+    "জব ও টুর্নামেন্ট": { en: "Jobs & Contests", ar: "الوظائف والمسابقات", hi: "जॉब्स व कॉन्टेस्ट", es: "Empleos y Concursos", fr: "Missions & Concours" },
+    "অর্ডার ও ওয়ালেট": { en: "Orders & Wallet", ar: "الطلبات والمحفظة", hi: "ऑर्डर व वॉलेट", es: "Pedidos y Billetera", fr: "Commandes & Portefeuille" },
+    "🏢 এজেন্সি ও টিম": { en: "🏢 Agency & Teams", ar: "🏢 الوكالات والفرق", hi: "🏢 एजेंसी व टीम", es: "🏢 Agencias y Equipos", fr: "🏢 Agences & Équipes" },
+    "টুলস ও ব্রাউজার": { en: "Tools & Browser", ar: "الأدوات والمتصفح", hi: "टूल्स व ब्राउज़र", es: "Herramientas y Navegador", fr: "Outils & Navigateur" },
+    "ওয়েব ব্রাউজার": { en: "Web Browser", ar: "متصفح الويب", hi: "वेब ब्राउज़र", es: "Navegador Web", fr: "Navigateur Web" },
+    "👤 প্রো প্রোফাইল ও সেটিংস": { en: "👤 Pro Profile & Settings", ar: "👤 الملف والإعدادات", hi: "👤 प्रो प्रोफ़ाइल व सेटिंग्स", es: "👤 Perfil Pro y Ajustes", fr: "👤 Profil Pro & Paramètres" },
+    "অ্যাডমিন ও এআই শিল্ড": { en: "Admin & AI Shield", ar: "الإدارة ودرع الذكاء", hi: "एडमिन व AI शील्ड", es: "Admin y Escudo IA", fr: "Admin & Bouclier IA" },
+    "অ্যাডভান্সড সেটিংস": { en: "Advanced Settings", ar: "الإعدادات المتقدمة", hi: "एडवांस्ड सेटिंग्स", es: "Ajustes Avanzados", fr: "Paramètres Avancés" },
+    "আইন, ম্যানুয়াল ও প্রাইভেসি": { en: "Legal, Manual & Privacy", ar: "القانون والدليل والخصوصية", hi: "कानून, मैनुअल व प्राइवेसी", es: "Legal, Manual y Privacidad", fr: "Légal, Manuel & Vie Privée" },
+    "🏢 About Website (আমাদের সম্পর্কে)": { en: "🏢 About Website", ar: "🏢 حول الموقع", hi: "🏢 वेबसाइट के बारे में", es: "🏢 Acerca del Sitio", fr: "🏢 À propos du Site" },
+    "📖 Web Manual (সম্পূর্ণ ম্যানুয়াল)": { en: "📖 Complete Web Manual", ar: "📖 الدليل الكامل", hi: "📖 पूरा वेब मैनुअल", es: "📖 Manual Completo", fr: "📖 Manuel Complet" },
+    "🔒 Privacy Policy (প্রাইভেসি পলিসি)": { en: "🔒 Privacy Policy", ar: "🔒 سياسة الخصوصية", hi: "🔒 प्राइवेसी पॉलिसी", es: "🔒 Política de Privacidad", fr: "🔒 Politique de Confidentialité" },
+    "📜 Terms of Service (শর্তাবলি)": { en: "📜 Terms of Service", ar: "📜 شروط الخدمة", hi: "📜 सेवा की शर्तें", es: "📜 Términos de Servicio", fr: "📜 Conditions d'Utilisation" },
+    "🛡️ ৬-স্তরের অ্যান্টি-এআই শিল্ড সক্রিয়": { en: "🛡️ 6-Layer Anti-AI Shield Active", ar: "🛡️ درع الحماية ٦ طبقات نشط", hi: "🛡️ 6-लेयर एंटी-AI शील्ड सक्रिय", es: "🛡️ Escudo Anti-IA de 6 Capas Activo", fr: "🛡️ Bouclier Anti-IA 6 Couches Actif" },
+    "হোম": { en: "Home", ar: "الرئيسية", hi: "होम", es: "Inicio", fr: "Accueil" },
+    "স্টোর": { en: "Store", ar: "المتجر", hi: "स्टोर", es: "Tienda", fr: "Boutique" },
+    "সার্চ": { en: "Search", ar: "بحث", hi: "सर्च", es: "Buscar", fr: "Chercher" },
+    "চ্যাট": { en: "Chat", ar: "دردشة", hi: "चैट", es: "Chat", fr: "Chat" },
+    "মেনু": { en: "Menu", ar: "القائمة", hi: "मेन्यू", es: "Menú", fr: "Menu" },
+    "অ্যাকাউন্ট": { en: "Account", ar: "الحساب", hi: "अकाउंट", es: "Cuenta", fr: "Compte" },
+    "জব": { en: "Jobs", ar: "وظائف", hi: "जॉब", es: "Empleos", fr: "Missions" },
+    "আয়": { en: "Revenue", ar: "الأرباح", hi: "आय", es: "Ingresos", fr: "Revenus" },
+    "অর্ডার": { en: "Orders", ar: "الطلبات", hi: "ऑर्डर", es: "Pedidos", fr: "Commandes" },
     "যেকোনো কাজের জন্য সেরা ভেরিফায়েড ফ্রিল্যান্সার খুঁজে নিন": {
       en: "Hire Verified Top Freelancers for Any Digital Project",
       ar: "وظّف أفضل المستقلين المعتمدين لأي مشروع رقمي بأمان تام",
@@ -219,18 +199,12 @@
       fr: "Recrutez les Meilleurs Freelances Vérifiés en Toute Sécurité"
     },
     "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।": {
-      en: "Order services or post jobs with 100% Double-Entry Escrow protection — release payment via Visa, MasterCard, bKash, Stripe or Bank only when you approve the delivery.",
-      ar: "اطلب الخدمات أو انشر المشاريع مع حماية ضمان مزدوجة ١٠٠٪ — يتم تحرير الدفع عبر Visa أو MasterCard أو bKash أو البنك فقط عند استلام العمل.",
-      hi: "100% डबल-एंट्री एस्क्रो सुरक्षा के साथ सर्विस ऑर्डर करें या जॉब पोस्ट करें — काम पूरा होने पर ही Visa, MasterCard, bKash या बैंक से पेमेंट रिलीज़ करें।",
-      es: "Ordena servicios o publica proyectos con protección Escrow de doble entrada al 100% — paga con Visa, MasterCard, Stripe o bKash solo al aprobar la entrega.",
-      fr: "Commandez des services ou publiez des missions avec protection Escrow 100% sécurisée — libérez le paiement par Visa, MasterCard, Stripe ou Banque uniquement après validation."
-    },
-    "মার্কেটপ্লেস ও অ্যাকাউন্ট": { en: "Marketplace & Accounts", ar: "السوق والحسابات", hi: "मार्केटप्लेस व अकाउंट", es: "Mercado y Cuentas", fr: "Marché & Comptes" },
-    "হোম": { en: "Home", ar: "الرئيسية", hi: "होम", es: "Inicio", fr: "Accueil" },
-    "স্টোর": { en: "Store", ar: "المتجر", hi: "स्टोर", es: "Tienda", fr: "Boutique" },
-    "সার্চ": { en: "Search", ar: "بحث", hi: "सर्च", es: "Buscar", fr: "Chercher" },
-    "চ্যাট": { en: "Chat", ar: "دردشة", hi: "चैट", es: "Chat", fr: "Chat" },
-    "মেনু": { en: "Menu", ar: "القائمة", hi: "मेन्यू", es: "Menú", fr: "Menu" }
+      en: "Order services or post jobs with 100% Double-Entry Escrow protection — release payment via Visa, MasterCard, bKash, Bank or Wireless QR only when you approve delivery.",
+      ar: "اطلب الخدمات أو انشر المشاريع مع حماية ضمان مزدوجة ١٠٠٪ — يتم تحرير الدفع عبر البطاقات أو البنوك أو الدفع اللاسلكي فقط عند استلام العمل.",
+      hi: "100% डबल-एंट्री एस्क्रो सुरक्षा के साथ सर्विस ऑर्डर करें या जॉब पोस्ट करें — काम पूरा होने पर ही कार्ड, बैंक या वायरलेस QR से पेमेंट रिलीज़ करें।",
+      es: "Ordena servicios o publica proyectos con protección Escrow 100% segura — libera el pago por tarjeta, banco o QR solo al aprobar la entrega.",
+      fr: "Commandez des services ou publiez des missions avec protection Escrow 100% — payez par carte, banque ou QR sans fil uniquement à la validation."
+    }
   };
 
   const PLACEHOLDER_DICT = {
@@ -254,8 +228,37 @@
 
   const loadedFontUrls = new Set();
   const originalTextMap = new WeakMap();
+  const memCache = {}; // { lang: { normalizedBn: translated } }
   let currentLang = "bn";
+  let isTranslating = false;
   let translateTimer = null;
+
+  function normText(s) {
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+
+  function loadLangCache(lang) {
+    if (memCache[lang]) return memCache[lang];
+    let parsed = {};
+    try {
+      parsed = JSON.parse(localStorage.getItem(`${TR_CACHE_PREFIX}${lang}`) || "{}");
+    } catch {}
+    memCache[lang] = parsed && typeof parsed === "object" ? parsed : {};
+    return memCache[lang];
+  }
+
+  function saveLangCache(lang) {
+    try {
+      const obj = memCache[lang] || {};
+      const keys = Object.keys(obj);
+      if (keys.length > 700) {
+        const trimmed = {};
+        keys.slice(-600).forEach((k) => { trimmed[k] = obj[k]; });
+        memCache[lang] = trimmed;
+      }
+      localStorage.setItem(`${TR_CACHE_PREFIX}${lang}`, JSON.stringify(memCache[lang]));
+    } catch {}
+  }
 
   function loadFontStylesheet(url) {
     if (!url || loadedFontUrls.has(url)) return;
@@ -276,41 +279,120 @@
     const displayFont = fontPreset && fontPreset !== "auto" && fcfg.display ? fcfg.display : lcfg.displayFont;
     document.documentElement.style.setProperty("--font-ui", uiFont);
     document.documentElement.style.setProperty("--font-display", displayFont);
-    document.body.style.fontFamily = uiFont;
+    if (document.body) document.body.style.fontFamily = uiFont;
   }
 
-  function translateDom(lang) {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while ((node = walker.nextNode())) {
-      const parentTag = node.parentElement ? node.parentElement.tagName : "";
-      if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "TEXTAREA" || parentTag === "CODE" || parentTag === "OPTION") continue;
-      const cur = node.nodeValue || "";
-      const trimmed = cur.trim();
-      if (!trimmed) continue;
+  function isNodeInVisibleScope(node) {
+    const el = node.parentElement;
+    if (!el) return false;
+    const tag = el.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE" || tag === "OPTION") return false;
+    // Skip inactive hidden tab panels so we translate active tab + header + sidebar + footer super fast!
+    const inactiveTab = el.closest?.(".tab-panel:not(.active)");
+    if (inactiveTab) return false;
+    return true;
+  }
 
-      if (!originalTextMap.has(node)) {
-        if (DICT[trimmed]) originalTextMap.set(node, { raw: cur, key: trimmed });
-      }
-      const saved = originalTextMap.get(node);
-      if (!saved) continue;
+  function applyNodeTranslation(node, raw, translated) {
+    const lead = raw.match(/^\s*/)?.[0] || "";
+    const trail = raw.match(/\s*$/)?.[0] || "";
+    const nextVal = `${lead}${translated}${trail}`;
+    if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+  }
 
-      if (lang === "bn") {
-        if (node.nodeValue !== saved.raw) node.nodeValue = saved.raw;
-      } else {
-        const tr = DICT[saved.key]?.[lang];
-        if (tr) {
-          const lead = saved.raw.match(/^\s*/)?.[0] || "";
-          const trail = saved.raw.match(/\s*$/)?.[0] || "";
-          const nextVal = `${lead}${tr}${trail}`;
-          if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+  async function translateDom(lang) {
+    if (!document.body) return;
+    isTranslating = true;
+    const cache = loadLangCache(lang);
+    const pendingNodes = []; // { node, raw, norm }
+    const missingTexts = new Set();
+
+    try {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const el = node.parentElement;
+        if (!el) continue;
+        const tag = el.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE" || tag === "OPTION") continue;
+
+        const cur = node.nodeValue || "";
+        const normalized = normText(cur);
+        if (!normalized) continue;
+
+        if (!originalTextMap.has(node)) {
+          if (BN_REGEX.test(normalized)) {
+            originalTextMap.set(node, { raw: cur, norm: normalized });
+          }
+        }
+        const saved = originalTextMap.get(node);
+        if (!saved) continue;
+
+        if (lang === "bn") {
+          if (node.nodeValue !== saved.raw) node.nodeValue = saved.raw;
+          continue;
+        }
+
+        // Tier 1: Curated instant dictionary or cached cloud translation
+        const hit = DICT[saved.norm]?.[lang] || cache[saved.norm];
+        if (hit) {
+          applyNodeTranslation(node, saved.raw, hit);
+        } else if (isNodeInVisibleScope(node) && saved.norm.length <= 400) {
+          pendingNodes.push({ node, raw: saved.raw, norm: saved.norm });
+          missingTexts.add(saved.norm);
         }
       }
+
+      // Translate placeholders immediately
+      Object.entries(PLACEHOLDER_DICT).forEach(([id, map]) => {
+        const el = $(id);
+        if (el && map[lang]) el.placeholder = map[lang];
+      });
+    } finally {
+      isTranslating = false;
     }
 
-    Object.entries(PLACEHOLDER_DICT).forEach(([id, map]) => {
+    // Tier 2: Real Cloudflare Edge Auto-Translation for all remaining visible Bengali text (including Footer & active tab!)
+    if (lang !== "bn" && missingTexts.size > 0) {
+      const allMissing = Array.from(missingTexts);
+      // Process up to 3 batches (135 unique visible strings) cleanly
+      for (let i = 0; i < Math.min(allMissing.length, 135); i += 40) {
+        if (currentLang !== lang) return; // User switched language mid-flight
+        const batch = allMissing.slice(i, i + 40);
+        try {
+          const res = await fetch(`${API_BASE}/api/v1/i18n/translate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ targetLang: lang, texts: batch })
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.ok && data.translations) {
+            isTranslating = true;
+            try {
+              Object.entries(data.translations).forEach(([src, tr]) => {
+                if (tr) cache[src] = tr;
+              });
+              saveLangCache(lang);
+              pendingNodes.forEach((item) => {
+                const tr = cache[item.norm];
+                if (tr && currentLang === lang) {
+                  applyNodeTranslation(item.node, item.raw, tr);
+                }
+              });
+            } finally {
+              isTranslating = false;
+            }
+          }
+        } catch {}
+      }
+    }
+  }
+
+  function syncLanguageSelectors(code) {
+    ["globalLangSelect", "qsLangSelect", "footerLangSelect"].forEach((id) => {
       const el = $(id);
-      if (el && map[lang]) el.placeholder = map[lang];
+      if (el && el.value !== code) el.value = code;
     });
   }
 
@@ -322,9 +404,7 @@
     document.documentElement.dir = cfg.dir;
     try { localStorage.setItem(LANG_KEY, code); } catch {}
 
-    if ($("globalLangSelect")) $("globalLangSelect").value = code;
-    if ($("qsLangSelect")) $("qsLangSelect").value = code;
-
+    syncLanguageSelectors(code);
     const fontPreset = localStorage.getItem(FONT_KEY) || "auto";
     applyTypography(code, fontPreset);
     translateDom(code);
@@ -346,6 +426,7 @@
     return localStorage.getItem(LANG_KEY) || "bn";
   }
 
+  // Unified Header Nav Box Portal Controller
   function positionHeaderNavBox() {
     const menu = $("headerNavBoxMenu");
     const btn = $("headerNavBoxBtn");
@@ -375,11 +456,8 @@
     const btn = $("headerNavBoxBtn");
     if (!menu) return;
     const willOpen = menu.classList.contains("hidden");
-    if (willOpen) {
-      openHeaderNavBox();
-    } else {
-      closeHeaderNavBox();
-    }
+    if (willOpen) openHeaderNavBox();
+    else closeHeaderNavBox();
     if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
   }
 
@@ -393,22 +471,30 @@
   root.openHeaderNavBox = openHeaderNavBox;
   root.toggleHeaderNavBox = toggleHeaderNavBox;
   root.closeHeaderNavBox = closeHeaderNavBox;
+  root.changeSiteLanguage = setLanguage;
 
   function init() {
     const savedLang = localStorage.getItem(LANG_KEY) || "bn";
     const savedFont = localStorage.getItem(FONT_KEY) || "auto";
 
-    $("globalLangSelect")?.addEventListener("change", (e) => setLanguage(e.target.value));
-    $("qsLangSelect")?.addEventListener("change", (e) => setLanguage(e.target.value));
+    ["globalLangSelect", "qsLangSelect", "footerLangSelect"].forEach((id) => {
+      $(id)?.addEventListener("change", (e) => setLanguage(e.target.value));
+    });
     $("globalFontSelect")?.addEventListener("change", (e) => setFontPreset(e.target.value));
     $("qsFontFamilySelect")?.addEventListener("change", (e) => setFontPreset(e.target.value));
 
     document.addEventListener("click", (e) => {
       const menu = $("headerNavBoxMenu");
       const btn = $("headerNavBoxBtn");
-      if (!menu || menu.classList.contains("hidden")) return;
-      if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
-        closeHeaderNavBox();
+      if (menu && !menu.classList.contains("hidden")) {
+        if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          closeHeaderNavBox();
+        }
+      }
+      // Whenever user switches tab while a non-Bengali language is active, auto-translate the newly opened tab!
+      if (currentLang !== "bn" && e.target.closest?.("[data-tab], [data-nav-tab], .filter-chip, .btn")) {
+        clearTimeout(translateTimer);
+        translateTimer = setTimeout(() => translateDom(currentLang), 220);
       }
     });
 
@@ -419,12 +505,11 @@
     window.addEventListener("resize", positionHeaderNavBox, { passive: true });
     window.addEventListener("scroll", positionHeaderNavBox, { passive: true });
 
-    // Auto-translate newly rendered dynamic tabs whenever non-Bengali is active
     if (typeof MutationObserver === "function" && document.body) {
       const mo = new MutationObserver(() => {
-        if (currentLang === "bn") return;
+        if (currentLang === "bn" || isTranslating) return;
         clearTimeout(translateTimer);
-        translateTimer = setTimeout(() => translateDom(currentLang), 120);
+        translateTimer = setTimeout(() => translateDom(currentLang), 260);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }

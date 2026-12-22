@@ -144,6 +144,7 @@
     "POST:/api/v1/payments/bank/transfer",
     "POST:/api/v1/payments/wireless/generate",
     "POST:/api/v1/payments/wireless/pay",
+    "POST:/api/v1/i18n/translate",
     "GET:/api/v1/accounts/full-status",
     "GET:/api/v1/engineering/status",
     "POST:/api/v1/engineering/account/mode",

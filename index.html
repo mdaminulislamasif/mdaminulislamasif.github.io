@@ -513,7 +513,7 @@
               </svg>
               <input id="globalSearch" type="text" placeholder="সার্ভিস বা জব খুঁজুন..." />
             </div>
-            <select id="globalLangSelect" class="theme-select lang-pill-select" title="ওয়েবসাইটের ভাষা পরিবর্তন করুন (Language Switcher)" aria-label="ভাষা পরিবর্তন">
+            <select id="globalLangSelect" class="theme-select lang-pill-select" title="ওয়েবসাইটের ভাষা পরিবর্তন করুন (Language Switcher)" aria-label="ভাষা পরিবর্তন" onchange="window.OmniI18n && window.OmniI18n.setLanguage(this.value)">
               <option value="bn">🇧🇩 বাংলা</option>
               <option value="en">🇬🇧 English</option>
               <option value="ar">🇸🇦 العربية</option>
@@ -4543,8 +4543,18 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© ২০২৬ অমনিওয়ার্ক গ্লোবাল মার্কেটপ্লেস (OmniWork) • <strong>Production v32.0 Full-Stack Cloud</strong> — সর্বস্বত্ব সংরক্ষিত</span>
-          <span>নিরাপদ পেমেন্ট ও নীতিমালা: বিকাশ (01773860372) • PCI-DSS Tokenized Cards • Privacy &amp; Escrow Protected</span>
+          <span>© ২০২৬ অমনিওয়ার্ক গ্লোবাল মার্কেটপ্লেস (OmniWork) • <strong>Production v44.0 Full-Stack Cloud</strong> — সর্বস্বত্ব সংরক্ষিত</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span>নিরাপদ পেমেন্ট ও নীতিমালা: বিকাশ (01773860372) • PCI-DSS • Privacy &amp; Escrow</span>
+            <select id="footerLangSelect" class="theme-select lang-pill-select" aria-label="ফুটার ভাষা পরিবর্তন" title="ভাষা পরিবর্তন করুন" onchange="window.OmniI18n && window.OmniI18n.setLanguage(this.value)">
+              <option value="bn">🇧🇩 বাংলা</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+            </select>
+          </div>
         </div>
       </footer>
 
@@ -4646,7 +4656,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
       </div>
       <div class="field-grid-2">
         <label class="field">🌐 ভাষা নির্বাচন (Language)
-          <select id="qsLangSelect">
+          <select id="qsLangSelect" onchange="window.OmniI18n && window.OmniI18n.setLanguage(this.value)">
             <option value="bn">🇧🇩 বাংলা (Bengali)</option>
             <option value="en">🇬🇧 English (Global)</option>
             <option value="ar">🇸🇦 العربية (Arabic RTL)</option>

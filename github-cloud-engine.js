@@ -197,7 +197,10 @@
     "GET:/api/v1/network/ping",
     "POST:/api/v1/network/heartbeat",
     "POST:/api/v1/network/follow",
-    "POST:/api/v1/browser/fetch"
+    "POST:/api/v1/browser/fetch",
+    "GET:/api/v1/db/power-stats",
+    "POST:/api/v1/db/boost",
+    "GET:/api/v1/db/turbo-search"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",
@@ -209,8 +212,22 @@
     "/api/v1/payouts"
   ];
 
-  // Resilient Edge Fetch: AbortController Timeout + 3x Exponential Backoff Retry + Live RTT Tracking
-  root.__omniNetStats = { lastRttMs: 0, edgeColo: "DAC", online: navigator.onLine !== false, retries: 0, okCount: 0 };
+  // Resilient Edge Fetch: In-Flight GET Deduplication + 15s Micro-Cache + 3x Backoff Retry + Live RTT Tracking
+  root.__omniNetStats = { lastRttMs: 0, edgeColo: "DAC", edgeCache: "INIT", online: navigator.onLine !== false, retries: 0, okCount: 0, cacheHits: 0, dedupSaved: 0 };
+  const CLIENT_CACHEABLE_GETS = new Set([
+    "/api/v1/gigs",
+    "/api/v1/jobs",
+    "/api/v1/shop/products",
+    "/api/v1/tube/videos",
+    "/api/v1/social/feed",
+    "/api/v1/auth/oauth-config",
+    "/api/v1/geo/config",
+    "/api/v1/marketplace/apps",
+    "/api/v1/libraries/list",
+    "/api/v1/db/power-stats"
+  ]);
+  const _edgeMemCache = new Map();
+  const _inflightGetMap = new Map();
 
   async function resilientEdgeFetch(url, opts, maxAttempts = 3) {
     let lastErr = null;
@@ -227,6 +244,7 @@
           continue;
         }
         root.__omniNetStats.lastRttMs = Math.max(1, Math.round(performance.now() - t0));
+        root.__omniNetStats.edgeCache = res.headers.get("X-Omni-Edge-Cache") || "BYPASS";
         root.__omniNetStats.online = true;
         root.__omniNetStats.okCount++;
         return res;
@@ -2431,11 +2449,48 @@
           const headers = { "Content-Type": "application/json" };
           if (jwt) headers["Authorization"] = `Bearer ${jwt}`;
           const fetchOpts = { method, headers, mode: "cors", credentials: "omit" };
+          const cacheKey = `${pathname}${searchStr}`;
+          const isCacheableGet = method === "GET" && CLIENT_CACHEABLE_GETS.has(pathname) && !searchStr.includes("nocache=1");
+
           if (method !== "GET" && method !== "HEAD") {
             fetchOpts.body = JSON.stringify(body || {});
+            _edgeMemCache.clear(); // Always invalidate client micro-cache on any write!
+          } else if (isCacheableGet) {
+            const hit = _edgeMemCache.get(cacheKey);
+            if (hit && Date.now() - hit.ts < 15000) {
+              root.__omniNetStats.cacheHits++;
+              return new Response(hit.rawTxt, {
+                status: hit.status,
+                headers: { "Content-Type": "application/json; charset=utf-8", "X-Omni-Client-Cache": "HIT" }
+              });
+            }
           }
-          const liveRes = await resilientEdgeFetch(`${REAL_CLOUDFLARE_API}${pathname}${searchStr}`, fetchOpts, method === "GET" ? 3 : 2);
-          const rawTxt = await liveRes.text();
+
+          let rawTxt = "";
+          let liveStatus = 200;
+          if (method === "GET" && _inflightGetMap.has(cacheKey)) {
+            root.__omniNetStats.dedupSaved++;
+            const shared = await _inflightGetMap.get(cacheKey);
+            rawTxt = shared.rawTxt;
+            liveStatus = shared.status;
+          } else {
+            const runReq = (async () => {
+              const liveRes = await resilientEdgeFetch(`${REAL_CLOUDFLARE_API}${pathname}${searchStr}`, fetchOpts, method === "GET" ? 3 : 2);
+              const txt = await liveRes.text();
+              return { rawTxt: txt, status: liveRes.status };
+            })();
+            if (method === "GET") _inflightGetMap.set(cacheKey, runReq);
+            try {
+              const done = await runReq;
+              rawTxt = done.rawTxt;
+              liveStatus = done.status;
+              if (isCacheableGet && liveStatus === 200) {
+                _edgeMemCache.set(cacheKey, { rawTxt, status: liveStatus, ts: Date.now() });
+              }
+            } finally {
+              if (method === "GET") _inflightGetMap.delete(cacheKey);
+            }
+          }
           let parsed = null;
           try { parsed = JSON.parse(rawTxt); } catch {}
           if (parsed && typeof parsed === "object") {
@@ -2461,7 +2516,7 @@
             }
           }
           return new Response(rawTxt, {
-            status: liveRes.status,
+            status: liveStatus,
             headers: { "Content-Type": "application/json; charset=utf-8" }
           });
         } catch (netErr) {
@@ -2483,18 +2538,24 @@
     return nativeFetch(input, init);
   };
 
-  // Unified Transparent Server Binding Controller (v14.0)
+  // Unified Transparent Server Binding Controller (v46.0 Turbo Dual-Server + D1 Power)
   root.OmniServerBinding = {
     getBindingInfo() {
       return {
-        frontendOrigin: GITHUB_LIVE_URL,
+        frontendOrigin: "https://asifgk.pages.dev",
+        mirrorOrigin: GITHUB_LIVE_URL,
         apiEndpoint: REAL_CLOUDFLARE_API,
-        database: "Cloudflare D1 APAC (omniwork-arena-db • 17 Tables)",
+        database: "Cloudflare D1 APAC (omniwork-arena-db • 44 Tables • 62 B-Tree Indexes • FTS5)",
+        placement: "SMART_APAC + Global Edge RAM Cache",
         authProtocol: "PBKDF2-SHA256 + HMAC-SHA256 JWT + Scoped OTP",
         realRoutesCount: REAL_D1_ROUTES.size,
         hasSessionJwt: Boolean(localStorage.getItem(REAL_JWT_KEY)),
         netStats: root.__omniNetStats
       };
+    },
+    async boostDatabaseNow() {
+      const r = await root.fetch("/api/v1/db/boost", { method: "POST", body: JSON.stringify({}) });
+      return r.json();
     },
     async runFullBindingTest() {
       const checks = [];

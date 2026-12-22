@@ -294,6 +294,15 @@
             </svg>
             <span>📘 নিয়ম ও শেখার গাইড</span>
           </button>
+          <button class="side-btn" data-tab="about-legal" style="border-color:rgba(66,133,244,0.45);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>📜 অ্যাবাউট, ম্যানুয়াল ও প্রাইভেসি</span>
+            <span class="side-pill">DOCS</span>
+          </button>
           <button class="side-btn pro-only" data-tab="algorithms">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
@@ -4475,6 +4484,21 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="appMarketplaceRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৩১: 📜 অ্যাবাউট ওয়েবসাইট, ওয়েব ম্যানুয়াল ও প্রাইভেসি পলিসি (v32.0) ==================== -->
+        <section id="tab-about-legal" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>📜 অ্যাবাউট ওয়েবসাইট, সম্পূর্ণ ওয়েব ম্যানুয়াল ও প্রাইভেসি পলিসি</h1>
+              <p>অমনিওয়ার্ক এরিনার অফিশিয়াল পরিচিতি, ৮-অধ্যায়ের সম্পূর্ণ ওয়েব ম্যানুয়াল, ২০২৬ প্রাইভেসি পলিসি, ব্যবহারের শর্তাবলি এবং ডাবল-এন্ট্রি এসক্রো ও রিফান্ড নীতিমালা।</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-green">✓ Verified Compliance (v32.0)</span>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniAboutLegal.downloadOfflineHandbook()">📥 হ্যান্ডবুক ডাউনলোড</button>
+            </div>
+          </div>
+          <div id="aboutLegalRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -4509,17 +4533,17 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
 
           <div class="footer-col">
-            <h4>আইন, নীতিমালা ও সহায়তা</h4>
-            <button type="button" onclick="openLegalModal('privacy')">🔒 Privacy Policy (প্রাইভেসি পলিসি)</button>
-            <button type="button" onclick="openLegalModal('terms')">📜 Terms of Service (ব্যবহারের শর্তাবলি)</button>
-            <button type="button" onclick="openLegalModal('refund')">💸 Refund Policy (রিফান্ড ও এসক্রো)</button>
-            <button type="button" onclick="switchTab('guidelines')">📘 নিয়ম ও শেখার গাইড</button>
-            <button type="button" onclick="document.getElementById('openMediaStudioBtn')?.click()">🎬 প্রোমো ভিডিও ও থিম</button>
+            <h4>আইন, ম্যানুয়াল ও প্রাইভেসি</h4>
+            <button type="button" onclick="OmniAboutLegal.openSection('about')">🏢 About Website (আমাদের সম্পর্কে)</button>
+            <button type="button" onclick="OmniAboutLegal.openSection('manual')">📖 Web Manual (সম্পূর্ণ ম্যানুয়াল)</button>
+            <button type="button" onclick="OmniAboutLegal.openSection('privacy')">🔒 Privacy Policy (প্রাইভেসি পলিসি)</button>
+            <button type="button" onclick="OmniAboutLegal.openSection('terms')">📜 Terms of Service (শর্তাবলি)</button>
+            <button type="button" onclick="OmniAboutLegal.openSection('refund')">💸 Refund & Escrow Policy</button>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© ২০২৬ অমনিওয়ার্ক গ্লোবাল মার্কেটপ্লেস (OmniWork) • <strong>Production v22.0 Full-Stack Cloud</strong> — সর্বস্বত্ব সংরক্ষিত</span>
-          <span>নিরাপদ পেমেন্ট ও নীতিমালা: বিকাশ (01773860372) • SSLCommerz Ready • Privacy &amp; Refund Protected</span>
+          <span>© ২০২৬ অমনিওয়ার্ক গ্লোবাল মার্কেটপ্লেস (OmniWork) • <strong>Production v32.0 Full-Stack Cloud</strong> — সর্বস্বত্ব সংরক্ষিত</span>
+          <span>নিরাপদ পেমেন্ট ও নীতিমালা: বিকাশ (01773860372) • PCI-DSS Tokenized Cards • Privacy &amp; Escrow Protected</span>
         </div>
       </footer>
 
@@ -5686,6 +5710,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./google-power-engine.js"></script>
   <script src="./youtube-database-hub.js"></script>
   <script src="./app-marketplace-ogb.js"></script>
+  <script src="./about-manual-privacy.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

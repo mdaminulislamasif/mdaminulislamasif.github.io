@@ -21,6 +21,10 @@
         window.location.replace("/?tab=youtube-db");
         return;
       }
+      if (p.indexOf("about") !== -1) { window.location.replace("/?tab=about-legal&legal=about"); return; }
+      if (p.indexOf("manual") !== -1 || p.indexOf("guide") !== -1) { window.location.replace("/?tab=about-legal&legal=manual"); return; }
+      if (p.indexOf("privacy") !== -1) { window.location.replace("/?tab=about-legal&legal=privacy"); return; }
+      if (p.indexOf("terms") !== -1) { window.location.replace("/?tab=about-legal&legal=terms"); return; }
     })();
   </script>
   <meta http-equiv="refresh" content="2;url=/" />

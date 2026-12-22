@@ -143,13 +143,28 @@ function getCategorySvg(cat) {
   return `<svg class="gig-cover-art" viewBox="0 0 120 100" fill="none"><rect x="12" y="16" width="96" height="68" rx="12" stroke="white" stroke-width="4.5"/><path d="M36 42L24 52L36 62M84 42L96 52L84 62M66 36L54 68" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
+// Unified 3-Line Sidebar Drawer Controller (v43.1 — Single Source of Truth, Zero Race Conditions!)
+window.toggleSidebarDrawer = function (forceOpen, ev) {
+  if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+  const sidebar = $("sidebarNav");
+  const backdrop = $("sidebarBackdrop");
+  const btn = $("mobileMenuBtn");
+  if (!sidebar) return;
+  const willOpen = typeof forceOpen === "boolean" ? forceOpen : !sidebar.classList.contains("open");
+  sidebar.classList.toggle("open", willOpen);
+  if (backdrop) backdrop.classList.toggle("hidden", !willOpen);
+  if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  if (willOpen && typeof window.closeHeaderNavBox === "function") {
+    window.closeHeaderNavBox();
+  }
+};
+
 // Sidebar & Mobile Navigation
 window.switchTab = function (tabName) {
   document.querySelectorAll(".side-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("active", b.dataset.navTab === tabName));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
-  if ($("sidebarNav")) $("sidebarNav").classList.remove("open");
-  if ($("sidebarBackdrop")) $("sidebarBackdrop").classList.add("hidden");
+  window.toggleSidebarDrawer(false);
   if (tabName === "dns" && window.OmniDnsCenter && typeof window.OmniDnsCenter.onTabOpen === "function") {
     window.OmniDnsCenter.onTabOpen();
   }
@@ -158,11 +173,24 @@ window.switchTab = function (tabName) {
 document.querySelectorAll(".side-btn").forEach((btn) => {
   btn.addEventListener("click", () => window.switchTab(btn.dataset.tab));
 });
-if ($("mobileMenuBtn")) $("mobileMenuBtn").addEventListener("click", () => $("sidebarNav").classList.toggle("open"));
+if ($("mobileMenuBtn")) {
+  $("mobileMenuBtn").addEventListener("click", (ev) => window.toggleSidebarDrawer(undefined, ev));
+}
+if ($("sidebarCloseBtn")) {
+  $("sidebarCloseBtn").addEventListener("click", (ev) => window.toggleSidebarDrawer(false, ev));
+}
+if ($("sidebarBackdrop")) {
+  $("sidebarBackdrop").addEventListener("click", () => window.toggleSidebarDrawer(false));
+}
 
 document.querySelectorAll(".close-modal-btn").forEach((b) => b.addEventListener("click", closeAllModals));
 document.querySelectorAll(".modal").forEach((m) => { m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); }); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllModals(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeAllModals();
+    window.toggleSidebarDrawer(false);
+  }
+});
 
 // Live Global Search
 if ($("globalSearch")) {

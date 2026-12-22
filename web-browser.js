@@ -668,14 +668,11 @@
     renderHistory();
     updateNavChrome();
 
-    // Wire Android/Mobile Fixed Bottom Navigation & Sidebar Drawer Backdrop
-    const sidebar = $("sidebarNav");
-    const backdrop = $("sidebarBackdrop");
+    // Wire Android/Mobile Fixed Bottom Navigation (delegates cleanly to unified toggleSidebarDrawer)
     const toggleDrawer = (forceOpen) => {
-      if (!sidebar) return;
-      const open = typeof forceOpen === "boolean" ? forceOpen : !sidebar.classList.contains("open");
-      sidebar.classList.toggle("open", open);
-      if (backdrop) backdrop.classList.toggle("hidden", !open);
+      if (typeof root.toggleSidebarDrawer === "function") {
+        root.toggleSidebarDrawer(forceOpen);
+      }
     };
     document.querySelectorAll("[data-mbn-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -684,12 +681,6 @@
       });
     });
     if ($("mbnMenuBtn")) $("mbnMenuBtn").addEventListener("click", () => toggleDrawer());
-    if ($("mobileMenuBtn")) {
-      $("mobileMenuBtn").addEventListener("click", () => {
-        setTimeout(() => { if (backdrop && sidebar) backdrop.classList.toggle("hidden", !sidebar.classList.contains("open")); }, 10);
-      });
-    }
-    if (backdrop) backdrop.addEventListener("click", () => toggleDrawer(false));
   }
 
   root.OmniWebBrowser = { init: initWebBrowser, navigate: navigateTo, newTab: openNewTab };

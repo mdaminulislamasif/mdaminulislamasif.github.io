@@ -202,7 +202,19 @@
     "POST:/api/v1/db/boost",
     "GET:/api/v1/db/turbo-search",
     "GET:/api/v1/payments/pending-queue",
-    "POST:/api/v1/payments/verify-approve"
+    "POST:/api/v1/payments/verify-approve",
+    "GET:/api/v1/apikeys/verify",
+    "GET:/api/v1/apikeys/list",
+    "POST:/api/v1/apikeys/create",
+    "POST:/api/v1/apikeys/revoke",
+    "GET:/api/v1/pm/overview",
+    "POST:/api/v1/pm/projects/create",
+    "POST:/api/v1/pm/projects/update",
+    "POST:/api/v1/pm/projects/delete",
+    "POST:/api/v1/pm/tasks/create",
+    "POST:/api/v1/pm/tasks/move",
+    "POST:/api/v1/pm/milestones/create",
+    "POST:/api/v1/pm/milestones/toggle"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

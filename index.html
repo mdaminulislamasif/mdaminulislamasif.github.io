@@ -107,6 +107,14 @@
             <span>🔍 গুগল-পাওয়ার সার্চ ও AI</span>
             <span class="side-pill">FAST</span>
           </button>
+          <button class="side-btn" data-tab="youtube-db" style="border-color:rgba(239,68,68,0.6);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="4" />
+              <polygon points="10 9 16 12 10 15 10 9" />
+            </svg>
+            <span>▶️ YouTube-DB ও স্টুডিও</span>
+            <span class="side-pill">5 SQL</span>
+          </button>
           <button class="side-btn" data-tab="shopify-store" style="border-color:rgba(16,185,129,0.55);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -4424,6 +4432,22 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="googlePowerRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ২৯: ▶️ YouTube-Scale রিলেশনাল ডাটাবেজ ও ক্রিয়েটর ভিডিও স্টুডিও (v29.0) ==================== -->
+        <section id="tab-youtube-db" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>▶️ YouTube-Scale রিলেশনাল ডাটাবেজ ও ক্রিয়েটর ভিডিও স্টুডিও</h1>
+              <p>৫টি রিয়েল Cloudflare D1 SQL টেবিল (<code>yt_channels</code>, <code>yt_videos</code>, <code>yt_comments</code>, <code>yt_subscriptions</code>, <code>yt_playlists</code>) — লাইভ ভিডিও প্লেয়ার, শর্টস, ভিউ/লাইক/কমেন্ট, সাবস্ক্রাইব, প্লেলিস্ট ও SQL ER স্কিমা!</p>
+            </div>
+            <div class="row-actions">
+              <span class="pill pill-red" style="background:#ef4444;color:#fff;border:none;">▶️ TubeDB 5-Table SQL (v29.0)</span>
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniYouTubeDB.setView('studio')">🎬 ভিডিও আপলোড</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniYouTubeDB.exportYoutubeSqlSchema()">📥 .SQL ডাউনলোড</button>
+            </div>
+          </div>
+          <div id="youtubeDbRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -5633,6 +5657,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
   <script src="./shopify-pro-engine.js"></script>
   <script src="./antigravity-motion.js"></script>
   <script src="./google-power-engine.js"></script>
+  <script src="./youtube-database-hub.js"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

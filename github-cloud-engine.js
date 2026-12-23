@@ -243,6 +243,11 @@
     "POST:/api/v1/tournaments/leaderboard/update",
     "POST:/api/v1/tournaments/dispute",
     "POST:/api/v1/tournaments/payout-prize",
+    "GET:/api/v1/tournaments/game-links",
+    "POST:/api/v1/tournaments/link-game-id",
+    "POST:/api/v1/tournaments/submit-kills",
+    "POST:/api/v1/tournaments/approve-kill-payout",
+    "GET:/api/v1/tournaments/my-earnings",
     "POST:/api/v1/google/user-delete",
     "POST:/api/v1/google/auto-cleanup",
     "POST:/api/v1/auth/delete-account"

@@ -647,19 +647,22 @@
       `<label class="field">গেম বাছাই করুন<select id="trnNewGame">${gameOpts}</select></label>` +
       `</div>` +
       `<div class="field-grid">` +
-      `<label class="field">ফরম্যাট<select id="trnNewFormat"><option value="SQUAD">SQUAD (4v4)</option><option value="DUO">DUO (2v2)</option><option value="SOLO">SOLO</option><option value="5V5">5V5</option><option value="1V1">1V1</option><option value="CUSTOM">CUSTOM</option></select></label>` +
+      `<label class="field">ফরম্যাট<select id="trnNewFormat"><option value="SOLO">SOLO</option><option value="SQUAD">SQUAD (4v4)</option><option value="DUO">DUO (2v2)</option><option value="5V5">5V5</option><option value="1V1">1V1</option><option value="CUSTOM">CUSTOM</option></select></label>` +
       `<label class="field">রিজিয়ন<select id="trnNewRegion"><option value="BD">Bangladesh (BD)</option><option value="ASIA">Asia</option><option value="GLOBAL">Global</option></select></label>` +
-      `<label class="field">সর্বোচ্চ স্লট / টিম<input id="trnNewSlots" type="number" min="2" max="256" value="48" /></label>` +
+      `<label class="field">সর্বোচ্চ স্লট / টিম<input id="trnNewSlots" type="number" min="2" max="256" value="48" oninput="OmniTournaments.recalcCreateProfit()" /></label>` +
       `</div>` +
       `<div class="field-grid">` +
-      `<label class="field">প্রতি কিল ক্যাশ (৳)<input id="trnNewPerKill" type="number" min="0" value="20" /></label>` +
-      `<label class="field">১ম / বুইয়াহ বোনাস (৳)<input id="trnNewBooyah" type="number" min="0" value="1000" /></label>` +
-      `<label class="field">২য় / ৩য় বোনাস (৳, কমা দিয়ে)<input id="trnNewPlaceBonuses" type="text" value="500, 250" /></label>` +
+      `<label class="field">প্রতি কিল ক্যাশ (৳)<input id="trnNewPerKill" type="number" min="0" value="15" oninput="OmniTournaments.recalcCreateProfit()" /></label>` +
+      `<label class="field">১ম / বুইয়াহ বোনাস (৳)<input id="trnNewBooyah" type="number" min="0" value="220" oninput="OmniTournaments.recalcCreateProfit()" /></label>` +
+      `<label class="field">২য় / ৩য় বোনাস (৳, কমা দিয়ে)<input id="trnNewPlaceBonuses" type="text" value="100, 55" oninput="OmniTournaments.recalcCreateProfit()" /></label>` +
       `</div>` +
       `<div class="field-grid">` +
-      `<label class="field">এন্ট্রি ফি (৳, ফ্রি হলে 0 দিন)<input id="trnNewFee" type="number" min="0" value="0" /></label>` +
-      `<label class="field">মোট প্রাইজ পুল (৳)<input id="trnNewPrize" type="number" min="0" value="10000" /></label>` +
+      `<label class="field">এন্ট্রি ফি (৳, ফ্রি হলে 0 দিন)<input id="trnNewFee" type="number" min="0" value="30" oninput="OmniTournaments.recalcCreateProfit()" /></label>` +
+      `<label class="field">মোট প্রাইজ পুল (৳, অটো হিসাব)<input id="trnNewPrize" type="number" min="0" value="1080" /></label>` +
       `<label class="field">শুরুর তারিখ ও সময়<input id="trnNewStart" type="datetime-local" /></label>` +
+      `</div>` +
+      `<div id="trnCreateProfitBox" style="padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--brand);font-size:13px;">` +
+      `<strong>অর্গানাইজার লাইভ লাভ-লস হিসাব (ফুল ৪৮ স্লটে):</strong> মোট এন্ট্রি আয় <strong>৳1,440</strong> − সর্বোচ্চ প্রাইজ খরচ <strong>৳1,080</strong> (৪৭ কিল ৳705 + ১ম/২য়/৩য় ৳375) = <strong style="color:var(--brand);">আপনার নিশ্চিত নিট লাভ +৳360 (25%) ✓</strong>` +
       `</div>` +
       `<label class="field">লাইভ স্ট্রিম URL (ঐচ্ছিক)<input id="trnNewStream" type="text" placeholder="https://youtube.com/live/..." /></label>` +
       `<label class="field">টুর্নামেন্টের নিয়মাবলি<textarea id="trnNewRules" rows="3" placeholder="১) প্রতিটি ভেরিফায়েড কিলে নগদ টাকা সরাসরি ওয়ালেটে। ২) ম্যাচ শেষে স্কোরবোর্ড স্ক্রিনশট আপলোড করুন।"></textarea></label>` +
@@ -691,6 +694,32 @@
     if ($("trnClaimIgn")) $("trnClaimIgn").value = l.in_game_name;
     if ($("trnClaimUid")) $("trnClaimUid").value = l.game_uid;
     toast(`${l.game_label} আইডি (${l.in_game_name}) অটো-ফিল হয়েছে!`);
+  }
+
+  function recalcCreateProfit() {
+    const slots = Math.max(2, Math.min(256, Number($("trnNewSlots")?.value || 48)));
+    const fee = Math.max(0, Number($("trnNewFee")?.value || 0));
+    const perKill = Math.max(0, Number($("trnNewPerKill")?.value || 0));
+    const booyah = Math.max(0, Number($("trnNewBooyah")?.value || 0));
+    const pbParts = String($("trnNewPlaceBonuses")?.value || "0,0").split(",").map((x) => Math.max(0, Number(x.trim()) || 0));
+    const r2 = pbParts[0] || 0;
+    const r3 = pbParts[1] || 0;
+    const maxKills = Math.max(0, slots - 1) * perKill;
+    const winBonuses = booyah + r2 + r3;
+    const maxPayout = maxKills + winBonuses;
+    const grossRev = fee * slots;
+    const netProfit = grossRev - maxPayout;
+    const pct = grossRev > 0 ? Math.round((netProfit / grossRev) * 100) : 0;
+    if ($("trnNewPrize")) $("trnNewPrize").value = String(maxPayout);
+    const box = $("trnCreateProfitBox");
+    if (!box) return;
+    if (netProfit >= 0) {
+      box.style.borderColor = "var(--brand)";
+      box.innerHTML = `<strong>অর্গানাইজার লাইভ লাভ-লস হিসাব (ফুল ${slots} স্লটে):</strong> মোট এন্ট্রি আয় <strong>৳${grossRev.toLocaleString()}</strong> − সর্বোচ্চ প্রাইজ খরচ <strong>৳${maxPayout.toLocaleString()}</strong> (কিল ৳${maxKills.toLocaleString()} + র‍্যাংক বোনাস ৳${winBonuses.toLocaleString()}) = <strong style="color:var(--brand);">আপনার নিশ্চিত নিট লাভ +৳${netProfit.toLocaleString()} (${pct}%) ✓</strong>`;
+    } else {
+      box.style.borderColor = "#ef4444";
+      box.innerHTML = `<strong style="color:#ef4444;">সতর্কতা — এই হিসাবে লস হবে!</strong> মোট এন্ট্রি আয় <strong>৳${grossRev.toLocaleString()}</strong> − সর্বোচ্চ খরচ <strong>৳${maxPayout.toLocaleString()}</strong> = <strong style="color:#ef4444;">লস -৳${Math.abs(netProfit).toLocaleString()}</strong>। এন্ট্রি ফি বাড়ান অথবা প্রতি কিল/বোনাস কমান!`;
+    }
   }
 
   function recalcKillCash() {
@@ -1004,6 +1033,7 @@
     setFormatFilter: (f) => { activeFormatFilter = f; renderRoot(); },
     setEntryFilter: (e) => { activeEntryFilter = e; renderRoot(); },
     fillGameId,
+    recalcCreateProfit,
     recalcKillCash,
     handleShotFile,
     saveGameLink,

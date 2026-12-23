@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "52.0.0",
-  "releaseTag": "v52.0-living-editorial-marketplace-fiverr-airbnb-daylight-polish",
+  "version": "53.0.0",
+  "releaseTag": "v53.0-complete-online-game-tournament-hub-brackets-rooms-leaderboard",
   "releaseDate": "2026-12-22",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

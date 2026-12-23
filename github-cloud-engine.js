@@ -231,7 +231,18 @@
     "POST:/api/v1/reviews/detailed",
     "POST:/api/v1/reviews/reply",
     "GET:/api/v1/referrals/me",
-    "POST:/api/v1/referrals/register"
+    "POST:/api/v1/referrals/register",
+    "GET:/api/v1/tournaments/list",
+    "GET:/api/v1/tournaments/detail",
+    "POST:/api/v1/tournaments/create",
+    "POST:/api/v1/tournaments/register",
+    "POST:/api/v1/tournaments/checkin",
+    "POST:/api/v1/tournaments/room-update",
+    "POST:/api/v1/tournaments/bracket/generate",
+    "POST:/api/v1/tournaments/match/result",
+    "POST:/api/v1/tournaments/leaderboard/update",
+    "POST:/api/v1/tournaments/dispute",
+    "POST:/api/v1/tournaments/payout-prize"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

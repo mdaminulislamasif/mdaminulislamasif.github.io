@@ -83,13 +83,22 @@
     const content = ($("socPostContent")?.value || "").trim();
     const postType = $("socPostType")?.value || "SHOWCASE";
     const mediaUrl = ($("socPostMedia")?.value || "").trim();
+    const audioUrl = ($("socPostAudio")?.value || "").trim();
+    const videoUrl = ($("socPostVideo")?.value || "").trim();
+    const mediaType = videoUrl ? "VIDEO" : audioUrl ? "AUDIO" : mediaUrl ? "IMAGE" : "TEXT";
     const hashtags = ($("socPostTags")?.value || "#OmniWork #FreelanceBD").trim();
+    if (content.length < 2) return toast("⚠️ পোস্টে কমপক্ষে ২ অক্ষর লিখুন।");
     try {
       const r = await api("/api/v1/social/posts", {
         method: "POST",
-        body: JSON.stringify({ content, postType, mediaUrl, hashtags })
+        body: JSON.stringify({ content, postType, mediaType, mediaUrl, audioUrl, videoUrl, hashtags })
       });
       toast(r.message);
+      if ($("socPostContent")) $("socPostContent").value = "";
+      if ($("socPostMedia")) $("socPostMedia").value = "";
+      if ($("socPostAudio")) $("socPostAudio").value = "";
+      if ($("socPostVideo")) $("socPostVideo").value = "";
+      if ($("socMediaPreview")) $("socMediaPreview").innerHTML = "";
       await loadAll(true);
     } catch (e) {
       toast(`⚠️ ${e.message}`);
@@ -248,29 +257,46 @@
         </div>
       </div>
 
-      <!-- Create Post Composer -->
-      <div class="panel" style="margin-bottom:14px;">
-        <h3 style="margin:0 0 8px;">✍️ নতুন সোশ্যাল পোস্ট, গিগ প্রোমো বা রিল পাবলিশ করুন</h3>
-        <textarea id="socPostContent" rows="2" placeholder="আপনার নতুন সার্ভিস, প্রজেক্ট আপডেট বা অফার লিখুন..."></textarea>
-        <div class="field-grid-2" style="margin-top:8px;">
+      <!-- Create Verified 4-Media Post Composer (Text | Image | Audio + Mic | Video) -->
+      <div class="panel" style="margin-bottom:14px;border-color:var(--brand);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <h3 style="margin:0;">✍️ মাল্টিমিডিয়া পোস্ট পাবলিশ (টেক্সট • ইমেজ • অডিও • ভিডিও)</h3>
+          <span class="pill pill-green" style="font-size:11px;">৪-মিডিয়া ভেরিফায়েড ✓</span>
+        </div>
+        <textarea id="socPostContent" rows="2" placeholder="টেক্সট পোস্ট, গিগ আপডেট, ভয়েস নোট বা ভিডিও ক্যাপশন লিখুন..."></textarea>
+        <div class="field-grid-2" style="margin-top:8px;gap:8px;">
           <select id="socPostType">
             <option value="SHOWCASE">✨ প্রজেক্ট শোকেস</option>
             <option value="GIG_PROMO">🛍️ গিগ / সার্ভিস প্রোমো</option>
-            <option value="REEL">🎬 রিল / ভিডিও আপডেট</option>
-            <option value="MILESTONE">🏆 মাইলস্টোন সাফল্য</option>
+            <option value="VIDEO_POST">🎬 ভিডিও পোস্ট / রিল</option>
+            <option value="AUDIO_POST">🎙️ অডিও / ভয়েস পোস্ট</option>
+            <option value="IMAGE_POST">🖼️ ইমেজ পোস্ট</option>
+            <option value="TEXT_POST">📝 টেক্সট পোস্ট</option>
           </select>
-          <input id="socPostMedia" type="text" placeholder="ইমেজ URL অথবা ছবি আপলোড করুন" />
           <input id="socPostTags" type="text" value="#OmniWork #FreelanceBD #Verified" placeholder="হ্যাশট্যাগ" />
-          <div class="row-actions" style="gap:6px;">
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">📸 ছবি আপলোড<input type="file" accept="image/*" style="display:none;" onchange="OmniProfileHub?.handlePostPhotoUpload(this,'socPostMedia')" /></label>
-            <button class="btn btn-brand btn-sm" type="button" onclick="OmniSocialPower.publishPost()">🚀 লাইভ ফিডে পাবলিশ করুন</button>
+        </div>
+        <div class="field-grid-2" style="margin-top:8px;gap:8px;">
+          <div style="display:flex;gap:5px;">
+            <input id="socPostMedia" type="text" placeholder="🖼️ ইমেজ URL বা ছবি আপলোড" style="flex:1;" oninput="window.OmniMedia?.renderPreview('socMediaPreview','IMAGE',this.value)" />
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">🖼️ ছবি<input type="file" accept="image/*" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'IMAGE','socPostMedia','socMediaPreview')" /></label>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <input id="socPostAudio" type="text" placeholder="🎙️ অডিও URL বা মাইক রেকর্ড" style="flex:1;" oninput="window.OmniMedia?.renderPreview('socMediaPreview','AUDIO',this.value)" />
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">অডিও<input type="file" accept="audio/*" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'AUDIO','socPostAudio','socMediaPreview')" /></label>
+            <button class="btn btn-outline btn-sm" type="button" style="white-space:nowrap;" onclick="window.OmniMedia?.toggleMicRecord(this,'socPostAudio','socMediaPreview')">🎙️ মাইক</button>
           </div>
         </div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <input id="socPostVideo" type="text" placeholder="🎬 ভিডিও URL (YouTube / MP4) বা MP4 ফাইল আপলোড করুন" style="flex:1;min-width:200px;" oninput="window.OmniMedia?.renderPreview('socMediaPreview','VIDEO',this.value)" />
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">🎬 ভিডিও আপলোড<input type="file" accept="video/mp4,video/webm" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'VIDEO','socPostVideo','socMediaPreview')" /></label>
+          <button class="btn btn-brand btn-sm" type="button" onclick="OmniSocialPower.publishPost()">🚀 লাইভ ফিডে পাবলিশ করুন</button>
+        </div>
+        <div id="socMediaPreview"></div>
       </div>
 
       <!-- Feed Filters -->
-      <div class="row-actions" style="margin-bottom:12px;gap:6px;">
-        ${[["ALL", "🔥 সব পোস্ট"], ["VERIFIED_ONLY", "🔵 শুধু ভেরিফায়েড"], ["SHOWCASE", "✨ শোকেস"], ["GIG_PROMO", "🛍️ গিগ প্রোমো"], ["REEL", "🎬 রিলস"]].map(([k, lbl]) => `
+      <div class="row-actions" style="margin-bottom:12px;gap:6px;flex-wrap:wrap;">
+        ${[["ALL", "🔥 সব পোস্ট"], ["VIDEO", "🎬 ভিডিও"], ["AUDIO", "🎙️ অডিও"], ["IMAGE", "🖼️ ইমেজ"], ["TEXT", "📝 টেক্সট"], ["GIG_PROMO", "🛍️ গিগ প্রোমো"], ["VERIFIED_ONLY", "🔵 ভেরিফায়েড"]].map(([k, lbl]) => `
           <button class="filter-chip ${activeFilter === k ? "active" : ""}" type="button" onclick="OmniSocialPower.setFilter('${k}')">${lbl}</button>
         `).join("")}
       </div>
@@ -281,12 +307,12 @@
           <article class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
               <div>
-                <strong>${esc(p.author_name)}</strong> <span class="muted small">@${esc(p.author_username)}</span> ${badgeHtml(p.author_badge)}
+                <strong>${esc(p.author_name)}</strong> <span class="muted small">@${esc(p.author_username)}</span> ${badgeHtml(p.author_badge)} ${window.OmniMedia ? window.OmniMedia.mediaBadgesHtml(p) : ""}
               </div>
               <span class="pill pill-outline" style="font-size:11px;">${esc(p.post_type)} • 💸 $${Number(p.tipsUsd || 0).toFixed(2)} টিপস</span>
             </div>
             <p style="margin:0 0 8px;line-height:1.6;">${esc(p.content)}</p>
-            ${p.media_url ? `<img src="${esc(p.media_url)}" alt="post media" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:8px;" loading="lazy" />` : ""}
+            ${window.OmniMedia ? window.OmniMedia.renderMediaBlock(p) : (p.media_url ? `<img src="${esc(p.media_url)}" alt="post media" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:8px;" loading="lazy" />` : "")}
             <div class="small" style="color:var(--brand);margin-bottom:10px;">${esc(p.hashtags)}</div>
             <div class="row-actions" style="gap:6px;border-top:1px solid var(--border);padding-top:8px;">
               <button class="btn btn-outline btn-sm" type="button" onclick="OmniSocialPower.reactPost('${esc(p.id)}','like')">❤️ লাইক (${p.likes_count || 0})</button>

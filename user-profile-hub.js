@@ -301,9 +301,16 @@
     const content = ($("stuPostContent")?.value || "").trim();
     const postType = $("stuPostType")?.value || "SHOWCASE";
     const mediaUrl = pendingPostPhotoDataUrl || ($("stuPostMedia")?.value || "").trim();
+    const audioUrl = ($("stuPostAudio")?.value || "").trim();
+    const videoUrl = ($("stuPostVideo")?.value || "").trim();
+    const mediaType = videoUrl ? "VIDEO" : audioUrl ? "AUDIO" : mediaUrl ? "IMAGE" : "TEXT";
     const hashtags = ($("stuPostTags")?.value || "#OmniWork #Creator").trim();
+    if (content.length < 2) return toast("⚠️ পোস্টে কমপক্ষে ২ অক্ষর লিখুন।");
     try {
-      const r = await api("/api/v1/social/posts", { method: "POST", body: JSON.stringify({ content, postType, mediaUrl, hashtags }) });
+      const r = await api("/api/v1/social/posts", {
+        method: "POST",
+        body: JSON.stringify({ content, postType, mediaType, mediaUrl, audioUrl, videoUrl, hashtags })
+      });
       pendingPostPhotoDataUrl = "";
       toast(r.message);
       await loadProfile(viewingUsername, true);
@@ -933,30 +940,44 @@
       `;
     } else {
       body = `
-        <div class="panel" style="margin-bottom:12px;">
-          <h3>✍️ নতুন Facebook / Instagram স্টাইল পোস্ট (ডিভাইস থেকে ছবি আপলোডসহ)</h3>
-          <textarea id="stuPostContent" rows="2" placeholder="আপনার নতুন আপডেট, প্রজেক্ট বা অফার লিখুন..."></textarea>
-          <div class="field-grid-2" style="margin-top:8px;">
+        <div class="panel" style="margin-bottom:12px;border-color:var(--brand);">
+          <h3>✍️ নতুন ৪-মিডিয়া পোস্ট (টেক্সট • ইমেজ • অডিও/মাইক • ভিডিও)</h3>
+          <textarea id="stuPostContent" rows="2" placeholder="আপনার নতুন আপডেট, সার্ভিস, ভয়েস নোট বা ভিডিও পোস্ট লিখুন..."></textarea>
+          <div class="field-grid-2" style="margin-top:8px;gap:8px;">
             <select id="stuPostType">
               <option value="SHOWCASE">✨ প্রজেক্ট শোকেস</option>
               <option value="GIG_PROMO">🛍️ গিগ প্রোমো</option>
-              <option value="REEL">🎬 রিল / ভিডিও</option>
-              <option value="MILESTONE">🏆 মাইলস্টোন</option>
+              <option value="VIDEO_POST">🎬 ভিডিও পোস্ট / রিল</option>
+              <option value="AUDIO_POST">🎙️ অডিও / ভয়েস পোস্ট</option>
+              <option value="IMAGE_POST">🖼️ ইমেজ পোস্ট</option>
+              <option value="TEXT_POST">📝 টেক্সট পোস্ট</option>
             </select>
             <input id="stuPostTags" type="text" value="#OmniWork #FreelanceBD #Verified" />
-            <input id="stuPostMedia" type="text" placeholder="ছবি URL বা ডানদিক থেকে আপলোড করুন" />
-            <div class="row-actions" style="gap:6px;">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">📸 ছবি আপলোড<input type="file" accept="image/*" style="display:none;" onchange="OmniProfileHub.handlePostPhotoUpload(this,'stuPostMedia')" /></label>
-              <button class="btn btn-brand btn-sm" type="button" onclick="OmniProfileHub.studioPublishPost()">🚀 পাবলিশ</button>
+          </div>
+          <div class="field-grid-2" style="margin-top:8px;gap:8px;">
+            <div style="display:flex;gap:5px;">
+              <input id="stuPostMedia" type="text" placeholder="🖼️ ছবি URL বা আপলোড" style="flex:1;" oninput="window.OmniMedia?.renderPreview('stuMediaPreview','IMAGE',this.value)" />
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">🖼️ ছবি<input type="file" accept="image/*" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'IMAGE','stuPostMedia','stuMediaPreview')" /></label>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <input id="stuPostAudio" type="text" placeholder="🎙️ অডিও URL বা মাইক রেকর্ড" style="flex:1;" oninput="window.OmniMedia?.renderPreview('stuMediaPreview','AUDIO',this.value)" />
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">অডিও<input type="file" accept="audio/*" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'AUDIO','stuPostAudio','stuMediaPreview')" /></label>
+              <button class="btn btn-outline btn-sm" type="button" style="white-space:nowrap;" onclick="window.OmniMedia?.toggleMicRecord(this,'stuPostAudio','stuMediaPreview')">🎙️ মাইক</button>
             </div>
           </div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <input id="stuPostVideo" type="text" placeholder="🎬 ভিডিও URL (YouTube / MP4) বা MP4 আপলোড" style="flex:1;min-width:190px;" oninput="window.OmniMedia?.renderPreview('stuMediaPreview','VIDEO',this.value)" />
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">🎬 ভিডিও<input type="file" accept="video/mp4,video/webm" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'VIDEO','stuPostVideo','stuMediaPreview')" /></label>
+            <button class="btn btn-brand btn-sm" type="button" onclick="OmniProfileHub.studioPublishPost()">🚀 পাবলিশ করুন</button>
+          </div>
+          <div id="stuMediaPreview"></div>
         </div>
         <div class="panel">
           <h3>📘 আপনার সব পোস্ট (${posts.length}) — এডিট, পিন ও ডিলিট</h3>
           ${posts.map((po) => `
             <div class="item-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;">
               <div style="max-width:65%;">
-                <strong>${po.pinned ? "📌 " : ""}${esc(po.post_type)}</strong> <span class="muted small">@${esc(po.author_username)} • ❤️ ${po.likes_count || 0}</span>
+                <strong>${po.pinned ? "📌 " : ""}${esc(po.post_type)}</strong> ${window.OmniMedia ? window.OmniMedia.mediaBadgesHtml(po) : ""} <span class="muted small">@${esc(po.author_username)} • ❤️ ${po.likes_count || 0}</span>
                 <div class="small" style="margin-top:2px;">${esc((po.content || "").slice(0, 120))}</div>
               </div>
               <div class="row-actions">

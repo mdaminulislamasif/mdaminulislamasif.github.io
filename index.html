@@ -59,9 +59,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./themes.css?v=58.0.0" />
-  <link rel="stylesheet" href="./styles.css?v=58.0.0" />
-  <link rel="stylesheet" href="./antigravity-motion.css?v=58.0.0" />
+  <link rel="stylesheet" href="./themes.css?v=60.0.0" />
+  <link rel="stylesheet" href="./styles.css?v=60.0.0" />
+  <link rel="stylesheet" href="./antigravity-motion.css?v=60.0.0" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -4922,6 +4922,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
         </div>
         <button class="btn btn-ghost btn-sm close-modal-btn" type="button">✕</button>
       </div>
+      <div id="gdMediaShowcase" style="margin:6px 0;"></div>
       <p id="gdDesc" class="small" style="margin:0;color:var(--text-secondary);"></p>
 
       <div class="tier-tabs">
@@ -5276,6 +5277,31 @@ const site = "mdaminulislamasif.github.io";</textarea>
         <label class="field">বেসিক ($)<input id="newGigBasic" type="number" value="50" min="5" /></label>
         <label class="field">স্ট্যান্ডার্ড ($)<input id="newGigStd" type="number" value="120" min="10" /></label>
         <label class="field">প্রিমিয়াম ($)<input id="newGigPro" type="number" value="250" min="20" /></label>
+      </div>
+      <div style="padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-top:6px;">
+        <div class="small" style="font-weight:800;margin-bottom:6px;color:var(--brand);">✨ গিগ মিডিয়া (ইমেজ, অডিও ও ভিডিও — ভেরিফায়েড আপলোড)</div>
+        <div class="field-grid-2" style="gap:8px;">
+          <label class="field">🖼️ কভার ইমেজ URL বা আপলোড
+            <div style="display:flex;gap:5px;">
+              <input id="newGigCoverImg" type="text" placeholder="https://... অথবা ছবি আপলোড" style="flex:1;" oninput="window.OmniMedia?.renderPreview('newGigMediaPreview','IMAGE',this.value)" />
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">ছবি<input type="file" accept="image/*" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'IMAGE','newGigCoverImg','newGigMediaPreview')" /></label>
+            </div>
+          </label>
+          <label class="field">🎙️ অডিও স্যাম্পল (MP3/মাইক রেকর্ড)
+            <div style="display:flex;gap:5px;">
+              <input id="newGigAudioUrl" type="text" placeholder="https://...mp3 বা রেকর্ড করুন" style="flex:1;" oninput="window.OmniMedia?.renderPreview('newGigMediaPreview','AUDIO',this.value)" />
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">অডিও<input type="file" accept="audio/*" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'AUDIO','newGigAudioUrl','newGigMediaPreview')" /></label>
+              <button class="btn btn-outline btn-sm" type="button" style="white-space:nowrap;" onclick="window.OmniMedia?.toggleMicRecord(this,'newGigAudioUrl','newGigMediaPreview')">🎙️ মাইক</button>
+            </div>
+          </label>
+        </div>
+        <label class="field" style="margin-top:6px;">🎬 গিগ ডেমো ভিডিও (YouTube লিংক বা MP4 আপলোড)
+          <div style="display:flex;gap:5px;">
+            <input id="newGigVideoUrl" type="text" placeholder="https://youtube.com/watch?v=... বা MP4 লিংক" style="flex:1;" oninput="window.OmniMedia?.renderPreview('newGigMediaPreview','VIDEO',this.value)" />
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;white-space:nowrap;">ভিডিও<input type="file" accept="video/mp4,video/webm" style="display:none;" onchange="window.OmniMedia?.handleFileSelect(this,'VIDEO','newGigVideoUrl','newGigMediaPreview')" /></label>
+          </div>
+        </label>
+        <div id="newGigMediaPreview"></div>
       </div>
       <div class="row-actions" style="justify-content:flex-end;margin-top:6px;">
         <button class="btn btn-ghost close-modal-btn" type="button">বাতিল</button>
@@ -5802,59 +5828,60 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div id="shopifyCartItemsBox" class="sa-drawer-body" style="padding:14px;"></div>
   </aside>
 
-  <script defer src="./algorithms.js?v=58.0.0"></script>
-  <script defer src="./rules-guidelines.js?v=58.0.0"></script>
-  <script defer src="./github-cloud-engine.js?v=58.0.0"></script>
-  <script defer src="./app.js?v=58.0.0"></script>
-  <script defer src="./owner-profit-hub.js?v=58.0.0"></script>
-  <script defer src="./account-system.js?v=58.0.0"></script>
-  <script defer src="./ui-bars-and-settings.js?v=58.0.0"></script>
-  <script defer src="./fx-audio-and-permissions.js?v=58.0.0"></script>
-  <script defer src="./bkash-and-activity.js?v=58.0.0"></script>
-  <script defer src="./unified-hub.js?v=58.0.0"></script>
-  <script defer src="./sql-mysql-engine.js?v=58.0.0"></script>
-  <script defer src="./devsecops-tools.js?v=58.0.0"></script>
-  <script defer src="./wireshark-pro-tools.js?v=58.0.0"></script>
-  <script defer src="./forensics-hardening-tools.js?v=58.0.0"></script>
-  <script defer src="./master-auth-and-functions.js?v=58.0.0"></script>
-  <script defer src="./messaging-hub.js?v=58.0.0"></script>
-  <script defer src="./github-ecosystem-booster.js?v=58.0.0"></script>
-  <script defer src="./fiverr-catalog.js?v=58.0.0"></script>
-  <script defer src="./easy-ux.js?v=58.0.0"></script>
-  <script defer src="./ai-shield.js?v=58.0.0"></script>
-  <script defer src="./web-browser.js?v=58.0.0"></script>
-  <script defer src="./auto-res.js?v=58.0.0"></script>
-  <script defer src="./hermes-ai.js?v=58.0.0"></script>
-  <script defer src="./creator-academy-hub.js?v=58.0.0"></script>
-  <script defer src="./global-country-engine.js?v=58.0.0"></script>
-  <script defer src="./owner-full-control.js?v=58.0.0"></script>
-  <script defer src="./dns-center.js?v=58.0.0"></script>
-  <script defer src="./all-hubs-master.js?v=58.0.0"></script>
-  <script defer src="./gaming-arena-hud.js?v=58.0.0"></script>
-  <script defer src="./sliding-activity-engine.js?v=58.0.0"></script>
-  <script defer src="./pro-apps-suite.js?v=58.0.0"></script>
-  <script defer src="./oauth-providers-engine.js?v=58.0.0"></script>
-  <script defer src="./card-payment-gateway.js?v=58.0.0"></script>
-  <script defer src="./documents-and-ux.js?v=58.0.0"></script>
-  <script defer src="./i18n-language-fonts.js?v=58.0.0"></script>
-  <script defer src="./hermes-ai-advanced.js?v=58.0.0"></script>
-  <script defer src="./jarvis-power-book.js?v=58.0.0"></script>
-  <script defer src="./master-libraries-hub.js?v=58.0.0"></script>
-  <script defer src="./shopify-pro-engine.js?v=58.0.0"></script>
-  <script defer src="./antigravity-motion.js?v=58.0.0"></script>
-  <script defer src="./google-power-engine.js?v=58.0.0"></script>
-  <script defer src="./youtube-database-hub.js?v=58.0.0"></script>
-  <script defer src="./app-marketplace-ogb.js?v=58.0.0"></script>
-  <script defer src="./about-manual-privacy.js?v=58.0.0"></script>
-  <script defer src="./seller-buyer-finder.js?v=58.0.0"></script>
-  <script defer src="./payment-account-system.js?v=58.0.0"></script>
-  <script defer src="./engineering-suite-hub.js?v=58.0.0"></script>
-  <script defer src="./social-media-power.js?v=58.0.0"></script>
-  <script defer src="./user-profile-hub.js?v=58.0.0"></script>
-  <script defer src="./project-management-api.js?v=58.0.0"></script>
-  <script defer src="./marketplace-pro-v50.js?v=58.0.0"></script>
-  <script defer src="./tournaments-hub.js?v=58.0.0"></script>
-  <script defer src="./device-mode-engine.js?v=58.0.0"></script>
+  <script defer src="./algorithms.js?v=60.0.0"></script>
+  <script defer src="./rules-guidelines.js?v=60.0.0"></script>
+  <script defer src="./github-cloud-engine.js?v=60.0.0"></script>
+  <script defer src="./app.js?v=60.0.0"></script>
+  <script defer src="./owner-profit-hub.js?v=60.0.0"></script>
+  <script defer src="./account-system.js?v=60.0.0"></script>
+  <script defer src="./ui-bars-and-settings.js?v=60.0.0"></script>
+  <script defer src="./fx-audio-and-permissions.js?v=60.0.0"></script>
+  <script defer src="./bkash-and-activity.js?v=60.0.0"></script>
+  <script defer src="./unified-hub.js?v=60.0.0"></script>
+  <script defer src="./sql-mysql-engine.js?v=60.0.0"></script>
+  <script defer src="./devsecops-tools.js?v=60.0.0"></script>
+  <script defer src="./wireshark-pro-tools.js?v=60.0.0"></script>
+  <script defer src="./forensics-hardening-tools.js?v=60.0.0"></script>
+  <script defer src="./master-auth-and-functions.js?v=60.0.0"></script>
+  <script defer src="./messaging-hub.js?v=60.0.0"></script>
+  <script defer src="./github-ecosystem-booster.js?v=60.0.0"></script>
+  <script defer src="./fiverr-catalog.js?v=60.0.0"></script>
+  <script defer src="./easy-ux.js?v=60.0.0"></script>
+  <script defer src="./ai-shield.js?v=60.0.0"></script>
+  <script defer src="./web-browser.js?v=60.0.0"></script>
+  <script defer src="./auto-res.js?v=60.0.0"></script>
+  <script defer src="./hermes-ai.js?v=60.0.0"></script>
+  <script defer src="./creator-academy-hub.js?v=60.0.0"></script>
+  <script defer src="./global-country-engine.js?v=60.0.0"></script>
+  <script defer src="./owner-full-control.js?v=60.0.0"></script>
+  <script defer src="./dns-center.js?v=60.0.0"></script>
+  <script defer src="./all-hubs-master.js?v=60.0.0"></script>
+  <script defer src="./gaming-arena-hud.js?v=60.0.0"></script>
+  <script defer src="./sliding-activity-engine.js?v=60.0.0"></script>
+  <script defer src="./pro-apps-suite.js?v=60.0.0"></script>
+  <script defer src="./oauth-providers-engine.js?v=60.0.0"></script>
+  <script defer src="./card-payment-gateway.js?v=60.0.0"></script>
+  <script defer src="./documents-and-ux.js?v=60.0.0"></script>
+  <script defer src="./i18n-language-fonts.js?v=60.0.0"></script>
+  <script defer src="./hermes-ai-advanced.js?v=60.0.0"></script>
+  <script defer src="./jarvis-power-book.js?v=60.0.0"></script>
+  <script defer src="./master-libraries-hub.js?v=60.0.0"></script>
+  <script defer src="./shopify-pro-engine.js?v=60.0.0"></script>
+  <script defer src="./antigravity-motion.js?v=60.0.0"></script>
+  <script defer src="./google-power-engine.js?v=60.0.0"></script>
+  <script defer src="./youtube-database-hub.js?v=60.0.0"></script>
+  <script defer src="./app-marketplace-ogb.js?v=60.0.0"></script>
+  <script defer src="./about-manual-privacy.js?v=60.0.0"></script>
+  <script defer src="./seller-buyer-finder.js?v=60.0.0"></script>
+  <script defer src="./payment-account-system.js?v=60.0.0"></script>
+  <script defer src="./engineering-suite-hub.js?v=60.0.0"></script>
+  <script defer src="./social-media-power.js?v=60.0.0"></script>
+  <script defer src="./user-profile-hub.js?v=60.0.0"></script>
+  <script defer src="./project-management-api.js?v=60.0.0"></script>
+  <script defer src="./marketplace-pro-v50.js?v=60.0.0"></script>
+  <script defer src="./tournaments-hub.js?v=60.0.0"></script>
+  <script defer src="./media-composer-v60.js?v=60.0.0"></script>
+  <script defer src="./device-mode-engine.js?v=60.0.0"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

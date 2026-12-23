@@ -426,7 +426,9 @@ function renderGigs() {
   $("gigsGrid").innerHTML = hubQuickCardHtml + dnsQuickCardHtml + (filtered.map((g, idx) => {
     const isFav = state.favorites.has(g.id);
     const catL = `${g.category || ""} ${g.title || ""}`.toLowerCase();
-    const coverImg = catL.includes("gam") || catL.includes("esport") || catL.includes("স্ট্রিম") || catL.includes("ওভারলে")
+    const coverImg = (g.coverImageUrl && g.coverImageUrl.trim())
+      ? g.coverImageUrl.trim()
+      : catL.includes("gam") || catL.includes("esport") || catL.includes("স্ট্রিম") || catL.includes("ওভারলে")
       ? "./assets/images/gig-gaming.jpg"
       : catL.includes("bot") || catL.includes("python") || catL.includes("পাইথন") || catL.includes("বট")
       ? "./assets/images/gig-bot.jpg"
@@ -435,6 +437,7 @@ function renderGigs() {
       : "./assets/images/gig-saas.jpg";
     const lvlBadge = levelLabels[g.sellerLevel] || "ভেরিফায়েড প্রো ✓";
     const rankScore = g._rankPct || 92;
+    const mediaTagHtml = `${g.videoUrl ? `<span class="pill pill-blue" style="font-size:10px;">🎬 ভিডিও</span>` : ""}${g.audioUrl ? `<span class="pill pill-green" style="font-size:10px;">🎙️ অডিও</span>` : ""}`;
     return `
     <div class="gig-card" style="${g.status === "PAUSED" ? "opacity:0.65;" : ""}${g.promoted ? "border-color:rgba(250,204,21,0.75);box-shadow:0 0 22px rgba(250,204,21,0.16);" : ""}">
       <div class="gig-cover has-photo c${(idx % 4) + 1}" style="cursor:pointer;background-image:linear-gradient(180deg, rgba(6,10,22,0.18) 0%, rgba(6,10,22,0.88) 100%), url('${coverImg}');" onclick="openGigDetail('${esc(g.id)}','basicUsd')">
@@ -442,6 +445,7 @@ function renderGigs() {
         <div style="display:flex;gap:6px;flex-wrap:wrap;z-index:1;">
           ${g.promoted ? `<span class="pill" style="background:linear-gradient(90deg,#f59e0b,#eab308);color:#090d16;font-weight:900;border:none;">⚡ প্রোমোটেড অ্যাড</span>` : ""}
           <span class="gig-cover-tag">${esc(g.category)}${g.status === "PAUSED" ? " • পজ করা" : ""}</span>
+          ${mediaTagHtml}
         </div>
         <div style="font-size:12px;opacity:0.96;z-index:1;font-weight:700;">🛡️ এসক্রো • ${Number(g.deliveryDays || 5)} দিন • 🔥 র‍্যাংক ${rankScore}/100</div>
       </div>
@@ -485,7 +489,10 @@ window.openGigDetail = function (gigId, initialTier = "basicUsd") {
   state.activeGigTier = initialTier;
   $("gdCat").textContent = g.category;
   $("gdTitle").textContent = g.title;
-  $("gdSellerMeta").innerHTML = `Seller: <strong>@${esc(g.sellerUsername)}</strong> • <span class="star">★ ${Number(g.rating || 5).toFixed(1)}</span> (${Number(g.reviews || 0)} reviews) • 100% Upfront Escrow`;
+  $("gdSellerMeta").innerHTML = `Seller: <strong>@${esc(g.sellerUsername)}</strong> • <span class="star">★ ${Number(g.rating || 5).toFixed(1)}</span> (${Number(g.reviews || 0)} reviews) • 100% Upfront Escrow ${window.OmniMedia ? window.OmniMedia.mediaBadgesHtml(g) : ""}`;
+  if ($("gdMediaShowcase")) {
+    $("gdMediaShowcase").innerHTML = window.OmniMedia ? window.OmniMedia.renderMediaBlock(g) : "";
+  }
   $("gdDesc").textContent = g.description || "Production-ready end-to-end delivery with clean documentation, revisions, and Escrow protection.";
   $("gdReqs").value = "";
   state.appliedPromo = null;
@@ -1476,13 +1483,20 @@ $("submitGigBtn").addEventListener("click", async () => {
         deliveryDays: Number($("newGigDays").value) || 3,
         basicUsd: Number($("newGigBasic").value) || 25,
         standardUsd: Number($("newGigStd").value) || 60,
-        premiumUsd: Number($("newGigPro").value) || 120
+        premiumUsd: Number($("newGigPro").value) || 120,
+        coverImageUrl: ($("newGigCoverImg")?.value || "").trim(),
+        audioUrl: ($("newGigAudioUrl")?.value || "").trim(),
+        videoUrl: ($("newGigVideoUrl")?.value || "").trim()
       })
     });
     await refreshMarketplaceData();
     closeAllModals();
     $("newGigTitle").value = ""; $("newGigDesc").value = "";
-    showToast("✅ অভিনন্দন! আপনার ৩-টিয়ার গিগ মার্কেটপ্লেসে লাইভ পাবলিশ হয়েছে!");
+    if ($("newGigCoverImg")) $("newGigCoverImg").value = "";
+    if ($("newGigAudioUrl")) $("newGigAudioUrl").value = "";
+    if ($("newGigVideoUrl")) $("newGigVideoUrl").value = "";
+    if ($("newGigMediaPreview")) $("newGigMediaPreview").innerHTML = "";
+    showToast("✅ অভিনন্দন! আপনার মিডিয়া-ভেরিফায়েড গিগ মার্কেটপ্লেসে লাইভ পাবলিশ হয়েছে!");
     window.switchTab("explore");
     $("gigsGrid")?.scrollIntoView({ behavior: "smooth" });
     await loadEscrowAndAdmin();

@@ -295,9 +295,10 @@
         renderEcosystemBoost();
         return;
       }
-      const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
+      const res = await fetch(`/api/v1/github/summary?user=${encodeURIComponent(GITHUB_USER)}`);
       if (!res.ok) return;
-      const liveRepos = await res.json();
+      const d = await res.json();
+      const liveRepos = Array.isArray(d.repos) ? d.repos : [];
       if (!Array.isArray(liveRepos) || !liveRepos.length) return;
 
       const byName = new Map(ECOSYSTEM_REPOS.map((r) => [r.name.toLowerCase(), r]));

@@ -269,10 +269,9 @@
     if (!out) return;
     out.innerHTML = `<p class="small muted">🐙 GitHub API থেকে লাইভ রিপো ডাটা আনা হচ্ছে...</p>`;
     try {
-      const [repo, repos] = await Promise.all([
-        fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`).then((r) => r.json()),
-        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=6`).then((r) => r.json())
-      ]);
+      const d = await fetch(`/api/v1/github/summary?user=${encodeURIComponent(GITHUB_USER)}`).then((r) => r.json());
+      const repos = Array.isArray(d.repos) ? d.repos.slice(0, 6) : [];
+      const repo = repos.find((r) => r.name === GITHUB_REPO) || d.primaryRepo || {};
       const pushed = repo.pushed_at ? new Date(repo.pushed_at).toLocaleString("bn-BD") : "লাইভ";
       const rows = Array.isArray(repos)
         ? repos.map((x) => `<div class="item-row"><div><strong>🐙 ${esc(x.name)}</strong><div class="small muted">${esc(x.description || "GitHub Repository")} • ${esc(x.language || "Web")}</div></div><a class="btn btn-outline btn-sm" href="${esc(x.html_url)}" target="_blank" rel="noopener">রিপো →</a></div>`).join("")

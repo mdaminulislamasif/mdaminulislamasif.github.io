@@ -256,19 +256,15 @@ async function syncGithubRepos(username) {
     $("ghPagesLink").href = `https://${encodeURIComponent(clean)}.github.io`;
   }
   try {
-    const [profileRes, reposRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`),
-      fetch(`https://api.github.com/users/${encodeURIComponent(clean)}/repos?sort=updated&per_page=12`)
-    ]);
-    if (!reposRes.ok) throw new Error(`GitHub user @${clean} not found or rate limited.`);
-    const repos = await reposRes.json();
-    if (profileRes.ok) {
-      const prof = await profileRes.json();
-      if ($("ghDisplayName")) $("ghDisplayName").textContent = prof.name || `@${clean}`;
-      if ($("ghBioText")) $("ghBioText").textContent = prof.bio || `${prof.public_repos || repos.length} Public Repos • ${prof.followers || 0} Followers on GitHub.`;
-      if (prof.avatar_url && $("ghAvatarWrap")) {
-        $("ghAvatarWrap").outerHTML = `<img id="ghAvatarWrap" class="gh-profile-img" src="${esc(prof.avatar_url)}" alt="${esc(clean)}" />`;
-      }
+    const res = await fetch(`/api/v1/github/summary?user=${encodeURIComponent(clean)}`);
+    if (!res.ok) throw new Error(`GitHub user @${clean} not found.`);
+    const data = await res.json();
+    const repos = Array.isArray(data.repos) ? data.repos : [];
+    const prof = data.profile || {};
+    if ($("ghDisplayName")) $("ghDisplayName").textContent = prof.name || `@${clean}`;
+    if ($("ghBioText")) $("ghBioText").textContent = prof.bio || `${prof.public_repos || repos.length} Public Repos • ${prof.followers || 0} Followers on GitHub.`;
+    if (prof.avatar_url && $("ghAvatarWrap")) {
+      $("ghAvatarWrap").outerHTML = `<img id="ghAvatarWrap" class="gh-profile-img" src="${esc(prof.avatar_url)}" alt="${esc(clean)}" />`;
     }
     localStorage.setItem("omniwork_github_user", clean);
     if (state.apiOnline) {

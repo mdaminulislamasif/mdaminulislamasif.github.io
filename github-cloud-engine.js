@@ -205,6 +205,7 @@
     "POST:/api/v1/payment-server/webhook/mfs",
     "GET:/api/v1/payment-server/transactions",
     "GET:/api/v1/security/threats",
+    "GET:/api/v1/github/summary",
     "GET:/api/v1/messages/contacts",
     "GET:/api/v1/messages/unread-count",
     "GET:/api/v1/messages/conversations",

@@ -196,21 +196,17 @@
     const btn = (id, label, disabled = false) =>
       `<button class="btn ${viewMode === id ? "btn-brand" : "btn-outline"} btn-sm" type="button" ${disabled ? "disabled" : ""} onclick="OmniTournaments.setView('${id}')">${label}</button>`;
     return (
-      `<div class="panel" style="padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">` +
-      `<div class="row-actions" style="gap:6px;flex-wrap:wrap;">` +
-      btn("lobby", `সব টুর্নামেন্ট (${tournaments.length})`) +
-      btn("room", "ম্যাচ রুম ও কিল ক্যাশ", !hasActive) +
-      btn("gamelinks", `Free Fire + PUBG কানেক্ট (${myGameLinks.length})`) +
-      btn("earnings", "আমার কিল আয় ও উইথড্র") +
-      btn("automation", "২৪/৭ অটোমেশন") +
-      btn("bracket", "নকআউট ব্র্যাকেট", !hasActive) +
-      btn("leaderboard", "লিডারবোর্ড", !hasActive) +
+      `<div class="panel" style="padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">` +
+      `<div class="trn-subnav-scroll" style="flex:1;min-width:0;">` +
+      btn("lobby", `লবি (${tournaments.length})`) +
+      btn("room", "ম্যাচ রুম", !hasActive) +
+      btn("gamelinks", `গেম কানেক্ট (${myGameLinks.length})`) +
+      btn("earnings", "আমার আয়") +
       btn("create", "+ নতুন টুর্নামেন্ট") +
+      btn("automation", "অটোমেশন") +
       `</div>` +
-      `<div class="row-actions" style="gap:6px;">` +
-      (hasActive ? `<span class="small muted">সিলেক্টেড: <strong>${esc(activeDetail.tournament.title.slice(0, 30))}</strong></span>` : "") +
-      `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.refresh()">রিফ্রেশ</button>` +
-      `</div></div>`
+      `<button class="btn btn-outline btn-sm" type="button" title="রিফ্রেশ" onclick="OmniTournaments.refresh()" style="flex-shrink:0;">↻</button>` +
+      `</div>`
     );
   }
 
@@ -238,30 +234,27 @@
     const cards = filtered.length
       ? filtered.map((t) => {
           const pct = Math.min(100, Math.round((Number(t.filled_slots || 0) / Math.max(1, Number(t.max_slots || 32))) * 100));
-          const entryLabel = Number(t.entry_fee_bdt) === 0 ? `<span class="pill pill-green">ফ্রি এন্ট্রি</span>` : `<span class="pill pill-warn">এন্ট্রি ৳${Number(t.entry_fee_bdt).toLocaleString()}</span>`;
+          const entryLabel = Number(t.entry_fee_bdt) === 0 ? `<span class="pill pill-green">ফ্রি</span>` : `<span class="pill pill-warn">এন্ট্রি ৳${Number(t.entry_fee_bdt).toLocaleString()}</span>`;
           const perKill = Number(t.per_kill_bdt || 0);
           const booyah = Number(t.booyah_bonus_bdt || 0);
           return (
-            `<div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:10px;">` +
-            `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">` +
-            `<div class="row-actions" style="gap:6px;flex-wrap:wrap;"><span class="pill pill-blue">${esc(t.game_name)}</span><span class="pill">${esc(t.format)} • ${esc(t.region)}</span>${entryLabel}</div>` +
+            `<div class="panel" style="padding:18px;display:flex;flex-direction:column;gap:12px;">` +
+            `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">` +
+            `<div class="row-actions" style="gap:6px;flex-wrap:wrap;"><span class="pill pill-blue">${esc(t.game_name)} • ${esc(t.format)}</span>${entryLabel}</div>` +
             statusBadge(t.status) +
             `</div>` +
-            `<h3 style="margin:0;font-size:17px;line-height:1.35;">${esc(t.title)}</h3>` +
-            `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">` +
-            `<div><div class="small muted">প্রতি কিল ক্যাশ</div><strong style="font-size:16px;color:var(--brand);">${perKill > 0 ? `৳${perKill}/কিল` : "র‍্যাংক ক্যাশ"}</strong></div>` +
-            `<div><div class="small muted">১ম/বুইয়াহ বোনাস</div><strong style="font-size:16px;">৳${booyah.toLocaleString()}</strong></div>` +
-            `<div><div class="small muted">মোট প্রাইজ পুল</div><strong style="font-size:15px;">৳${Number(t.prize_pool_bdt || 0).toLocaleString()}</strong></div>` +
+            `<h3 style="margin:0;font-size:16.5px;line-height:1.4;">${esc(t.title)}</h3>` +
+            `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">` +
+            `<div><div class="small muted" style="font-size:11px;">কিল ক্যাশ</div><strong style="font-size:15px;color:var(--brand);">${perKill > 0 ? `৳${perKill}/কিল` : "র‍্যাংক"}</strong></div>` +
+            `<div><div class="small muted" style="font-size:11px;">বুইয়াহ</div><strong style="font-size:15px;">৳${booyah.toLocaleString()}</strong></div>` +
+            `<div><div class="small muted" style="font-size:11px;">প্রাইজ পুল</div><strong style="font-size:15px;">৳${Number(t.prize_pool_bdt || 0).toLocaleString()}</strong></div>` +
             `</div>` +
-            `<div class="small muted">শুরুর সময়: <strong>${esc(t.start_time)}</strong> • পেআউট: <strong>রিয়েল ওয়ালেট → বিকাশ / নগদ</strong></div>` +
             `<div>` +
-            `<div style="display:flex;justify-content:space-between;" class="small muted"><span>স্লট পূর্ণ: <strong>${t.filled_slots} / ${t.max_slots}</strong></span><span>${pct}%</span></div>` +
-            `<div style="height:7px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:4px;"><div style="height:100%;width:${pct}%;background:var(--brand);"></div></div>` +
+            `<div style="display:flex;justify-content:space-between;" class="small muted"><span>${esc(t.start_time)}</span><span>${t.filled_slots}/${t.max_slots} স্লট (${pct}%)</span></div>` +
+            `<div style="height:6px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:6px;"><div style="height:100%;width:${pct}%;background:var(--brand);"></div></div>` +
             `</div>` +
-            `<div class="row-actions" style="gap:6px;margin-top:auto;flex-wrap:wrap;">` +
-            `<button class="btn btn-brand btn-sm" type="button" style="flex:1;" onclick="OmniTournaments.open('${esc(t.id)}','room')">খেলুন ও কিল ক্যাশ নিন</button>` +
-            `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.open('${esc(t.id)}','bracket')">ব্র্যাকেট</button>` +
-            `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.open('${esc(t.id)}','leaderboard')">পয়েন্টস</button>` +
+            `<div style="display:flex;gap:8px;margin-top:auto;">` +
+            `<button class="btn btn-brand btn-sm" type="button" style="flex:1;" onclick="OmniTournaments.open('${esc(t.id)}','room')">খেলুন ও আয় করুন →</button>` +
             `<button class="btn btn-outline btn-sm" type="button" title="ফেসবুক/হোয়াটসঅ্যাপে শেয়ার করুন" onclick="OmniTournaments.shareTournament('${esc(t.id)}')">📢 শেয়ার</button>` +
             `</div></div>`
           );
@@ -269,37 +262,34 @@
       : `<div class="panel"><div class="small muted" style="padding:20px;text-align:center;">এই ফিল্টারে কোনো টুর্নামেন্ট নেই — নতুন টুর্নামেন্ট তৈরি করুন!</div></div>`;
 
     return (
-      `<div class="panel" style="padding:16px 18px;margin-bottom:16px;border-color:var(--brand);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">` +
-      `<div>` +
-      `<div class="row-actions" style="gap:6px;margin-bottom:4px;"><span class="pill pill-green">Play-to-Earn লাইভ</span><span class="pill pill-blue">Free Fire × PUBG Mobile কানেক্টেড</span></div>` +
-      `<h3 style="margin:0;font-size:18px;">প্রতি কিলে নগদ ৳১০–৳২৫ + বুইয়াহ/চিকেন ডিনারে ৳১,৫০০ সরাসরি ওয়ালেটে!</h3>` +
-      `<div class="small muted" style="margin-top:3px;">ম্যাচ খেলে স্কোরবোর্ড স্ক্রিনশট দিন → অর্গানাইজার অ্যাপ্রুভ করলেই টাকা আপনার ওয়ালেটে জমা হয়ে বিকাশ / নগদ / রকেটে তোলা যাবে।</div>` +
-      `</div>` +
-      `<div class="row-actions" style="gap:8px;flex-wrap:wrap;">` +
-      `<button class="btn btn-brand btn-sm" type="button" onclick="OmniTournaments.setView('gamelinks')">Free Fire + PUBG আইডি কানেক্ট করুন</button>` +
-      `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.setView('earnings')">আমার কিল আয় ও উইথড্র</button>` +
+      `<div class="panel" style="padding:18px 20px;margin-bottom:16px;border-left:3px solid var(--brand);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">` +
+      `<div style="flex:1;min-width:240px;">` +
+      `<h3 style="margin:0 0 8px;font-size:17.5px;line-height:1.35;">প্রতি কিলে নগদ ৳১০–৳২৫ + বুইয়াহ বোনাস সরাসরি ওয়ালেটে</h3>` +
+      `<div class="row-actions" style="gap:6px;flex-wrap:wrap;">` +
+      `<span class="pill pill-green">সক্রিয়: ${openCount}</span>` +
+      `<span class="pill pill-blue">সর্বোচ্চ: ৳${maxPerKill}/কিল</span>` +
+      `<span class="pill">পুল: ৳${totalPrize.toLocaleString()}</span>` +
+      `<span class="pill">কানেক্টেড আইডি: ${myGameLinks.length}টি</span>` +
       `</div></div>` +
-      `<div class="kpi-grid" style="margin-bottom:16px;">` +
-      `<div class="kpi-card"><div class="kpi-label">সক্রিয় টুর্নামেন্ট</div><div class="kpi-value">${openCount}</div><div class="kpi-foot">মোট ${tournaments.length}টি লাইভ অ্যারেনা</div></div>` +
-      `<div class="kpi-card"><div class="kpi-label">সর্বোচ্চ প্রতি কিল ক্যাশ</div><div class="kpi-value" style="color:var(--brand);">৳${maxPerKill}/কিল</div><div class="kpi-foot">+ ৳১,৫০০ জয় বোনাস</div></div>` +
-      `<div class="kpi-card"><div class="kpi-label">মোট প্রাইজ পুল</div><div class="kpi-value">৳${totalPrize.toLocaleString()}</div><div class="kpi-foot">রিয়েল ওয়ালেট → বিকাশ/নগদ</div></div>` +
-      `<div class="kpi-card"><div class="kpi-label">কানেক্টেড গেম আইডি</div><div class="kpi-value">${myGameLinks.length}টি</div><div class="kpi-foot">Free Fire + PUBG রেডি</div></div>` +
-      `</div>` +
-      `<div class="panel" style="padding:14px;margin-bottom:16px;">` +
-      `<div class="filter-bar" style="margin:0 0 10px;">${gameChips}</div>` +
       `<div class="row-actions" style="gap:8px;flex-wrap:wrap;">` +
-      `<select id="trnFormatFilterSel" onchange="OmniTournaments.setFormatFilter(this.value)">` +
-      `<option value="ALL" ${activeFormatFilter === "ALL" ? "selected" : ""}>সব ফরম্যাট (Solo/Duo/Squad/5v5/1v1)</option>` +
+      `<button class="btn btn-brand btn-sm" type="button" onclick="OmniTournaments.setView('gamelinks')">গেম আইডি কানেক্ট</button>` +
+      `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.setView('earnings')">আমার আয়</button>` +
+      `</div></div>` +
+      `<div class="panel" style="padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">` +
+      `<div class="trn-chips-scroll" style="flex:1;min-width:220px;">${gameChips}</div>` +
+      `<div class="row-actions" style="gap:6px;flex-wrap:nowrap;flex-shrink:0;">` +
+      `<select id="trnFormatFilterSel" style="height:32px;min-height:32px;font-size:12px;" onchange="OmniTournaments.setFormatFilter(this.value)">` +
+      `<option value="ALL" ${activeFormatFilter === "ALL" ? "selected" : ""}>সব ফরম্যাট</option>` +
       `<option value="SOLO" ${activeFormatFilter === "SOLO" ? "selected" : ""}>SOLO</option>` +
       `<option value="DUO" ${activeFormatFilter === "DUO" ? "selected" : ""}>DUO</option>` +
       `<option value="SQUAD" ${activeFormatFilter === "SQUAD" ? "selected" : ""}>SQUAD</option>` +
       `<option value="5V5" ${activeFormatFilter === "5V5" ? "selected" : ""}>5V5</option>` +
       `<option value="1V1" ${activeFormatFilter === "1V1" ? "selected" : ""}>1V1</option>` +
       `</select>` +
-      `<select id="trnEntryFilterSel" onchange="OmniTournaments.setEntryFilter(this.value)">` +
-      `<option value="ALL" ${activeEntryFilter === "ALL" ? "selected" : ""}>সব এন্ট্রি (ফ্রি + পেইড)</option>` +
-      `<option value="FREE" ${activeEntryFilter === "FREE" ? "selected" : ""}>শুধু ফ্রি টুর্নামেন্ট</option>` +
-      `<option value="PAID" ${activeEntryFilter === "PAID" ? "selected" : ""}>পেইড টুর্নামেন্ট</option>` +
+      `<select id="trnEntryFilterSel" style="height:32px;min-height:32px;font-size:12px;" onchange="OmniTournaments.setEntryFilter(this.value)">` +
+      `<option value="ALL" ${activeEntryFilter === "ALL" ? "selected" : ""}>ফ্রি + পেইড</option>` +
+      `<option value="FREE" ${activeEntryFilter === "FREE" ? "selected" : ""}>শুধু ফ্রি</option>` +
+      `<option value="PAID" ${activeEntryFilter === "PAID" ? "selected" : ""}>পেইড</option>` +
       `</select>` +
       `</div></div>` +
       `<div class="card-grid">${cards}</div>`

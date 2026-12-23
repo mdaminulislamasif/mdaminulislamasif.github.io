@@ -266,45 +266,43 @@
 
 :root,
 :root[data-theme="rog-crimson"] {
-  --bg: #09060d;
+  --bg: #09090d;
   --theme-bg-photo:
-    radial-gradient(ellipse 80% 45% at 15% -5%, rgba(255, 30, 86, 0.22), transparent 56%),
-    radial-gradient(ellipse 70% 42% at 88% 4%, rgba(255, 42, 133, 0.16), transparent 54%),
-    radial-gradient(ellipse 65% 40% at 50% 102%, rgba(255, 159, 28, 0.12), transparent 55%),
-    url("./assets/images/bg-rog-crimson.jpg");
-  --bg-grid: rgba(255, 30, 86, 0.055);
-  --sidebar-bg: #110a16;
-  --surface: #170e1e;
-  --surface-2: #22152c;
-  --surface-hover: #2c1b39;
-  --border: rgba(255, 42, 110, 0.24);
-  --border-strong: rgba(255, 42, 110, 0.52);
-  --text: #fff5f8;
-  --text-secondary: #e8d2df;
-  --muted: #b79ab0;
-  --primary: #ff1e56;
-  --primary-hover: #ff4273;
+    radial-gradient(ellipse 75% 40% at 50% -10%, rgba(255, 42, 109, 0.14), transparent 60%),
+    linear-gradient(180deg, #09090d 0%, #0d0d14 100%);
+  --bg-grid: transparent;
+  --sidebar-bg: #0e0e15;
+  --surface: #12121b;
+  --surface-2: #191924;
+  --surface-hover: #222230;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --primary: #f43f5e;
+  --primary-hover: #fb7185;
   --primary-fg: #ffffff;
-  --brand: #ff2a85;
-  --brand-dark: #d9166b;
-  --brand-soft: rgba(255, 42, 133, 0.16);
-  --brand-soft-text: #ff8bc0;
-  --accent: #ff9f1c;
-  --accent-soft: rgba(255, 159, 28, 0.16);
-  --accent-soft-text: #ffd166;
-  --warn-soft: rgba(255, 159, 28, 0.18);
-  --warn-text: #ffd166;
-  --danger: #ff2a55;
-  --danger-soft: rgba(255, 42, 85, 0.18);
-  --glow-brand: 0 6px 24px rgba(255, 42, 133, 0.36);
-  --glow-primary: 0 6px 24px rgba(255, 30, 86, 0.38);
-  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.45);
-  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.52);
-  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.68), 0 0 24px rgba(255, 30, 86, 0.14);
+  --brand: #ff2a6d;
+  --brand-dark: #e11d48;
+  --brand-soft: rgba(255, 42, 109, 0.14);
+  --brand-soft-text: #ff7aa8;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-soft-text: #fcd34d;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --warn-text: #fcd34d;
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.16);
+  --glow-brand: 0 6px 24px rgba(255, 42, 109, 0.28);
+  --glow-primary: 0 6px 24px rgba(244, 63, 94, 0.28);
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.56);
   --hero-bg:
-    radial-gradient(circle at 86% 18%, rgba(255, 42, 133, 0.34), transparent 46%),
-    radial-gradient(circle at 12% 86%, rgba(255, 159, 28, 0.22), transparent 44%),
-    linear-gradient(132deg, #1f0a18 0%, #3a0b24 46%, #120816 100%);
+    radial-gradient(circle at 86% 18%, rgba(255, 42, 109, 0.24), transparent 48%),
+    radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.12), transparent 44%),
+    linear-gradient(135deg, #160c16 0%, #200d1b 48%, #0e0e16 100%);
   --font-display: "Plus Jakarta Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-ui: "Hind Siliguri", "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Consolas", monospace;

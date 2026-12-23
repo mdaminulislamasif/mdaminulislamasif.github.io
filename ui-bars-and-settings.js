@@ -70,9 +70,9 @@
       if (Array.isArray(parsed) && parsed.length) return parsed;
     } catch {}
     return [
-      { id: "n1", title: "👽 এলিয়েন ক্লাসিক থিম চালু", body: "হেডার বার, টাস্ক বার, ডায়ালগ বার ও পপআপ বার সব সেট করা হয়েছে!", time: "এইমাত্র", unread: true, tab: "explore" },
-      { id: "n2", title: "👤 সব অ্যাকাউন্ট ও হোল্ড রেডি", body: "পাবলিক, পার্সোনাল, বায়ার, সেলার, Apple/Microsoft/Google ও PHP অটো-মেইল যুক্ত আছে।", time: "২ মি. আগে", unread: true, tab: "accounts" },
-      { id: "n3", title: "💰 মালিকের ৬-উৎসের প্রফিট হাব", body: "ফাইভার ও আপওয়ার্কের মতো ৬টি আয়ের উৎস লাইভ ট্র্যাক হচ্ছে।", time: "৫ মি. আগে", unread: false, tab: "revenue" }
+      { id: "n1", title: "অমনিওয়ার্ক নতুন ডিজাইন লাইভ", body: "পরিষ্কার ডার্ক অবসিডিয়ান ডিজাইন ও দ্রুত নেভিগেশন সক্রিয় রয়েছে।", time: "এইমাত্র", unread: true, tab: "explore" },
+      { id: "n2", title: "লাইভ গেম টুর্নামেন্ট চালু", body: "প্রতি কিলে নগদ ক্যাশ ও বুইয়াহ বোনাস সরাসরি ওয়ালেটে গ্রহণ করুন।", time: "২ মি. আগে", unread: true, tab: "tournaments" },
+      { id: "n3", title: "নিরাপদ এসক্রো ও পেমেন্ট সক্রিয়", body: "বিকাশ, নগদ, ব্যাংক ও কার্ড পেমেন্ট ৫টি রেইলে সুরক্ষিতভাবে চলছে।", time: "৫ মি. আগে", unread: false, tab: "payment-account" }
     ];
   }
 

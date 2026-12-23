@@ -184,6 +184,7 @@ window.switchTab = function (rawTabName) {
   if (!document.getElementById("tab-" + tabName)) return;
   document.querySelectorAll(".side-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("active", b.dataset.navTab === tabName));
+  document.querySelectorAll("[data-hdr-tab]").forEach((b) => b.classList.toggle("active", b.dataset.hdrTab === tabName));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
   window.toggleSidebarDrawer(false);
   if (typeof window.closeHeaderNavBox === "function") window.closeHeaderNavBox();
@@ -431,37 +432,39 @@ function renderGigs() {
       : catL.includes("port") || catL.includes("github") || catL.includes("পোর্টফোলিও")
       ? "./assets/images/gig-portfolio.jpg"
       : "./assets/images/gig-saas.jpg";
-    const lvlBadge = levelLabels[g.sellerLevel] || "ভেরিফায়েড প্রো ✓";
-    const rankScore = g._rankPct || 92;
-    const mediaTagHtml = `${g.videoUrl ? `<span class="pill pill-blue" style="font-size:10px;">🎬 ভিডিও</span>` : ""}${g.audioUrl ? `<span class="pill pill-green" style="font-size:10px;">🎙️ অডিও</span>` : ""}`;
+    const lvlBadge = levelLabels[g.sellerLevel] ? "প্রো ✓" : "ভেরিফায়েড ✓";
+    const mediaTagHtml = `${g.videoUrl ? `<span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">🎬</span>` : ""}${g.audioUrl ? `<span class="pill pill-green" style="font-size:10px;padding:2px 6px;">🎙️</span>` : ""}`;
     return `
-    <div class="gig-card" style="${g.status === "PAUSED" ? "opacity:0.65;" : ""}${g.promoted ? "border-color:rgba(250,204,21,0.75);box-shadow:0 0 22px rgba(250,204,21,0.16);" : ""}">
-      <div class="gig-cover has-photo c${(idx % 4) + 1}" style="cursor:pointer;background-image:linear-gradient(180deg, rgba(6,10,22,0.18) 0%, rgba(6,10,22,0.88) 100%), url('${coverImg}');" onclick="openGigDetail('${esc(g.id)}','basicUsd')">
+    <div class="gig-card" style="${g.status === "PAUSED" ? "opacity:0.65;" : ""}">
+      <div class="gig-cover has-photo c${(idx % 4) + 1}" style="cursor:pointer;background-image:linear-gradient(180deg, rgba(9,9,13,0.16) 0%, rgba(9,9,13,0.58) 100%), url('${coverImg}');" onclick="openGigDetail('${esc(g.id)}','basicUsd')">
         <button class="fav-btn ${isFav ? "saved" : ""}" type="button" title="Save to Favorites" onclick="event.stopPropagation();toggleFavorite('${esc(g.id)}')">${isFav ? "♥" : "♡"}</button>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;z-index:1;">
-          ${g.promoted ? `<span class="pill" style="background:linear-gradient(90deg,#f59e0b,#eab308);color:#090d16;font-weight:900;border:none;">⚡ প্রোমোটেড অ্যাড</span>` : ""}
-          <span class="gig-cover-tag">${esc(g.category)}${g.status === "PAUSED" ? " • পজ করা" : ""}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;z-index:1;align-items:center;">
+          <span class="gig-cover-tag">${esc(g.category)}${g.status === "PAUSED" ? " • পজ" : ""}</span>
           ${mediaTagHtml}
         </div>
-        <div style="font-size:12px;opacity:0.96;z-index:1;font-weight:700;">🛡️ এসক্রো • ${Number(g.deliveryDays || 5)} দিন • 🔥 র‍্যাংক ${rankScore}/100</div>
       </div>
       <div class="gig-body">
         <div>
           <div class="seller-row" style="cursor:pointer;" title="ভেরিফায়েড ফ্রিল্যান্সার প্রোফাইল দেখুন" onclick="event.stopPropagation();window.OmniDocs && window.OmniDocs.openSellerProfile('${esc(g.sellerUsername)}')">
             <div class="avatar">${esc((g.sellerUsername || "S")[0].toUpperCase())}</div>
-            <strong>@${esc(g.sellerUsername)}</strong>
-            <span class="pill pill-green" style="margin-left:auto;">${lvlBadge}</span>
+            <strong style="font-size:13px;">@${esc(g.sellerUsername)}</strong>
+            <span class="pill pill-green" style="margin-left:auto;font-size:10.5px;padding:2px 7px;">${lvlBadge}</span>
           </div>
           <h3 class="gig-title" style="cursor:pointer;" onclick="openGigDetail('${esc(g.id)}','basicUsd')">${esc(g.title)}</h3>
           <div class="gig-meta">
-            <span><span class="star">★ ${Number(g.rating || 5).toFixed(1)}</span> (${Number(g.reviews || 0)} রিভিউ)</span>
-            <span>শুরু <strong>${fmtMoney(g.packages.basicUsd)}</strong></span>
+            <span><span class="star">★ ${Number(g.rating || 5).toFixed(1)}</span> (${Number(g.reviews || 0)})</span>
+            <span>${Number(g.deliveryDays || 5)} দিন ডেলিভারি</span>
           </div>
         </div>
-        <div class="gig-card-footer" style="display:flex;gap:6px;">
-          <button class="btn btn-brand btn-sm gig-order-btn" style="flex:1;" onclick="openGigDetail('${esc(g.id)}','basicUsd')">প্যাকেজ ও অর্ডার</button>
-          <button class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্টে যোগ করুন" onclick="event.stopPropagation();window.OmniCart && window.OmniCart.add({id:'${esc(g.id)}',type:'GIG',title:'${esc(g.title)}',sellerUsername:'${esc(g.sellerUsername)}',tier:'basicUsd',priceUsd:${Number(g.packages.basicUsd || 50)}})">🛒</button>
-          <button class="btn btn-outline btn-sm" type="button" title="ফাইভারের মতো গিগ প্রোমোট করুন ($12 → মালিকের আয়)" onclick="event.stopPropagation();window.promoteGigDirect && window.promoteGigDirect('${esc(g.id)}','days15')">⚡</button>
+        <div class="gig-card-footer" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="gig-price-block">
+            <span class="small muted" style="font-size:11px;">শুরু</span>
+            <strong style="font-size:16px;color:#fff;">${fmtMoney(g.packages.basicUsd)}</strong>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-brand btn-sm" type="button" onclick="openGigDetail('${esc(g.id)}','basicUsd')">দেখুন →</button>
+            <button class="btn btn-outline btn-sm" type="button" title="মাল্টি-ভেন্ডর কার্টে যোগ করুন" onclick="event.stopPropagation();window.OmniCart && window.OmniCart.add({id:'${esc(g.id)}',type:'GIG',title:'${esc(g.title)}',sellerUsername:'${esc(g.sellerUsername)}',tier:'basicUsd',priceUsd:${Number(g.packages.basicUsd || 50)}})">🛒</button>
+          </div>
         </div>
       </div>
     </div>

@@ -188,7 +188,14 @@ const TAB_ALIASES = {
   "design-lab": "all-labs",
   "media-lab": "all-labs",
   "gaming-lab": "all-labs",
-  "devtools-lab": "all-labs"
+  "devtools-lab": "all-labs",
+  party: "party-club",
+  club: "party-club",
+  clubs: "party-club",
+  groups: "party-club",
+  fun: "party-club",
+  "gaming-club": "party-club",
+  "party-chat": "party-club"
 };
 window.switchTab = function (rawTabName) {
   const tabName = TAB_ALIASES[rawTabName] || rawTabName;
@@ -2163,6 +2170,7 @@ const CMD_ACTIONS = [
   { label: "🎮 লবি ও গিগ শপে যাও", kw: "home lobby explore gigs", run: () => window.switchTab("explore") },
   { label: "🏛️ সব হাব সেন্টার (২৮টি হাব একসাথে) খোলো", kw: "all hubs hub api invoice analytics github affiliate support backup security সব হাব", run: () => window.switchTab("all-hubs") },
   { label: "🧪 সব ল্যাব হাব (১৬টি প্রো ল্যাব)", kw: "labs lab code api cyber crypto dns ai math physics chemistry design media regex gaming ল্যাব", run: () => window.switchTab("all-labs") },
+  { label: "🎉 গেমিং পার্টি, চ্যাট, ফান ও সব গ্রুপ/ক্লাব", kw: "party club clubs group fun chat wheel trivia social পার্টি ক্লাব ফান", run: () => window.switchTab("party-club") },
   { label: "🌐 লাইভ DNS (1.1.1.1) ও কাস্টম ডোমেইন সেন্টার খোলো", kw: "dns domain cloudflare cname mx spf dmarc nslookup ডিএনএস ডোমেইন", run: () => window.switchTab("dns") },
   { label: "🌐 ওয়েব ব্রাউজারে যাও / নতুন ট্যাব খোলো", kw: "browser web surf url search", run: () => window.switchTab("browser") },
   { label: "🎬 প্রোমো ভিডিও ও থিম গ্যালারি খোলো", kw: "video photo media theme studio gallery", run: () => $("mediaStudioModal")?.classList.remove("hidden") },

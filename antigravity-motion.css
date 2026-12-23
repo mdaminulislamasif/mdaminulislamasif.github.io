@@ -1577,6 +1577,53 @@ body.omni-view-tablet .two-col {
   transition: background 0.16s ease;
 }
 
+/* v65.0 Gaming Party Rooms, Live Chat, Clubs & Fun Zone */
+.pcs-chat-box {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(9, 9, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pcs-msg {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #191924;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.pcs-msg.sys {
+  background: rgba(255, 42, 109, 0.12);
+  border-color: rgba(255, 42, 109, 0.32);
+  color: #ffd1e0;
+}
+.pcs-member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #191924;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #f1f5f9;
+}
+.pcs-wheel-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.pcs-wheel-wrap canvas {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Ensure Web Browser controls & action bars are 100% visible on mobile */
 .browser-navbar,
 .browser-tabbar,

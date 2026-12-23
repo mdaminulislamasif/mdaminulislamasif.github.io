@@ -59,9 +59,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./themes.css?v=64.0.0" />
-  <link rel="stylesheet" href="./styles.css?v=64.0.0" />
-  <link rel="stylesheet" href="./antigravity-motion.css?v=64.0.0" />
+  <link rel="stylesheet" href="./themes.css?v=65.0.0" />
+  <link rel="stylesheet" href="./styles.css?v=65.0.0" />
+  <link rel="stylesheet" href="./antigravity-motion.css?v=65.0.0" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -234,6 +234,16 @@
               <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
             </svg>
             <span>কমিউনিটি ও পোর্টফোলিও</span>
+          </button>
+          <button class="side-btn" data-tab="party-club">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>পার্টি, ক্লাব ও ফান</span>
+            <span class="side-pill">লাইভ</span>
           </button>
           <button class="side-btn pro-only" data-tab="google-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -504,6 +514,7 @@
             <div class="hdr-desktop-nav" aria-label="প্রধান লিংক">
               <button class="hdr-nav-pill active" type="button" data-hdr-tab="explore" onclick="switchTab('explore')">মার্কেটপ্লেস</button>
               <button class="hdr-nav-pill" type="button" data-hdr-tab="tournaments" onclick="switchTab('tournaments')">টুর্নামেন্ট</button>
+              <button class="hdr-nav-pill" type="button" data-hdr-tab="party-club" onclick="switchTab('party-club')">পার্টি ও ক্লাব</button>
               <button class="hdr-nav-pill" type="button" data-hdr-tab="all-labs" onclick="switchTab('all-labs')">ল্যাবস</button>
               <button class="hdr-nav-pill" type="button" data-hdr-tab="jobs" onclick="switchTab('jobs')">জব বোর্ড</button>
             </div>
@@ -4550,6 +4561,21 @@ const site = "mdaminulislamasif.github.io";</textarea>
           </div>
           <div id="allLabsHubRoot"></div>
         </section>
+
+        <!-- ==================== ট্যাব ৪০: গেমিং পার্টি, লাইভ চ্যাট, ফান ও সব গ্রুপ/ক্লাব (v65.0) ==================== -->
+        <section id="tab-party-club" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h1>গেমিং পার্টি, লাইভ চ্যাট, ফান ও সব গ্রুপ/ক্লাব</h1>
+              <p>Cloudflare D1 ব্যাকএন্ড-ভিত্তিক লাইভ পার্টি রুম, স্কোয়াড চ্যাট, সব গ্রুপ ও ক্লাব, ফান মিনি-গেমস, লিডারবোর্ড ও সোশ্যাল মিডিয়া পাওয়ার।</p>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-outline btn-sm" type="button" onclick="OmniPartyClub.setView('clubs')">সব ক্লাব</button>
+              <button class="btn btn-brand btn-sm" type="button" onclick="OmniPartyClub.setView('party')">পার্টি রুম</button>
+            </div>
+          </div>
+          <div id="partyClubHubRoot"></div>
+        </section>
       </main>
 
       <!-- ==================== প্রফেশনাল ওয়েবসাইট ফুটার ==================== -->
@@ -4570,6 +4596,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
             <button type="button" onclick="switchTab('jobs')">জব বোর্ড</button>
             <button type="button" onclick="switchTab('tournaments')">গেম টুর্নামেন্ট</button>
             <button type="button" onclick="switchTab('all-labs')">সব ল্যাব হাব (১৬)</button>
+            <button type="button" onclick="switchTab('party-club')">পার্টি, ক্লাব ও ফান</button>
             <button type="button" onclick="switchTab('pm-studio')">প্রজেক্ট ও API</button>
             <button type="button" onclick="switchTab('escrow')">অর্ডার ও এসক্রো</button>
             <button type="button" onclick="switchTab('portfolio')">এজেন্সি ও টিম</button>
@@ -5817,6 +5844,7 @@ const site = "mdaminulislamasif.github.io";</textarea>
       <button class="nav-link" type="button" data-nav-tab="jobs" onclick="closeHeaderNavBox();switchTab('jobs')">জব বোর্ড</button>
       <button class="nav-link" type="button" data-nav-tab="tournaments" onclick="closeHeaderNavBox();switchTab('tournaments')">গেম টুর্নামেন্ট</button>
       <button class="nav-link" type="button" data-nav-tab="all-labs" onclick="closeHeaderNavBox();switchTab('all-labs')">🧪 সব ল্যাব হাব (১৬)</button>
+      <button class="nav-link" type="button" data-nav-tab="party-club" onclick="closeHeaderNavBox();switchTab('party-club')">🎉 পার্টি, ক্লাব ও ফান</button>
       <button class="nav-link" type="button" data-nav-tab="messages" onclick="closeHeaderNavBox();switchTab('messages')">মেসেজ <span id="navUnreadMsgBadge" class="pill pill-green" style="font-size:10px;padding:1px 5px;margin-left:3px;">লাইভ</span></button>
       <button class="nav-link" type="button" data-nav-tab="escrow" onclick="closeHeaderNavBox();switchTab('escrow')">অর্ডার ও এসক্রো</button>
       <button class="nav-link" type="button" data-nav-tab="documents" onclick="closeHeaderNavBox();switchTab('documents')">ডকুমেন্ট</button>
@@ -5856,61 +5884,62 @@ const site = "mdaminulislamasif.github.io";</textarea>
     <div id="shopifyCartItemsBox" class="sa-drawer-body" style="padding:14px;"></div>
   </aside>
 
-  <script defer src="./algorithms.js?v=64.0.0"></script>
-  <script defer src="./rules-guidelines.js?v=64.0.0"></script>
-  <script defer src="./github-cloud-engine.js?v=64.0.0"></script>
-  <script defer src="./app.js?v=64.0.0"></script>
-  <script defer src="./owner-profit-hub.js?v=64.0.0"></script>
-  <script defer src="./account-system.js?v=64.0.0"></script>
-  <script defer src="./ui-bars-and-settings.js?v=64.0.0"></script>
-  <script defer src="./fx-audio-and-permissions.js?v=64.0.0"></script>
-  <script defer src="./bkash-and-activity.js?v=64.0.0"></script>
-  <script defer src="./unified-hub.js?v=64.0.0"></script>
-  <script defer src="./sql-mysql-engine.js?v=64.0.0"></script>
-  <script defer src="./devsecops-tools.js?v=64.0.0"></script>
-  <script defer src="./wireshark-pro-tools.js?v=64.0.0"></script>
-  <script defer src="./forensics-hardening-tools.js?v=64.0.0"></script>
-  <script defer src="./master-auth-and-functions.js?v=64.0.0"></script>
-  <script defer src="./messaging-hub.js?v=64.0.0"></script>
-  <script defer src="./github-ecosystem-booster.js?v=64.0.0"></script>
-  <script defer src="./fiverr-catalog.js?v=64.0.0"></script>
-  <script defer src="./easy-ux.js?v=64.0.0"></script>
-  <script defer src="./ai-shield.js?v=64.0.0"></script>
-  <script defer src="./web-browser.js?v=64.0.0"></script>
-  <script defer src="./auto-res.js?v=64.0.0"></script>
-  <script defer src="./hermes-ai.js?v=64.0.0"></script>
-  <script defer src="./creator-academy-hub.js?v=64.0.0"></script>
-  <script defer src="./global-country-engine.js?v=64.0.0"></script>
-  <script defer src="./owner-full-control.js?v=64.0.0"></script>
-  <script defer src="./dns-center.js?v=64.0.0"></script>
-  <script defer src="./all-hubs-master.js?v=64.0.0"></script>
-  <script defer src="./gaming-arena-hud.js?v=64.0.0"></script>
-  <script defer src="./sliding-activity-engine.js?v=64.0.0"></script>
-  <script defer src="./pro-apps-suite.js?v=64.0.0"></script>
-  <script defer src="./oauth-providers-engine.js?v=64.0.0"></script>
-  <script defer src="./card-payment-gateway.js?v=64.0.0"></script>
-  <script defer src="./documents-and-ux.js?v=64.0.0"></script>
-  <script defer src="./i18n-language-fonts.js?v=64.0.0"></script>
-  <script defer src="./hermes-ai-advanced.js?v=64.0.0"></script>
-  <script defer src="./jarvis-power-book.js?v=64.0.0"></script>
-  <script defer src="./master-libraries-hub.js?v=64.0.0"></script>
-  <script defer src="./shopify-pro-engine.js?v=64.0.0"></script>
-  <script defer src="./antigravity-motion.js?v=64.0.0"></script>
-  <script defer src="./google-power-engine.js?v=64.0.0"></script>
-  <script defer src="./youtube-database-hub.js?v=64.0.0"></script>
-  <script defer src="./app-marketplace-ogb.js?v=64.0.0"></script>
-  <script defer src="./about-manual-privacy.js?v=64.0.0"></script>
-  <script defer src="./seller-buyer-finder.js?v=64.0.0"></script>
-  <script defer src="./payment-account-system.js?v=64.0.0"></script>
-  <script defer src="./engineering-suite-hub.js?v=64.0.0"></script>
-  <script defer src="./social-media-power.js?v=64.0.0"></script>
-  <script defer src="./user-profile-hub.js?v=64.0.0"></script>
-  <script defer src="./project-management-api.js?v=64.0.0"></script>
-  <script defer src="./marketplace-pro-v50.js?v=64.0.0"></script>
-  <script defer src="./tournaments-hub.js?v=64.0.0"></script>
-  <script defer src="./media-composer-v60.js?v=64.0.0"></script>
-  <script defer src="./all-labs-hub.js?v=64.0.0"></script>
-  <script defer src="./device-mode-engine.js?v=64.0.0"></script>
+  <script defer src="./algorithms.js?v=65.0.0"></script>
+  <script defer src="./rules-guidelines.js?v=65.0.0"></script>
+  <script defer src="./github-cloud-engine.js?v=65.0.0"></script>
+  <script defer src="./app.js?v=65.0.0"></script>
+  <script defer src="./owner-profit-hub.js?v=65.0.0"></script>
+  <script defer src="./account-system.js?v=65.0.0"></script>
+  <script defer src="./ui-bars-and-settings.js?v=65.0.0"></script>
+  <script defer src="./fx-audio-and-permissions.js?v=65.0.0"></script>
+  <script defer src="./bkash-and-activity.js?v=65.0.0"></script>
+  <script defer src="./unified-hub.js?v=65.0.0"></script>
+  <script defer src="./sql-mysql-engine.js?v=65.0.0"></script>
+  <script defer src="./devsecops-tools.js?v=65.0.0"></script>
+  <script defer src="./wireshark-pro-tools.js?v=65.0.0"></script>
+  <script defer src="./forensics-hardening-tools.js?v=65.0.0"></script>
+  <script defer src="./master-auth-and-functions.js?v=65.0.0"></script>
+  <script defer src="./messaging-hub.js?v=65.0.0"></script>
+  <script defer src="./github-ecosystem-booster.js?v=65.0.0"></script>
+  <script defer src="./fiverr-catalog.js?v=65.0.0"></script>
+  <script defer src="./easy-ux.js?v=65.0.0"></script>
+  <script defer src="./ai-shield.js?v=65.0.0"></script>
+  <script defer src="./web-browser.js?v=65.0.0"></script>
+  <script defer src="./auto-res.js?v=65.0.0"></script>
+  <script defer src="./hermes-ai.js?v=65.0.0"></script>
+  <script defer src="./creator-academy-hub.js?v=65.0.0"></script>
+  <script defer src="./global-country-engine.js?v=65.0.0"></script>
+  <script defer src="./owner-full-control.js?v=65.0.0"></script>
+  <script defer src="./dns-center.js?v=65.0.0"></script>
+  <script defer src="./all-hubs-master.js?v=65.0.0"></script>
+  <script defer src="./gaming-arena-hud.js?v=65.0.0"></script>
+  <script defer src="./sliding-activity-engine.js?v=65.0.0"></script>
+  <script defer src="./pro-apps-suite.js?v=65.0.0"></script>
+  <script defer src="./oauth-providers-engine.js?v=65.0.0"></script>
+  <script defer src="./card-payment-gateway.js?v=65.0.0"></script>
+  <script defer src="./documents-and-ux.js?v=65.0.0"></script>
+  <script defer src="./i18n-language-fonts.js?v=65.0.0"></script>
+  <script defer src="./hermes-ai-advanced.js?v=65.0.0"></script>
+  <script defer src="./jarvis-power-book.js?v=65.0.0"></script>
+  <script defer src="./master-libraries-hub.js?v=65.0.0"></script>
+  <script defer src="./shopify-pro-engine.js?v=65.0.0"></script>
+  <script defer src="./antigravity-motion.js?v=65.0.0"></script>
+  <script defer src="./google-power-engine.js?v=65.0.0"></script>
+  <script defer src="./youtube-database-hub.js?v=65.0.0"></script>
+  <script defer src="./app-marketplace-ogb.js?v=65.0.0"></script>
+  <script defer src="./about-manual-privacy.js?v=65.0.0"></script>
+  <script defer src="./seller-buyer-finder.js?v=65.0.0"></script>
+  <script defer src="./payment-account-system.js?v=65.0.0"></script>
+  <script defer src="./engineering-suite-hub.js?v=65.0.0"></script>
+  <script defer src="./social-media-power.js?v=65.0.0"></script>
+  <script defer src="./user-profile-hub.js?v=65.0.0"></script>
+  <script defer src="./project-management-api.js?v=65.0.0"></script>
+  <script defer src="./marketplace-pro-v50.js?v=65.0.0"></script>
+  <script defer src="./tournaments-hub.js?v=65.0.0"></script>
+  <script defer src="./media-composer-v60.js?v=65.0.0"></script>
+  <script defer src="./all-labs-hub.js?v=65.0.0"></script>
+  <script defer src="./party-club-social-hub.js?v=65.0.0"></script>
+  <script defer src="./device-mode-engine.js?v=65.0.0"></script>
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", () => {

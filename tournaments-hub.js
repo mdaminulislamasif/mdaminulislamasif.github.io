@@ -46,6 +46,7 @@
   let myGameLinks = [];
   let myEarnings = null;
   let automationStatus = null;
+  let automationMeta = null;
   let pendingProofDataUrl = "";
 
   async function api(url, opts = {}) {
@@ -114,9 +115,16 @@
 
   async function loadAutomationStatus() {
     try {
-      automationStatus = await api("/api/v1/automation/status");
+      const [st, models, tasks] = await Promise.all([
+        api("/api/v1/automation/status"),
+        api("/api/v1/db/schema-models").catch(() => null),
+        api("/api/v1/automation/tasks").catch(() => ({ tasks: [] }))
+      ]);
+      automationStatus = st;
+      automationMeta = { models, tasks: tasks?.tasks || [] };
     } catch {
       automationStatus = null;
+      automationMeta = null;
     }
   }
 
@@ -709,14 +717,30 @@
       `</div>`
     ).join("") || `<div class="small muted">এখনো কোনো অটোমেশন লগ নেই।</div>`;
 
+    const tasks = automationMeta?.tasks || [];
+    const models = automationMeta?.models || null;
+    const taskRows = tasks.length
+      ? tasks.map((tk) =>
+          `<div class="list-row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;">` +
+          `<div><strong>${esc(tk.name)}</strong> <span class="pill pill-blue" style="font-size:10px;">${esc(tk.task_type)}</span>` +
+          `<div class="small muted">ইন্টারভাল: প্রতি ${tk.schedule_interval_mins} মিনিট • রান: ${tk.run_count || 0} বার${tk.last_result ? " • ফলাফল: " + esc(tk.last_result) : ""}</div></div>` +
+          `<span class="pill ${tk.enabled ? "pill-green" : "pill-warn"}">${tk.enabled ? "সক্রিয় ✓" : "বন্ধ"}</span>` +
+          `</div>`
+        ).join("")
+      : `<div class="small muted">কোনো কাস্টম শিডিউল্ড টাস্ক নেই।</div>`;
+
+    const pnlRows = (models?.tournamentProfitOverview || []).slice(0, 8).map((p) =>
+      `<tr><td><strong>${esc(p.title.slice(0, 36))}</strong></td><td><span class="pill">${esc(p.status)}</span></td><td>৳${Number(p.projected_gross_bdt || 0).toLocaleString()}</td><td>৳${Number(p.prize_pool_bdt || 0).toLocaleString()}</td><td><strong style="color:${Number(p.projected_net_profit_bdt || 0) >= 0 ? "var(--brand)" : "#ef4444"};">+৳${Number(p.projected_net_profit_bdt || 0).toLocaleString()}</strong></td><td>${p.verified_players || 0}</td></tr>`
+    ).join("");
+
     return (
       `<div class="panel" style="padding:18px;margin-bottom:16px;border-color:var(--brand);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">` +
       `<div>` +
-      `<div class="row-actions" style="gap:6px;margin-bottom:4px;"><span class="pill pill-green">২৪/৭ ক্লাউড ক্রন সচল ✓</span><span class="pill pill-blue">${a.ledgerBalanced ? "লেজার ১০০% ব্যালেন্সড ✓" : "লেজার অ্যালার্ট"}</span></div>` +
-      `<h3 class="panel-title" style="margin:0;">ওয়েবসাইট ২৪/৭ অটোমেশন কন্ট্রোল সেন্টার (v57.0)</h3>` +
+      `<div class="row-actions" style="gap:6px;margin-bottom:4px;"><span class="pill pill-green">২৪/৭ ক্লাউড ক্রন সচল ✓</span><span class="pill pill-blue">${a.ledgerBalanced ? "লেজার ১০০% ব্যালেন্সড ✓" : "লেজার অ্যালার্ট"}</span>${models ? `<span class="pill">${models.tablesCount} টেবিল • ${models.indexesCount} ইনডেক্স • ${(models.views || []).length} SQL ভিউ</span>` : ""}</div>` +
+      `<h3 class="panel-title" style="margin:0;">ব্যাকএন্ড ডাটাবেজ মডেল ও ২৪/৭ অটোমেশন সেন্টার (v58.0)</h3>` +
       `<div class="small muted" style="margin-top:3px;">${esc(a.cronSchedule || "")}</div>` +
       `</div>` +
-      `<button class="btn btn-brand" type="button" onclick="OmniTournaments.runAutomationNow()">এখনই সব ১২টি অটোমেশন চালান ▶</button>` +
+      `<button class="btn btn-brand" type="button" onclick="OmniTournaments.runAutomationNow()">এখনই সব অটোমেশন ও টাস্ক চালান ▶</button>` +
       `</div>` +
       `<div class="kpi-grid" style="margin-bottom:16px;">` +
       `<div class="kpi-card"><div class="kpi-label">সক্রিয় টুর্নামেন্ট</div><div class="kpi-value">${st.openTournaments || 0}</div><div class="kpi-foot">লাইভ চলছে: ${st.liveTournaments || 0}টি</div></div>` +
@@ -734,8 +758,12 @@
       toggleRow("auto_escrow_release", "৫) ৭২-ঘণ্টা অটো এসক্রো রিলিজ (Fiverr স্টাইল)", "সেলার ডেলিভারি দেওয়ার ৭২ ঘণ্টা পর ডিসপিউট না থাকলে অটোমেটিক ৯০% সেলার ও ১০% ওনার কমিশন রিলিজ হয়।", m.auto_escrow_release) +
       toggleRow("auto_owner_daily_email", "৬) ডেইলি ওনার বিজনেস রিপোর্ট ইমেইল", "প্রতি ২৪ ঘণ্টায় একবার আপনার জিমেইলে (asifgk.hacker@gmail.com) মোট ইউজার, টুর্নামেন্ট, পেন্ডিং পেমেন্ট ও লেজার রিপোর্ট পাঠায়।", m.auto_owner_daily_email) +
       toggleRow("auto_delete_unverified_users", "৭) ইনঅ্যাক্টিভ/আনভেরিফায়েড স্প্যাম ইউজার অটো-ডিলিট", `${m.auto_delete_unverified_days || 7} দিনের পুরোনো ভেরিফাই না করা স্প্যাম অ্যাকাউন্ট অটো ক্লিন করে (আপনার ও ভেরিফায়েড অ্যাকাউন্ট ১০০% সুরক্ষিত)।`, m.auto_delete_unverified_users) +
-      toggleRow("auto_ephemeral_cleanup", "৮–১২) অটো OTP/স্টোরি/QR/WebRTC ক্লিন + FTS5 সার্চ + SQLite অপ্টিমাইজ + লেজার অডিট", "প্রতি ১৫ মিনিটে এক্সপায়ার্ড OTP, স্টোরি, কল সিগন্যাল ও লকআউট ক্লিন করে এবং লেজার DEBIT==CREDIT যাচাই করে।", true, true) +
+      toggleRow("auto_ephemeral_cleanup", "৮–১২) অটো OTP/স্টোরি/QR/WebRTC ক্লিন + FTS5 সার্চ + SQLite অপ্টিমাইজ + লেজার অডিট + সাইনড ওয়েবহুক", "প্রতি ১৫ মিনিটে ক্লিনআপ, ডেইলি ব্যাকআপ স্ন্যাপশট, HMAC-SHA256 ওয়েবহুক ও লেজার DEBIT==CREDIT যাচাই করে।", true, true) +
       `</div></div>` +
+      (pnlRows
+        ? `<div class="panel" style="padding:18px;margin-bottom:16px;"><h3 class="panel-title" style="margin:0 0 8px;">লাইভ SQL ভিউ: টুর্নামেন্ট লাভ-লস হিসাব (v_tournament_profit_overview)</h3><div class="data-table-wrap"><table class="data-table"><thead><tr><th>টুর্নামেন্ট</th><th>স্ট্যাটাস</th><th>মোট আয়</th><th>প্রাইজ পুল</th><th>নিট লাভ</th><th>প্লেয়ার</th></tr></thead><tbody>${pnlRows}</tbody></table></div></div>`
+        : "") +
+      `<div class="panel" style="padding:18px;margin-bottom:16px;"><h3 class="panel-title" style="margin:0 0 8px;">শিডিউল্ড অটোমেশন টাস্কসমূহ (${tasks.length})</h3><div class="stack-list">${taskRows}</div></div>` +
       `<div class="panel" style="padding:18px;">` +
       `<h3 class="panel-title" style="margin:0 0 10px;">সাম্প্রতিক অটোমেশন এক্সিকিউশন লগ</h3>` +
       `<div class="stack-list">${logRows}</div></div>`

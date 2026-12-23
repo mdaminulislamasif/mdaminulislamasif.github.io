@@ -1,18 +1,18 @@
 /**
- * OMNIWORK ARENA — ULTRA-FAST ZERO-LAG SERVICE WORKER (sw.js v57.0.0)
+ * OMNIWORK ARENA — ULTRA-FAST ZERO-LAG SERVICE WORKER (sw.js v58.0.0)
  * Strategy:
  *  - Navigation (index.html): Network-First with fast 2000ms timeout fallback to cache
- *  - Versioned Static Assets (?v=57.0.0 JS/CSS) & Images: Cache-First (0ms instant reload!)
+ *  - Versioned Static Assets (?v=58.0.0 JS/CSS) & Images: Cache-First (0ms instant reload!)
  *  - External APIs & /api/*: Network-Only (never stale)
  *  - Lightweight Install: Pre-caches only critical shell (no 59-file install storm!)
  */
-const CACHE_NAME = "omniwork-arena-v57.0.0";
+const CACHE_NAME = "omniwork-arena-v58.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./themes.css?v=57.0.0",
-  "./styles.css?v=57.0.0",
-  "./antigravity-motion.css?v=57.0.0",
+  "./themes.css?v=58.0.0",
+  "./styles.css?v=58.0.0",
+  "./antigravity-motion.css?v=58.0.0",
   "./assets/images/brand-emblem-pro.jpg",
   "./assets/images/hero-arena-banner.jpg"
 ];

@@ -258,10 +258,11 @@
             `<div style="display:flex;justify-content:space-between;" class="small muted"><span>স্লট পূর্ণ: <strong>${t.filled_slots} / ${t.max_slots}</strong></span><span>${pct}%</span></div>` +
             `<div style="height:7px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:4px;"><div style="height:100%;width:${pct}%;background:var(--brand);"></div></div>` +
             `</div>` +
-            `<div class="row-actions" style="gap:8px;margin-top:auto;">` +
+            `<div class="row-actions" style="gap:6px;margin-top:auto;flex-wrap:wrap;">` +
             `<button class="btn btn-brand btn-sm" type="button" style="flex:1;" onclick="OmniTournaments.open('${esc(t.id)}','room')">খেলুন ও কিল ক্যাশ নিন</button>` +
             `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.open('${esc(t.id)}','bracket')">ব্র্যাকেট</button>` +
             `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.open('${esc(t.id)}','leaderboard')">পয়েন্টস</button>` +
+            `<button class="btn btn-outline btn-sm" type="button" title="ফেসবুক/হোয়াটসঅ্যাপে শেয়ার করুন" onclick="OmniTournaments.shareTournament('${esc(t.id)}')">📢 শেয়ার</button>` +
             `</div></div>`
           );
         }).join("")
@@ -472,8 +473,9 @@
       `<div><div class="row-actions" style="gap:6px;margin-bottom:6px;"><span class="pill pill-blue">${esc(t.game_name)}</span><span class="pill">${esc(t.format)} • ${esc(t.region)}</span>${statusBadge(t.status)}</div>` +
       `<h2 style="margin:0;">${esc(t.title)}</h2>` +
       `<div class="small muted">অর্গানাইজার: @${esc(t.organizer_username)} • সময়: ${esc(t.start_time)} • স্লট: ${t.filled_slots}/${t.max_slots}</div></div>` +
-      `<div class="row-actions" style="gap:8px;">` +
+      `<div class="row-actions" style="gap:8px;flex-wrap:wrap;">` +
       `<div style="text-align:right;"><div class="small muted">মোট প্রাইজ পুল</div><strong style="font-size:22px;color:var(--brand);">৳${Number(t.prize_pool_bdt || 0).toLocaleString()}</strong></div>` +
+      `<button class="btn btn-brand btn-sm" type="button" onclick="OmniTournaments.shareTournament('${esc(t.id)}')">📢 ফেসবুক / হোয়াটসঅ্যাপে শেয়ার করুন</button>` +
       (t.stream_url ? `<a class="btn btn-danger btn-sm" href="${esc(t.stream_url)}" target="_blank" rel="noopener">লাইভ স্ট্রিম দেখুন</a>` : "") +
       `</div></div>` +
       roomBox +
@@ -1106,6 +1108,52 @@
     } catch (e) { toast(`${e.message}`); }
   }
 
+  function shareTournament(id) {
+    const t = tournaments.find((x) => x.id === id) || (activeDetail?.tournament?.id === id ? activeDetail.tournament : null);
+    if (!t) return toast("টুর্নামেন্টের তথ্য পাওয়া যায়নি।");
+    const link = `https://asifgk.pages.dev/?tab=tournaments&trn=${encodeURIComponent(t.id)}`;
+    const feeTxt = Number(t.entry_fee_bdt || 0) === 0 ? "ফ্রি এন্ট্রি" : `৳${Number(t.entry_fee_bdt).toLocaleString()}`;
+    const killTxt = Number(t.per_kill_bdt || 0) > 0 ? ` • প্রতি কিল ৳${t.per_kill_bdt}` : "";
+    const booyahTxt = Number(t.booyah_bonus_bdt || 0) > 0 ? ` • ১ম/বুইয়াহ ৳${Number(t.booyah_bonus_bdt).toLocaleString()}` : "";
+    const promoText =
+      `🔥 ${t.title}\n` +
+      `🎮 গেম: ${t.game_name} (${t.format}) | এন্ট্রি: ${feeTxt}${killTxt}${booyahTxt}\n` +
+      `💰 মোট প্রাইজ পুল: ৳${Number(t.prize_pool_bdt || 0).toLocaleString()} | সময়: ${t.start_time}\n` +
+      `📲 বিকাশ: 01773860372\n` +
+      `👉 সরাসরি স্লট বুক করুন: ${link}`;
+
+    copyVal(promoText, "প্রোমো পোস্ট ও লিংক কপি হয়েছে!");
+
+    const existing = $("omniTrnShareModal");
+    if (existing) existing.remove();
+
+    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}&quote=${encodeURIComponent(promoText)}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(promoText)}`;
+
+    const modal = document.createElement("div");
+    modal.id = "omniTrnShareModal";
+    modal.className = "modal";
+    modal.style.cssText = "position:fixed;inset:0;z-index:9900;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;";
+    modal.innerHTML =
+      `<div class="modal-card" style="max-width:480px;width:100%;padding:20px;border-radius:16px;border:1.5px solid var(--brand);background:var(--surface);">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">` +
+      `<h3 style="margin:0;font-size:17px;">📢 টুর্নামেন্ট শেয়ার করুন</h3>` +
+      `<button class="btn btn-outline btn-sm" type="button" onclick="document.getElementById('omniTrnShareModal')?.remove()">✕</button>` +
+      `</div>` +
+      `<textarea readonly rows="5" style="width:100%;font-size:12.5px;margin-bottom:10px;">${esc(promoText)}</textarea>` +
+      `<div class="row-actions" style="gap:8px;flex-wrap:wrap;">` +
+      `<a class="btn btn-brand btn-sm" href="${esc(fbUrl)}" target="_blank" rel="noopener" style="flex:1;text-align:center;">Facebook শেয়ার</a>` +
+      `<a class="btn btn-primary btn-sm" href="${esc(waUrl)}" target="_blank" rel="noopener" style="flex:1;text-align:center;">WhatsApp শেয়ার</a>` +
+      `<button class="btn btn-outline btn-sm" type="button" onclick="OmniTournaments.copy('${esc(link)}','ডাইরেক্ট লিংক কপি হয়েছে!')">লিংক কপি</button>` +
+      `</div></div>`;
+    modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.remove(); });
+    document.body.appendChild(modal);
+
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent || "")) {
+      navigator.share({ title: t.title, text: promoText, url: link }).catch(() => {});
+    }
+  }
+
   function init() {
     document.querySelectorAll('[data-tab="tournaments"], [data-nav-tab="tournaments"]').forEach((b) => {
       b.addEventListener("click", () => setTimeout(() => loadTournaments(false), 120));
@@ -1115,10 +1163,15 @@
     });
     try {
       const p = new URLSearchParams(location.search || "");
-      if (p.get("tab") === "tournaments" || location.hash === "#tournaments") {
+      const deepTrn = (p.get("trn") || "").trim();
+      if (p.get("tab") === "tournaments" || location.hash === "#tournaments" || deepTrn) {
         setTimeout(() => {
           if (typeof root.switchTab === "function") root.switchTab("tournaments");
-          loadTournaments(false);
+          if (deepTrn) {
+            loadTournaments(true).then(() => openTournament(deepTrn, "room"));
+          } else {
+            loadTournaments(false);
+          }
         }, 250);
       }
     } catch {}
@@ -1174,6 +1227,7 @@
     payoutPrize,
     fileDispute,
     resolveDispute,
+    shareTournament,
     copy: copyVal
   };
 

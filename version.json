@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "63.0.0",
-  "releaseTag": "v63.0-luxury-rog-obsidian-visual-declutter",
+  "version": "64.0.0",
+  "releaseTag": "v64.0-all-interactive-labs-suite",
   "releaseDate": "2026-12-23",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

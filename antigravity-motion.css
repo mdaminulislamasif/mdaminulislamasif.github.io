@@ -1501,6 +1501,82 @@ body.omni-view-tablet .two-col {
   display: none;
 }
 
+/* ============================================================================
+ * v64.0 ALL-IN-ONE INTERACTIVE LABS HUB STYLES (Luxury ROG Obsidian)
+ * ============================================================================ */
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+}
+.lab-card {
+  padding: 18px !important;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.lab-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 42, 109, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5) !important;
+}
+.lab-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  background: rgba(255, 42, 109, 0.14);
+  border: 1px solid rgba(255, 42, 109, 0.28);
+  flex-shrink: 0;
+}
+.lab-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: #09090d;
+  display: block;
+}
+.lab-match-hl {
+  background: rgba(255, 42, 109, 0.34);
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+.lab-diff-add {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.lab-diff-del {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.lab-react-box {
+  height: 150px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #191924;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.16s ease;
+}
+
 /* Ensure Web Browser controls & action bars are 100% visible on mobile */
 .browser-navbar,
 .browser-tabbar,

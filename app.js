@@ -177,7 +177,18 @@ const TAB_ALIASES = {
   manual: "about-legal",
   marketplace: "explore",
   home: "explore",
-  orders: "escrow"
+  orders: "escrow",
+  labs: "all-labs",
+  lab: "all-labs",
+  "code-lab": "all-labs",
+  "cyber-lab": "all-labs",
+  "ai-lab": "all-labs",
+  "math-lab": "all-labs",
+  "science-lab": "all-labs",
+  "design-lab": "all-labs",
+  "media-lab": "all-labs",
+  "gaming-lab": "all-labs",
+  "devtools-lab": "all-labs"
 };
 window.switchTab = function (rawTabName) {
   const tabName = TAB_ALIASES[rawTabName] || rawTabName;
@@ -2151,6 +2162,7 @@ const CMD_ACTIONS = [
   { label: "🟡 স্টেলথ গোল্ড গেমিং থিম", kw: "theme stealth gold", run: () => { $("themeSelect").value = "stealth-gold"; $("themeSelect").dispatchEvent(new Event("change")); } },
   { label: "🎮 লবি ও গিগ শপে যাও", kw: "home lobby explore gigs", run: () => window.switchTab("explore") },
   { label: "🏛️ সব হাব সেন্টার (২৮টি হাব একসাথে) খোলো", kw: "all hubs hub api invoice analytics github affiliate support backup security সব হাব", run: () => window.switchTab("all-hubs") },
+  { label: "🧪 সব ল্যাব হাব (১৬টি প্রো ল্যাব)", kw: "labs lab code api cyber crypto dns ai math physics chemistry design media regex gaming ল্যাব", run: () => window.switchTab("all-labs") },
   { label: "🌐 লাইভ DNS (1.1.1.1) ও কাস্টম ডোমেইন সেন্টার খোলো", kw: "dns domain cloudflare cname mx spf dmarc nslookup ডিএনএস ডোমেইন", run: () => window.switchTab("dns") },
   { label: "🌐 ওয়েব ব্রাউজারে যাও / নতুন ট্যাব খোলো", kw: "browser web surf url search", run: () => window.switchTab("browser") },
   { label: "🎬 প্রোমো ভিডিও ও থিম গ্যালারি খোলো", kw: "video photo media theme studio gallery", run: () => $("mediaStudioModal")?.classList.remove("hidden") },

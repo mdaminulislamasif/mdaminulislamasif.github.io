@@ -18,14 +18,16 @@
       .replace(/'/g, "&#39;");
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
 
+  const API_BASE = "https://omniwork-arena-api.omniwork-arena-api.workers.dev";
+
   function authHeaders() {
     const tok = localStorage.getItem("omniwork_auth_token") || "";
     return tok ? { Authorization: `Bearer ${tok}` } : {};
   }
 
   async function api(url, opts = {}) {
-    const res = await fetch(url, {
-      credentials: "same-origin",
+    const fullUrl = /^https?:\/\//i.test(url) ? url : `${API_BASE}${url}`;
+    const res = await fetch(fullUrl, {
       headers: { "Content-Type": "application/json", ...authHeaders(), ...(opts.headers || {}) },
       ...opts
     });

@@ -187,6 +187,7 @@
     "POST:/api/v1/monetize/buy-connects",
     "POST:/api/v1/monetize/buy-pro-vip",
     "GET:/api/v1/automation/status",
+    "POST:/api/v1/automation/config",
     "POST:/api/v1/automation/run",
     "GET:/api/v1/messages/contacts",
     "GET:/api/v1/messages/unread-count",

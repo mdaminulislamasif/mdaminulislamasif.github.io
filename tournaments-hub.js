@@ -45,6 +45,7 @@
   let activeTournamentId = "";
   let myGameLinks = [];
   let myEarnings = null;
+  let automationStatus = null;
   let pendingProofDataUrl = "";
 
   async function api(url, opts = {}) {
@@ -104,7 +105,19 @@
       loadMyEarnings().then(renderRoot);
       return;
     }
+    if (mode === "automation") {
+      loadAutomationStatus().then(renderRoot);
+      return;
+    }
     renderRoot();
+  }
+
+  async function loadAutomationStatus() {
+    try {
+      automationStatus = await api("/api/v1/automation/status");
+    } catch {
+      automationStatus = null;
+    }
   }
 
   async function loadGameLinks() {
@@ -181,6 +194,7 @@
       btn("room", "ম্যাচ রুম ও কিল ক্যাশ", !hasActive) +
       btn("gamelinks", `Free Fire + PUBG কানেক্ট (${myGameLinks.length})`) +
       btn("earnings", "আমার কিল আয় ও উইথড্র") +
+      btn("automation", "২৪/৭ অটোমেশন") +
       btn("bracket", "নকআউট ব্র্যাকেট", !hasActive) +
       btn("leaderboard", "লিডারবোর্ড", !hasActive) +
       btn("create", "+ নতুন টুর্নামেন্ট") +
@@ -671,6 +685,63 @@
     );
   }
 
+  function renderAutomationView() {
+    const a = automationStatus;
+    if (!a) {
+      return `<div class="panel" style="padding:22px;text-align:center;"><div class="small muted">২৪/৭ ক্লাউড অটোমেশন স্ট্যাটাস লোড হচ্ছে...</div></div>`;
+    }
+    const m = a.modules || {};
+    const st = a.stats || {};
+    const toggleRow = (key, title, desc, val, locked = false) =>
+      `<div class="list-row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">` +
+      `<div style="flex:1;min-width:220px;"><strong>${title}</strong><div class="small muted">${desc}</div></div>` +
+      `<div class="row-actions" style="gap:8px;">` +
+      `<span class="pill ${val ? "pill-green" : "pill-warn"}">${val ? "চালু (ON) ✓" : "বন্ধ (OFF)"}</span>` +
+      (locked
+        ? `<span class="small muted">সর্বদা সক্রিয়</span>`
+        : `<button class="btn ${val ? "btn-outline" : "btn-brand"} btn-sm" type="button" onclick="OmniTournaments.toggleAutomation('${key}', ${!val})">${val ? "বন্ধ করুন" : "চালু করুন"}</button>`) +
+      `</div></div>`;
+
+    const logRows = (a.recentLogs || []).slice(0, 10).map((l) =>
+      `<div class="list-row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;">` +
+      `<div><strong>${esc(l.title || l.action || "")}</strong><div class="small muted">${esc(l.detail || "")}</div></div>` +
+      `<span class="small muted">${esc(String(l.created_at || "").slice(0, 19).replace("T", " "))}</span>` +
+      `</div>`
+    ).join("") || `<div class="small muted">এখনো কোনো অটোমেশন লগ নেই।</div>`;
+
+    return (
+      `<div class="panel" style="padding:18px;margin-bottom:16px;border-color:var(--brand);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">` +
+      `<div>` +
+      `<div class="row-actions" style="gap:6px;margin-bottom:4px;"><span class="pill pill-green">২৪/৭ ক্লাউড ক্রন সচল ✓</span><span class="pill pill-blue">${a.ledgerBalanced ? "লেজার ১০০% ব্যালেন্সড ✓" : "লেজার অ্যালার্ট"}</span></div>` +
+      `<h3 class="panel-title" style="margin:0;">ওয়েবসাইট ২৪/৭ অটোমেশন কন্ট্রোল সেন্টার (v57.0)</h3>` +
+      `<div class="small muted" style="margin-top:3px;">${esc(a.cronSchedule || "")}</div>` +
+      `</div>` +
+      `<button class="btn btn-brand" type="button" onclick="OmniTournaments.runAutomationNow()">এখনই সব ১২টি অটোমেশন চালান ▶</button>` +
+      `</div>` +
+      `<div class="kpi-grid" style="margin-bottom:16px;">` +
+      `<div class="kpi-card"><div class="kpi-label">সক্রিয় টুর্নামেন্ট</div><div class="kpi-value">${st.openTournaments || 0}</div><div class="kpi-foot">লাইভ চলছে: ${st.liveTournaments || 0}টি</div></div>` +
+      `<div class="kpi-card"><div class="kpi-label">পেন্ডিং কিল-ক্যাশ</div><div class="kpi-value" style="color:var(--brand);">${st.pendingKillClaims || 0}</div><div class="kpi-foot">অ্যাপ্রুভের অপেক্ষায়</div></div>` +
+      `<div class="kpi-card"><div class="kpi-label">পেন্ডিং বিকাশ/এসক্রো</div><div class="kpi-value">${(st.pendingBkashPayments || 0) + (st.pendingEscrowDeliveries || 0)}</div><div class="kpi-foot">বিকাশ: ${st.pendingBkashPayments || 0} • এসক্রো: ${st.pendingEscrowDeliveries || 0}</div></div>` +
+      `<div class="kpi-card"><div class="kpi-label">মোট রিয়েল ইউজার</div><div class="kpi-value">${st.totalUsers || 0}</div><div class="kpi-foot">অটো প্রোটেক্টেড ✓</div></div>` +
+      `</div>` +
+      `<div class="panel" style="padding:18px;margin-bottom:16px;">` +
+      `<h3 class="panel-title" style="margin:0 0 10px;">১২টি অটোমেটেড মডিউল (পিসি বন্ধ থাকলেও Cloudflare Edge-এ চলে)</h3>` +
+      `<div class="stack-list">` +
+      toggleRow("auto_daily_tournaments", "১) অটো ডেইলি Free Fire ও PUBG ম্যাচ শিডিউলার", "প্রতিদিন অটোমেটিক নিশ্চিত-লাভের নতুন Free Fire (৳30) ও PUBG (৳50) টুর্নামেন্ট তৈরি করে।", m.auto_daily_tournaments) +
+      toggleRow("auto_tournament_lifecycle", "২) অটো টুর্নামেন্ট লাইভ ও সম্পন্ন আপডেট", "সময় হলেই OPEN → ONGOING (লাইভ) এবং ৪ ঘণ্টা পর অটো COMPLETED করে।", m.auto_tournament_lifecycle) +
+      toggleRow("auto_match_reminders", "৩) অটো ম্যাচ শুরুর ৩০-মিনিট রিমাইন্ডার", "ম্যাচ শুরুর ৩০ মিনিট আগে লাইভ অ্যাক্টিভিটিতে রিমাইন্ডার অ্যালার্ট পাঠায়।", m.auto_match_reminders) +
+      toggleRow("strict_admin_payout_guard", "৪) ওয়ালেট সিকিউরিটি গার্ড (শুধু অ্যাডমিন পেআউট)", "চালু থাকলে শুধু আপনি (SUPER_ADMIN) আসল ওয়ালেটে কিল ক্যাশ জমা অ্যাপ্রুভ করতে পারবেন — কেউ ভুয়া টাকা বানাতে পারবে না!", m.strict_admin_payout_guard) +
+      toggleRow("auto_escrow_release", "৫) ৭২-ঘণ্টা অটো এসক্রো রিলিজ (Fiverr স্টাইল)", "সেলার ডেলিভারি দেওয়ার ৭২ ঘণ্টা পর ডিসপিউট না থাকলে অটোমেটিক ৯০% সেলার ও ১০% ওনার কমিশন রিলিজ হয়।", m.auto_escrow_release) +
+      toggleRow("auto_owner_daily_email", "৬) ডেইলি ওনার বিজনেস রিপোর্ট ইমেইল", "প্রতি ২৪ ঘণ্টায় একবার আপনার জিমেইলে (asifgk.hacker@gmail.com) মোট ইউজার, টুর্নামেন্ট, পেন্ডিং পেমেন্ট ও লেজার রিপোর্ট পাঠায়।", m.auto_owner_daily_email) +
+      toggleRow("auto_delete_unverified_users", "৭) ইনঅ্যাক্টিভ/আনভেরিফায়েড স্প্যাম ইউজার অটো-ডিলিট", `${m.auto_delete_unverified_days || 7} দিনের পুরোনো ভেরিফাই না করা স্প্যাম অ্যাকাউন্ট অটো ক্লিন করে (আপনার ও ভেরিফায়েড অ্যাকাউন্ট ১০০% সুরক্ষিত)।`, m.auto_delete_unverified_users) +
+      toggleRow("auto_ephemeral_cleanup", "৮–১২) অটো OTP/স্টোরি/QR/WebRTC ক্লিন + FTS5 সার্চ + SQLite অপ্টিমাইজ + লেজার অডিট", "প্রতি ১৫ মিনিটে এক্সপায়ার্ড OTP, স্টোরি, কল সিগন্যাল ও লকআউট ক্লিন করে এবং লেজার DEBIT==CREDIT যাচাই করে।", true, true) +
+      `</div></div>` +
+      `<div class="panel" style="padding:18px;">` +
+      `<h3 class="panel-title" style="margin:0 0 10px;">সাম্প্রতিক অটোমেশন এক্সিকিউশন লগ</h3>` +
+      `<div class="stack-list">${logRows}</div></div>`
+    );
+  }
+
   function renderRoot() {
     const el = $("tournamentsHubRoot");
     if (!el) return;
@@ -678,6 +749,7 @@
     if (viewMode === "room") body = renderRoomView();
     else if (viewMode === "gamelinks") body = renderGameLinksView();
     else if (viewMode === "earnings") body = renderEarningsView();
+    else if (viewMode === "automation") body = renderAutomationView();
     else if (viewMode === "bracket") body = renderBracketView();
     else if (viewMode === "leaderboard") body = renderLeaderboardView();
     else if (viewMode === "create") body = renderCreateView();
@@ -1025,9 +1097,32 @@
     setTimeout(() => loadTournaments(true), 1400);
   }
 
+  async function toggleAutomation(key, nextVal) {
+    try {
+      const payload = {};
+      payload[key] = Boolean(nextVal);
+      const r = await api("/api/v1/automation/config", { method: "POST", body: JSON.stringify(payload) });
+      toast(r.message || "অটোমেশন আপডেট হয়েছে!");
+      await loadAutomationStatus();
+      renderRoot();
+    } catch (e) { toast(`${e.message}`); }
+  }
+
+  async function runAutomationNow() {
+    toast("১২টি ক্লাউড অটোমেশন এখন চলছে...");
+    try {
+      const r = await api("/api/v1/automation/run", { method: "POST", body: JSON.stringify({}) });
+      toast(r.message || "সব অটোমেশন সফলভাবে সম্পন্ন হয়েছে!");
+      await Promise.all([loadAutomationStatus(), loadTournaments(true)]);
+      renderRoot();
+    } catch (e) { toast(`${e.message}`); }
+  }
+
   root.OmniTournaments = {
-    refresh: () => (viewMode === "lobby" || viewMode === "create" ? loadTournaments(false) : viewMode === "gamelinks" ? loadGameLinks().then(renderRoot) : viewMode === "earnings" ? loadMyEarnings().then(renderRoot) : openTournament(activeTournamentId, viewMode)),
+    refresh: () => (viewMode === "lobby" || viewMode === "create" ? loadTournaments(false) : viewMode === "gamelinks" ? loadGameLinks().then(renderRoot) : viewMode === "earnings" ? loadMyEarnings().then(renderRoot) : viewMode === "automation" ? loadAutomationStatus().then(renderRoot) : openTournament(activeTournamentId, viewMode)),
     setView,
+    toggleAutomation,
+    runAutomationNow,
     open: openTournament,
     setGameFilter: (g) => { activeGameFilter = g; renderRoot(); },
     setFormatFilter: (f) => { activeFormatFilter = f; renderRoot(); },

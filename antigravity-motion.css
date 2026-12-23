@@ -513,6 +513,234 @@ body.show-live-ticker #slidingActivityTicker {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ============================================================================
+ * VIBRANT PINK 3-LINE MENU BUTTON (#mobileMenuBtn) — ALWAYS CRYSTAL VISIBLE
+ * + ASUS ROG CRIMSON PRO THEME POLISH (v55.0)
+ * ============================================================================ */
+#mobileMenuBtn,
+.icon-menu-btn {
+  background: linear-gradient(135deg, #ff2a85 0%, #e11d74 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ff70b0 !important;
+  border-radius: 10px !important;
+  min-width: 38px;
+  height: 36px;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 42, 133, 0.48) !important;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+#mobileMenuBtn:hover,
+.icon-menu-btn:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 6px 22px rgba(255, 42, 133, 0.68) !important;
+  filter: brightness(1.08);
+}
+
+/* ASUS ROG Crimson Luxury Dark Theme Polish */
+:root[data-theme="rog-crimson"] body {
+  background-color: #09060d;
+  color: #fff5f8;
+}
+:root[data-theme="rog-crimson"] .site-header,
+:root[data-theme="rog-crimson"] .topbar {
+  background: rgba(15, 8, 22, 0.92) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid rgba(255, 30, 86, 0.35) !important;
+  box-shadow: 0 4px 24px rgba(255, 30, 86, 0.14);
+}
+:root[data-theme="rog-crimson"] .site-logo-text {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(255, 42, 133, 0.45);
+}
+:root[data-theme="rog-crimson"] .header-search.search-shell {
+  background: rgba(34, 21, 44, 0.92);
+  border: 1px solid rgba(255, 42, 133, 0.36);
+  border-radius: 999px;
+}
+:root[data-theme="rog-crimson"] .header-search.search-shell:focus-within {
+  border-color: #ff2a85;
+  box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.24);
+}
+:root[data-theme="rog-crimson"] .store-hero {
+  background: var(--hero-bg) !important;
+  border: 1.5px solid rgba(255, 42, 133, 0.42) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68), 0 0 32px rgba(255, 30, 86, 0.18) !important;
+  padding: clamp(26px, 4vw, 48px) clamp(20px, 3.6vw, 44px);
+}
+:root[data-theme="rog-crimson"] .store-hero .hero-video-scrim {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(255, 42, 133, 0.32), transparent 46%),
+    radial-gradient(circle at 12% 86%, rgba(255, 159, 28, 0.20), transparent 44%),
+    linear-gradient(130deg, rgba(20, 7, 18, 0.92) 0%, rgba(56, 10, 34, 0.84) 52%, rgba(15, 7, 20, 0.92) 100%) !important;
+}
+:root[data-theme="rog-crimson"] .store-hero .hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 42, 133, 0.22);
+  border: 1px solid rgba(255, 112, 176, 0.5);
+  color: #ffc2de;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+:root[data-theme="rog-crimson"] .store-hero h1 {
+  color: #ffffff !important;
+  font-weight: 800;
+  text-shadow: 0 2px 18px rgba(255, 30, 86, 0.35);
+}
+:root[data-theme="rog-crimson"] .store-hero p {
+  color: #f4dce8 !important;
+}
+:root[data-theme="rog-crimson"] .store-hero .hero-search-bar {
+  background: rgba(20, 11, 28, 0.94);
+  border: 1.5px solid rgba(255, 42, 133, 0.55);
+  border-radius: 14px;
+  padding: 6px 6px 6px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 42, 133, 0.18);
+}
+:root[data-theme="rog-crimson"] .store-hero .hero-search-bar input {
+  color: #ffffff;
+  background: transparent;
+  border: none;
+}
+:root[data-theme="rog-crimson"] .hero-trending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+:root[data-theme="rog-crimson"] .hero-trending-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ff9ec8;
+}
+:root[data-theme="rog-crimson"] .hero-trend-chip {
+  background: rgba(255, 42, 133, 0.16);
+  color: #fff0f6;
+  border: 1px solid rgba(255, 102, 168, 0.42);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+:root[data-theme="rog-crimson"] .hero-trend-chip:hover {
+  background: linear-gradient(135deg, #ff1e56, #ff2a85);
+  border-color: #ff8bc0;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+:root[data-theme="rog-crimson"] .store-hero .hero-live-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(14, 7, 20, 0.65);
+  border: 1px solid rgba(255, 42, 133, 0.34);
+  color: #ffe4f0;
+}
+:root[data-theme="rog-crimson"] .btn {
+  border-radius: 10px !important;
+  clip-path: none !important;
+  font-weight: 700;
+}
+:root[data-theme="rog-crimson"] .btn-brand {
+  background: linear-gradient(135deg, #ff1e56 0%, #ff2a85 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #ff66a8 !important;
+  box-shadow: 0 5px 18px rgba(255, 30, 86, 0.38);
+}
+:root[data-theme="rog-crimson"] .btn-brand:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 24px rgba(255, 42, 133, 0.55);
+}
+:root[data-theme="rog-crimson"] .btn-primary {
+  background: linear-gradient(135deg, #ff9f1c 0%, #f97316 100%) !important;
+  color: #160a04 !important;
+  border: 1px solid #fbbf24 !important;
+  box-shadow: 0 5px 18px rgba(255, 159, 28, 0.32);
+}
+:root[data-theme="rog-crimson"] .btn-outline {
+  background: rgba(255, 42, 133, 0.08);
+  color: #ffe4f0;
+  border: 1px solid rgba(255, 42, 133, 0.38);
+}
+:root[data-theme="rog-crimson"] .btn-outline:hover {
+  background: rgba(255, 42, 133, 0.20);
+  border-color: #ff2a85;
+  color: #ffffff;
+}
+:root[data-theme="rog-crimson"] .panel,
+:root[data-theme="rog-crimson"] .gig-card,
+:root[data-theme="rog-crimson"] .cat-card,
+:root[data-theme="rog-crimson"] .kpi-card {
+  background: linear-gradient(180deg, rgba(25, 15, 33, 0.96) 0%, rgba(18, 11, 24, 0.98) 100%);
+  border: 1px solid rgba(255, 42, 110, 0.26);
+  border-radius: 14px !important;
+  clip-path: none !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="rog-crimson"] .kpi-card {
+  border-top: 3px solid #ff1e56;
+}
+:root[data-theme="rog-crimson"] .kpi-card:nth-child(2) { border-top-color: #ff2a85; }
+:root[data-theme="rog-crimson"] .kpi-card:nth-child(3) { border-top-color: #ff9f1c; }
+:root[data-theme="rog-crimson"] .kpi-card:nth-child(4) { border-top-color: #a855f7; }
+:root[data-theme="rog-crimson"] .gig-card:hover,
+:root[data-theme="rog-crimson"] .cat-card:hover,
+:root[data-theme="rog-crimson"] .kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff2a85;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 42, 133, 0.24);
+}
+:root[data-theme="rog-crimson"] .sidebar {
+  background: #110a16;
+  border-right: 1px solid rgba(255, 42, 110, 0.26);
+}
+:root[data-theme="rog-crimson"] .side-btn.active {
+  background: linear-gradient(90deg, rgba(255, 30, 86, 0.26), rgba(255, 42, 133, 0.12)) !important;
+  color: #ffffff !important;
+  box-shadow: inset 3px 0 0 #ff2a85;
+}
+:root[data-theme="rog-crimson"] .filter-chip.active {
+  background: linear-gradient(135deg, #ff1e56, #ff2a85) !important;
+  border-color: #ff66a8 !important;
+  color: #ffffff !important;
+}
+:root[data-theme="rog-crimson"] input,
+:root[data-theme="rog-crimson"] select,
+:root[data-theme="rog-crimson"] textarea {
+  background: #120a18;
+  color: #fff5f8;
+  border-color: rgba(255, 42, 110, 0.34);
+  border-radius: 10px;
+}
+:root[data-theme="rog-crimson"] input:focus,
+:root[data-theme="rog-crimson"] select:focus,
+:root[data-theme="rog-crimson"] textarea:focus {
+  border-color: #ff2a85;
+  box-shadow: 0 0 0 3px rgba(255, 42, 133, 0.24);
+}
+:root[data-theme="rog-crimson"] .site-footer {
+  background: #0e0813;
+  border-top: 1px solid rgba(255, 42, 110, 0.24);
+}
+
 /* 5. Light-Reactive Glass Card Borders & Smooth Lift */
 body:not(.ag-motion-off) .panel,
 body:not(.ag-motion-off) .stat-card,

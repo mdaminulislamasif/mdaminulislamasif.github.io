@@ -618,6 +618,16 @@
     root.addEventListener("omni-tab-change", (e) => {
       if (e.detail?.tab === "tournaments") loadTournaments(false);
     });
+    // Support direct URL deep-link (?tab=tournaments or #tournaments)
+    try {
+      const p = new URLSearchParams(location.search || "");
+      if (p.get("tab") === "tournaments" || location.hash === "#tournaments") {
+        setTimeout(() => {
+          if (typeof root.switchTab === "function") root.switchTab("tournaments");
+          loadTournaments(false);
+        }, 250);
+      }
+    } catch {}
     setTimeout(() => loadTournaments(true), 1400);
   }
 

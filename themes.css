@@ -5,7 +5,6 @@
  * Optional Dark Mode: "realistic-gaming" (Clean Charcoal) + Studio Themes
  * ============================================================================ */
 
-:root,
 :root[data-theme="classic-modern"] {
   --bg: #f6f5f1;
   --theme-bg-photo:
@@ -265,34 +264,50 @@
   --font-mono: "JetBrains Mono", "Consolas", monospace;
 }
 
+:root,
 :root[data-theme="rog-crimson"] {
-  --bg: #09070b;
-  --theme-bg-photo: url("./assets/images/bg-rog-crimson.jpg");
-  --bg-grid: rgba(255, 42, 85, 0.055);
-  --sidebar-bg: #110b14;
-  --surface: #18101c;
-  --surface-2: #24172b;
-  --surface-hover: #2d1d36;
-  --border: #3d2445;
-  --border-strong: #5c3366;
-  --text: #fdf2f8;
-  --text-secondary: #e2c6d9;
-  --muted: #b08ea8;
-  --primary: #ff2a55;
-  --primary-hover: #ff4d73;
+  --bg: #09060d;
+  --theme-bg-photo:
+    radial-gradient(ellipse 80% 45% at 15% -5%, rgba(255, 30, 86, 0.22), transparent 56%),
+    radial-gradient(ellipse 70% 42% at 88% 4%, rgba(255, 42, 133, 0.16), transparent 54%),
+    radial-gradient(ellipse 65% 40% at 50% 102%, rgba(255, 159, 28, 0.12), transparent 55%),
+    url("./assets/images/bg-rog-crimson.jpg");
+  --bg-grid: rgba(255, 30, 86, 0.055);
+  --sidebar-bg: #110a16;
+  --surface: #170e1e;
+  --surface-2: #22152c;
+  --surface-hover: #2c1b39;
+  --border: rgba(255, 42, 110, 0.24);
+  --border-strong: rgba(255, 42, 110, 0.52);
+  --text: #fff5f8;
+  --text-secondary: #e8d2df;
+  --muted: #b79ab0;
+  --primary: #ff1e56;
+  --primary-hover: #ff4273;
   --primary-fg: #ffffff;
-  --brand: #ff9f1c;
-  --brand-dark: #e68200;
-  --brand-soft: rgba(255, 159, 28, 0.16);
-  --brand-soft-text: #ffd166;
-  --accent: #ff2a55;
-  --accent-soft: rgba(255, 42, 85, 0.18);
-  --accent-soft-text: #ff85a1;
-  --glow-brand: 0 0 18px rgba(255, 159, 28, 0.4);
-  --glow-primary: 0 0 20px rgba(255, 42, 85, 0.45);
-  --hero-bg: radial-gradient(circle at 15% 20%, rgba(255, 42, 85, 0.22), transparent 50%),
-             radial-gradient(circle at 85% 25%, rgba(255, 159, 28, 0.16), transparent 46%),
-             linear-gradient(135deg, #1b0f21 0%, #0d0810 100%);
+  --brand: #ff2a85;
+  --brand-dark: #d9166b;
+  --brand-soft: rgba(255, 42, 133, 0.16);
+  --brand-soft-text: #ff8bc0;
+  --accent: #ff9f1c;
+  --accent-soft: rgba(255, 159, 28, 0.16);
+  --accent-soft-text: #ffd166;
+  --warn-soft: rgba(255, 159, 28, 0.18);
+  --warn-text: #ffd166;
+  --danger: #ff2a55;
+  --danger-soft: rgba(255, 42, 85, 0.18);
+  --glow-brand: 0 6px 24px rgba(255, 42, 133, 0.36);
+  --glow-primary: 0 6px 24px rgba(255, 30, 86, 0.38);
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.52);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.68), 0 0 24px rgba(255, 30, 86, 0.14);
+  --hero-bg:
+    radial-gradient(circle at 86% 18%, rgba(255, 42, 133, 0.34), transparent 46%),
+    radial-gradient(circle at 12% 86%, rgba(255, 159, 28, 0.22), transparent 44%),
+    linear-gradient(132deg, #1f0a18 0%, #3a0b24 46%, #120816 100%);
+  --font-display: "Plus Jakarta Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Hind Siliguri", "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
 }
 
 :root[data-theme="cyber-violet"] {

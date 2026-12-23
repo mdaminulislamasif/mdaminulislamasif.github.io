@@ -204,17 +204,17 @@ $("currencyBtn").addEventListener("click", () => {
   if (state.apiOnline) loadEscrowAndAdmin();
 });
 
-// পরিষ্কার মার্কেটপ্লেস থিম সুইচার (ডিফল্ট: classic-modern — অরিজিনাল ক্লিন লাইট মার্কেটপ্লেস)
+// ASUS ROG Crimson ডিফল্ট থিম সুইচার (v55.0)
 function initThemeSwitcher() {
-  const valid = ["classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"];
-  let saved = localStorage.getItem("omniwork_theme_v49");
-  if (!valid.includes(saved)) saved = "classic-modern";
+  const valid = ["rog-crimson", "classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"];
+  let saved = localStorage.getItem("omniwork_theme_v55");
+  if (!valid.includes(saved)) saved = "rog-crimson";
   document.documentElement.dataset.theme = saved;
   if ($("themeSelect")) {
     $("themeSelect").value = saved;
     $("themeSelect").addEventListener("change", (e) => {
       document.documentElement.dataset.theme = e.target.value;
-      localStorage.setItem("omniwork_theme_v49", e.target.value);
+      localStorage.setItem("omniwork_theme_v55", e.target.value);
       showToast(`থিম পরিবর্তন হয়েছে: ${e.target.options[e.target.selectedIndex].text}`);
     });
   }
@@ -1750,11 +1750,11 @@ function applyLiveSiteConfig() {
   $("ctrlTagline").value = c.tagline || "";
   $("ctrlGhUser").value = c.githubUsername || "";
   $("ctrlDomain").value = c.customDomain || "";
-  const validTheme = ["classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "rog-crimson", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"].includes(c.defaultTheme) ? c.defaultTheme : "classic-modern";
+  const validTheme = ["rog-crimson", "classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"].includes(c.defaultTheme) ? c.defaultTheme : "rog-crimson";
   $("ctrlDefaultTheme").value = validTheme;
-  if (!localStorage.getItem("omniwork_theme_v49")) {
-    document.documentElement.dataset.theme = "classic-modern";
-    if ($("themeSelect")) $("themeSelect").value = "classic-modern";
+  if (!localStorage.getItem("omniwork_theme_v55")) {
+    document.documentElement.dataset.theme = "rog-crimson";
+    if ($("themeSelect")) $("themeSelect").value = "rog-crimson";
   }
   $("ctrlMaint").checked = !!c.maintenanceMode;
   $("ctrlRegOpen").checked = c.registrationOpen !== false;

@@ -519,7 +519,8 @@ body.show-live-ticker #slidingActivityTicker {
  * ============================================================================ */
 #mobileMenuBtn,
 .icon-menu-btn {
-  background: linear-gradient(135deg, #ff2a85 0%, #e11d74 100%) !important;
+  background-color: #ff2a85 !important;
+  background-image: linear-gradient(135deg, #ff2a85 0%, #e11d74 100%) !important;
   color: #ffffff !important;
   border: 1.5px solid #ff70b0 !important;
   border-radius: 10px !important;

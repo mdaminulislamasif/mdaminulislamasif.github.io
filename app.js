@@ -159,14 +159,40 @@ window.toggleSidebarDrawer = function (forceOpen, ev) {
   }
 };
 
-// Sidebar & Mobile Navigation
-window.switchTab = function (tabName) {
+// Sidebar & Mobile Navigation (v56.1 — Smart Alias Map + Zero Dead Tab Links!)
+const TAB_ALIASES = {
+  wallet: "payment-account",
+  payments: "payment-account",
+  payment: "payment-account",
+  profile: "user-profile",
+  store: "shopify-store",
+  shop: "shopify-store",
+  social: "social-power",
+  "seller-finder": "finder",
+  "buyer-finder": "finder",
+  "google-power": "google-search",
+  docs: "documents",
+  about: "about-legal",
+  privacy: "about-legal",
+  manual: "about-legal",
+  marketplace: "explore",
+  home: "explore",
+  orders: "escrow"
+};
+window.switchTab = function (rawTabName) {
+  const tabName = TAB_ALIASES[rawTabName] || rawTabName;
+  if (!document.getElementById("tab-" + tabName)) return;
   document.querySelectorAll(".side-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("active", b.dataset.navTab === tabName));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
   window.toggleSidebarDrawer(false);
+  if (typeof window.closeHeaderNavBox === "function") window.closeHeaderNavBox();
   if (tabName === "dns" && window.OmniDnsCenter && typeof window.OmniDnsCenter.onTabOpen === "function") {
     window.OmniDnsCenter.onTabOpen();
+  }
+  if (tabName === "portfolio" && $("githubUserInput")?.value && !window._omniGhPortfolioLoaded) {
+    window._omniGhPortfolioLoaded = true;
+    syncGithubRepos($("githubUserInput").value);
   }
   window.dispatchEvent(new CustomEvent("omni-tab-change", { detail: { tab: tabName } }));
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -411,7 +437,7 @@ function renderGigs() {
     const rankScore = g._rankPct || 92;
     return `
     <div class="gig-card" style="${g.status === "PAUSED" ? "opacity:0.65;" : ""}${g.promoted ? "border-color:rgba(250,204,21,0.75);box-shadow:0 0 22px rgba(250,204,21,0.16);" : ""}">
-      <div class="gig-cover has-photo c${(idx % 4) + 1}" style="background-image:linear-gradient(180deg, rgba(6,10,22,0.18) 0%, rgba(6,10,22,0.88) 100%), url('${coverImg}');" onclick="openGigDetail('${esc(g.id)}','basicUsd')">
+      <div class="gig-cover has-photo c${(idx % 4) + 1}" style="cursor:pointer;background-image:linear-gradient(180deg, rgba(6,10,22,0.18) 0%, rgba(6,10,22,0.88) 100%), url('${coverImg}');" onclick="openGigDetail('${esc(g.id)}','basicUsd')">
         <button class="fav-btn ${isFav ? "saved" : ""}" type="button" title="Save to Favorites" onclick="event.stopPropagation();toggleFavorite('${esc(g.id)}')">${isFav ? "♥" : "♡"}</button>
         <div style="display:flex;gap:6px;flex-wrap:wrap;z-index:1;">
           ${g.promoted ? `<span class="pill" style="background:linear-gradient(90deg,#f59e0b,#eab308);color:#090d16;font-weight:900;border:none;">⚡ প্রোমোটেড অ্যাড</span>` : ""}
@@ -1807,7 +1833,7 @@ function applyLiveSiteConfig() {
   const ghTarget = localStorage.getItem("omniwork_github_user") || c.githubUsername;
   if (ghTarget && !$("githubUserInput").value) {
     $("githubUserInput").value = ghTarget;
-    syncGithubRepos(ghTarget);
+    // Lazy-loaded when opening Portfolio tab to prevent GitHub API 403 spam & boost startup speed
   }
 
   renderControlRulesAndGuides();

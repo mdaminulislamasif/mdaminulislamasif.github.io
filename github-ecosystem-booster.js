@@ -288,6 +288,13 @@
 
   async function syncLiveFromGitHub() {
     try {
+      const cacheKey = "omniwork_gh_eco_cache_v1";
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      if (cached && Date.now() - Number(cached.ts || 0) < 30 * 60 * 1000 && Array.isArray(cached.repos) && cached.repos.length) {
+        ECOSYSTEM_REPOS = cached.repos;
+        renderEcosystemBoost();
+        return;
+      }
       const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
       if (!res.ok) return;
       const liveRepos = await res.json();
@@ -318,6 +325,7 @@
         };
       });
       ECOSYSTEM_REPOS = merged;
+      try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), repos: merged })); } catch {}
       renderEcosystemBoost();
     } catch {}
   }
@@ -409,7 +417,7 @@
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 900));
     idle(() => renderEcosystemBoost());
     window.addEventListener("omni-tab-change", (e) => {
-      if (e.detail && (e.detail.tab === "github-booster" || e.detail.tab === "explore" || e.detail.tab === "all-hubs") && !synced) {
+      if (e.detail && (e.detail.tab === "github-booster" || e.detail.tab === "all-hubs") && !synced) {
         synced = true;
         syncLiveFromGitHub();
       }

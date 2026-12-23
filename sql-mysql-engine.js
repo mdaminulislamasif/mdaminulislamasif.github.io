@@ -229,7 +229,8 @@
 
     const reviews = [];
     (db.gigs || []).forEach((g) => {
-      (g.reviews || []).forEach((r, idx) => {
+      const revList = Array.isArray(g.reviews) ? g.reviews : [];
+      revList.forEach((r, idx) => {
         reviews.push({
           id: r.id || `rev_${g.id}_${idx + 1}`,
           order_id: r.orderId || "",
@@ -250,7 +251,7 @@
       { setting_key: "vat_tax_pct", setting_value: String(s.vatPct), category: "TAX" },
       { setting_key: "withdrawal_fee_pct", setting_value: String(s.withdrawalFeePct), category: "FINANCE" },
       { setting_key: "theme", setting_value: s.theme || "realistic-gaming", category: "UI" },
-      { setting_key: "platform_version", setting_value: "56.0.0", category: "SYSTEM" }
+      { setting_key: "platform_version", setting_value: "56.1.0", category: "SYSTEM" }
     ];
 
     const acts = JSON.parse(localStorage.getItem(ACT_KEY) || "[]");

@@ -20,6 +20,7 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   const toast = (m) => (typeof root.showToast === "function" ? root.showToast(m) : null);
+  const hasAuthSession = () => Boolean(root.state?.user || localStorage.getItem("omniwork_auth_token"));
 
   const SUPPORTED_GAMES = [
     "ALL", "Free Fire + PUBG", "Free Fire", "PUBG Mobile", "Valorant", "COD Mobile",
@@ -475,7 +476,7 @@
   function renderGameLinksView() {
     const linkMap = {};
     for (const l of myGameLinks) linkMap[l.game_key] = l;
-    const isLoggedIn = Boolean(root.state?.user);
+    const isLoggedIn = hasAuthSession();
 
     const cards = LINKABLE_GAMES.map((g) => {
       const saved = linkMap[g.key];
@@ -515,7 +516,7 @@
 
   function renderEarningsView() {
     const e = myEarnings;
-    if (!root.state?.user || !e?.authenticated) {
+    if (!hasAuthSession() || !e?.authenticated) {
       return (
         `<div class="panel" style="padding:24px;text-align:center;">` +
         `<h3 class="panel-title" style="margin:0 0 8px;">আপনার টুর্নামেন্ট কিল আয় ও ওয়ালেট দেখতে লগইন করুন</h3>` +
@@ -543,7 +544,7 @@
       `<div class="kpi-card"><div class="kpi-label">ভেরিফায়েড মোট কিল</div><div class="kpi-value">${e.totalKills || 0}</div><div class="kpi-foot">সব টুর্নামেন্ট মিলিয়ে</div></div>` +
       `<div class="kpi-card"><div class="kpi-label">মোট টুর্নামেন্ট আয়</div><div class="kpi-value" style="color:var(--brand);">৳${Number(e.totalPaidBdt || 0).toLocaleString()}</div><div class="kpi-foot">সরাসরি ওয়ালেটে জমা হয়েছে</div></div>` +
       `<div class="kpi-card"><div class="kpi-label">পেন্ডিং ভেরিফিকেশন</div><div class="kpi-value">৳${Number(e.totalPendingBdt || 0).toLocaleString()}</div><div class="kpi-foot">অর্গানাইজার অ্যাপ্রুভের অপেক্ষায়</div></div>` +
-      `<div class="kpi-card" style="border-color:var(--brand);"><div class="kpi-label">রিয়েল ওয়ালেট ব্যালেন্স</div><div class="kpi-value" style="color:var(--brand);">৳${Number(e.walletBalanceBdt || 0).toLocaleString()}</div><div class="kpi-foot"><button class="btn btn-brand btn-sm" style="margin-top:6px;width:100%;" type="button" onclick="if(typeof switchTab==='function')switchTab('wallet')">বিকাশ / নগদে তুলুন</button></div></div>` +
+      `<div class="kpi-card" style="border-color:var(--brand);"><div class="kpi-label">রিয়েল ওয়ালেট ব্যালেন্স</div><div class="kpi-value" style="color:var(--brand);">৳${Number(e.walletBalanceBdt || 0).toLocaleString()}</div><div class="kpi-foot"><button class="btn btn-brand btn-sm" style="margin-top:6px;width:100%;" type="button" onclick="if(typeof switchTab==='function')switchTab('payment-account')">বিকাশ / নগদে তুলুন</button></div></div>` +
       `</div>` +
       `<div class="panel" style="padding:18px;">` +
       `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">` +
@@ -725,7 +726,7 @@
   }
 
   async function saveGameLink(gameKey) {
-    if (!root.state?.user) {
+    if (!hasAuthSession()) {
       toast("গেম আইডি কানেক্ট করতে আগে লগইন করুন।");
       return typeof root.openAuthModal === "function" ? root.openAuthModal("login") : null;
     }
@@ -746,7 +747,7 @@
   }
 
   async function submitKillClaim() {
-    if (!root.state?.user) {
+    if (!hasAuthSession()) {
       toast("কিল ক্যাশ ক্লেইম করতে আগে লগইন করুন।");
       return typeof root.openAuthModal === "function" ? root.openAuthModal("login") : null;
     }
@@ -785,7 +786,7 @@
   }
 
   async function createTournament() {
-    if (!root.state?.user) {
+    if (!hasAuthSession()) {
       toast("টুর্নামেন্ট তৈরি করতে আগে লগইন করুন।");
       return typeof root.openAuthModal === "function" ? root.openAuthModal("login") : null;
     }
@@ -823,7 +824,7 @@
   }
 
   async function registerPlayer() {
-    if (!root.state?.user) {
+    if (!hasAuthSession()) {
       toast("রেজিস্ট্রেশন করতে আগে লগইন করুন।");
       return typeof root.openAuthModal === "function" ? root.openAuthModal("login") : null;
     }
@@ -949,7 +950,7 @@
   }
 
   async function fileDispute() {
-    if (!root.state?.user) return toast("রিপোর্ট করতে আগে লগইন করুন।");
+    if (!hasAuthSession()) return toast("রিপোর্ট করতে আগে লগইন করুন।");
     const reason = root.prompt("অভিযোগ / অ্যান্টি-চিট কারণ লিখুন:");
     if (!reason || !reason.trim()) return;
     const evidence = root.prompt("প্রমাণ / ম্যাচ বিবরণ (ঐচ্ছিক):", "");

@@ -268,7 +268,23 @@
     "GET:/api/v1/tournaments/my-earnings",
     "POST:/api/v1/google/user-delete",
     "POST:/api/v1/google/auto-cleanup",
-    "POST:/api/v1/auth/delete-account"
+    "POST:/api/v1/auth/delete-account",
+    "GET:/api/v1/party/rooms",
+    "POST:/api/v1/party/rooms",
+    "GET:/api/v1/party/detail",
+    "POST:/api/v1/party/join",
+    "POST:/api/v1/party/state",
+    "POST:/api/v1/party/message",
+    "GET:/api/v1/clubs/list",
+    "POST:/api/v1/clubs/create",
+    "GET:/api/v1/clubs/detail",
+    "POST:/api/v1/clubs/join",
+    "POST:/api/v1/clubs/message",
+    "GET:/api/v1/fun/leaderboard",
+    "POST:/api/v1/fun/score",
+    "GET:/api/v1/social-power/overview",
+    "POST:/api/v1/social-power/follow",
+    "POST:/api/v1/social-power/share-to-club"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

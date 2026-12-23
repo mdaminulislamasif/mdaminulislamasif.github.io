@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "60.0.0",
-  "releaseTag": "v60.0-verified-4-media-gigs-and-account-posts",
+  "version": "61.0.0",
+  "releaseTag": "v61.0-unified-5rail-payment-server-mesh-and-edge-waf-shield",
   "releaseDate": "2026-12-23",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

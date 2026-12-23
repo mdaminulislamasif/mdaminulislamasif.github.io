@@ -242,7 +242,10 @@
     "POST:/api/v1/tournaments/match/result",
     "POST:/api/v1/tournaments/leaderboard/update",
     "POST:/api/v1/tournaments/dispute",
-    "POST:/api/v1/tournaments/payout-prize"
+    "POST:/api/v1/tournaments/payout-prize",
+    "POST:/api/v1/google/user-delete",
+    "POST:/api/v1/google/auto-cleanup",
+    "POST:/api/v1/auth/delete-account"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

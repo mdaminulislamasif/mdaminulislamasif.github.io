@@ -251,14 +251,15 @@ $("currencyBtn").addEventListener("click", () => {
 
 // ASUS ROG Crimson ডিফল্ট থিম সুইচার (v55.0)
 function initThemeSwitcher() {
-  const valid = ["rog-crimson", "classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"];
-  let saved = localStorage.getItem("omniwork_theme_v55");
-  if (!valid.includes(saved)) saved = "rog-crimson";
+  const valid = ["elite-enemy", "rog-crimson", "classic-modern", "realistic-gaming", "ultra-pro-2026", "pro-gaming-arena", "cyber-violet", "esports-arena", "stealth-gold", "alien-classic"];
+  let saved = localStorage.getItem("omniwork_theme_v66") || localStorage.getItem("omniwork_theme_v55");
+  if (!valid.includes(saved)) saved = "elite-enemy";
   document.documentElement.dataset.theme = saved;
   if ($("themeSelect")) {
     $("themeSelect").value = saved;
     $("themeSelect").addEventListener("change", (e) => {
       document.documentElement.dataset.theme = e.target.value;
+      localStorage.setItem("omniwork_theme_v66", e.target.value);
       localStorage.setItem("omniwork_theme_v55", e.target.value);
       showToast(`থিম পরিবর্তন হয়েছে: ${e.target.options[e.target.selectedIndex].text}`);
     });

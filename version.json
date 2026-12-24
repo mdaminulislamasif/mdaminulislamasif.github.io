@@ -1,7 +1,7 @@
 {
   "name": "OmniWork Arena",
-  "version": "65.0.0",
-  "releaseTag": "v65.0-gaming-party-chat-clubs-fun-social-backend",
+  "version": "66.1.0",
+  "releaseTag": "v66.1-elite-enemy-red-live-api-bridge",
   "releaseDate": "2026-12-23",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",

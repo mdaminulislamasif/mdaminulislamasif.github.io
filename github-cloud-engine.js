@@ -107,6 +107,7 @@
     "GET:/api/v1/documents/download",
     "POST:/api/v1/documents/delete",
     "POST:/api/v1/ai/chat",
+    "GET:/api/v1/ai/status",
     "POST:/api/v1/jarvis/automate",
     "GET:/api/v1/libraries/list",
     "POST:/api/v1/libraries/create",

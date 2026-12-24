@@ -308,6 +308,53 @@
   --font-mono: "JetBrains Mono", "Consolas", monospace;
 }
 
+/* ===== ELITE ENEMY RED (v66.1) — Advanced enemy-gaming elite skin ===== */
+:root[data-theme="elite-enemy"] {
+  --bg: #06060a;
+  --theme-bg-photo:
+    radial-gradient(ellipse 80% 46% at 16% -8%, rgba(255, 45, 85, 0.16), transparent 58%),
+    radial-gradient(ellipse 64% 40% at 88% 4%, rgba(255, 183, 3, 0.10), transparent 54%),
+    radial-gradient(ellipse 70% 44% at 50% 108%, rgba(120, 8, 32, 0.22), transparent 60%),
+    linear-gradient(180deg, #06060a 0%, #0a0710 55%, #060609 100%);
+  --bg-grid: rgba(255, 45, 85, 0.05);
+  --sidebar-bg: rgba(12, 9, 14, 0.94);
+  --surface: rgba(18, 12, 20, 0.88);
+  --surface-2: rgba(26, 16, 28, 0.92);
+  --surface-hover: rgba(38, 20, 36, 0.96);
+  --border: rgba(255, 45, 85, 0.18);
+  --border-strong: rgba(255, 183, 3, 0.46);
+  --text: #fbf7ff;
+  --text-secondary: #e6dcf2;
+  --muted: #a794b8;
+  --primary: #ff2d55;
+  --primary-hover: #ff5c7a;
+  --primary-fg: #ffffff;
+  --brand: #ffb703;
+  --brand-dark: #e09600;
+  --brand-soft: rgba(255, 183, 3, 0.14);
+  --brand-soft-text: #ffd166;
+  --accent: #ff2d55;
+  --accent-soft: rgba(255, 45, 85, 0.15);
+  --accent-soft-text: #ff8098;
+  --warn-soft: rgba(255, 183, 3, 0.15);
+  --warn-text: #ffd166;
+  --danger: #ff2d55;
+  --danger-soft: rgba(255, 45, 85, 0.16);
+  --glow-brand: 0 0 26px rgba(255, 183, 3, 0.34), 0 0 60px rgba(255, 45, 85, 0.18);
+  --glow-primary: 0 0 26px rgba(255, 45, 85, 0.40);
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.50);
+  --shadow-md: 0 22px 52px rgba(0, 0, 0, 0.66), 0 0 28px rgba(255, 45, 85, 0.12);
+  --hero-bg:
+    radial-gradient(circle at 14% 16%, rgba(255, 45, 85, 0.30), transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(255, 183, 3, 0.18), transparent 44%),
+    radial-gradient(circle at 50% 105%, rgba(255, 45, 85, 0.16), transparent 52%),
+    linear-gradient(135deg, #170610 0%, #0d0509 55%, #060609 100%);
+  --font-display: "Space Grotesk", "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-ui: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
 :root[data-theme="cyber-violet"] {
   --bg: #080716;
   --theme-bg-photo: url("./assets/images/bg-cyber-violet.jpg");

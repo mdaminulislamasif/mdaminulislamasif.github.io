@@ -1,0 +1,132 @@
+/* ============================================================================
+ * OMNIWORK — ELITE ENEMY RED EXPERIENCE LAYER (v66.1)
+ * শুধু :root[data-theme="elite-enemy"] থিমে সক্রিয় — বাকি সব থিম অপরিবর্তিত।
+ * ভ্যারিয়েবলগুলো themes.css-এ সংজ্ঞায়িত; এখানে শুধু এলিট HUD/গ্লাস পলিশ।
+ * ============================================================================ */
+
+:root[data-theme="elite-enemy"] body {
+  background-image:
+    var(--theme-bg-photo),
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 45, 85, 0.014) 2px 3px);
+  background-attachment: fixed;
+}
+
+/* Elite vignette + enemy scanline overlay (non-interactive) */
+:root[data-theme="elite-enemy"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.42) 100%),
+    linear-gradient(90deg, rgba(255, 45, 85, 0.03), transparent 12%, transparent 88%, rgba(255, 183, 3, 0.02));
+  mix-blend-mode: multiply;
+}
+
+/* Glass panels with plasma edge */
+:root[data-theme="elite-enemy"] .panel,
+:root[data-theme="elite-enemy"] .card,
+:root[data-theme="elite-enemy"] .surface {
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(255, 45, 85, 0.05),
+    var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+:root[data-theme="elite-enemy"] .panel:hover,
+:root[data-theme="elite-enemy"] .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), var(--glow-primary);
+}
+
+/* Elite action buttons — crimson plasma core with gold rim */
+:root[data-theme="elite-enemy"] .btn-brand,
+:root[data-theme="elite-enemy"] .btn-primary {
+  background-image: linear-gradient(135deg, #ff2d55 0%, #c1123f 58%, #ffb703 160%);
+  border: 1px solid rgba(255, 183, 3, 0.55);
+  box-shadow: var(--glow-brand);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="elite-enemy"] .btn-brand:hover,
+:root[data-theme="elite-enemy"] .btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+:root[data-theme="elite-enemy"] .btn-outline {
+  border-color: var(--border-strong);
+  color: var(--brand-soft-text);
+}
+
+/* Elite gradient display text */
+:root[data-theme="elite-enemy"] h1,
+:root[data-theme="elite-enemy"] .hero-title,
+:root[data-theme="elite-enemy"] .gig-title {
+  background-image: linear-gradient(120deg, #fbf7ff 15%, #ff8098 55%, #ffd166 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* HUD pills & status chips */
+:root[data-theme="elite-enemy"] .pill {
+  border: 1px solid var(--border);
+  background: rgba(255, 45, 85, 0.08);
+  letter-spacing: 0.02em;
+}
+:root[data-theme="elite-enemy"] .pill-blue { border-color: rgba(255, 183, 3, 0.4); background: rgba(255, 183, 3, 0.10); }
+
+/* Modal glass + blurred war-room backdrop */
+:root[data-theme="elite-enemy"] .modal {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(6, 6, 10, 0.72);
+}
+:root[data-theme="elite-enemy"] .modal .panel,
+:root[data-theme="elite-enemy"] .modal-card {
+  border-top: 2px solid var(--brand);
+}
+
+/* Live pulse for online/active markers */
+@keyframes omniElitePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 85, 0.35); }
+  55% { box-shadow: 0 0 0 7px rgba(255, 45, 85, 0); }
+}
+:root[data-theme="elite-enemy"] .online-dot,
+:root[data-theme="elite-enemy"] .status-live,
+:root[data-theme="elite-enemy"] .hud-pill {
+  animation: omniElitePulse 2.4s ease-out infinite;
+}
+
+/* Elite scrollbars */
+:root[data-theme="elite-enemy"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+:root[data-theme="elite-enemy"] ::-webkit-scrollbar-track { background: #0a0710; }
+:root[data-theme="elite-enemy"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff2d55, #ffb703);
+  border-radius: 6px;
+  border: 2px solid #0a0710;
+}
+
+/* Focus ring — crisp elite gold */
+:root[data-theme="elite-enemy"] :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="elite-enemy"] .panel,
+  :root[data-theme="elite-enemy"] .card,
+  :root[data-theme="elite-enemy"] .btn-brand,
+  :root[data-theme="elite-enemy"] .btn-primary,
+  :root[data-theme="elite-enemy"] .online-dot,
+  :root[data-theme="elite-enemy"] .status-live,
+  :root[data-theme="elite-enemy"] .hud-pill {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

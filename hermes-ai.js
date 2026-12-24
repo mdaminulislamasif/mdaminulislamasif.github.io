@@ -54,7 +54,7 @@
     { id: "multi_ai_arena", icon: "⚔️", name: "মাল্টি-AI অ্যারেনা", status: "ACTIVE", desc: "একই প্রশ্ন একসাথে একাধিক AI-কে পাঠিয়ে পাশাপাশি তুলনা।" },
     { id: "closed_memory_loop", icon: "💾", name: "SOUL + MEMORY.md লুপ", status: "ACTIVE", desc: "NousResearch/hermes-agent স্টাইলে বাউন্ডেড পারসিস্টেন্ট মেমোরি।" },
     { id: "procedural_skills", icon: "🛠️", name: "SKILL.md স্কিলস হাব", status: "ACTIVE", desc: "agentskills.io স্ট্যান্ডার্ডের কাস্টম ও বিল্ট-ইন স্কিল লাইব্রেরি।" },
-    { id: "marketplace_db_tool", icon: "📊", name: "SQLite মার্কেট ও বিকাশ টুল", status: "ACTIVE", desc: "সরাসরি অ্যাকাউন্ট, হোল্ড, বিকাশ (01773860372) ও লেজার অডিট।" },
+    { id: "marketplace_db_tool", icon: "📊", name: "SQLite মার্কেট ও বিকাশ টুল", status: "ACTIVE", desc: "সরাসরি অ্যাকাউন্ট, হোল্ড, বিকাশ () ও লেজার অডিট।" },
     { id: "web_research", icon: "🌐", name: "নিরাপদ লাইভ ওয়েব রিডার", status: "ACTIVE", desc: "পাবলিক HTTPS পেজের শিরোনাম ও মূল তথ্য সরাসরি পড়া।" },
     { id: "python_sandbox", icon: "🐍", name: "পাইথন ম্যাথ স্যান্ডবক্স", status: "ACTIVE", desc: "কমিশন, ডলার-টাকা ও প্রফিট ক্যালকুলেশন।" },
     { id: "subagent_delegate", icon: "🤖", name: "প্যারালাল সাব-এজেন্ট", status: "ACTIVE", desc: "বড় কাজ ৩টি সাব-এজেন্টে ভাগ করে পূর্ণ অ্যাকশন প্ল্যান।" },
@@ -66,7 +66,7 @@
   const STATIC_SKILLS = [
     { id: "fiverr-gig-architect", name: "ফাইভার হাই-র‍্যাংক গিগ আর্কিটেক্ট", tag: "SKILL.md • Marketplace", description: "SEO টাইটেল, ৩টি প্রাইসিং প্যাকেজ ও ৫টি ট্যাগ তৈরি করে।", promptTemplate: "আমার সার্ভিসের জন্য একটি হাই-কনভার্টিং ফাইভার গিগ বাংলায় তৈরি করো: {input}" },
     { id: "upwork-4p-proposal", name: "আপওয়ার্ক ও ক্লায়েন্ট 4P প্রপোজাল", tag: "SKILL.md • Sales", description: "Problem-Proof-Plan-Price ফর্মুলায় জয়ী হওয়ার মতো প্রপোজাল।", promptTemplate: "এই কাজের জন্য একটি শক্তিশালী 4P প্রপোজাল লেখো: {input}" },
-    { id: "bkash-profit-auditor", name: "মালিকের ৬-স্ট্রিম প্রফিট ও বিকাশ অডিটর", tag: "SKILL.md • Finance", description: "বিকাশ (01773860372) ও কমিশন আয়ের পূর্ণ বিশ্লেষণ।", promptTemplate: "অমনিওয়ার্ক মার্কেটপ্লেসে মালিকের আয় ও বিকাশ 01773860372 হিসাব বিশ্লেষণ করো: {input}" },
+    { id: "bkash-profit-auditor", name: "মালিকের ৬-স্ট্রিম প্রফিট ও বিকাশ অডিটর", tag: "SKILL.md • Finance", description: "বিকাশ () ও কমিশন আয়ের পূর্ণ বিশ্লেষণ।", promptTemplate: "অমনিওয়ার্ক মার্কেটপ্লেসে মালিকের আয় ও বিকাশ  হিসাব বিশ্লেষণ করো: {input}" },
     { id: "fullstack-code-builder", name: "ফুল-স্ট্যাক কোড ও অটোমেশন বিল্ডার", tag: "SKILL.md • Engineering", description: "Python, PHP, JS বা HTML/CSS প্রোডাকশন কোড তৈরি।", promptTemplate: "নিচের প্রজেক্টের জন্য পরিষ্কার ও নিরাপদ প্রোডাকশন কোড লেখো: {input}" },
     { id: "anti-scam-inspector", name: "অ্যান্টি-স্ক্যাম ও সিকিউরিটি গার্ড", tag: "SKILL.md • Security", description: "ভুয়া বায়ার, ফিশিং লিংক ও পেমেন্ট ফাঁদ শনাক্তকরণ।", promptTemplate: "নিচের মেসেজ বা পরিস্থিতিটি স্ক্যাম কিনা যাচাই করো: {input}" },
     { id: "seo-growth-planner", name: "পোর্টফোলিও ও মার্কেটপ্লেস SEO গ্রোথ", tag: "SKILL.md • Growth", description: "GitHub.io পোর্টফোলিও ও অর্ডার বাড়ানোর ৩০ দিনের প্ল্যান।", promptTemplate: "গিটহাব পোর্টফোলিও ও ফ্রিল্যান্স মার্কেটপ্লেসে ক্লায়েন্ট বাড়ানোর ৩০ দিনের প্ল্যান দাও: {input}" }
@@ -84,7 +84,7 @@
     proposal: ["একজন ক্লায়েন্টের ই-কমার্স ওয়েবসাইট ও বিকাশ পেমেন্ট কাজের জন্য ছোট ও শক্তিশালী প্রপোজাল লিখে দাও।", "proposal"],
     fiverr: ["ফাইভারে সবচেয়ে বেশি চাহিদাসম্পন্ন সেরা ৫টি ফ্রিল্যান্স কাজ ও আয়ের সুযোগ বাংলায় বলো।", "assistant"],
     profit: ["অমনিওয়ার্ক মার্কেটপ্লেসে ওনার হিসেবে ৬টি উপায়ে কীভাবে নিয়মিত লাভ করা যায় ব্যাখ্যা করো।", "profit"],
-    bkash: ["বিকাশ নম্বর 01773860372 দিয়ে হোস্টিং ও অর্ডার পেমেন্ট কীভাবে ভেরিফাই ও লেজারে অটো-অ্যাপ্রুভ হয়?", "profit"],
+    bkash: ["বিকাশ নম্বর  দিয়ে হোস্টিং ও অর্ডার পেমেন্ট কীভাবে ভেরিফাই ও লেজারে অটো-অ্যাপ্রুভ হয়?", "profit"],
     python: ["ওয়েবসাইটের হেলথ ও ব্যাকআপ চেক করার একটি ছোট Python 3.12 স্ক্রিপ্ট লিখে দাও।", "python"],
     scam: ["ফ্রিল্যান্সিংয়ে বায়ার হোয়াটসঅ্যাপে টাকা পাঠাতে চাইলে কী ঝুঁকি আছে? ৩ পয়েন্টে বলো।", "security"]
   };
@@ -179,12 +179,12 @@
       refreshStudioMemory();
       return "🧠 ঠিক আছে! আমি হারমাস পারসিস্টেন্ট মেমোরিতে এটি সেভ করে রেখেছি।";
     }
-    if (mode === "profit" || low.includes("বিকাশ") || low.includes("bkash") || low.includes("01773860372") || low.includes("লাভ") || low.includes("মালিক")) {
+    if (mode === "profit" || low.includes("বিকাশ") || low.includes("bkash") || low.includes("") || low.includes("লাভ") || low.includes("মালিক")) {
       return (
-        "💰 হারমাস Omni-AI — মালিকের আয় ও বিকাশ (01773860372) গাইড:\n\n" +
+        "💰 হারমাস Omni-AI — মালিকের আয় ও বিকাশ () গাইড:\n\n" +
         "১) প্রতি অর্ডারে সেলার কমিশন (১০%-২০%) + বায়ার ফি (৫.৫%) স্বয়ংক্রিয়ভাবে মালিকের ডাবল-এন্ট্রি লেজারে জমা হয়।\n" +
         "২) প্রোমোটেড গিগস (Ads), কানেক্টস প্যাক ও Pro VIP ($19/মাস) থেকে অতিরিক্ত লাভ আসে।\n" +
-        "৩) ইউজাররা তোমার বিকাশ নম্বর 01773860372-এ পেমেন্ট করে TrxID দিলে অটো-সার্ভার ভেরিফাই করে দেয়!"
+        "৩) ইউজাররা তোমার বিকাশ নম্বর -এ পেমেন্ট করে TrxID দিলে অটো-সার্ভার ভেরিফাই করে দেয়!"
       );
     }
     if (low.includes("ফাইভার") || low.includes("fiverr")) {
@@ -542,7 +542,7 @@
       msg =
         `📊 গিটহাব সার্ভার লাইভ মার্কেট ও বিকাশ অডিট:\n` +
         `• মোট অ্যাকাউন্ট: ${accs}টি (হোল্ডে: ${holds}টি)\n` +
-        `• ভেরিফায়েড ওনার বিকাশ: 01773860372\n` +
+        `• ভেরিফায়েড ওনার বিকাশ: \n` +
         `• বিকাশ লেনদেন: ${bks.length}টি (মোট: ৳${bkTotal.toLocaleString("en-US")})\n` +
         `• মালিকের মোট প্রফিট: $${Number(led.platformRevenueUsd || 0).toFixed(2)}\n` +
         `• ডাবল-এন্ট্রি লেজার: ${led.balanced ? "১০০% সঠিক (SUM DEBIT == SUM CREDIT) ✓" : "সতর্কতা"}`;
@@ -605,13 +605,13 @@
       msg =
         `🤖 ৩-সাব-এজেন্ট ডেলিগেশন প্ল্যান (${goal}):\n\n` +
         `১) [রিসার্চার]: টপ-৫ মার্কেট ডিমান্ড, প্রাইসিং ($15–$150) ও SEO কীওয়ার্ড নির্ধারণ সম্পন্ন।\n` +
-        `২) [স্ট্র্যাটেজিস্ট]: ৩ প্যাকেজ (Basic/Standard/Pro) + বিকাশ (01773860372) ও এসক্রো ফানেল রেডি।\n` +
+        `২) [স্ট্র্যাটেজিস্ট]: ৩ প্যাকেজ (Basic/Standard/Pro) + বিকাশ () ও এসক্রো ফানেল রেডি।\n` +
         `৩) [বিল্ডার]: GitHub.io পোর্টফোলিও, গিগ লঞ্চ ও OMNI10 প্রোমো ক্যাম্পেইন প্রস্তুত!`;
     } else if (ability === "creative_svg_media") {
       const title = esc(String(params.title || "OmniWork Arena").slice(0, 34));
       msg = `🎨 AI ইমেজ প্রম্পট ও লাইভ SVG ব্যানার তৈরি হয়েছে (${title}):\n"Ultra-detailed dark emerald & neon cyan gaming freelance marketplace banner for '${title}', 8k render"`;
       if (svgPrev) {
-        svgPrev.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" width="100%"><defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070d1f"/><stop offset="100%" stop-color="#132b44"/></linearGradient></defs><rect width="640" height="165" rx="16" fill="url(#hg2)" stroke="#00f5a0" stroke-width="2.5"/><text x="320" y="78" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="28" font-weight="800">🪽 ${title}</text><text x="320" y="114" text-anchor="middle" fill="#00f5a0" font-family="sans-serif" font-size="14" font-weight="700">GITHUB SERVER HERMES AI • bKash 01773860372</text></svg>`;
+        svgPrev.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" width="100%"><defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070d1f"/><stop offset="100%" stop-color="#132b44"/></linearGradient></defs><rect width="640" height="165" rx="16" fill="url(#hg2)" stroke="#00f5a0" stroke-width="2.5"/><text x="320" y="78" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="28" font-weight="800">🪽 ${title}</text><text x="320" y="114" text-anchor="middle" fill="#00f5a0" font-family="sans-serif" font-size="14" font-weight="700">GITHUB SERVER HERMES AI • bKash </text></svg>`;
       }
     } else {
       msg = "✅ গিটহাব হারমাস এজেন্ট টুল সম্পন্ন হয়েছে।";
@@ -672,7 +672,7 @@
     if (!box) return;
     let jobs = [
       { id: "cron_ledger_audit", name: "ডাবল-এন্ট্রি লেজার অডিট", schedule: "প্রতি ১৫ সেকেন্ড", enabled: true, lastResult: "সক্রিয় ✓" },
-      { id: "cron_bkash_verify", name: "বিকাশ (01773860372) অটো-ভেরিফাই", schedule: "প্রতি ১৫ সেকেন্ড", enabled: true, lastResult: "চালু ✓" },
+      { id: "cron_bkash_verify", name: "বিকাশ () অটো-ভেরিফাই", schedule: "প্রতি ১৫ সেকেন্ড", enabled: true, lastResult: "চালু ✓" },
       { id: "cron_ai_health", name: "১৬ AI পাওয়ার ও ল্যাটেন্সি চেক", schedule: "প্রতি ৩০ মিনিট", enabled: true, lastResult: "পর্যবেক্ষণে" }
     ];
     if (serverAvailable) {
@@ -877,7 +877,7 @@
 
   async function callDirectCloudProvider(pid, key, prompt, chosenModel) {
     const t0 = performance.now();
-    const sys = "You are Hermes Omni-AI Agent for OmniWork Arena (Owner: Asif / mdaminulislamasif, bKash: 01773860372, 14 GitHub projects including JARVIS-AI Python, JarvisAI_Android Kotlin, System32 TypeScript, audio-attenuator, langflow RAG AI). Reply warmly and concisely in Bengali.";
+    const sys = "You are Hermes Omni-AI Agent for OmniWork Arena (Owner: Asif / mdaminulislamasif, bKash: , 14 GitHub projects including JARVIS-AI Python, JarvisAI_Android Kotlin, System32 TypeScript, audio-attenuator, langflow RAG AI). Reply warmly and concisely in Bengali.";
     if (pid === "gemini") {
       const m = chosenModel || "gemini-2.5-flash";
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`, {

@@ -1,34 +1,37 @@
-# 👑 Asif (`mdaminulislamasif`) — Full-Stack, AI Agent & Marketplace Builder
+﻿# Md Aminul Islam Asif — Full-Stack & Cloud Automation Developer
 
-[![Live Platform](https://img.shields.io/badge/🚀_Live_Platform-mdaminulislamasif.github.io-00f5a0?style=for-the-badge)](https://mdaminulislamasif.github.io)
-[![Hermes Multi-AI](https://img.shields.io/badge/🪽_Hermes_Omni--AI-13+_AI_Models-38bdf8?style=for-the-badge)](https://mdaminulislamasif.github.io)
-[![bKash Verified](https://img.shields.io/badge/💗_bKash_Hosting-01773860372-e2136e?style=for-the-badge)](https://mdaminulislamasif.github.io)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-mdaminulislamasif.github.io-ff2d55?style=for-the-badge)](https://mdaminulislamasif.github.io)
+[![Mirror](https://img.shields.io/badge/🪞_Cloudflare_Mirror-asifgk.pages.dev-ffb703?style=for-the-badge)](https://asifgk.pages.dev)
+[![API](https://img.shields.io/badge/⚙️_API-Cloudflare_Workers_+_D1-00d9ff?style=for-the-badge)](https://omniwork-arena-api.omniwork-arena-api.workers.dev/api/v1/health)
 
-## 🌟 Flagship Project: **OmniWork Arena**
-👉 **Visit Live Site:** [https://mdaminulislamasif.github.io](https://mdaminulislamasif.github.io)
+## 🌟 Flagship Demo Project: **OmniWork Arena**
 
-A complete **Fiverr & Upwork-style Freelance Marketplace + Portfolio + Unified bKash Payment & Hermes Multi-AI Hub** hosted 100% on GitHub Server:
-- 💼 **Freelance Marketplace:** 55+ Fiverr A-to-Z services, Upwork Job Board, Double-Entry Escrow Ledger (`SUM(DEBIT) == SUM(CREDIT)`), 6-Stream Owner Profit Hub
-- 🪽 **Hermes Omni-AI Studio:** Inspired by `NousResearch/hermes-agent` — Multi-AI Router, Live Power Inspector, Arena Compare, `SKILL.md` & Bangla Voice
-- 🔗 **Unified Hub:** Per-user Conflict-Free Account Binding (Google, Apple, Microsoft, GitHub, Email, bKash + 6-digit OTP) + Live Settings & bKash (`01773860372`) Calculator
+👉 **Live:** [mdaminulislamasif.github.io](https://mdaminulislamasif.github.io) • Mirror: [asifgk.pages.dev](https://asifgk.pages.dev)
 
----
+A **demo/portfolio freelance-marketplace web app** (Fiverr/Upwork-style UI concepts) I designed and built end-to-end:
 
-## 🧩 My 14-Repository GitHub Ecosystem (Powering OmniWork Arena)
+- **Frontend:** Single-page app in vanilla HTML5/CSS3/ES2024 JavaScript, PWA with offline service worker, 10 switchable themes including a custom **Elite Enemy Red** HUD skin (glass panels, plasma buttons, scanline overlay).
+- **Backend (working demo):** Cloudflare Workers REST API with D1 SQLite storage, PBKDF2 + JWT auth, email OTP verification, rate-limited CORS allow-list, and a double-entry ledger exercise (`SUM(DEBIT) == SUM(CREDIT)` audit view).
+- **Engineering labs (client-side):** SQL schema studio, defensive DevSecOps checklists, packet-analysis and forensics tool UIs — clearly presented as demo utilities, not certified security tooling.
 
-| Project | Stack | Role in Ecosystem |
+> **সততার নোট:** এটি একটি ডেমো/পোর্টফোলিও প্রজেক্ট — আসল অর্থ আদান-প্রদান বা লাইসেন্সপ্রাপ্ত এসক্রো সার্ভিস নয়। Marketplace-এর রেটিং/রিভিউ/সেলস সংখ্যাগুলো ডেমো ডেটা। পেমেন্ট গেটওয়ে ইন্টিগ্রেশন আমার সার্ভিস হিসেবে অফার করি (Stripe/SSLCommerz/bKash sandbox সহ), এই ডেমোতে আসল টাকার লেনদেন নেই।
+
+## 🧩 আমার GitHub Ecosystem
+
+| Project | Stack | Notes |
 | :--- | :--- | :--- |
-| [**mdaminulislamasif.github.io**](https://github.com/mdaminulislamasif/mdaminulislamasif.github.io) | JavaScript / HTML5 / CSS3 | 🚀 Flagship Live Marketplace & Portfolio |
-| [**JARVIS-AI**](https://github.com/mdaminulislamasif/JARVIS-AI) | Python | 🤖 Voice AI Assistant & Desktop Automation |
-| [**JarvisAI_Android**](https://github.com/mdaminulislamasif/JarvisAI_Android) | Kotlin (Android) | 📱 Native Android AI Mobile App |
-| [**langflow**](https://github.com/mdaminulislamasif/langflow) | Multi-Agent / RAG | 🧠 Low-Code RAG & Multi-Agent AI Workflows |
-| [**audio-attenuator**](https://github.com/mdaminulislamasif/audio-attenuator) | HTML / Web Audio | 🔊 Audio Signal & Sound FX Engineering |
-| [**System32**](https://github.com/mdaminulislamasif/System32) | TypeScript | ⚡ Modern TypeScript Web Application |
-| [**AutoHotkeyDocs**](https://github.com/mdaminulislamasif/AutoHotkeyDocs) | AutoHotkey | ⌨️ Windows Macro & Workflow Automation |
-| [**omniwork-freelance-platform**](https://github.com/mdaminulislamasif/omniwork-freelance-platform) | Web Platform | 🌐 OmniWork Companion Repository |
-| [**temp-files-guide**](https://github.com/mdaminulislamasif/temp-files-guide) | Python | 🧹 Python System Cleanup Utility & Guide |
-| [**.GK**](https://github.com/mdaminulislamasif/.GK) | HTML5 | 🎨 Lightweight Web Mini-App |
+| [**JARVIS-AI**](https://github.com/mdaminulislamasif/JARVIS-AI) | Python | Voice AI assistant & desktop automation |
+| [**JarvisAI_Android**](https://github.com/mdaminulislamasif/JarvisAI_Android) | Kotlin | Native Android AI app |
+| [**langflow**](https://github.com/mdaminulislamasif/langflow) | Multi-Agent / RAG | Low-code AI workflow experiments |
+| [**audio-attenuator**](https://github.com/mdaminulislamasif/audio-attenuator) | Web Audio | Audio signal & sound FX engineering |
+| [**System32**](https://github.com/mdaminulislamasif/System32) | TypeScript | Modern TS web application |
+| [**AutoHotkeyDocs**](https://github.com/mdaminulislamasif/AutoHotkeyDocs) | AutoHotkey | Windows macro & workflow automation |
+| [**temp-files-guide**](https://github.com/mdaminulislamasif/temp-files-guide) | Python | System cleanup utility & guide |
+
+## 📫 Contact
+
+- GitHub: [@mdaminulislamasif](https://github.com/mdaminulislamasif)
+- Portfolio/Contact form: live demo site থেকে মেসেজ করুন, অথবা GitHub-এ issue খুলুন।
 
 ---
-
-> 💡 **Cross-Repo Booster Tip:** এই README-টি তোমার গিটহাব প্রোফাইল রিপো [`github.com/mdaminulislamasif/mdaminulislamasif`](https://github.com/mdaminulislamasif/mdaminulislamasif)-এর `README.md`-তে পেস্ট করলে তোমার যেকোনো রিপো ভিজিট করা সবাই সরাসরি **`https://mdaminulislamasif.github.io`**-তে চলে আসবে!
+*Hire me for: responsive websites, full-stack web apps, Python/API automation, Cloudflare Workers + D1 backends, and payment-gateway sandbox integrations.*

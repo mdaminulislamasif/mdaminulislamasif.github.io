@@ -550,7 +550,7 @@ cursor.execute("SELECT id, username, email, role FROM ${tbl} WHERE email = %s LI
 
   function applyRegexPreset(kind) {
     const presets = {
-      bkash: { p: "01[3-9]\\d{8}", t: "ওনার বিকাশ: 01773860372 এবং কাস্টমার: 01812345678, ভুল: 021234" },
+      bkash: { p: "01[3-9]\\d{8}", t: "ওনার বিকাশ:  এবং কাস্টমার: 01812345678, ভুল: 021234" },
       trxid: { p: "[A-Z0-9]{8,12}", t: "TrxID: BK9X72LM4Q সফল, আরেকটি: TX88412209" },
       email: { p: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}", t: "যোগাযোগ: asif@omniwork.dev এবং support@github.io" },
       github: { p: "https://github\\.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9._-]+", t: "রিপো: https://github.com/mdaminulislamasif/mdaminulislamasif.github.io" }

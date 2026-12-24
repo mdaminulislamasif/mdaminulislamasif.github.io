@@ -538,7 +538,7 @@
         <input id="shopChkAddr" type="text" placeholder="ডেলিভারি ঠিকানা বা শহর" value="Dhaka, Bangladesh" />
         <select id="shopChkPayMethod">
           <option value="VISA_MASTERCARD">💳 Visa / MasterCard / Debit / Credit</option>
-          <option value="BKASH">💗 bKash Payment (01773860372)</option>
+          <option value="BKASH">💗 bKash Payment ()</option>
           <option value="ESCROW">🛡️ OmniWork Double-Entry Escrow</option>
           <option value="COD">💵 Cash on Delivery (COD)</option>
         </select>

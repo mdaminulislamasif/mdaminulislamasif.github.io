@@ -487,7 +487,7 @@
 
     // Category 3: Escrow, bKash & Owner Revenue
     { cat: "FINANCE", name: "১৩. ডাবল-এন্ট্রি এসক্রো লেজার (DEBIT == CREDIT)", desc: "ব্যাংক-গ্রেড অপরিবর্তনীয় এসক্রো ভল্ট, লাইভ চ্যাট, ডেলিভারি ও CSV অডিট।", act: "switchTab('escrow')" },
-    { cat: "FINANCE", name: "১৪. বিকাশ পেমেন্ট (01773860372) ও অ্যান্টি-ডুপ্লিকেট TrxID", desc: "ডুপ্লিকেট TrxID ব্লক (409), রেট-লিমিট (429), পেন্ডিং কিউ ও ওনার অ্যাপ্রুভাল।", act: "switchTab('unified-hub')" },
+    { cat: "FINANCE", name: "১৪. বিকাশ পেমেন্ট () ও অ্যান্টি-ডুপ্লিকেট TrxID", desc: "ডুপ্লিকেট TrxID ব্লক (409), রেট-লিমিট (429), পেন্ডিং কিউ ও ওনার অ্যাপ্রুভাল।", act: "switchTab('unified-hub')" },
     { cat: "FINANCE", name: "১৫. ওনার ৬-স্ট্রিম প্রফিট কমান্ড সেন্টার", desc: "সেলার ফি, বায়ার ফি, অ্যাডস, VIP, কানেক্টস ও উত্তোলন ফি—সব লাইভ ট্র্যাকিং।", act: "switchTab('revenue')" },
     { cat: "FINANCE", name: "১৬. ইউনিফায়েড লাইভ ক্যালকুলেটর (USD↔BDT + কমিশন)", desc: "রিয়েল-টাইম ডলার রেট, ভ্যাট, বায়ার-সেলার নেট ও মালিকের লাভ হিসাব।", act: "switchTab('unified-hub')" },
     { cat: "FINANCE", name: "১৭. ওয়ালেট উত্তোলন (বিকাশ, নগদ, ব্যাংক EFT, Payoneer)", desc: "মাল্টি-গেটওয়ে নিরাপদ উইথড্রয়াল এবং ইনস্ট্যান্ট ইনভয়েস জেনারেটর।", act: "switchTab('escrow')" },

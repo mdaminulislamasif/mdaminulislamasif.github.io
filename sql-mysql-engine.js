@@ -102,7 +102,7 @@
   // ==================== 1. BUILD LIVE 12-TABLE RELATIONAL SNAPSHOT ====================
   function getTablesSnapshot() {
     const db = loadDb();
-    const s = root.OmniUnifiedHub ? root.OmniUnifiedHub.getSettings() : { ownerBkash: "01773860372", fxUsdToBdt: 120, sellerFeePct: 10, buyerFeePct: 5.5, vatPct: 0, withdrawalFeePct: 2 };
+    const s = root.OmniUnifiedHub ? root.OmniUnifiedHub.getSettings() : { ownerBkash: "", fxUsdToBdt: 120, sellerFeePct: 10, buyerFeePct: 5.5, vatPct: 0, withdrawalFeePct: 2 };
     const users = db.users || [];
 
     const accounts = users.map((u) => ({
@@ -207,7 +207,7 @@
       bkash_payments.push({
         id: t.id || "",
         username: t.username || "guest",
-        owner_bkash: t.ownerBkash || t.ownerNumber || "01773860372",
+        owner_bkash: t.ownerBkash || t.ownerNumber || "",
         sender_bkash: t.senderNumber || t.senderBkash || "",
         trx_id: t.trxId || "",
         amount_bdt: Number(t.amountBdt || 0),
@@ -488,7 +488,7 @@
     const lines = [
       "-- ============================================================================",
       "-- OMNIWORK ARENA — LIVE MySQL 8.0 / MariaDB FULL DATABASE DUMP (.sql)",
-      `-- Generated: ${new Date().toISOString()} | Version: 7.1.0 | Verified bKash: 01773860372`,
+      `-- Generated: ${new Date().toISOString()} | Version: 7.1.0 | Verified bKash: `,
       "-- Import directly into phpMyAdmin, MySQL Workbench, cPanel, or TiDB Cloud!",
       "-- ============================================================================",
       "SET NAMES utf8mb4;",
@@ -584,7 +584,7 @@
     buyer: [
       { n: "১", title: "ফ্রি বায়ার অ্যাকাউন্ট খুলুন", desc: "নাম, ইমেইল ও বিকাশ নম্বর দিয়ে ৩০ সেকেন্ডে ফ্রি অ্যাকাউন্ট তৈরি করুন।", btn: "👤 অ্যাকাউন্ট খুলুন", act: "openQuickSignupWithRole('BUYER')" },
       { n: "২", title: "সার্ভিস বাছাই বা জব পোস্ট", desc: "৫৫+ ফাইভার সার্ভিস থেকে পছন্দের প্যাকেজ বেছে নিন অথবা নিজের কাজের জব দিন।", btn: "📚 সার্ভিস দেখুন", act: "switchTab('fiverr-catalog')" },
-      { n: "৩", title: "বিকাশ ও এসক্রোতে নিরাপদ পেমেন্ট", desc: "টাকা সরাসরি কাউকে না দিয়ে নিরাপদ এসক্রো ও বিকাশ (01773860372)-এ লক করুন।", btn: "💗 বিকাশ ও ক্যালকুলেটর", act: "switchTab('unified-hub')" },
+      { n: "৩", title: "বিকাশ ও এসক্রোতে নিরাপদ পেমেন্ট", desc: "টাকা সরাসরি কাউকে না দিয়ে নিরাপদ এসক্রো ও বিকাশ ()-এ লক করুন।", btn: "💗 বিকাশ ও ক্যালকুলেটর", act: "switchTab('unified-hub')" },
       { n: "৪", title: "কাজ বুঝে পেয়ে পেমেন্ট রিলিজ", desc: "অর্ডার রুমে লাইভ চ্যাট ও কাজ যাচাই করে সন্তুষ্ট হলেই টাকা রিলিজ করুন।", btn: "🛡️ অর্ডার রুম", act: "switchTab('escrow')" }
     ],
     seller: [
@@ -595,7 +595,7 @@
     ],
     owner: [
       { n: "১", title: "ওনার প্যানেল ও ৬-স্ট্রিম লাভ", desc: "সেলার ফি, বায়ার ফি, অ্যাডস, VIP ও বিকাশ হোস্টিং — ৬ আয়ের উৎস নিয়ন্ত্রণ করুন।", btn: "💰 মালিকের আয়", act: "switchTab('revenue')" },
-      { n: "২", title: "ইউনিফায়েড সেটিংস ও বিকাশ কন্ট্রোল", desc: "ডলার রেট, কমিশন %, ওনার বিকাশ (01773860372) ও অ্যাকাউন্ট বাইন্ডিং এক স্ক্রিনে।", btn: "🎛️ ইউনিফায়েড হাব", act: "switchTab('unified-hub')" },
+      { n: "২", title: "ইউনিফায়েড সেটিংস ও বিকাশ কন্ট্রোল", desc: "ডলার রেট, কমিশন %, ওনার বিকাশ () ও অ্যাকাউন্ট বাইন্ডিং এক স্ক্রিনে।", btn: "🎛️ ইউনিফায়েড হাব", act: "switchTab('unified-hub')" },
       { n: "৩", title: "SQL ও MySQL 8.0 ডাটাবেস স্টুডিও", desc: "১২টি রিলেশনাল টেবিলে লাইভ SQL চালান এবং পূর্ণাঙ্গ MySQL .sql ডাম্প ডাউনলোড করুন।", btn: "🗄️ SQL স্টুডিও", act: "switchTab('sql-studio')" },
       { n: "৪", title: "অ্যাক্টিভিটি, শিল্ড ও গিটহাব পোর্টফোলিও", desc: "অ্যাক্টিভিটি লগ, অ্যান্টি-বট শিল্ড ও ১৪টি গিটহাব প্রজেক্ট একসাথে ম্যানেজ করুন।", btn: "📜 অ্যাক্টিভিটি সেন্টার", act: "switchTab('activity')" }
     ]

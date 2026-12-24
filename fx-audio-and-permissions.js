@@ -157,7 +157,7 @@
           toast("নোটিফিকেশন স্ট্যাটাস: " + r);
         }
       } else if (kind === "clipboard") {
-        await navigator.clipboard.writeText("01773860372");
+        await navigator.clipboard.writeText("");
         permState.clipboard = "granted";
         SoundFX.success();
         toast("✅ ক্লিপবোর্ড পারমিশন চালু হয়েছে (বিকাশ নম্বর কপি টেস্ট সফল)!");

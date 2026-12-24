@@ -2,7 +2,6 @@
     "siteName": "অমনিওয়ার্ক",
     "tagline": "পছন্দের সার্ভিস অর্ডার করুন অথবা জব পোস্ট করুন — আপনার টাকা নিরাপদ ডাবল-এন্ট্রি এসক্রোতে সুরক্ষিত থাকবে; কাজ বুঝে পেলেই বিকাশ, নগদ বা ব্যাংকে পেমেন্ট।",
     "defaultTheme": "elite-enemy",
-    "ownerBkashNumber": "01773860372",
     "githubUsername": "mdaminulislamasif",
     "customDomain": "mdaminulislamasif.github.io",
     "maintenanceMode": false,
@@ -22,7 +21,7 @@
         "ipBlacklist": ""
     },
     "advanced": {
-        "announcementText": "⚡ ELITE ENEMY RED লাইভ — প্রোমো কোড OMNI10 বা GAMER15 দিয়ে ১০%-১৫% ছাড়! এলিট HUD স্টাইলে সম্পূর্ণ নতুন লুক।",
+        "announcementText": "⚡ এলিট এনিমি রেড ডেমো — এটি একটি পোর্টফোলিও/ডেমো মার্কেটপ্লেস; রেটিং ও সেলস সংখ্যা ডেমো ডেটা।",
         "announcementEnabled": true,
         "minWithdrawalUsd": 10,
         "maxWithdrawalUsd": 10000,

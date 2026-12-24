@@ -1,11 +1,11 @@
 {
   "name": "OmniWork Arena",
-  "version": "66.1.0",
-  "releaseTag": "v66.1-elite-enemy-red-live-api-bridge",
+  "version": "66.2.0",
+  "releaseTag": "v66.2-honest-demo-labels-privacy-cleanup",
   "releaseDate": "2026-12-23",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",
-  "verifiedBkash": "01773860372",
+  "verifiedBkash": "",
   "highlights": [
     "18 Modular Tabs & 17 Modals with Zero-Overlap Z-Index Stack",
     "Digital Forensics & Blue-Team Hardening Lab (Local File Magic-Byte & SHA-256/512 Integrity Verifier, Defensive YARA Rule Validator & Secret Leak Scanner, SOC Log Analyzer, 12-Point Lynis-Style Hardening Checklist + Export, Safe Sysadmin CLI Reference)",

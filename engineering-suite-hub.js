@@ -470,7 +470,7 @@
           <h3>🛡️ [ALG-4] অ্যান্টি-ফ্রড, লিকেজ স্ক্যানার ও AML রিস্ক ইঞ্জিন</h3>
           <p class="muted small">Leetspeak/স্পেস লুকানো ফোন নম্বর, WhatsApp/Telegram বা পার্সোনাল বিকাশ লিকেজ এবং AML ঝুঁকি (0-39 ALLOW • 40-69 2FA+14D HOLD • 70-100 FREEZE) লাইভ শনাক্ত করে।</p>
           <label class="field">টেস্ট মেসেজ / প্রপোজাল টেক্সট
-            <textarea id="engFraudText" rows="3" placeholder="যেমন: ভাই আমার w h a t s a p p এ নক দিন 01773860372 অথবা personal bkash এ পেমেন্ট করুন">ভাই আমাকে প্রজেক্টের ফাইল অমনিওয়ার্ক অর্ডার রুমেই পাঠিয়ে দিন।</textarea>
+            <textarea id="engFraudText" rows="3" placeholder="যেমন: ভাই আমার w h a t s a p p এ নক দিন  অথবা personal bkash এ পেমেন্ট করুন">ভাই আমাকে প্রজেক্টের ফাইল অমনিওয়ার্ক অর্ডার রুমেই পাঠিয়ে দিন।</textarea>
           </label>
           <div class="row-actions" style="margin:8px 0;">
             <label class="toggle-chip"><input id="engFraudVpn" type="checkbox" /> Device/VPN Mismatch (+35)</label>

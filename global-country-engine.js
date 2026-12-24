@@ -59,7 +59,7 @@
     if (!sel || !Array.isArray(gateways) || !gateways.length) return;
     const prev = sel.value;
     sel.innerHTML = gateways
-      .map((g) => `<option value="${esc(g)}">${g === "bKash" ? "💗 bKash (01773860372)" : esc(g)}</option>`)
+      .map((g) => `<option value="${esc(g)}">${g === "bKash" ? "💗 bKash ()" : esc(g)}</option>`)
       .join("");
     if (prev && gateways.includes(prev)) sel.value = prev;
   }

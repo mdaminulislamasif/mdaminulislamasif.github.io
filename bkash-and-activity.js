@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * OMNIWORK ARENA — BKASH PAYMENT ENGINE (01773860372), FULL ACTIVITY LOG,
+ * OMNIWORK ARENA — BKASH PAYMENT ENGINE (), FULL ACTIVITY LOG,
  *                  NORMAL USER HOSTING PANEL & OWNER SUPER HOSTING GATE (v5.4)
  * ============================================================================
  */
@@ -11,7 +11,7 @@
   const ACTIVITY_KEY = "omniwork_global_activity_v54";
   const USER_HOST_KEY = "omniwork_user_hosting_sites_v54";
   const OWNER_BKASH_KEY = "omniwork_owner_bkash_number_v54";
-  const DEFAULT_OWNER_BKASH = "01773860372";
+  const DEFAULT_OWNER_BKASH = "";
 
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -481,7 +481,7 @@
         toast(`💗 ওনার বিকাশ নম্বর (${getOwnerBkashNumber()}) সফলভাবে সেভ হয়েছে!`);
       } else {
         if (root.OmniSoundFX) root.OmniSoundFX.error();
-        toast("⚠️ সঠিক ১১ ডিজিটের বিকাশ নম্বর দিন (যেমন 01773860372)।");
+        toast("⚠️ সঠিক ১১ ডিজিটের বিকাশ নম্বর দিন (যেমন )।");
       }
     });
 

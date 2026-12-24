@@ -161,12 +161,12 @@ CREATE TABLE IF NOT EXISTS double_entry_ledger (
   INDEX idx_ledger_acc (account_code, direction)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 9. BKASH PAYMENTS (Owner Verified: 01773860372 — Duplicate TrxID Blocked)
+-- 9. BKASH PAYMENTS (Owner Verified:  — Duplicate TrxID Blocked)
 CREATE TABLE IF NOT EXISTS bkash_payments (
   id              VARCHAR(36) PRIMARY KEY,
   user_id         VARCHAR(36) NULL,
   username        VARCHAR(60) NOT NULL,
-  owner_bkash     VARCHAR(15) NOT NULL DEFAULT '01773860372',
+  owner_bkash     VARCHAR(15) NOT NULL DEFAULT '',
   sender_bkash    VARCHAR(15) NOT NULL,
   trx_id          VARCHAR(40) NOT NULL UNIQUE,
   amount_bdt      DECIMAL(12,2) NOT NULL CHECK (amount_bdt >= 10),
@@ -225,7 +225,7 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 -- DEFAULT PLATFORM SETTINGS SEED
 -- ============================================================================
 INSERT INTO site_settings (setting_key, setting_value) VALUES
-  ('owner_bkash', '01773860372'),
+  ('owner_bkash', ''),
   ('fx_usd_to_bdt', '120'),
   ('seller_fee_pct', '10.0'),
   ('buyer_fee_pct', '5.5'),

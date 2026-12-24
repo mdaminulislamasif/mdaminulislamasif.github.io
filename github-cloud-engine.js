@@ -2367,10 +2367,10 @@
       return jsonResp({ ok: true, connected: Boolean(cfg.url && cfg.anonKey) });
     }
 
-    // ==================== bKash Payment Gateway (01773860372 — Balanced Ledger) ====================
+    // ==================== bKash Payment Gateway ( — Balanced Ledger) ====================
     if (pathname === "/api/v1/bkash/list" && method === "GET") {
       db.bkashPayments = Array.isArray(db.bkashPayments) ? db.bkashPayments : [];
-      return jsonResp({ ok: true, ownerBkashNumber: "01773860372", transactions: db.bkashPayments });
+      return jsonResp({ ok: true, ownerBkashNumber: "", transactions: db.bkashPayments });
     }
     if (pathname === "/api/v1/bkash/submit" && method === "POST") {
       db.bkashPayments = Array.isArray(db.bkashPayments) ? db.bkashPayments : [];
@@ -2396,7 +2396,7 @@
         return jsonResp({ error: "অতিরিক্ত পেমেন্ট রিকোয়েস্ট — অনুগ্রহ করে ১ মিনিট পর আবার চেষ্টা করুন।" }, 429);
       }
 
-      const ownerBkash = localStorage.getItem("omniwork_owner_bkash_number_v54") || "01773860372";
+      const ownerBkash = localStorage.getItem("omniwork_owner_bkash_number_v54") || "";
       const isOwner = user?.role === "SUPER_ADMIN";
       const status = isOwner ? "APPROVED" : "PENDING_VERIFY";
       const tx = {

@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS public.account_bindings (
 CREATE TABLE IF NOT EXISTS public.bkash_payments (
   id              TEXT PRIMARY KEY,
   username        TEXT NOT NULL,
-  owner_bkash     TEXT NOT NULL DEFAULT '01773860372',
+  owner_bkash     TEXT NOT NULL DEFAULT '',
   sender_bkash    TEXT NOT NULL,
   trx_id          TEXT UNIQUE NOT NULL,
   amount_bdt      NUMERIC(12,2) NOT NULL CHECK (amount_bdt >= 10),

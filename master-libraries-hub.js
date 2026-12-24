@@ -741,7 +741,7 @@ export class WorkflowRunner {
           {
             brand: "VISA",
             luhnValid_4242: true,
-            bdMobile_01773860372: true,
+            bdMobile_: true,
             escrowBreakdown_100USD: { subtotalUsd: 100, buyerTotalUsd: 105.5, buyerTotalBdt: 12660, sellerNetUsd: 90, platformRevenueUsd: 15.5 }
           },
           null,

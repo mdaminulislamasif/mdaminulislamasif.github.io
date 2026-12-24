@@ -26,29 +26,29 @@ const state = window.state = {
   proposals: [],
   contestEntries: [],
   gigs: [
-    { id: "gig_001", sellerUsername: "asif_dev", title: "Build Full-Stack Freelance Marketplace & SaaS App (Next.js + Escrow)", description: "Complete SaaS & Marketplace web platform with responsive 2026 UI, Double-Entry Escrow ledger, Admin Command Center, and Global + Bangladesh payment rails.", category: "Web Development", deliveryDays: 7, rating: 5.0, reviews: 28, status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" }, packages: { basicUsd: 150, standardUsd: 450, premiumUsd: 1200 } },
-    { id: "gig_002", sellerUsername: "asif_dev", title: "Create GitHub.io Developer Portfolio + Custom Domain Setup", description: "High-converting developer portfolio deployed to GitHub Pages with auto-synced repositories, custom CNAME HTTPS, SEO metadata, and instant mobile responsiveness.", category: "Portfolio & UI/UX", deliveryDays: 3, rating: 4.9, reviews: 41, status: "ACTIVE", revisions: { basic: 2, standard: 4, premium: "Unlimited" }, packages: { basicUsd: 60, standardUsd: 140, premiumUsd: 300 } },
-    { id: "gig_003", sellerUsername: "asif_dev", title: "Integrate Stripe, PayPal, Payoneer, SSLCommerz & bKash Gateways", description: "Bank-grade multi-currency checkout & payout webhooks covering Stripe, PayPal, Payoneer, Wise, SSLCommerz, bKash, and Nagad with idempotent ledger safety.", category: "Payments & FinTech", deliveryDays: 4, rating: 5.0, reviews: 19, status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" }, packages: { basicUsd: 120, standardUsd: 280, premiumUsd: 600 } },
-    { id: "gig_004", sellerUsername: "asif_dev", title: "Design Pro Gaming Stream Overlay, Alerts & Custom Discord Clan Server", description: "Complete Esports & Streamer setup: animated Twitch/YouTube overlays, custom Discord roles/bots/Anti-Spam, tournament brackets, and bKash/Stripe tip integration.", category: "Gaming & Esports", deliveryDays: 3, rating: 5.0, reviews: 34, status: "ACTIVE", revisions: { basic: 3, standard: 6, premium: "Unlimited" }, packages: { basicUsd: 45, standardUsd: 110, premiumUsd: 240 } }
+    { id: "gig_001", sellerUsername: "asif_dev", title: "Build Full-Stack Freelance Marketplace & SaaS App (Next.js + Escrow)", description: "Complete SaaS & Marketplace web platform with responsive 2026 UI, Double-Entry Escrow ledger, Admin Command Center, and Global + Bangladesh payment rails.", category: "Web Development", deliveryDays: 7, rating: 0, reviews: 0, status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" }, packages: { basicUsd: 150, standardUsd: 450, premiumUsd: 1200 } },
+    { id: "gig_002", sellerUsername: "asif_dev", title: "Create GitHub.io Developer Portfolio + Custom Domain Setup", description: "High-converting developer portfolio deployed to GitHub Pages with auto-synced repositories, custom CNAME HTTPS, SEO metadata, and instant mobile responsiveness.", category: "Portfolio & UI/UX", deliveryDays: 3, rating: 0, reviews: 0, status: "ACTIVE", revisions: { basic: 2, standard: 4, premium: "Unlimited" }, packages: { basicUsd: 60, standardUsd: 140, premiumUsd: 300 } },
+    { id: "gig_003", sellerUsername: "asif_dev", title: "Integrate Stripe, PayPal, Payoneer, SSLCommerz & bKash Gateways", description: "Bank-grade multi-currency checkout & payout webhooks covering Stripe, PayPal, Payoneer, Wise, SSLCommerz, bKash, and Nagad with idempotent ledger safety.", category: "Payments & FinTech", deliveryDays: 4, rating: 0, reviews: 0, status: "ACTIVE", revisions: { basic: 2, standard: 5, premium: "Unlimited" }, packages: { basicUsd: 120, standardUsd: 280, premiumUsd: 600 } },
+    { id: "gig_004", sellerUsername: "asif_dev", title: "Design Pro Gaming Stream Overlay, Alerts & Custom Discord Clan Server", description: "Complete Esports & Streamer setup: animated Twitch/YouTube overlays, custom Discord roles/bots/Anti-Spam, tournament brackets, and bKash/Stripe tip integration.", category: "Gaming & Esports", deliveryDays: 3, rating: 0, reviews: 0, status: "ACTIVE", revisions: { basic: 3, standard: 6, premium: "Unlimited" }, packages: { basicUsd: 45, standardUsd: 110, premiumUsd: 240 } }
   ],
   jobs: [
     { id: "job_001", buyerName: "Alex Carter", title: "Senior Full-Stack Engineer for SaaS Web & Mobile API", budgetType: "FIXED", budgetUsd: 1800, connectsRequired: 4, proposalsCount: 5, status: "OPEN", skills: ["Next.js", "PostgreSQL", "Stripe", "Docker"] },
     { id: "job_002", buyerName: "Alex Carter", title: "Bangladesh bKash + SSLCommerz Checkout & Admin Dashboard", budgetType: "HOURLY", budgetUsd: 35, connectsRequired: 2, proposalsCount: 3, status: "OPEN", skills: ["Node.js", "bKash API", "SSLCommerz", "Security"] }
   ],
   contests: [
-    { id: "cnt_001", title: "Modern Fintech Logo & Brand System Contest", prizeUsd: 350, isGuaranteed: true, entriesCount: 14, status: "OPEN" }
+    { id: "cnt_001", title: "Modern Fintech Logo & Brand System Contest", prizeUsd: 350, isGuaranteed: false, entriesCount: 0, status: "OPEN" }
   ],
   products: [
-    { id: "prd_001", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "OmniWork SaaS & Marketplace Next.js + Escrow Starter Kit", category: "Code & Templates", priceUsd: 49, sales: 37, rating: 5.0, deliverable: "Instant ZIP + GitHub Repo Access" },
-    { id: "prd_002", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Bangladesh FinTech SDK (bKash + Nagad + SSLCommerz Webhooks)", category: "Payments & APIs", priceUsd: 39, sales: 52, rating: 4.9, deliverable: "TypeScript SDK + Postman Collection" },
-    { id: "prd_003", sellerUsername: "asif_dev", type: "CONSULTATION", title: "1:1 Architecture, GitHub Portfolio & Freelance Growth Session (45 min)", category: "1:1 Consultation", priceUsd: 35, sales: 24, rating: 5.0, deliverable: "Live Video Call + Action Roadmap" },
-    { id: "prd_004", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Pro Esports Stream Overlay + Gaming HUD + Discord Template Pack", category: "Gaming & Esports", priceUsd: 25, sales: 68, rating: 5.0, deliverable: "Instant OBS Scene ZIP + Animated Alerts + Discord Template" }
+    { id: "prd_001", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "OmniWork SaaS & Marketplace Next.js + Escrow Starter Kit", category: "Code & Templates", priceUsd: 49, sales: 0, rating: 0, deliverable: "Instant ZIP + GitHub Repo Access" },
+    { id: "prd_002", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Bangladesh FinTech SDK (bKash + Nagad + SSLCommerz Webhooks)", category: "Payments & APIs", priceUsd: 39, sales: 0, rating: 0, deliverable: "TypeScript SDK + Postman Collection" },
+    { id: "prd_003", sellerUsername: "asif_dev", type: "CONSULTATION", title: "1:1 Architecture, GitHub Portfolio & Freelance Growth Session (45 min)", category: "1:1 Consultation", priceUsd: 35, sales: 0, rating: 0, deliverable: "Live Video Call + Action Roadmap" },
+    { id: "prd_004", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Pro Esports Stream Overlay + Gaming HUD + Discord Template Pack", category: "Gaming & Esports", priceUsd: 25, sales: 0, rating: 0, deliverable: "Instant OBS Scene ZIP + Animated Alerts + Discord Template" }
   ],
   agencies: [
     {
       id: "agn_001", name: "Asif Full-Stack & FinTech Studio", ownerUsername: "asif_dev",
       tagline: "Specialized SaaS, AI, GitHub.io & Bangladesh + Global Payment Engineering",
-      verified: true, activeProjects: 4,
+      verified: false, activeProjects: 0,
       members: [
         { name: "Asif (Lead Architect)", role: "Lead Engineer", splitPct: 65 },
         { name: "Agency Treasury", role: "Ops & Reserve", splitPct: 20 },

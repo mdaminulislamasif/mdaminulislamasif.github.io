@@ -1109,7 +1109,7 @@
       `🔥 ${t.title}\n` +
       `🎮 গেম: ${t.game_name} (${t.format}) | এন্ট্রি: ${feeTxt}${killTxt}${booyahTxt}\n` +
       `💰 মোট প্রাইজ পুল: ৳${Number(t.prize_pool_bdt || 0).toLocaleString()} | সময়: ${t.start_time}\n` +
-      `📲 বিকাশ: 01773860372\n` +
+      `📲 বিকাশ: \n` +
       `👉 সরাসরি স্লট বুক করুন: ${link}`;
 
     copyVal(promoText, "প্রোমো পোস্ট ও লিংক কপি হয়েছে!");

@@ -367,7 +367,7 @@
           <h3>💸 তাৎক্ষণিক সেন্ড মানি (P2P Instant Transfer)</h3>
           <p class="muted small">যেকোনো @ইউজারনেম, ইমেইল বা মোবাইল নম্বরে ১ সেকেন্ডে টাকা পাঠান (OmniWork Wallet-এ ০% ফি, এক্সটার্নাল রেলে ১% ফি • ডাবল-এন্ট্রি লেজার প্রুফ)।</p>
           <div class="field-grid-2" style="margin-top:8px;">
-            <label class="field">প্রাপক (@ইউজারনেম / ইমেইল / মোবাইল)<input id="paSendRecipient" type="text" placeholder="যেমন: @nadia_ui বা 01773860372" /></label>
+            <label class="field">প্রাপক (@ইউজারনেম / ইমেইল / মোবাইল)<input id="paSendRecipient" type="text" placeholder="যেমন: @nadia_ui বা " /></label>
             <label class="field">পেমেন্ট মাধ্যম (Rail)
               <select id="paSendRail">
                 <option value="OmniWork Wallet">⚡ OmniWork Wallet (0% ফি — Instant)</option>
@@ -425,7 +425,7 @@
           <div class="field-grid-2">
             <label class="field">মোবাইল ব্যাংকিং প্রোভাইডার
               <select id="paMobProvider">
-                <option value="bKash">💗 বিকাশ (bKash — Verified 01773860372)</option>
+                <option value="bKash">💗 বিকাশ (bKash — Verified )</option>
                 <option value="Nagad">🟠 নগদ (Nagad)</option>
                 <option value="Rocket">🟣 রকেট (Rocket DBBL)</option>
                 <option value="Upay">🔵 উপায় (Upay UCB)</option>
@@ -444,7 +444,7 @@
                 <option value="CASHOUT">💵 এজেন্ট ক্যাশআউট</option>
               </select>
             </label>
-            <label class="field">মোবাইল / বিল অ্যাকাউন্ট নম্বর<input id="paMobNumber" type="text" value="01773860372" placeholder="017XXXXXXXX" /></label>
+            <label class="field">মোবাইল / বিল অ্যাকাউন্ট নম্বর<input id="paMobNumber" type="text" value="" placeholder="017XXXXXXXX" /></label>
             <label class="field">পরিমাণ (৳ BDT)<input id="paMobAmountBdt" type="number" value="500" min="10" max="500000" /></label>
           </div>
           <div class="field-grid-2" style="margin-top:8px;">
@@ -454,7 +454,7 @@
           <div id="paMobMsg" class="small" style="color:var(--brand);font-weight:700;margin:8px 0;"></div>
           <div class="row-actions">
             <button class="btn btn-brand btn-sm" type="button" onclick="OmniPayAccount.submitMobilePay()">📱 মোবাইল পেমেন্ট সম্পন্ন করুন</button>
-            <button class="btn btn-bkash btn-sm" type="button" onclick="openBkashModal('ভেরিফায়েড বিকাশ পেমেন্ট (01773860372)', 500)">💗 বিকাশ TrxID চেকআউট</button>
+            <button class="btn btn-bkash btn-sm" type="button" onclick="openBkashModal('ভেরিফায়েড বিকাশ পেমেন্ট ()', 500)">💗 বিকাশ TrxID চেকআউট</button>
           </div>
         </div>
 
@@ -632,7 +632,7 @@
           <div class="field-grid-2" style="margin-top:8px;">
             <label class="field">পেমেন্ট মাধ্যম
               <select id="paDepMethod">
-                <option value="bKash">💗 বিকাশ (01773860372)</option>
+                <option value="bKash">💗 বিকাশ ()</option>
                 <option value="Nagad">🟠 নগদ (Nagad)</option>
                 <option value="VisaCard">💳 Visa Card (Debit/Credit)</option>
                 <option value="MasterCard">💳 MasterCard (Debit/Credit)</option>
@@ -647,7 +647,7 @@
             <label class="field">পরিমাণ ($ USD)<input id="paDepAmount" type="number" value="25" min="1" /></label>
           </div>
           <div class="item-row" style="margin-top:8px;justify-content:space-between;flex-wrap:wrap;gap:6px;background:rgba(226,19,110,0.08);border-color:rgba(226,19,110,0.35);">
-            <span class="small">💗 অফিসিয়াল ভেরিফায়েড বিকাশ/নগদ নম্বর: <strong>01773860372</strong></span>
+            <span class="small">💗 অফিসিয়াল ভেরিফায়েড বিকাশ/নগদ নম্বর: <strong></strong></span>
             <button class="btn btn-bkash btn-sm" type="button" onclick="copyOwnerBkash()">📋 কপি করুন</button>
           </div>
           <label class="field" style="margin-top:8px;">আসল TrxID / ব্যাংক ডিপোজিট স্লিপ নম্বর (বাধ্যতামূলক • কমপক্ষে ৬ অক্ষর)<input id="paDepRef" type="text" placeholder="বিকাশ/নগদ SMS বা ব্যাংক রেফারেন্স লিখুন" /></label>

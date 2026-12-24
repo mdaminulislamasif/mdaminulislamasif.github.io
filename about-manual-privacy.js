@@ -55,7 +55,7 @@
       steps: [
         "উপরের '📦 মেনু বক্স ▾' থেকে '🛒 স্টোর' ওপেন করে মাল্টি-ভ্যারিয়েন্ট প্রোডাক্ট দেখে 'কার্টে যোগ' করুন।",
         "স্লাইড-ওভার কার্টে WELCOME10 (১০% ছাড়) বা PRO20 (২০% ছাড়) কুপন অ্যাপ্লাই করুন; $50+ অর্ডারে ফ্রি শিপিং।",
-        "Visa/MasterCard, bKash (01773860372), Escrow বা COD দিয়ে চেকআউট করলেই লাইভ ট্র্যাকিং কোড ও ডাউনলোডযোগ্য Tax Invoice পাবেন।"
+        "Visa/MasterCard, bKash (), Escrow বা COD দিয়ে চেকআউট করলেই লাইভ ট্র্যাকিং কোড ও ডাউনলোডযোগ্য Tax Invoice পাবেন।"
       ]
     },
     {
@@ -93,11 +93,11 @@
     {
       num: "07",
       icon: "💳",
-      title: "বিকাশ (01773860372), Visa/MasterCard ও ডকুমেন্ট ভল্ট",
+      title: "বিকাশ (), Visa/MasterCard ও ডকুমেন্ট ভল্ট",
       tab: "documents",
       steps: [
         "কার্ড পেমেন্ট সম্পূর্ণ PCI-DSS টোকেনাইজড—আসল ১৬-ডিজিট কার্ড নম্বর বা CVV কখনো সার্ভারে পাঠানো বা সেভ করা হয় না।",
-        "বিকাশ পেমেন্টে অফিশিয়াল নম্বর 01773860372-এ টাকা পাঠিয়ে TrxID সাবমিট করলে অ্যাডমিন ভেরিফিকেশন ও লেজার আপডেট হয়।",
+        "বিকাশ পেমেন্টে অফিশিয়াল নম্বর -এ টাকা পাঠিয়ে TrxID সাবমিট করলে অ্যাডমিন ভেরিফিকেশন ও লেজার আপডেট হয়।",
         "'📄 ডকুমেন্ট' ট্যাবে যেকোনো প্রজেক্ট ফাইল বা নীতিমালা আপলোড, লাইভ প্রিভিউ ও ডাউনলোড করতে পারবেন।"
       ]
     },
@@ -175,7 +175,7 @@
               <li><strong>প্রাইমারি লাইভ ওয়েবসাইট:</strong> <a href="https://asifgk.pages.dev" target="_blank" rel="noopener">https://asifgk.pages.dev</a></li>
               <li><strong>মিরর লাইভ ওয়েবসাইট:</strong> <a href="https://mdaminulislamasif.github.io" target="_blank" rel="noopener">https://mdaminulislamasif.github.io</a></li>
               <li><strong>অফিশিয়াল ইমেইল সাপোর্ট:</strong> <code>asifgk.hacker@gmail.com</code></li>
-              <li><strong>ভেরিফায়েড বিকাশ নম্বর:</strong> <code>01773860372</code></li>
+              <li><strong>ভেরিফায়েড বিকাশ নম্বর:</strong> <code></code></li>
             </ul>
           </div>
           <div class="panel">

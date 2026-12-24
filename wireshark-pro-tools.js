@@ -308,7 +308,7 @@ Header always set Content-Security-Policy "default-src 'self'; img-src 'self' da
       ["jobs (PK: id)", "1 ──► N", "proposals (FK: job_id)", "ফ্রিল্যান্সার বিড ও প্রপোজাল"],
       ["accounts + gigs", "1 ──► N", "orders_escrow (FK: buyer/seller)", "এসক্রো ফান্ড লক ও ডেলিভারি"],
       ["orders_escrow (PK: id)", "1 ──► N", "double_entry_ledger (TX)", "অপরিবর্তনীয় DEBIT == CREDIT লেজার"],
-      ["accounts", "1 ──► N", "bkash_payments (UNI: trx_id)", "বিকাশ (01773860372) ভেরিফিকেশন ও অ্যান্টি-ডুপ্লিকেট"],
+      ["accounts", "1 ──► N", "bkash_payments (UNI: trx_id)", "বিকাশ () ভেরিফিকেশন ও অ্যান্টি-ডুপ্লিকেট"],
       ["accounts", "1 ──► N", "payouts + reviews + activity_logs", "উত্তোলন, রিভিউ ও অডিট ট্রেইল"]
     ];
     out.innerHTML = relations

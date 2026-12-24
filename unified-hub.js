@@ -4,7 +4,7 @@
  * Unifies the 3 previously separate systems into ONE Single Source of Truth:
  *   1) Account Binding (Active User + Email + Bound bKash + OAuth Providers)
  *   2) Website Settings (FX Rate, Seller Fee %, Buyer Fee %, VAT %, Withdraw %,
- *      Owner bKash 01773860372, Theme, Taskbar, Popup Bar, Cursor, Sound)
+ *      Owner bKash , Theme, Taskbar, Popup Bar, Cursor, Sound)
  *   3) bKash Payment & Unified Live Calculator (Exact BDT/USD Breakdown +
  *      Double-Entry Ledger Sync + Zero Duplicate History + Activity Feed)
  * ============================================================================
@@ -19,7 +19,7 @@
   const FX_KEY = "omniwork_fx_audio_cursor_v54";
   const BKASH_DB_KEY = "omniwork_bkash_transactions_v54";
   const OWNER_BKASH_KEY = "omniwork_owner_bkash_number_v54";
-  const DEFAULT_OWNER_BKASH = "01773860372";
+  const DEFAULT_OWNER_BKASH = "";
 
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -428,7 +428,7 @@
   function saveUnifiedSettings() {
     const ownerBk = ($("uhSetOwnerBkash")?.value || "").replace(/\D/g, "");
     if (!/^01[3-9]\d{8}$/.test(ownerBk)) {
-      return toast("⚠️ সঠিক ১১ ডিজিটের ওনার বিকাশ নম্বর দিন (যেমন 01773860372)।");
+      return toast("⚠️ সঠিক ১১ ডিজিটের ওনার বিকাশ নম্বর দিন (যেমন )।");
     }
     const fx = Math.max(50, Number($("uhSetFx")?.value || 120));
     const sellerFee = Math.max(0, Math.min(40, Number($("uhSetSellerFee")?.value || 10)));
@@ -610,7 +610,7 @@
           "<p><strong>১. তথ্য সংগ্রহ ও ব্যবহার:</strong> অমনিওয়ার্ক এরিনা শুধুমাত্র ইউজার অ্যাকাউন্ট বাইন্ডিং (নাম, ইমেইল, বিকাশ নম্বর, গিটহাব ইউজারনেম) ও অর্ডার পরিচালনার জন্য প্রয়োজনীয় ন্যূনতম তথ্য সংরক্ষণ করে।</p>" +
           "<p><strong>২. API Key ও প্রাইভেসি:</strong> হারমাস AI-এ দেওয়া যেকোনো ক্লাউড API Key শুধুমাত্র ব্যবহারকারীর নিজের ব্রাউজারে (localStorage) থাকে — কখনোই কোনো তৃতীয় পক্ষ বা পাবলিক গিটহাবে পাঠানো হয় না।</p>" +
           "<p><strong>৩. ডাটা ডিলিট ও নিয়ন্ত্রণ:</strong> যেকোনো ইউজার যেকোনো সময় অ্যাকাউন্ট আনবাইন্ড, হোল্ড অথবা ডেটা মুছে ফেলার অধিকার সংরক্ষণ করে।</p>" +
-          "<p><strong>৪. যোগাযোগ:</strong> ওনার সাপোর্ট — <code>mdaminulislamasif</code> (GitHub) • অফিসিয়াল বিকাশ: <code>01773860372</code>।</p>"
+          "<p><strong>৪. যোগাযোগ:</strong> ওনার সাপোর্ট — <code>mdaminulislamasif</code> (GitHub) • অফিসিয়াল বিকাশ: <code></code>।</p>"
       },
       terms: {
         title: "📜 Terms of Service (ব্যবহারের শর্তাবলি)",
@@ -623,7 +623,7 @@
         title: "💸 Refund & Escrow Policy (রিফান্ড ও এসক্রো নীতিমালা)",
         html:
           "<p><strong>১. নিরাপদ এসক্রো:</strong> প্রতিটি অর্ডারের টাকা কাজ বুঝে পাওয়ার আগে ডাবল-এন্ট্রি লেজারে সুরক্ষিত থাকে।</p>" +
-          "<p><strong>২. বিকাশ ভেরিফিকেশন:</strong> অফিসিয়াল বিকাশ নম্বর (<code>01773860372</code>)-এ পাঠানো পেমেন্টের TrxID ওনার কর্তৃক আসল SMS/অ্যাপে যাচাই সাপেক্ষে চূড়ান্ত অনুমোদিত হয়। ডুপ্লিকেট বা ভুয়া TrxID স্বয়ংক্রিয়ভাবে বাতিল হয়।</p>" +
+          "<p><strong>২. বিকাশ ভেরিফিকেশন:</strong> অফিসিয়াল বিকাশ নম্বর (<code></code>)-এ পাঠানো পেমেন্টের TrxID ওনার কর্তৃক আসল SMS/অ্যাপে যাচাই সাপেক্ষে চূড়ান্ত অনুমোদিত হয়। ডুপ্লিকেট বা ভুয়া TrxID স্বয়ংক্রিয়ভাবে বাতিল হয়।</p>" +
           "<p><strong>৩. রিফান্ড প্রক্রিয়া:</strong> নির্ধারিত সময়ে কাজ ডেলিভারি না হলে বা অর্ডার শর্ত পূরণ না হলে ৭ কর্মদিবসের মধ্যে ডিসপিউট যাচাই করে বায়ারকে পূর্ণ বা আংশিক রিফান্ড প্রদান করা হবে।</p>"
       }
     };

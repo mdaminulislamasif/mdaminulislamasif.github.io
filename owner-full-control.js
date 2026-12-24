@@ -64,7 +64,7 @@
       if ($("ofcBuyerFee")) $("ofcBuyerFee").value = s.buyerFeePct ?? 5.5;
       if ($("ofcWdFee")) $("ofcWdFee").value = s.withdrawalFeePct ?? 2;
       if ($("ofcFxBdt")) $("ofcFxBdt").value = s.fxBdt ?? 120;
-      if ($("ofcOwnerBkash")) $("ofcOwnerBkash").value = s.ownerBkash || "01773860372";
+      if ($("ofcOwnerBkash")) $("ofcOwnerBkash").value = s.ownerBkash || "";
       if ($("ofcAnnouncement")) $("ofcAnnouncement").value = s.announcement || "";
 
       renderUsersTable();
@@ -171,7 +171,7 @@
           buyerFeePct: Number($("ofcBuyerFee")?.value || 5.5),
           withdrawalFeePct: Number($("ofcWdFee")?.value || 2),
           fxBdt: Number($("ofcFxBdt")?.value || 120),
-          ownerBkash: ($("ofcOwnerBkash")?.value || "01773860372").trim(),
+          ownerBkash: ($("ofcOwnerBkash")?.value || "").trim(),
           announcement: ($("ofcAnnouncement")?.value || "").trim()
         })
       });

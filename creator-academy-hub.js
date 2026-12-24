@@ -303,7 +303,7 @@
       subtitle: "স্কেলেবল মাল্টি-ভেন্ডর মার্কেটপ্লেস গড়ার ৮টি ধাপ ও ৪টি মূল সুবিধা — OmniWork-এ লাইভ বাস্তবায়িত",
       groups: [
         { name: "Steps 1–4: Strategy, Features, Tech & UX", items: ["Step 1: Define Niche, Target Audience & Revenue Model (Commission + VIP + Promoted Ads)", "Step 2: Multi-Vendor Registration, Gig/Product Listings, Order Room & Seller Dashboard", "Step 3: Scalable Serverless Tech (GitHub Pages CDN + Cloudflare Workers Edge + APAC D1 SQL)", "Step 4: Seamless Buyer/Seller UX — Multi-Vendor Cart, Search Filters & Instant Checkout"] },
-        { name: "Steps 5–8: Secure Payments, Vendor Onboarding, Marketing & Growth", items: ["Step 5: Secure Double-Entry Escrow Ledger (DEBIT==CREDIT) + bKash (01773860372) & Automated Payouts", "Step 6: Clear Seller Guidelines, Skill Tree Academy & Real-Time Direct Messaging Support", "Step 7: SEO, Viral Content Hooks (25 Templates), Social Campaigns & Faceless Video Marketing", "Step 8: Real-Time Analytics, Ratings/Reviews, Disputes Arbitration & Continuous Optimization"] }
+        { name: "Steps 5–8: Secure Payments, Vendor Onboarding, Marketing & Growth", items: ["Step 5: Secure Double-Entry Escrow Ledger (DEBIT==CREDIT) + bKash () & Automated Payouts", "Step 6: Clear Seller Guidelines, Skill Tree Academy & Real-Time Direct Messaging Support", "Step 7: SEO, Viral Content Hooks (25 Templates), Social Campaigns & Faceless Video Marketing", "Step 8: Real-Time Analytics, Ratings/Reviews, Disputes Arbitration & Continuous Optimization"] }
       ]
     }
   };

@@ -31,7 +31,7 @@
       hasPages: true,
       url: "https://github.com/mdaminulislamasif/mdaminulislamasif.github.io",
       liveUrl: "https://mdaminulislamasif.github.io",
-      boostRole: "👑 ফ্ল্যাগশিপ মার্কেটপ্লেস, পোর্টফোলিও, বিকাশ (01773860372) ও হারমাস AI হাব",
+      boostRole: "👑 ফ্ল্যাগশিপ মার্কেটপ্লেস, পোর্টফোলিও, বিকাশ () ও হারমাস AI হাব",
       gigTitle: "ফাইভার-আপওয়ার্ক স্টাইল ফুল-স্ট্যাক মার্কেটপ্লেস ও পোর্টফোলিও ওয়েবসাইট",
       gigPriceUsd: 120,
       gigCat: "Web Development"
@@ -225,7 +225,7 @@
   const CROSS_REPO_BANNER_MD =
 `---
 ### 🚀 Powered by [OmniWork Arena — Live Portfolio & Freelance Marketplace](https://mdaminulislamasif.github.io)
-> 🪽 **Hermes Multi-AI Studio** • 💗 **bKash Payments (01773860372)** • 🛡️ **Double-Entry Escrow** • 💻 **Python, Kotlin, TypeScript & Web Audio**
+> 🪽 **Hermes Multi-AI Studio** • 💗 **bKash Payments ()** • 🛡️ **Double-Entry Escrow** • 💻 **Python, Kotlin, TypeScript & Web Audio**
 > 👉 **Hire me or try live demos:** [https://mdaminulislamasif.github.io](https://mdaminulislamasif.github.io)
 ---`;
 

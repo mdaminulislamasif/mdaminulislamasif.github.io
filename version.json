@@ -1,19 +1,17 @@
 {
   "name": "OmniWork Arena",
-  "version": "66.3.0",
-  "releaseTag": "v66.3-jarvis-download-hub-live",
+  "version": "66.4.0",
+  "releaseTag": "v66.4-jarvis-free-cloudflare-ai",
   "releaseDate": "2026-12-23",
   "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
   "owner": "mdaminulislamasif",
   "verifiedBkash": "",
   "highlights": [
+    "JARVIS Free AI — Cloudflare Workers AI (no API key, lifetime free)",
+    "free_ai.py + hermes_router v2.0 in JARVIS-AI repo",
+    "POST /api/v1/ai/free-chat — free Llama/Gemma/Mistral via CF Workers AI",
     "JARVIS AI EXE Download Hub (১০০ টাকা bKash — lifetime free)",
     "Hermes Smart AI Router (core/hermes_router.py) in JARVIS-AI repo",
-    "POST /api/v1/payments/verify-trx — bKash TrxID verify endpoint",
-    "GET /api/v1/config/owner-bkash — Admin-configurable payout number",
-    "JARVIS AI EXE Download Hub (১০০ টাকা bKash — lifetime free)",
-    "Hermes Smart AI Router (core/hermes_router.py) in JARVIS-AI repo",
-    "POST /api/v1/payments/verify-trx — bKash TrxID verify endpoint",
-    "GET /api/v1/config/owner-bkash — Admin-configurable payout number"
+    "POST /api/v1/payments/verify-trx — bKash TrxID verify endpoint"
   ]
 }

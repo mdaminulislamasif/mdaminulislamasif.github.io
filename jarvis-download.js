@@ -45,12 +45,13 @@
     <li>✅ Self-Learning Brain</li>
     <li>✅ বাংলা / Banglish সাপোর্ট</li>
     <li>✅ Offline fallback brain</li>
+    <li>🆓 Cloudflare Free AI — API key ছাড়াই চলে (lifetime free)</li>
   </ul>
 
   <!-- Price badge -->
   <div style="text-align:center;margin:8px 0 20px;">
     <span class="pill" style="font-size:1.3rem;padding:8px 24px;background:var(--brand-soft);color:var(--brand-soft-text);border:1px solid var(--brand);">
-      💰 মাত্র ৳${PRICE_BDT} — Lifetime Free
+      💰 মাত্র ৳${PRICE_BDT} — Lifetime (Free Cloudflare AI Built-in!)
     </span>
   </div>
 

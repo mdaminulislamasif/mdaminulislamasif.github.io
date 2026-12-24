@@ -42,7 +42,8 @@ const state = window.state = {
     { id: "prd_001", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "OmniWork SaaS & Marketplace Next.js + Escrow Starter Kit", category: "Code & Templates", priceUsd: 49, sales: 0, rating: 0, deliverable: "Instant ZIP + GitHub Repo Access" },
     { id: "prd_002", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Bangladesh FinTech SDK (bKash + Nagad + SSLCommerz Webhooks)", category: "Payments & APIs", priceUsd: 39, sales: 0, rating: 0, deliverable: "TypeScript SDK + Postman Collection" },
     { id: "prd_003", sellerUsername: "asif_dev", type: "CONSULTATION", title: "1:1 Architecture, GitHub Portfolio & Freelance Growth Session (45 min)", category: "1:1 Consultation", priceUsd: 35, sales: 0, rating: 0, deliverable: "Live Video Call + Action Roadmap" },
-    { id: "prd_004", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Pro Esports Stream Overlay + Gaming HUD + Discord Template Pack", category: "Gaming & Esports", priceUsd: 25, sales: 0, rating: 0, deliverable: "Instant OBS Scene ZIP + Animated Alerts + Discord Template" }
+    { id: "prd_004", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "Pro Esports Stream Overlay + Gaming HUD + Discord Template Pack", category: "Gaming & Esports", priceUsd: 25, sales: 0, rating: 0, deliverable: "Instant OBS Scene ZIP + Animated Alerts + Discord Template" },
+    { id: "prd_005", sellerUsername: "asif_dev", type: "DIGITAL_PRODUCT", title: "⚡ JARVIS AI — Iron Man Style PC Assistant (Windows EXE)", category: "AI Tools", priceUsd: 1, priceBdt: 100, sales: 0, rating: 0, deliverable: "JARVIS.exe — সরাসরি চালান, Python লাগবে না। bKash ১০০ টাকা।", downloadPage: "jarvis", badge: "🔥 নতুন", featured: true }
   ],
   agencies: [
     {

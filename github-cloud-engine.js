@@ -285,7 +285,17 @@
     "POST:/api/v1/fun/score",
     "GET:/api/v1/social-power/overview",
     "POST:/api/v1/social-power/follow",
-    "POST:/api/v1/social-power/share-to-club"
+    "POST:/api/v1/social-power/share-to-club",
+    "GET:/api/v1/bots/list",
+    "POST:/api/v1/bots/create",
+    "POST:/api/v1/bots/toggle",
+    "POST:/api/v1/bots/run",
+    "GET:/api/v1/automation-server/workflows",
+    "POST:/api/v1/automation-server/workflows",
+    "POST:/api/v1/automation-server/trigger",
+    "GET:/api/v1/servers/mesh",
+    "GET:/api/v1/emulator/leaderboard",
+    "POST:/api/v1/emulator/score"
   ]);
   const STRICT_NO_LOCAL_FALLBACK_PREFIXES = [
     "/api/v1/auth/",

@@ -308,6 +308,52 @@
   --font-mono: "JetBrains Mono", "Consolas", monospace;
 }
 
+/* ===== FUTURISTIC CYBER-GAMING & HACKER ELITE (v67.0 DEFAULT) ===== */
+:root,
+:root[data-theme="cyber-hacker"] {
+  --bg: #05070c;
+  --theme-bg-photo:
+    radial-gradient(ellipse 75% 42% at 18% -8%, rgba(0, 255, 163, 0.13), transparent 58%),
+    radial-gradient(ellipse 68% 38% at 86% 2%, rgba(0, 217, 255, 0.11), transparent 54%),
+    linear-gradient(180deg, #05070c 0%, #080c16 100%);
+  --bg-grid: rgba(0, 255, 163, 0.032);
+  --sidebar-bg: #070b14;
+  --surface: #0b111f;
+  --surface-2: #121a2d;
+  --surface-hover: #18233c;
+  --border: rgba(0, 255, 163, 0.14);
+  --border-strong: rgba(0, 255, 163, 0.42);
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --primary: #00d9ff;
+  --primary-hover: #38e8ff;
+  --primary-fg: #04131c;
+  --brand: #00ffa3;
+  --brand-dark: #00d488;
+  --brand-soft: rgba(0, 255, 163, 0.14);
+  --brand-soft-text: #6effca;
+  --accent: #00d9ff;
+  --accent-soft: rgba(0, 217, 255, 0.14);
+  --accent-soft-text: #7dd3fc;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --warn-text: #fcd34d;
+  --danger: #ff2a6d;
+  --danger-soft: rgba(255, 42, 109, 0.16);
+  --glow-brand: 0 6px 24px rgba(0, 255, 163, 0.28);
+  --glow-primary: 0 6px 24px rgba(0, 217, 255, 0.28);
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.38);
+  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.46);
+  --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.60);
+  --hero-bg:
+    radial-gradient(circle at 86% 18%, rgba(0, 255, 163, 0.22), transparent 46%),
+    radial-gradient(circle at 14% 84%, rgba(0, 217, 255, 0.18), transparent 44%),
+    linear-gradient(135deg, #07121e 0%, #0b1628 52%, #070b14 100%);
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-ui: "Hind Siliguri", "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
 /* ===== ELITE ENEMY RED (v66.1) — Advanced enemy-gaming elite skin ===== */
 :root[data-theme="elite-enemy"] {
   --bg: #06060a;

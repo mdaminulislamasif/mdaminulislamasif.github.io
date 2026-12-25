@@ -945,11 +945,37 @@
         } catch {}
       }
 
-      // Instant Always-On GitHub Server Bengali Brain (0ms, Zero API Key)
+      // v67.0: Call real Cloudflare Workers AI (/api/v1/ai/chat) with full OmniWork knowledge & multilingual support
+      try {
+        const memNotes = loadLocalMemory().slice(0, 5).map((m) => m.text);
+        const lang = root.OmniI18n?.getLang?.() || (/[\u0980-\u09FF]/.test(prompt) ? "bn" : "en");
+        const personaMap = { gig: "gig_master", proposal: "proposal", security: "security", python: "architect", assistant: "architect" };
+        const edgeRes = await fetch("https://omniwork-arena-api.omniwork-arena-api.workers.dev/api/v1/ai/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            prompt: finalPrompt,
+            persona: personaMap[mode] || "architect",
+            lang,
+            provider: "auto",
+            history: chatHistory.slice(-6).map((h) => ({ role: h.role, text: h.content })),
+            memory: memNotes
+          })
+        });
+        const edgeData = await edgeRes.json();
+        if (edgeRes.ok && edgeData && edgeData.reply) {
+          chatHistory.push({ role: "user", content: prompt }, { role: "assistant", content: edgeData.reply });
+          if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+          appendMsg("bot", edgeData.reply, edgeData.engine || "Cloudflare Workers AI");
+          return;
+        }
+      } catch {}
+
+      // Offline template fallback only if Cloudflare Edge is unreachable
       const reply = buildBrowserOfflineReply(prompt, mode);
       chatHistory.push({ role: "user", content: prompt }, { role: "assistant", content: reply });
       if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
-      appendMsg("bot", reply, "🪽 গিটহাব সার্ভার হারমাস AI (অলওয়েজ-অন বাংলা ইঞ্জিন • 0ms)");
+      appendMsg("bot", reply, "🪽 হারমাস অফলাইন ফলব্যাক (নেটওয়ার্ক বিচ্ছিন্ন)");
     } finally {
       setBusy(false);
     }

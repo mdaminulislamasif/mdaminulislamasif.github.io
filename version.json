@@ -1,16 +1,16 @@
 {
   "name": "OmniWork Arena",
   "version": "67.0.0",
-  "releaseTag": "v67.0-full-upgrade-jarvis-live",
-  "releaseDate": "2026-12-23",
-  "architecture": "GitHub Pages Frontend (mdaminulislamasif.github.io) + 100% REAL Cloudflare Workers Edge API + REAL APAC Cloudflare D1 SQL Database",
+  "releaseTag": "v67.0-cyber-hacker-ui-emulator-bots-automation-servers",
+  "releaseDate": "2026-12-25",
+  "architecture": "Cloudflare Pages (asifgk.pages.dev) + GitHub Pages (mdaminulislamasif.github.io) + Cloudflare Workers Edge API + APAC Cloudflare D1 SQL (93 Tables) + Cloudflare Workers AI",
   "owner": "mdaminulislamasif",
   "verifiedBkash": "",
   "highlights": [
-    "JARVIS AI featured product — 100 BDT bKash, no API key needed",
-    "Free Cloudflare AI built-in (Llama 3.3-70B)",
-    "Real gig/service descriptions updated",
-    "Announcement + hero text upgraded",
-    "Duplicate theme option fixed"
+    "Futuristic Cyber-Gaming & Hacker Elite UI (cyber-hacker default theme)",
+    "Interactive Android 15, Apple iOS 18, iPad Pro & HTML5 Gaming Emulator + Hacker CLI",
+    "Autonomous Bot Command Center + 24/7 Cron Automation Server + 10-Node Backend Server Mesh",
+    "Real Cloudflare Workers AI (Hermes Pro AI) with Full OmniWork Knowledge & Multilingual/Banglish Support",
+    "Gaming Party Rooms, Live Chat, Fun Mini-Games, All Groups/Clubs & 16 Interactive Pro Labs"
   ]
 }

@@ -119,7 +119,7 @@
       buyerFeePct: Math.max(0, Math.min(25, Number(sc.commissionConfig?.buyerFeePct ?? 5.5))),
       vatPct: Math.max(0, Math.min(30, Number(sc.advanced?.vatTaxPct ?? 0))),
       withdrawalFeePct: Math.max(0, Math.min(15, Number(sc.monetizationConfig?.withdrawalFeePct ?? 2))),
-      theme: localStorage.getItem("omniwork_theme_v21") || document.documentElement.dataset.theme || "ultra-pro-2026",
+      theme: localStorage.getItem("omniwork_theme_v67") || document.documentElement.dataset.theme || "cyber-hacker",
       showTaskbar: ui.showTaskbar !== false,
       showPopupBar: ui.showPopupBar !== false,
       gamingCursor: fx.gamingCursor !== false,

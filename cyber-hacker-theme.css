@@ -1,39 +1,484 @@
 /* ============================================================================
- * OMNIWORK v67.0 — FUTURISTIC CYBER-GAMING & HACKER ELITE SKIN
+ * OMNIWORK v67.1 — ULTRA-STYLISH CYBER-LUXURY, GLASSMORPHIC & NEON GAMING UI
  * Scoped strictly to :root[data-theme="cyber-hacker"] so all other themes stay intact.
- * Clean, high-contrast, easy-to-use HUD with subtle matrix grid & cyan/emerald accents.
+ * AAA futuristic glassmorphism, luminous neon accents, HUD corner brackets,
+ * specular hover sweeps, and crisp readability on desktop & mobile.
  * ============================================================================ */
 
+@keyframes cyberAuroraPulse {
+  0%, 100% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.03); }
+}
+
+@keyframes cyberScanBeam {
+  0% { transform: translateY(-120%); opacity: 0; }
+  20% { opacity: 0.45; }
+  80% { opacity: 0.45; }
+  100% { transform: translateY(340%); opacity: 0; }
+}
+
+@keyframes cyberBorderShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cyberDotBlink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.75); opacity: 1; }
+  50% { box-shadow: 0 0 0 7px rgba(0, 255, 163, 0); opacity: 0.75; }
+}
+
+/* ---------- 1. Deep-Space Cyber Canvas & Custom Scrollbar ---------- */
 :root[data-theme="cyber-hacker"] body {
-  background: #05070c !important;
+  background: #04060d !important;
   background-image:
-    radial-gradient(ellipse 75% 42% at 18% -8%, rgba(0, 255, 163, 0.13), transparent 58%),
-    radial-gradient(ellipse 68% 38% at 86% 2%, rgba(0, 217, 255, 0.11), transparent 54%),
-    radial-gradient(ellipse 60% 36% at 50% 106%, rgba(255, 42, 109, 0.10), transparent 58%),
-    linear-gradient(rgba(0, 255, 163, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 217, 255, 0.028) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px !important;
+    radial-gradient(ellipse 80% 48% at 14% -6%, rgba(0, 255, 163, 0.16), transparent 56%),
+    radial-gradient(ellipse 72% 44% at 88% 4%, rgba(0, 217, 255, 0.15), transparent 54%),
+    radial-gradient(ellipse 64% 40% at 52% 104%, rgba(168, 85, 247, 0.16), transparent 58%),
+    radial-gradient(circle at 78% 60%, rgba(255, 42, 133, 0.08), transparent 42%),
+    linear-gradient(rgba(0, 255, 163, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.032) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px !important;
   background-attachment: fixed !important;
   color: #f1f5f9;
 }
 
+:root[data-theme="cyber-hacker"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+:root[data-theme="cyber-hacker"] ::-webkit-scrollbar-track {
+  background: #050812;
+}
+:root[data-theme="cyber-hacker"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00ffa3, #00d9ff, #a855f7);
+  border-radius: 99px;
+}
+
+/* ---------- 2. Frosted Obsidian Glass Header + Neon Hairline ---------- */
 :root[data-theme="cyber-hacker"] .site-header,
 :root[data-theme="cyber-hacker"] .topbar {
-  background: rgba(5, 8, 15, 0.88) !important;
-  border-bottom: 1px solid rgba(0, 255, 163, 0.18) !important;
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(0, 217, 255, 0.12) !important;
+  background: rgba(6, 10, 20, 0.78) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(0, 255, 163, 0.20) !important;
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.60),
+    0 1px 0 rgba(0, 217, 255, 0.18) !important;
+}
+
+:root[data-theme="cyber-hacker"] .site-header::after,
+:root[data-theme="cyber-hacker"] .topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #00ffa3 25%, #00d9ff 55%, #a855f7 80%, transparent 100%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+:root[data-theme="cyber-hacker"] .site-logo-img {
+  border-radius: 11px !important;
+  box-shadow: 0 0 0 1.5px rgba(0, 255, 163, 0.55), 0 0 16px rgba(0, 255, 163, 0.35) !important;
 }
 
 :root[data-theme="cyber-hacker"] .site-logo-text {
-  color: #f8fafc;
+  background: linear-gradient(110deg, #ffffff 15%, #7effd4 60%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 14px rgba(0, 255, 163, 0.35);
+  filter: drop-shadow(0 0 12px rgba(0, 255, 163, 0.35));
 }
 
+:root[data-theme="cyber-hacker"] .hdr-nav-pill {
+  border-radius: 999px !important;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  border: 1px solid transparent !important;
+}
+:root[data-theme="cyber-hacker"] .hdr-nav-pill:hover {
+  background: rgba(0, 217, 255, 0.10) !important;
+  border-color: rgba(0, 217, 255, 0.28) !important;
+  color: #e0f2fe !important;
+  transform: translateY(-1px);
+}
 :root[data-theme="cyber-hacker"] .hdr-nav-pill.active {
-  background: rgba(0, 255, 163, 0.14);
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.18), rgba(0, 217, 255, 0.14)) !important;
+  color: #6effca !important;
+  border-color: rgba(0, 255, 163, 0.45) !important;
+  box-shadow: 0 0 16px rgba(0, 255, 163, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+:root[data-theme="cyber-hacker"] .header-search.search-shell {
+  background: rgba(10, 16, 30, 0.85) !important;
+  border: 1px solid rgba(0, 217, 255, 0.24) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+:root[data-theme="cyber-hacker"] .header-search.search-shell:focus-within {
+  border-color: #00ffa3 !important;
+  box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.16), 0 0 22px rgba(0, 255, 163, 0.18) !important;
+}
+
+/* ---------- 3. Ultra-Stylish Holographic Split Hero Banner ---------- */
+:root[data-theme="cyber-hacker"] .store-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 16%, rgba(0, 255, 163, 0.22), transparent 44%),
+    radial-gradient(circle at 12% 84%, rgba(168, 85, 247, 0.22), transparent 46%),
+    radial-gradient(circle at 52% 45%, rgba(0, 217, 255, 0.12), transparent 52%),
+    linear-gradient(135deg, rgba(8, 16, 30, 0.94) 0%, rgba(12, 20, 38, 0.90) 52%, rgba(7, 10, 22, 0.96) 100%) !important;
+  border: 1px solid rgba(0, 255, 163, 0.30) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.68),
+    0 0 42px rgba(0, 255, 163, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  padding: clamp(24px, 3.6vw, 46px) clamp(18px, 3.4vw, 42px) !important;
+  min-height: auto !important;
+  margin-bottom: 42px !important;
+}
+
+/* Luminous top rainbow-cyber accent bar */
+:root[data-theme="cyber-hacker"] .store-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00ffa3, #00d9ff, #a855f7, #ff2a85, #00ffa3);
+  background-size: 240% 100%;
+  animation: cyberBorderShimmer 7s linear infinite;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Subtle futuristic corner HUD brackets */
+:root[data-theme="cyber-hacker"] .store-hero::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  z-index: 2;
+}
+
+:root[data-theme="cyber-hacker"] .store-hero .hero-video-scrim {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(0, 255, 163, 0.22), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(168, 85, 247, 0.20), transparent 46%),
+    linear-gradient(132deg, rgba(5, 10, 20, 0.88) 0%, rgba(10, 18, 34, 0.82) 52%, rgba(5, 8, 18, 0.92) 100%) !important;
+}
+
+/* Responsive 2-column split layout inside hero */
+.hero-split-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.85fr);
+  gap: clamp(20px, 3vw, 38px);
+  align-items: center;
+}
+@media (max-width: 980px) {
+  .hero-split-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+:root[data-theme="cyber-hacker"] .hero-kicker {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.14), rgba(0, 217, 255, 0.12)) !important;
+  border: 1px solid rgba(0, 255, 163, 0.42) !important;
+  color: #7effd4 !important;
+  font-family: var(--font-mono);
+  font-size: 12px !important;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 22px rgba(0, 255, 163, 0.18) !important;
+}
+:root[data-theme="cyber-hacker"] .hero-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ffa3;
+  animation: cyberDotBlink 2.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+:root[data-theme="cyber-hacker"] .store-hero h1 {
+  background-image: linear-gradient(115deg, #ffffff 12%, #7effd4 48%, #38bdf8 78%, #d8b4fe 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+  filter: drop-shadow(0 8px 26px rgba(0, 217, 255, 0.18));
+}
+
+:root[data-theme="cyber-hacker"] .store-hero p#heroSiteTagline {
+  color: #cbd5e1 !important;
+  font-size: clamp(14px, 1.25vw, 16px) !important;
+  line-height: 1.65 !important;
+}
+
+/* Glassmorphic Command Search Bar */
+:root[data-theme="cyber-hacker"] .hero-search-bar {
+  background: rgba(6, 11, 22, 0.82) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1.5px solid rgba(0, 217, 255, 0.34) !important;
+  border-radius: 16px !important;
+  padding: 6px 8px 6px 14px !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(0, 217, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+:root[data-theme="cyber-hacker"] .hero-search-bar:focus-within {
+  border-color: #00ffa3 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 0 3px rgba(0, 255, 163, 0.18), 0 0 28px rgba(0, 255, 163, 0.22) !important;
+}
+:root[data-theme="cyber-hacker"] .hero-search-bar input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Stylish Trending Chips & Hero Telemetry Pills */
+:root[data-theme="cyber-hacker"] .hero-trend-chip {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(0, 217, 255, 0.28) !important;
+  border-radius: 999px !important;
+  color: #bae6fd !important;
+  padding: 5px 12px !important;
+  transition: all 0.2s ease !important;
+}
+:root[data-theme="cyber-hacker"] .hero-trend-chip:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.20), rgba(0, 217, 255, 0.18)) !important;
+  border-color: #00ffa3 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 255, 163, 0.22);
+}
+
+:root[data-theme="cyber-hacker"] .hero-live-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  margin-top: 16px !important;
+}
+:root[data-theme="cyber-hacker"] .hero-live-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgba(10, 16, 30, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+:root[data-theme="cyber-hacker"] .hero-live-meta > span:nth-child(even) {
+  display: none;
+}
+:root[data-theme="cyber-hacker"] .hero-live-meta strong {
   color: #00ffa3;
-  box-shadow: inset 0 0 0 1px rgba(0, 255, 163, 0.32);
+  font-family: var(--font-mono);
+}
+
+/* ---------- 4. Hero Right-Side Cyber HUD Command Card ---------- */
+.hero-cyber-showcase {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 18px;
+  background: linear-gradient(155deg, rgba(13, 22, 42, 0.86) 0%, rgba(7, 11, 24, 0.94) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(0, 255, 163, 0.30);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.58),
+    0 0 32px rgba(0, 217, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.hero-cyber-showcase::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(0, 255, 163, 0.16), transparent);
+  animation: cyberScanBeam 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.hcs-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.hcs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #7effd4;
+}
+.hcs-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ffa3;
+  animation: cyberDotBlink 2s infinite;
+}
+.hcs-version {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(192, 132, 252, 0.36);
+  color: #e9d5ff;
+}
+.hcs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.hcs-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 13px 12px;
+  border-radius: 15px;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(160deg, rgba(18, 28, 52, 0.85), rgba(9, 14, 28, 0.92));
+  border: 1px solid rgba(0, 217, 255, 0.22);
+  color: #f8fafc;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.hcs-tile:hover {
+  transform: translateY(-3px);
+  border-color: #00ffa3;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 255, 163, 0.20);
+}
+.hcs-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.18), rgba(0, 217, 255, 0.18));
+  border: 1px solid rgba(0, 255, 163, 0.32);
+  margin-bottom: 2px;
+}
+.hcs-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+.hcs-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+.hcs-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+.hcs-footer strong {
+  color: #38bdf8;
+}
+
+/* ---------- 5. Luminous Buttons & Specular Hover ---------- */
+:root[data-theme="cyber-hacker"] .btn-brand {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00ffa3 0%, #00d9ff 58%, #38bdf8 100%) !important;
+  color: #04131c !important;
+  border: 1px solid rgba(126, 255, 212, 0.65) !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 24px rgba(0, 255, 163, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+:root[data-theme="cyber-hacker"] .btn-brand:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 255, 163, 0.44), 0 0 24px rgba(0, 217, 255, 0.32) !important;
+}
+
+:root[data-theme="cyber-hacker"] .btn-outline {
+  background: rgba(15, 23, 42, 0.62) !important;
+  backdrop-filter: blur(10px);
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(0, 217, 255, 0.26) !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+:root[data-theme="cyber-hacker"] .btn-outline:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.14), rgba(0, 217, 255, 0.14)) !important;
+  border-color: #00ffa3 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 255, 163, 0.18);
+}
+
+/* ---------- 6. Stylish Glassmorphic Cards & Section Headings ---------- */
+:root[data-theme="cyber-hacker"] .section-head h2 {
+  position: relative;
+  padding-left: 14px;
+  background: linear-gradient(110deg, #ffffff 30%, #7effd4 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800;
+}
+:root[data-theme="cyber-hacker"] .section-head h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #00ffa3, #00d9ff, #a855f7);
+  box-shadow: 0 0 12px rgba(0, 255, 163, 0.65);
 }
 
 :root[data-theme="cyber-hacker"] .panel,
@@ -42,119 +487,107 @@
 :root[data-theme="cyber-hacker"] .kpi-card,
 :root[data-theme="cyber-hacker"] .step-card,
 :root[data-theme="cyber-hacker"] .modal-card {
-  background: linear-gradient(175deg, rgba(13, 19, 32, 0.94) 0%, rgba(8, 12, 22, 0.97) 100%) !important;
-  border: 1px solid rgba(0, 255, 163, 0.14) !important;
-  border-radius: 16px !important;
+  position: relative;
+  background: linear-gradient(168deg, rgba(15, 23, 42, 0.86) 0%, rgba(8, 12, 24, 0.95) 100%) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(0, 217, 255, 0.18) !important;
+  border-radius: 20px !important;
   clip-path: none !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  box-shadow:
+    0 14px 38px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease !important;
 }
 
 :root[data-theme="cyber-hacker"] .gig-card:hover,
 :root[data-theme="cyber-hacker"] .cat-card:hover,
 :root[data-theme="cyber-hacker"] .kpi-card:hover,
 :root[data-theme="cyber-hacker"] .lab-card:hover {
-  transform: translateY(-4px) !important;
-  border-color: rgba(0, 255, 163, 0.48) !important;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62), 0 0 22px rgba(0, 255, 163, 0.14) !important;
+  transform: translateY(-6px) !important;
+  border-color: rgba(0, 255, 163, 0.56) !important;
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.66),
+    0 0 28px rgba(0, 255, 163, 0.18),
+    inset 0 1px 0 rgba(126, 255, 212, 0.25) !important;
 }
 
-:root[data-theme="cyber-hacker"] .store-hero {
-  background:
-    radial-gradient(circle at 86% 18%, rgba(0, 255, 163, 0.22), transparent 46%),
-    radial-gradient(circle at 14% 84%, rgba(0, 217, 255, 0.18), transparent 44%),
-    linear-gradient(135deg, #07121e 0%, #0b1628 52%, #070b14 100%) !important;
-  border: 1px solid rgba(0, 255, 163, 0.26) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(0, 255, 163, 0.08) !important;
-  padding: clamp(24px, 4vw, 48px) clamp(18px, 3.8vw, 44px) !important;
-  min-height: auto !important;
-  margin-bottom: 40px !important;
+:root[data-theme="cyber-hacker"] .gig-card img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme="cyber-hacker"] .gig-card:hover img {
+  transform: scale(1.04);
 }
 
-:root[data-theme="cyber-hacker"] .store-hero .hero-video-scrim {
-  background:
-    radial-gradient(circle at 86% 18%, rgba(0, 255, 163, 0.20), transparent 48%),
-    radial-gradient(circle at 12% 88%, rgba(0, 217, 255, 0.16), transparent 44%),
-    linear-gradient(132deg, rgba(5, 10, 18, 0.90) 0%, rgba(10, 20, 36, 0.84) 50%, rgba(5, 8, 15, 0.92) 100%) !important;
+/* Filter Chips & Market Toolbar */
+:root[data-theme="cyber-hacker"] .market-toolbar {
+  background: rgba(10, 16, 30, 0.84) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 217, 255, 0.20) !important;
+  border-radius: 18px !important;
+  padding: 14px 16px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 
-:root[data-theme="cyber-hacker"] .hero-kicker {
-  background: rgba(0, 255, 163, 0.12) !important;
-  border: 1px solid rgba(0, 255, 163, 0.36) !important;
-  color: #6effca !important;
-  font-family: var(--font-mono);
+:root[data-theme="cyber-hacker"] .filter-bar .chip {
+  background: rgba(15, 23, 42, 0.78) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 999px !important;
+  color: #cbd5e1 !important;
+  transition: all 0.2s ease !important;
 }
-
-:root[data-theme="cyber-hacker"] .store-hero h1 {
-  background-image: linear-gradient(120deg, #ffffff 20%, #6effca 65%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
+:root[data-theme="cyber-hacker"] .filter-bar .chip:hover {
+  border-color: rgba(0, 217, 255, 0.55) !important;
+  color: #ffffff !important;
 }
-
-:root[data-theme="cyber-hacker"] .btn-brand {
-  background: linear-gradient(135deg, #00ffa3 0%, #00d9ff 100%) !important;
+:root[data-theme="cyber-hacker"] .filter-bar .chip.active {
+  background: linear-gradient(135deg, #00ffa3, #00d9ff) !important;
+  border-color: transparent !important;
   color: #04131c !important;
-  border: 1px solid rgba(0, 255, 163, 0.55) !important;
-  font-weight: 800;
-  box-shadow: 0 5px 18px rgba(0, 255, 163, 0.26);
-}
-:root[data-theme="cyber-hacker"] .btn-brand:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 255, 163, 0.42);
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px rgba(0, 255, 163, 0.30) !important;
 }
 
-:root[data-theme="cyber-hacker"] .btn-outline {
-  background: rgba(0, 255, 163, 0.04);
-  color: #e2e8f0;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-}
-:root[data-theme="cyber-hacker"] .btn-outline:hover {
-  background: rgba(0, 255, 163, 0.12);
-  border-color: rgba(0, 255, 163, 0.5);
-  color: #ffffff;
-}
-
+/* Inputs, Sidebar & Footer */
 :root[data-theme="cyber-hacker"] input,
 :root[data-theme="cyber-hacker"] select,
 :root[data-theme="cyber-hacker"] textarea {
-  background: #080d18;
-  border: 1px solid rgba(0, 217, 255, 0.22);
+  background: rgba(8, 13, 26, 0.90);
+  border: 1px solid rgba(0, 217, 255, 0.24);
+  border-radius: 12px;
   color: #f1f5f9;
 }
 :root[data-theme="cyber-hacker"] input:focus,
 :root[data-theme="cyber-hacker"] select:focus,
 :root[data-theme="cyber-hacker"] textarea:focus {
   border-color: #00ffa3;
-  box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.18);
+  box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.18), 0 0 18px rgba(0, 255, 163, 0.14);
 }
 
 :root[data-theme="cyber-hacker"] .sidebar {
-  background: #070b14;
-  border-right: 1px solid rgba(0, 255, 163, 0.15);
+  background: rgba(6, 10, 20, 0.94);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(0, 255, 163, 0.20);
+}
+:root[data-theme="cyber-hacker"] .side-btn {
+  border-radius: 12px;
+  transition: all 0.18s ease;
 }
 :root[data-theme="cyber-hacker"] .side-btn.active {
-  background: linear-gradient(90deg, rgba(0, 255, 163, 0.18), rgba(0, 217, 255, 0.08)) !important;
-  color: #6effca !important;
-  box-shadow: inset 3px 0 0 #00ffa3;
+  background: linear-gradient(90deg, rgba(0, 255, 163, 0.20), rgba(0, 217, 255, 0.10)) !important;
+  color: #7effd4 !important;
+  box-shadow: inset 3px 0 0 #00ffa3, 0 4px 14px rgba(0, 255, 163, 0.12);
 }
 :root[data-theme="cyber-hacker"] .site-footer {
-  background: #05070c;
-  border-top: 1px solid rgba(0, 255, 163, 0.14);
-}
-:root[data-theme="cyber-hacker"] .market-toolbar {
-  background: #0b111f !important;
-  border: 1px solid rgba(0, 255, 163, 0.14) !important;
-  border-radius: 14px !important;
-  padding: 12px 14px !important;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0.95), #04060d);
+  border-top: 1px solid rgba(0, 255, 163, 0.18);
 }
 
-/* Emulator Device Shell & Hacker Terminal Styles (Works across all themes) */
+/* ---------- 7. Emulator Device Shell & Hacker Terminal Styles ---------- */
 .emu-stage {
   display: flex;
   justify-content: center;
@@ -164,23 +597,23 @@
 .emu-device-frame {
   width: 360px;
   max-width: 100%;
-  border-radius: 34px;
+  border-radius: 36px;
   padding: 12px;
-  background: linear-gradient(160deg, #1a2235, #0a0f1a);
-  border: 2px solid rgba(0, 255, 163, 0.35);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 255, 163, 0.12);
+  background: linear-gradient(160deg, #1e293b, #090e1a);
+  border: 2px solid rgba(0, 255, 163, 0.42);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.72), 0 0 34px rgba(0, 255, 163, 0.16);
   transition: width 0.25s ease;
 }
 .emu-device-frame.ios {
-  border-color: rgba(148, 163, 184, 0.45);
-  border-radius: 42px;
+  border-color: rgba(148, 163, 184, 0.55);
+  border-radius: 44px;
 }
 .emu-device-frame.landscape {
   width: 640px;
 }
 .emu-device-frame.tablet {
   width: 560px;
-  border-radius: 24px;
+  border-radius: 26px;
 }
 .emu-notch {
   width: 112px;
@@ -188,7 +621,7 @@
   margin: 0 auto 8px;
   border-radius: 99px;
   background: #020408;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -197,7 +630,7 @@
   font-family: var(--font-mono);
 }
 .emu-screen {
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
   background: #060911;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -225,7 +658,7 @@
   padding: 14px 10px;
   border-radius: 14px;
   background: rgba(18, 26, 44, 0.88);
-  border: 1px solid rgba(0, 255, 163, 0.18);
+  border: 1px solid rgba(0, 255, 163, 0.22);
   color: #f8fafc;
   text-align: center;
   cursor: pointer;
@@ -235,11 +668,12 @@
   gap: 6px;
   font-weight: 700;
   font-size: 12.5px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .emu-app-tile:hover {
   transform: translateY(-2px);
   border-color: #00ffa3;
+  box-shadow: 0 8px 20px rgba(0, 255, 163, 0.18);
 }
 .emu-dpad {
   display: grid;
